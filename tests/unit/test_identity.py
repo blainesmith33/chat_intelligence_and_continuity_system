@@ -6,6 +6,7 @@ from cics.provenance import (
     chunk_id,
     document_id_from_native,
     edge_id,
+    embedding_build_id,
     message_id,
     new_artifact_id,
     node_id,
@@ -165,3 +166,61 @@ def test_artifact_ids_are_assigned_and_namespaced() -> None:
 
 def test_entity_ids_are_declared_stable_keys() -> None:
     assert validate_entity_id("ent_project_cics") == "ent_project_cics"
+
+
+def test_embedding_build_identity_binds_dtype() -> None:
+    arguments = {
+        "chunk_manifest_hash": blake3_hex(b"chunk manifest"),
+        "model_id": "test-model",
+        "model_revision": "revision-1",
+        "vector_dimension": 1024,
+        "vector_dtype": "float32",
+        "embedding_policy_hash": blake3_hex(b"embedding policy"),
+        "implementation_id": "cics.embedding",
+        "implementation_version": "1",
+    }
+
+    float32_id = embedding_build_id(**arguments)
+    repeated_id = embedding_build_id(**arguments)
+    float64_id = embedding_build_id(
+        **{**arguments, "vector_dtype": "float64"}
+    )
+
+    assert float32_id == repeated_id
+    assert float32_id != float64_id
+    assert re.fullmatch(r"emb_[a-f0-9]{64}", float32_id)
+
+@pytest.mark.parametrize(
+    "field",
+    ["chunk_manifest_hash", "embedding_policy_hash"],
+)
+@pytest.mark.parametrize(
+    "invalid_hash",
+    [
+        "",
+        "a" * 63,
+        "a" * 65,
+        "A" * 64,
+        "g" * 64,
+        "emb_" + "a" * 64,
+        None,
+    ],
+)
+def test_embedding_build_identity_rejects_malformed_hashes(
+    field: str,
+    invalid_hash: object,
+) -> None:
+    arguments = {
+        "chunk_manifest_hash": blake3_hex(b"chunk manifest"),
+        "model_id": "test-model",
+        "model_revision": "revision-1",
+        "vector_dimension": 1024,
+        "vector_dtype": "float32",
+        "embedding_policy_hash": blake3_hex(b"embedding policy"),
+        "implementation_id": "cics.embedding",
+        "implementation_version": "1",
+    }
+    arguments[field] = invalid_hash
+
+    with pytest.raises(ValueError):
+        embedding_build_id(**arguments)

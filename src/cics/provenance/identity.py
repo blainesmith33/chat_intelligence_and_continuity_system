@@ -5,13 +5,23 @@ import uuid
 from collections.abc import Mapping, Sequence
 from typing import Any
 
-from .hashing import blake3_hex, canonical_json_bytes
+from .hashing import HASH_HEX_LENGTH, blake3_hex, canonical_json_bytes
 
 
 _HASH_ID_PREFIXES = {"src", "doc", "node", "edge", "msg", "chk", "emb"}
 _HASH_ID_RE = re.compile(r"^(src|doc|node|edge|msg|chk|emb)_[a-f0-9]{64}$")
 _ARTIFACT_ID_RE = re.compile(r"^art_[a-f0-9]{32}$")
 _ENTITY_ID_RE = re.compile(r"^ent_[a-z0-9][a-z0-9._-]*$")
+
+_RAW_HASH_RE = re.compile(rf"^[a-f0-9]{{{HASH_HEX_LENGTH}}}$")
+
+
+def _validate_raw_hash(value: str, *, field: str) -> None:
+    if not isinstance(value, str) or not _RAW_HASH_RE.fullmatch(value):
+        raise ValueError(
+            f"{field} must be a {HASH_HEX_LENGTH}-character lowercase hex hash"
+        )
+
 
 
 def _hash_id(prefix: str, payload: bytes) -> str:
@@ -158,26 +168,38 @@ def embedding_build_id(
     model_id: str,
     model_revision: str | None,
     vector_dimension: int,
+    vector_dtype: str,
     embedding_policy_hash: str,
     implementation_id: str,
     implementation_version: str,
 ) -> str:
-    if vector_dimension <= 0:
-        raise ValueError("vector_dimension must be > 0")
+    if (
+        isinstance(vector_dimension, bool)
+        or not isinstance(vector_dimension, int)
+        or vector_dimension <= 0
+    ):
+        raise ValueError("vector_dimension must be a positive integer")
+
+    _validate_raw_hash(chunk_manifest_hash, field="chunk_manifest_hash")
+    _validate_raw_hash(embedding_policy_hash, field="embedding_policy_hash")
+
     projection = {
         "chunk_manifest_hash": chunk_manifest_hash,
         "model_id": model_id,
         "model_revision": model_revision,
         "vector_dimension": vector_dimension,
+        "vector_dtype": vector_dtype,
         "embedding_policy_hash": embedding_policy_hash,
         "implementation_id": implementation_id,
         "implementation_version": implementation_version,
     }
+
     for key, value in projection.items():
         if key == "model_revision" or key == "vector_dimension":
             continue
         if not isinstance(value, str) or not value.strip():
             raise ValueError(f"{key} must be non-empty")
+
     return _hash_id("emb", canonical_json_bytes(projection))
 
 
