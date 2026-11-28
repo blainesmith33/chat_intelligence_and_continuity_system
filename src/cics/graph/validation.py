@@ -6,6 +6,7 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 from typing import Any
 
+from cics.provenance.identity import edge_id as make_edge_id
 from cics.provenance.identity import node_id as make_node_id
 from cics.provenance.identity import validate_hash_id
 
@@ -24,7 +25,11 @@ def validate_conversation_graph(
     node_records: Iterable[Mapping[str, Any]],
     message_records: Iterable[Mapping[str, Any]],
 ) -> None:
-    """Validate graph topology and document-scoped references.
+    """Validate graph envelope, document-scoped identities, and references.
+
+    This validates the general graph model. It deliberately does not impose
+    tree topology: multiple roots, cycles, and non-tree relationships are
+    valid in a general conversation graph.
 
     Record shape and field types are expected to have been validated against
     their JSON Schemas before this function is called.
@@ -87,7 +92,7 @@ def validate_conversation_graph(
 
     message_by_id: dict[str, Mapping[str, Any]] = {}
 
-    for index, message in enumerate(messages):
+    for message in messages:
         message_identifier = message.get("message_id")
         message_document_id = message.get("document_id")
 
@@ -104,22 +109,232 @@ def validate_conversation_graph(
         else:
             message_by_id[message_identifier] = message
 
-    if not nodes:
-        if graph_record.get("current_node_id") is not None:
+    referenced_message_ids: set[str] = set()
+
+    for node_identifier, node in node_by_id.items():
+        message_identifier = node.get("message_id")
+
+        if message_identifier is None:
+            continue
+
+        if message_identifier not in message_by_id:
             errors.append(
-                "An empty graph cannot have a current_node_id"
+                f"Node {node_identifier!r} references missing message "
+                f"{message_identifier!r}"
             )
-        if errors:
-            raise GraphValidationError(errors)
+        elif message_identifier in referenced_message_ids:
+            errors.append(
+                f"Message {message_identifier!r} is referenced by "
+                "multiple graph nodes"
+            )
+        else:
+            referenced_message_ids.add(message_identifier)
+
+    current_node_id = graph_record.get("current_node_id")
+    if current_node_id is not None and current_node_id not in node_by_id:
+        errors.append(
+            f"Graph current_node_id references missing node "
+            f"{current_node_id!r}"
+        )
+
+    if not nodes and current_node_id is not None:
+        errors.append("An empty graph cannot have a current_node_id")
+
+    if errors:
+        raise GraphValidationError(errors)
+
+
+def validate_graph_edges(
+    graph_record: Mapping[str, Any],
+    node_records: Iterable[Mapping[str, Any]],
+    message_records: Iterable[Mapping[str, Any]],
+    edge_records: Iterable[Mapping[str, Any]],
+) -> None:
+    """Validate explicit graph-edge identities and endpoint references.
+
+    Resolved endpoints must reference nodes in the same document.
+    Unresolved endpoints are valid and preserve their observed native IDs.
+    Ambiguous endpoints are valid and preserve their candidate node IDs.
+
+    This function does not impose tree topology or require endpoints to
+    resolve successfully.
+
+    Record shape and field types are expected to have been validated against
+    their JSON Schemas before this function is called.
+    """
+    nodes = list(node_records)
+    edges = list(edge_records)
+
+    validate_conversation_graph(graph_record, nodes, message_records)
+
+    document_id = graph_record["document_id"]
+    node_by_id = {
+        node["node_id"]: node
+        for node in nodes
+    }
+
+    errors: list[str] = []
+    seen_edge_ids: set[str] = set()
+
+    for index, edge in enumerate(edges):
+        edge_identifier = edge.get("edge_id")
+        edge_document_id = edge.get("document_id")
+        relationship_type = edge.get("relationship_type")
+        source_endpoint = edge.get("source_endpoint", {})
+        target_endpoint = edge.get("target_endpoint", {})
+        source_native_id = source_endpoint.get("native_node_id")
+        target_native_id = target_endpoint.get("native_node_id")
+        source_locator = edge.get("source_locator")
+        edge_ordinal = edge.get("edge_ordinal")
+        native_edge_id = edge.get("native_edge_id")
+
+        if edge_document_id != document_id:
+            errors.append(
+                f"Edge {edge_identifier!r} belongs to document "
+                f"{edge_document_id!r}, expected {document_id!r}"
+            )
+
+        try:
+            expected_edge_id = make_edge_id(
+                document_id,
+                relationship_type=relationship_type,
+                source_native_node_id=source_native_id,
+                target_native_node_id=target_native_id,
+                source_locator=source_locator,
+                edge_ordinal=edge_ordinal,
+                native_edge_id=native_edge_id,
+            )
+            if edge_identifier != expected_edge_id:
+                errors.append(
+                    f"Edge {edge_identifier!r} does not match its "
+                    "canonical identity"
+                )
+        except (TypeError, ValueError):
+            errors.append(
+                f"Edge at index {index} has invalid identity fields"
+            )
+
+        if edge_identifier in seen_edge_ids:
+            errors.append(f"Duplicate edge_id: {edge_identifier!r}")
+        else:
+            seen_edge_ids.add(edge_identifier)
+
+        for endpoint_name, endpoint in (
+            ("source_endpoint", source_endpoint),
+            ("target_endpoint", target_endpoint),
+        ):
+            native_id = endpoint.get("native_node_id")
+            resolved_id = endpoint.get("node_id")
+            status = endpoint.get("resolution_status")
+            candidates = endpoint.get("candidate_node_ids", [])
+
+            if not isinstance(native_id, str) or not native_id:
+                errors.append(
+                    f"Edge {edge_identifier!r} has an invalid "
+                    f"{endpoint_name} native_node_id"
+                )
+
+            if status == "resolved":
+                if resolved_id is None:
+                    errors.append(
+                        f"Edge {edge_identifier!r} has a resolved "
+                        f"{endpoint_name} without a node_id"
+                    )
+                elif resolved_id not in node_by_id:
+                    errors.append(
+                        f"Edge {edge_identifier!r} {endpoint_name} "
+                        f"references missing node {resolved_id!r}"
+                    )
+                else:
+                    resolved_native_id = node_by_id[resolved_id].get(
+                        "native_node_id"
+                    )
+                    if resolved_native_id != native_id:
+                        errors.append(
+                            f"Edge {edge_identifier!r} {endpoint_name} "
+                            "native_node_id does not match its resolved node"
+                        )
+
+                if candidates:
+                    errors.append(
+                        f"Edge {edge_identifier!r} resolved "
+                        f"{endpoint_name} must not have candidates"
+                    )
+
+            elif status == "unresolved":
+                if resolved_id is not None:
+                    errors.append(
+                        f"Edge {edge_identifier!r} unresolved "
+                        f"{endpoint_name} must have a null node_id"
+                    )
+                if candidates:
+                    errors.append(
+                        f"Edge {edge_identifier!r} unresolved "
+                        f"{endpoint_name} must not have candidates"
+                    )
+
+            elif status == "ambiguous":
+                if resolved_id is not None:
+                    errors.append(
+                        f"Edge {edge_identifier!r} ambiguous "
+                        f"{endpoint_name} must have a null node_id"
+                    )
+                if not candidates:
+                    errors.append(
+                        f"Edge {edge_identifier!r} ambiguous "
+                        f"{endpoint_name} must preserve candidate node IDs"
+                    )
+
+                for candidate_id in candidates:
+                    if candidate_id not in node_by_id:
+                        errors.append(
+                            f"Edge {edge_identifier!r} {endpoint_name} "
+                            f"references missing candidate node "
+                            f"{candidate_id!r}"
+                        )
+
+            else:
+                errors.append(
+                    f"Edge {edge_identifier!r} has an invalid "
+                    f"{endpoint_name} resolution_status: {status!r}"
+                )
+
+    if errors:
+        raise GraphValidationError(errors)
+
+
+def validate_mapping_tree_projection(
+    graph_record: Mapping[str, Any],
+    node_records: Iterable[Mapping[str, Any]],
+    message_records: Iterable[Mapping[str, Any]],
+) -> None:
+    """Validate the strict tree projection of a conversation graph.
+
+    Call this explicitly when validating a source format whose parent/child
+    relationships represent a mapping tree.
+
+    In addition to general graph integrity, this requires reciprocal
+    parent/child references, exactly one root, complete reachability, and
+    acyclic topology.
+    """
+    nodes = list(node_records)
+
+    validate_conversation_graph(graph_record, nodes, message_records)
+
+    if not nodes:
         return
 
+    errors: list[str] = []
+    node_by_id = {
+        node["node_id"]: node
+        for node in nodes
+    }
+
     roots: list[str] = []
-    referenced_message_ids: set[str] = set()
 
     for node_identifier, node in node_by_id.items():
         parent_id = node.get("parent_node_id")
         child_ids = node.get("child_node_ids", [])
-        message_identifier = node.get("message_id")
 
         if parent_id is None:
             roots.append(node_identifier)
@@ -158,35 +373,12 @@ def validate_conversation_graph(
                     f"{node_identifier!r} as its parent"
                 )
 
-        if message_identifier is not None:
-            message = message_by_id.get(message_identifier)
-            if message is None:
-                errors.append(
-                    f"Node {node_identifier!r} references missing message "
-                    f"{message_identifier!r}"
-                )
-            elif message_identifier in referenced_message_ids:
-                errors.append(
-                    f"Message {message_identifier!r} is referenced by "
-                    "multiple graph nodes"
-                )
-            else:
-                referenced_message_ids.add(message_identifier)
-
     if len(roots) != 1:
         errors.append(
-            f"A non-empty conversation graph must have exactly one root; "
-            f"found {len(roots)}"
+            "A non-empty mapping-tree projection must have exactly one "
+            f"root; found {len(roots)}"
         )
 
-    current_node_id = graph_record.get("current_node_id")
-    if current_node_id is not None and current_node_id not in node_by_id:
-        errors.append(
-            f"Graph current_node_id references missing node "
-            f"{current_node_id!r}"
-        )
-
-    # Traverse from the root iteratively to avoid recursion limits.
     if len(roots) == 1:
         visited: set[str] = set()
         active: set[str] = set()
@@ -223,10 +415,9 @@ def validate_conversation_graph(
         unreachable = set(node_by_id) - visited
         if unreachable:
             errors.append(
-                "Nodes are not reachable from the graph root: "
+                "Nodes are not reachable from the mapping-tree root: "
                 + ", ".join(sorted(unreachable))
             )
-
 
     if errors:
         raise GraphValidationError(errors)
