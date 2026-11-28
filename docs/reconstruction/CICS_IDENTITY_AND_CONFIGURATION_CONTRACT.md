@@ -116,7 +116,7 @@ A document record must retain at least:
 - source locator information sufficient to trace back into the registered source.
 
 
-## 6. Message and graph-node identity
+## 6. Message, graph-node, and graph-edge identity
 
 CICS distinguishes a source-format graph node from the message optionally contained by that node. These are separate canonical objects with separate identity namespaces.
 
