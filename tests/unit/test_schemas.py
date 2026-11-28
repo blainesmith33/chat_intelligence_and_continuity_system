@@ -14,6 +14,7 @@ EXPECTED_SCHEMAS = {
     "message_record_v1.json",
     "conversation_graph_record_v1.json",
     "graph_node_record_v1.json",
+    "graph_edge_record_v1.json",
     "chunk_record_v1.json",
     "embedding_manifest_record_v1.json",
     "vector_payload_v1.json",
@@ -61,6 +62,72 @@ def conversation_graph_record() -> dict:
         "parser_id": "chatgpt_export",
         "parser_version": "1.0.0",
     }
+
+
+
+def graph_edge_record() -> dict:
+    return {
+        "schema_id": "cics.graph_edge_record.v1",
+        "schema_version": 1,
+        "edge_id": "edge_" + "a" * 64,
+        "document_id": "doc_" + "b" * 64,
+        "relationship_type": "parent_child",
+        "source_endpoint": {
+            "native_node_id": "native-parent",
+            "node_id": "node_" + "c" * 64,
+            "resolution_status": "resolved",
+            "candidate_node_ids": [],
+        },
+        "target_endpoint": {
+            "native_node_id": "native-missing",
+            "node_id": None,
+            "resolution_status": "unresolved",
+            "candidate_node_ids": [],
+        },
+        "edge_ordinal": 0,
+        "source_locator": {
+            "locator_type": "mapping_edge",
+            "value": "native-parent/children/0",
+        },
+        "parser_id": "chatgpt_export",
+        "parser_version": "1.0.0",
+    }
+
+
+def test_graph_edge_record_preserves_unresolved_endpoint() -> None:
+    schema = load_schema("graph_edge_record_v1.json")
+    Draft202012Validator(schema).validate(graph_edge_record())
+
+
+def test_graph_edge_record_preserves_ambiguous_endpoint_candidates() -> None:
+    schema = load_schema("graph_edge_record_v1.json")
+    record = graph_edge_record()
+    record["target_endpoint"] = {
+        "native_node_id": "native-ambiguous",
+        "node_id": None,
+        "resolution_status": "ambiguous",
+        "candidate_node_ids": ["node_" + "d" * 64, "node_" + "e" * 64],
+    }
+
+    Draft202012Validator(schema).validate(record)
+
+
+def test_graph_edge_record_rejects_invalid_endpoint_identity() -> None:
+    schema = load_schema("graph_edge_record_v1.json")
+    record = graph_edge_record()
+    record["source_endpoint"]["node_id"] = "msg_" + "c" * 64
+
+    with pytest.raises(ValidationError):
+        Draft202012Validator(schema).validate(record)
+
+
+def test_graph_edge_record_rejects_undeclared_properties() -> None:
+    schema = load_schema("graph_edge_record_v1.json")
+    record = graph_edge_record()
+    record["unexpected_field"] = "not allowed"
+
+    with pytest.raises(ValidationError):
+        Draft202012Validator(schema).validate(record)
 
 
 def test_required_schema_family_exists() -> None:
