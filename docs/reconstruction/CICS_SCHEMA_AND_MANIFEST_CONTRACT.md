@@ -36,6 +36,9 @@ schemas/
 ├── source_record_v1.json
 ├── document_record_v1.json
 ├── message_record_v1.json
+├── conversation_graph_record_v1.json
+├── graph_node_record_v1.json
+├── graph_edge_record_v1.json
 ├── chunk_record_v1.json
 ├── embedding_manifest_record_v1.json
 ├── vector_payload_v1.json
@@ -55,7 +58,7 @@ All canonical record schemas must follow these rules:
 - explicit `schema_id` field;
 - explicit `schema_version` integer;
 - `additionalProperties: false` unless a future schema explicitly documents an extension object;
-- IDs serialized as opaque strings using the namespace prefixes defined by the identity contract;
+- IDs serialized as opaque strings using the namespace prefixes defined by the identity contract (`src_`, `doc_`, `msg_`, `node_`, `edge_`, `chk_`, `emb_`, `art_`, `ent_`);
 - content hashes serialized separately from logical IDs;
 - no required machine-specific absolute path field;
 - timestamps, where present, use UTC RFC 3339 / ISO-8601 form;
@@ -226,15 +229,151 @@ metadata
 
 This schema exists specifically because the recovered chat chunker operated on flattened `.txt` input and did not preserve message-level roles/timestamps/spans.
 
-## 9. Source/document/message manifests
+### Graph record family
 
-Canonical intake produces three related manifests when the source format supports logical document/message parsing:
+ChatGPT export formats that expose conversation topology use three distinct graph record types. Graph records preserve native topology independently of normalized message content.
+
+#### 8.1 `conversation_graph_record_v1`
+
+One graph envelope exists per document whose source format exposes conversation topology.
+
+**Required fields**
+
+```text
+schema_id
+schema_version
+document_id
+current_node_id
+source_locator
+parser_id
+parser_version
+```
+
+**Optional fields**
+
+```text
+metadata
+```
+
+**Semantics**
+
+- `document_id` identifies the containing canonical document.
+- `current_node_id` identifies the current graph node, or is null when the source provides no current-node pointer.
+- `source_locator` identifies the source location from which the graph was parsed.
+- The envelope owns the current-node pointer; it does not duplicate node or edge topology.
+
+#### 8.2 `graph_node_record_v1`
+
+One node record exists for every native graph node, including structural nodes with no associated message content.
+
+**Required fields**
+
+```text
+schema_id
+schema_version
+node_id
+document_id
+native_node_id
+parent_node_id
+child_node_ids
+message_id
+source_locator
+parser_id
+parser_version
+```
+
+**Optional fields**
+
+```text
+metadata
+```
+
+**Semantics**
+
+- `node_id` is the canonical document-scoped node identity.
+- `native_node_id` preserves the native graph-node identifier.
+- `parent_node_id` and `child_node_ids` preserve the source mapping's parent/child projection where that projection is directly available.
+- `message_id` identifies the independently normalized message associated with the node, or is null for structural nodes.
+- Parent/child fields are a projection, not a universal substitute for all graph relationships.
+- A node may exist without a message. A message remains independently addressable.
+
+#### 8.3 `graph_edge_record_v1`
+
+One edge record preserves each explicitly observed native relationship between graph endpoints. Edge records are separate from node records so relationships can retain their own type, source locator, ordering, and resolution state.
+
+**Required fields**
+
+```text
+schema_id
+schema_version
+edge_id
+document_id
+relationship_type
+source_endpoint
+target_endpoint
+edge_ordinal
+source_locator
+parser_id
+parser_version
+```
+
+**Optional fields**
+
+```text
+native_edge_id
+metadata
+```
+
+Each endpoint is an object with:
+
+```text
+native_node_id
+node_id
+resolution_status
+candidate_node_ids
+```
+
+Endpoint semantics:
+
+- `native_node_id` preserves the endpoint identifier exactly as observed. It remains present even when resolution fails.
+- `node_id` is the canonical graph-node ID when resolution is unique; otherwise it is null.
+- `resolution_status` is one of `resolved`, `unresolved`, or `ambiguous`.
+- `candidate_node_ids` preserves candidate canonical node IDs when resolution is ambiguous; it is empty for resolved or unresolved endpoints.
+- An unresolved or ambiguous endpoint does not invalidate or delete the edge.
+- `relationship_type` preserves the native relationship semantics; it must not be silently rewritten as parent/child.
+- `edge_ordinal` preserves deterministic source order within the containing document and is not identity.
+- `edge_id` is a canonical document-scoped identity derived from the native edge identity when available, or from a deterministic source-local relationship locator and ordinal when it is not.
+
+The graph-edge model is authoritative for explicit relationships. Parent/child fields on graph-node records are a convenience projection for source formats that expose that structure directly. Cycles, multiple roots, and unresolved endpoints are representable in the general graph model; stricter tree constraints apply only to a declared tree projection/profile.
+
+
+## 9. Source/document/message/graph manifests
+
+Canonical intake produces the manifest families supported by the source format:
 
 ```text
 sources_manifest.jsonl
 documents_manifest.jsonl
 messages_manifest.jsonl
+conversation_graphs_manifest.jsonl
+graph_nodes_manifest.jsonl
+graph_edges_manifest.jsonl
 ```
+
+The three graph manifests are conditional outputs. They are produced when the source format exposes conversation topology or explicit graph relationships. A source format without graph topology does not need empty graph manifests.
+
+### Manifest responsibilities
+
+- `sources_manifest.jsonl` registers original source objects.
+- `documents_manifest.jsonl` identifies canonical logical documents derived from registered sources.
+- `messages_manifest.jsonl` contains normalized message records.
+- `conversation_graphs_manifest.jsonl` contains one graph envelope per document with graph topology.
+- `graph_nodes_manifest.jsonl` contains every native graph node, including nodes without messages.
+- `graph_edges_manifest.jsonl` contains every explicitly observed relationship, including relationships with unresolved or ambiguous endpoints.
+
+A document may have messages without graph records. A document with graph topology has one graph envelope; its node and edge manifests preserve the topology and relationships observed in the source.
+
+### Manifest metadata
 
 Each manifest includes a companion metadata record or sidecar containing at least:
 
@@ -251,9 +390,9 @@ input_manifest_refs
 policy_hash
 ```
 
-For the source manifest, `input_manifest_refs` may be empty because it is the registration boundary.
+For the source manifest, `input_manifest_refs` may be empty because it is the registration boundary. Every derived manifest identifies its exact upstream manifest IDs/hashes.
 
-For document/message manifests, upstream manifest hashes/IDs are explicit inputs.
+The conversation-graph manifest depends on the document manifest. The graph-node manifest depends on the document and conversation-graph manifests. The graph-edge manifest depends on the document, conversation-graph, and graph-node manifests. References from graph nodes to messages resolve against the message manifest. Graph-edge endpoints resolve against the graph-node manifest when possible; unresolved and ambiguous endpoint evidence remains in the edge record.
 
 ## 10. `chunk_record_v1`
 
@@ -710,36 +849,58 @@ Locator records are mutable deployment state. Changing them does not alter the p
 
 ## 23. Manifest dependency graph
 
-The canonical recovered RAG path becomes:
+The canonical intake and retrieval path is:
 
 ```text
 registered source bytes
-        |
-        v
+       |
+       v
 sources_manifest
-        |
-        v
+       |
+       v
 documents_manifest
-        |
-        v
-messages_manifest
-        |
-        v
-chunks_manifest
-        |
-        v
-embeddings_manifest + embeddings.npy
-        |
-        v
-vector build receipt / vector payloads
-        |
-        v
-retrieval results by canonical chunk_id
+       |
+       +------------------------------+
+       |                              |
+       v                              v
+messages_manifest           conversation_graphs_manifest
+       |                              |
+       |                              v
+       |                       graph_nodes_manifest
+       |                              |
+       |                              v
+       |                       graph_edges_manifest
+       |                              |
+       +---------------+--------------+
+                       |
+                       v
+                chunks_manifest
+                       |
+                       v
+          embeddings_manifest + embeddings.npy
+                       |
+                       v
+          vector build receipt / vector payloads
+                       |
+                       v
+          retrieval results by canonical chunk_id
 ```
 
-Every arrow is an explicit manifest/hash reference.
+Graph manifests are conditional outputs for source formats that expose graph topology. Their presence preserves conversational structure; they do not force generic RAG chunking to interpret every relationship.
 
-No stage may substitute an independently regenerated directory listing for the referenced upstream manifest.
+Dependency rules:
+
+- The source manifest is the registration boundary.
+- The document manifest references the source manifest.
+- The message manifest references the document manifest.
+- The conversation-graph manifest references the document manifest.
+- The graph-node manifest references the document and conversation-graph manifests; non-null message references resolve against the message manifest.
+- The graph-edge manifest references the document, conversation-graph, and graph-node manifests. Resolved endpoints identify graph nodes; unresolved/ambiguous endpoints retain native identifiers and resolution evidence.
+- The chunk manifest references the normalized source records it consumes. Graph context may be attached where useful, but graph manifests are not mandatory for source formats without graph topology.
+- The embedding manifest references the chunk manifest.
+- Vector build receipts and payloads reference their corresponding embedding and chunk builds.
+
+Every dependency is an explicit manifest/hash reference. No stage may substitute an independently regenerated directory listing for a referenced upstream manifest.
 
 ## 24. Rebuild semantics
 
@@ -774,13 +935,22 @@ Validation gates include:
 
 ### Referential validation
 
-- every `document.source_id` exists;
-- every `message.document_id` exists;
-- every chunk source span references an existing message/source unit;
-- every embedding record references an existing chunk;
-- every vector payload references an existing chunk and embedding build;
-- every artifact event references an existing artifact;
-- entity relationships reference known entities or explicitly permitted external references.
+- Every `document.source_id` references an existing source.
+- Every `message.document_id` references an existing document.
+- Every conversation-graph record references an existing document; at most one graph envelope exists per document.
+- Every graph-node record references the graph envelope and document to which it belongs.
+- Every non-null graph current-node reference resolves to a node in the same document.
+- Every non-null graph-node message reference resolves to a message in the same document; a message is associated with at most one graph node within a document.
+- For the declared ChatGPT mapping-tree projection, every non-null parent and child reference resolves within the same document, parent/child references are reciprocal, and the non-empty projection has one root with all nodes reachable and no cycles.
+- Those single-root/acyclic constraints apply only to the mapping-tree projection. They are not universal constraints on graph-edge records.
+- Every graph-edge record references an existing document and graph envelope.
+- Every resolved graph-edge endpoint references a graph node in the same document.
+- Unresolved and ambiguous graph-edge endpoints remain valid preserved evidence and must not be rejected or discarded solely because they do not resolve.
+- Every chunk source span references an existing message/source unit.
+- Every embedding record references an existing chunk.
+- Every vector payload references an existing chunk and embedding build.
+- Every artifact event references an existing artifact.
+- Entity relationships reference known entities or explicitly permitted external references.
 
 ### Sequence validation
 
@@ -871,7 +1041,11 @@ When source promotion begins, schema ownership maps to modules as follows:
 schemas/source_record_v1.json
 schemas/document_record_v1.json
 schemas/message_record_v1.json
+schemas/conversation_graph_record_v1.json
+schemas/graph_node_record_v1.json
+schemas/graph_edge_record_v1.json
     -> src/cics/corpus/manifest.py + validation.py
+       src/cics/graph/validation.py
 
 schemas/chunk_record_v1.json
     -> src/cics/corpus/chat_chunking.py + manifest.py
@@ -897,7 +1071,10 @@ The physical Python modules do not become the schema authority. The schema files
 
 The schema/manifest contract is considered consolidated when canonical implementation obeys all of the following:
 
-- source, document, message, and chunk identities are explicit fields;
+- source, document, message, graph-node, graph-edge, and chunk identities are explicit fields;
+- graph-node records preserve structural nodes independently of message records;
+- graph-edge records preserve observed relationship types and unresolved/ambiguous endpoints;
+- tree-only constraints are applied only to an explicitly selected mapping-tree projection;
 - no canonical record requires an absolute machine path;
 - every derived stage identifies the upstream manifest/build it consumed;
 - manifest hashing uses canonical serialized bytes;
@@ -910,6 +1087,10 @@ The schema/manifest contract is considered consolidated when canonical implement
 - corpus-specific taxonomies are policy rather than universal hard-coded schema assumptions;
 - full structural, referential, sequence, and integrity validation exists before downstream processing;
 - runtime locators/state remain separate from portable manifests.
+
+### Graph implementation status
+
+The current `validate_conversation_graph` implementation validates a strict, resolved parent/child tree projection: one root, reciprocal parent/child references, complete reachability, and no cycles. It does not yet validate the general graph-edge record family or unresolved/ambiguous endpoints. The graph-edge schema, identity implementation, parser output, and edge-integrity validator are required before claiming full export-domain graph preservation or passing the source-promotion gate.
 
 ## 30. Gate after this document
 
