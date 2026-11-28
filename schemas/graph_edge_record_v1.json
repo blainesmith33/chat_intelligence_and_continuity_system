@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CICS Graph Edge Record v1",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "cics.graph_edge_record.v1"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "edge_id": {
+      "type": "string",
+      "pattern": "^edge_[a-f0-9]{64}$"
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^doc_[a-f0-9]{64}$"
+    },
+    "native_edge_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "relationship_type": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_endpoint": {
+      "$ref": "#/$defs/endpoint"
+    },
+    "target_endpoint": {
+      "$ref": "#/$defs/endpoint"
+    },
+    "edge_ordinal": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source_locator": {
+      "type": "object",
+      "required": ["locator_type", "value"],
+      "properties": {
+        "locator_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "parser_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parser_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "$defs": {
+    "endpoint": {
+      "type": "object",
+      "properties": {
+        "native_node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "node_id": {
+          "type": ["string", "null"],
+          "pattern": "^node_[a-f0-9]{64}$"
+        },
+        "resolution_status": {
+          "type": "string",
+          "enum": ["resolved", "unresolved", "ambiguous"]
+        },
+        "candidate_node_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^node_[a-f0-9]{64}$"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "native_node_id",
+        "node_id",
+        "resolution_status",
+        "candidate_node_ids"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "edge_id",
+    "document_id",
+    "relationship_type",
+    "source_endpoint",
+    "target_endpoint",
+    "edge_ordinal",
+    "source_locator",
+    "parser_id",
+    "parser_version"
+  ],
+  "additionalProperties": false
+}
