@@ -5,6 +5,7 @@ import pytest
 from cics.provenance import (
     chunk_id,
     document_id_from_native,
+    edge_id,
     message_id,
     new_artifact_id,
     node_id,
@@ -45,6 +46,59 @@ def test_graph_node_identity_is_stable_and_document_scoped() -> None:
     assert first != node_id(other_doc, "native-node-1")
     assert re.fullmatch(r"node_[a-f0-9]{64}", first)
     assert validate_hash_id(first, expected_prefix="node") == first
+
+
+
+def test_graph_edge_identity_is_stable_and_document_scoped() -> None:
+    doc = document_id_from_native("chatgpt_export_json", "conversation", "abc-123")
+    other_doc = document_id_from_native("chatgpt_export_json", "conversation", "xyz-789")
+    arguments = {
+        "relationship_type": "parent_child",
+        "source_native_node_id": "native-parent",
+        "target_native_node_id": "native-child",
+        "source_locator": {"locator_type": "mapping_edge", "value": "native-parent/children/0"},
+        "edge_ordinal": 0,
+    }
+
+    first = edge_id(doc, **arguments)
+
+    assert first == edge_id(doc, **arguments)
+    assert first != edge_id(other_doc, **arguments)
+    assert re.fullmatch(r"edge_[a-f0-9]{64}", first)
+    assert validate_hash_id(first, expected_prefix="edge") == first
+
+
+def test_native_graph_edge_identity_survives_endpoint_resolution() -> None:
+    doc = document_id_from_native("chatgpt_export_json", "conversation", "abc-123")
+    arguments = {
+        "relationship_type": "parent_child",
+        "source_native_node_id": "native-parent",
+        "target_native_node_id": "native-child",
+        "source_locator": {"locator_type": "mapping_edge", "value": "edge/0"},
+        "edge_ordinal": 0,
+        "native_edge_id": "native-edge-7",
+    }
+
+    assert edge_id(doc, **arguments) == edge_id(
+        doc,
+        **{**arguments, "source_locator": {"locator_type": "other", "value": "moved"}, "edge_ordinal": 9},
+    )
+
+
+def test_fallback_graph_edge_identity_binds_relationship_and_locator() -> None:
+    doc = document_id_from_native("chatgpt_export_json", "conversation", "abc-123")
+    arguments = {
+        "relationship_type": "parent_child",
+        "source_native_node_id": "native-parent",
+        "target_native_node_id": "native-child",
+        "source_locator": {"locator_type": "mapping_edge", "value": "edge/0"},
+        "edge_ordinal": 0,
+    }
+
+    first = edge_id(doc, **arguments)
+    assert first != edge_id(doc, **{**arguments, "edge_ordinal": 1})
+    assert first != edge_id(doc, **{**arguments, "relationship_type": "alternate"})
+
 
 
 def test_graph_node_and_message_identities_are_distinct() -> None:
