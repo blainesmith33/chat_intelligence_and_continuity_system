@@ -8,8 +8,8 @@ from typing import Any
 from .hashing import blake3_hex, canonical_json_bytes
 
 
-_HASH_ID_PREFIXES = {"src", "doc", "node", "msg", "chk", "emb"}
-_HASH_ID_RE = re.compile(r"^(src|doc|node|msg|chk|emb)_[a-f0-9]{64}$")
+_HASH_ID_PREFIXES = {"src", "doc", "node", "edge", "msg", "chk", "emb"}
+_HASH_ID_RE = re.compile(r"^(src|doc|node|edge|msg|chk|emb)_[a-f0-9]{64}$")
 _ARTIFACT_ID_RE = re.compile(r"^art_[a-f0-9]{32}$")
 _ENTITY_ID_RE = re.compile(r"^ent_[a-z0-9][a-z0-9._-]*$")
 
@@ -67,6 +67,49 @@ def node_id(document_id: str, native_node_id: str) -> str:
         + native_node_id.encode("utf-8")
     )
     return _hash_id("node", payload)
+
+
+
+def edge_id(
+    document_id: str,
+    *,
+    relationship_type: str,
+    source_native_node_id: str,
+    target_native_node_id: str,
+    source_locator: Mapping[str, Any],
+    edge_ordinal: int,
+    native_edge_id: str | None = None,
+) -> str:
+    """Return a deterministic, document-scoped identity for a graph edge."""
+    validate_hash_id(document_id, expected_prefix="doc")
+    required = {
+        "relationship_type": relationship_type,
+        "source_native_node_id": source_native_node_id,
+        "target_native_node_id": target_native_node_id,
+    }
+    for name, value in required.items():
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"{name} must be a non-empty string")
+    if not isinstance(source_locator, Mapping) or not source_locator:
+        raise ValueError("source_locator must be a non-empty mapping")
+    if isinstance(edge_ordinal, bool) or not isinstance(edge_ordinal, int) or edge_ordinal < 0:
+        raise ValueError("edge_ordinal must be a non-negative integer")
+
+    if native_edge_id is not None:
+        if not isinstance(native_edge_id, str) or not native_edge_id.strip():
+            raise ValueError("native_edge_id must be a non-empty string when provided")
+        projection = {"native_edge_id": native_edge_id}
+    else:
+        projection = {
+            "relationship_type": relationship_type,
+            "source_native_node_id": source_native_node_id,
+            "target_native_node_id": target_native_node_id,
+            "source_locator": dict(source_locator),
+            "edge_ordinal": edge_ordinal,
+        }
+
+    payload = document_id.encode("ascii") + b"\\0" + canonical_json_bytes(projection)
+    return _hash_id("edge", payload)
 
 
 def message_id(document_id: str, native_or_deterministic_locator: str) -> str:
