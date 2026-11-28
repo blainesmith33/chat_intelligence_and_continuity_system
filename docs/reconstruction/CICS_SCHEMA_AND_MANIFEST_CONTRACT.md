@@ -945,6 +945,7 @@ Validation gates include:
 - Those single-root/acyclic constraints apply only to the mapping-tree projection. They are not universal constraints on graph-edge records.
 - Every graph-edge record references an existing document and graph envelope.
 - Every resolved graph-edge endpoint references a graph node in the same document.
+- A resolved endpoint has a non-null `node_id` and no candidate list; an unresolved endpoint has a null `node_id` and no candidates; an ambiguous endpoint has a null `node_id` and retains its candidate node IDs.
 - Unresolved and ambiguous graph-edge endpoints remain valid preserved evidence and must not be rejected or discarded solely because they do not resolve.
 - Every chunk source span references an existing message/source unit.
 - Every embedding record references an existing chunk.
