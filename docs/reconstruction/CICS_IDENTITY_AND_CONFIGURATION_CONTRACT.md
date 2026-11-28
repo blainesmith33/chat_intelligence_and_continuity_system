@@ -146,11 +146,23 @@ Within a single document, a message may be referenced by at most one graph node.
 
 If no native message identifier exists, the fallback locator must be a deterministic source-unit locator established by the parser contract. It must not use the output file path.
 
-### C. Content integrity
+### C. Graph-edge identity
+
+Each preserved graph relationship has a canonical `edge_id` in the `edge_` namespace, scoped to its containing document.
+
+Conceptually:
+
+    edge_id = BLAKE3(document_id + NUL + canonical_edge_identity)
+
+The canonical edge identity uses the native edge identifier when the source provides one. Otherwise it uses a deterministic source-local relationship locator together with the source ordinal, relationship type, and the native source/target endpoint identifiers. It must not depend on an output path or on the order in which files happen to be enumerated.
+
+Endpoint resolution state is not identity. Resolving an endpoint later must not change the edge's identity; the native endpoint identifiers and original relationship evidence remain preserved.
+
+### D. Content integrity
 
 Message content hash is separate from message identity so metadata/content integrity can be checked without confusing edits or parser changes with object identity.
 
-### D. Relationship preservation
+### E. Relationship preservation
 
 Graph topology is represented by a conversation-graph envelope, graph-node records, and explicit graph-edge records. Message records remain independent normalized source units.
 
@@ -209,8 +221,6 @@ Canonical `embedding_build_id` is derived from:
 Runtime choices that do not affect semantic output, such as a temporary checkpoint path or log path, must not enter the build identity.
 
 Each embedding-manifest row must explicitly contain its `chunk_id` and embedding row index. The row index is an operational locator only.
-
-
 
 
 ## 9. Vector payload identity
