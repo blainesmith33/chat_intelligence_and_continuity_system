@@ -108,7 +108,7 @@ def edge_id(
             "edge_ordinal": edge_ordinal,
         }
 
-    payload = document_id.encode("ascii") + b"\\0" + canonical_json_bytes(projection)
+    payload = document_id.encode("ascii") + b"\0" + canonical_json_bytes(projection)
     return _hash_id("edge", payload)
 
 
