@@ -1,12 +1,16 @@
 import re
 
+import pytest
+
 from cics.provenance import (
     chunk_id,
     document_id_from_native,
     message_id,
     new_artifact_id,
+    node_id,
     source_id,
     validate_entity_id,
+    validate_hash_id,
 )
 from cics.provenance.hashing import blake3_hex
 
@@ -28,6 +32,39 @@ def test_native_document_identity_is_location_independent() -> None:
 
     assert first == second
     assert re.fullmatch(r"doc_[a-f0-9]{64}", first)
+
+
+def test_graph_node_identity_is_stable_and_document_scoped() -> None:
+    doc = document_id_from_native("chatgpt_export_json", "conversation", "abc-123")
+    other_doc = document_id_from_native("chatgpt_export_json", "conversation", "xyz-789")
+
+    first = node_id(doc, "native-node-1")
+
+    assert first == node_id(doc, "native-node-1")
+    assert first != node_id(doc, "native-node-2")
+    assert first != node_id(other_doc, "native-node-1")
+    assert re.fullmatch(r"node_[a-f0-9]{64}", first)
+    assert validate_hash_id(first, expected_prefix="node") == first
+
+
+def test_graph_node_and_message_identities_are_distinct() -> None:
+    doc = document_id_from_native("chatgpt_export_json", "conversation", "abc-123")
+    native_id = "same-native-id"
+
+    assert node_id(doc, native_id) != message_id(doc, native_id)
+
+
+@pytest.mark.parametrize("invalid", ["", "   ", None, 123])
+def test_graph_node_identity_rejects_invalid_native_ids(invalid: object) -> None:
+    doc = document_id_from_native("chatgpt_export_json", "conversation", "abc-123")
+
+    with pytest.raises(ValueError):
+        node_id(doc, invalid)
+
+
+def test_graph_node_identity_rejects_non_document_identity() -> None:
+    with pytest.raises(ValueError):
+        node_id("msg_" + "0" * 64, "native-node-1")
 
 
 def test_chunk_identity_binds_span_order_and_policy() -> None:

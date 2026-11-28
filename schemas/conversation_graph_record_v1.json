@@ -1,0 +1,59 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CICS Conversation Graph Record v1",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "cics.conversation_graph_record.v1"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^doc_[a-f0-9]{64}$"
+    },
+    "current_node_id": {
+      "type": ["string", "null"],
+      "pattern": "^node_[a-f0-9]{64}$"
+    },
+    "source_locator": {
+      "type": "object",
+      "required": ["locator_type", "value"],
+      "properties": {
+        "locator_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "parser_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parser_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "document_id",
+    "current_node_id",
+    "source_locator",
+    "parser_id",
+    "parser_version"
+  ],
+  "additionalProperties": false
+}

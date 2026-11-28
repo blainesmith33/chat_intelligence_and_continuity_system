@@ -1,0 +1,83 @@
+
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CICS Graph Node Record v1",
+  "type": "object",
+  "properties": {
+    "schema_id": {
+      "const": "cics.graph_node_record.v1"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "node_id": {
+      "type": "string",
+      "pattern": "^node_[a-f0-9]{64}$"
+    },
+    "document_id": {
+      "type": "string",
+      "pattern": "^doc_[a-f0-9]{64}$"
+    },
+    "native_node_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parent_node_id": {
+      "type": ["string", "null"],
+      "pattern": "^node_[a-f0-9]{64}$"
+    },
+    "child_node_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^node_[a-f0-9]{64}$"
+      },
+      "uniqueItems": true
+    },
+    "message_id": {
+      "type": ["string", "null"],
+      "pattern": "^msg_[a-f0-9]{64}$"
+    },
+    "source_locator": {
+      "type": "object",
+      "required": ["locator_type", "value"],
+      "properties": {
+        "locator_type": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "parser_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parser_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "required": [
+    "schema_id",
+    "schema_version",
+    "node_id",
+    "document_id",
+    "native_node_id",
+    "parent_node_id",
+    "child_node_ids",
+    "message_id",
+    "source_locator",
+    "parser_id",
+    "parser_version"
+  ],
+  "additionalProperties": false
+}

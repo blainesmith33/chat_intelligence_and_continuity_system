@@ -113,19 +113,47 @@ A document record must retain at least:
 - parser/canonicalization version;
 - source locator information sufficient to trace back into the registered source.
 
-## 6. Message / normalized source-unit identity
 
-Where the input format exposes stable native message or mapping-node IDs, CICS should preserve them through a canonical `message_id` namespace scoped to the containing document.
+## 6. Message and graph-node identity
+
+CICS distinguishes a source-format graph node from the message optionally contained by that node. These are separate canonical objects with separate identity namespaces.
+
+### A. Graph-node identity
+
+Where the source format exposes stable native graph-node IDs, CICS preserves them through the canonical `node_id` namespace, scoped to the containing document.
 
 Conceptually:
 
-```text
-message_id = BLAKE3(document_id + NUL + native_message_locator)
-```
+    node_id = BLAKE3(document_id + NUL + native_node_id)
+
+The graph-node identity represents the source-format topology object, whether or not that node contains a message.
+
+Graph-node identity must not be derived from message identity. A graph node may have no message, and a message is not itself the graph node.
+
+### B. Message identity
+
+Where the input format exposes stable native message IDs, CICS preserves them through the canonical `message_id` namespace, scoped to the containing document.
+
+Conceptually:
+
+    message_id = BLAKE3(document_id + NUL + native_message_id)
+
+A message contained by a graph node retains its own identity independently of the containing node.
+
+Within a single document, a message may be referenced by at most one graph node. Native message or node IDs may be reused by different documents; document-scoped canonical identities must prevent cross-document collisions.
 
 If no native message identifier exists, the fallback locator must be a deterministic source-unit locator established by the parser contract. It must not use the output file path.
 
+### C. Content integrity
+
 Message content hash is separate from message identity so metadata/content integrity can be checked without confusing edits or parser changes with object identity.
+
+### D. Relationship preservation
+
+Graph topology is represented by graph-node records and a conversation-graph envelope. Message records remain independent normalized source units.
+
+Graph-node parent/child relationships must not be inferred from message parent relationships, and message relationships must not be substituted for source graph topology.
+
 
 ## 7. Chunk identity
 
@@ -180,6 +208,77 @@ Runtime choices that do not affect semantic output, such as a temporary checkpoi
 
 Each embedding-manifest row must explicitly contain its `chunk_id` and embedding row index. The row index is an operational locator only.
 
+
+### Graph record separation
+
+Chat formats that expose conversation topology require two additional canonical record types. These records preserve the source graph independently of normalized message content.
+
+## 8.1 `conversation_graph_record_v1`
+
+One conversation graph envelope exists per document whose source format exposes graph topology.
+
+### Required fields
+
+    schema_id
+    schema_version
+    document_id
+    current_node_id
+    source_locator
+    parser_id
+    parser_version
+
+### Optional fields
+
+    metadata
+
+### Semantics
+
+- `document_id` identifies the containing canonical document.
+- `current_node_id` identifies the source graph's current node, or is null when no current node is specified.
+- `source_locator` identifies the source location from which the graph was parsed.
+- `parser_id` and `parser_version` identify the parser responsible for producing the record.
+- `metadata` may preserve additional source-format details without changing the canonical graph interface.
+- The graph envelope owns the current-node pointer. It does not duplicate graph topology.
+
+## 8.2 `graph_node_record_v1`
+
+One graph-node record exists for every native graph node, including nodes whose source node has no nested message.
+
+### Required fields
+
+    schema_id
+    schema_version
+    node_id
+    document_id
+    native_node_id
+    parent_node_id
+    child_node_ids
+    message_id
+    source_locator
+    parser_id
+    parser_version
+
+### Optional fields
+
+    metadata
+
+### Semantics
+
+- `node_id` is the canonical, document-scoped identity of the graph node.
+- `document_id` identifies the containing document.
+- `native_node_id` preserves the source format's native graph-node identifier.
+- `parent_node_id` identifies the parent graph node, or is null for a root node.
+- `child_node_ids` preserves child references in source order.
+- `message_id` identifies the independently normalized message contained by the node, or is null when the node has no message.
+- `source_locator` preserves the source location of the native graph node.
+- `parser_id` and `parser_version` identify the parser responsible for producing the record.
+- `metadata` may preserve additional source-format details.
+
+Graph-node identity and message identity are separate. A graph node exists independently of whether it contains a message.
+
+Parent/child relationships belong to the graph-node model. They must not be inferred from message-level relationships.
+
+
 ## 9. Vector payload identity
 
 Qdrant or another vector store may use implementation-specific point IDs, but canonical identity resides in the payload.
@@ -196,6 +295,55 @@ Every canonical vector payload must include at minimum:
 Absolute local `chunk_path` must not be required to resolve a result.
 
 The recovered R2 integer row-index/string-`chunk_id` mismatch is therefore eliminated structurally: retrieval consumes canonical `chunk_id`, never an inferred filesystem index.
+
+
+## 9. Source/document/message/graph manifests
+
+Canonical intake produces related manifests when the source format supports the corresponding level of parsing.
+
+The manifest family is:
+
+    sources_manifest.jsonl
+    documents_manifest.jsonl
+    messages_manifest.jsonl
+    conversation_graphs_manifest.jsonl
+    graph_nodes_manifest.jsonl
+
+The graph manifests are produced only when the source format exposes conversation graph topology.
+
+### Manifest responsibilities
+
+- `sources_manifest.jsonl` registers original source objects.
+- `documents_manifest.jsonl` identifies canonical logical documents derived from registered sources.
+- `messages_manifest.jsonl` contains normalized message records.
+- `conversation_graphs_manifest.jsonl` contains one graph envelope per document with graph topology.
+- `graph_nodes_manifest.jsonl` contains every graph node belonging to those conversation graphs, including nodes without messages.
+
+A document may have message records without graph records when its source format does not expose graph topology.
+
+A document with graph topology must have one conversation graph envelope. Its graph-node manifest must preserve every node in that graph.
+
+### Manifest metadata
+
+Each manifest includes a companion metadata record or sidecar containing at least:
+
+    manifest_schema_id
+    manifest_version
+    record_schema_id
+    record_count
+    manifest_hash
+    created_at_utc
+    producer_id
+    producer_version
+    input_manifest_refs
+    policy_hash
+
+For the source manifest, `input_manifest_refs` may be empty because it is the registration boundary.
+
+For document, message, conversation-graph, and graph-node manifests, upstream manifest hashes/IDs are explicit inputs.
+
+The conversation-graph manifest depends on the document manifest. The graph-node manifest depends on both the document manifest and conversation-graph manifest. Message references in graph-node records resolve against the message manifest.
+
 
 ## 10. Artifact identity
 

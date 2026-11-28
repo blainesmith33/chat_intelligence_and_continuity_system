@@ -8,8 +8,8 @@ from typing import Any
 from .hashing import blake3_hex, canonical_json_bytes
 
 
-_HASH_ID_PREFIXES = {"src", "doc", "msg", "chk", "emb"}
-_HASH_ID_RE = re.compile(r"^(src|doc|msg|chk|emb)_[a-f0-9]{64}$")
+_HASH_ID_PREFIXES = {"src", "doc", "node", "msg", "chk", "emb"}
+_HASH_ID_RE = re.compile(r"^(src|doc|node|msg|chk|emb)_[a-f0-9]{64}$")
 _ARTIFACT_ID_RE = re.compile(r"^art_[a-f0-9]{32}$")
 _ENTITY_ID_RE = re.compile(r"^ent_[a-z0-9][a-z0-9._-]*$")
 
@@ -53,6 +53,20 @@ def document_id_from_fingerprint(
         + canonical_json_bytes(canonical_document)
     )
     return _hash_id("doc", payload)
+
+def node_id(document_id: str, native_node_id: str) -> str:
+    """Return a deterministic identity for a graph node within a document."""
+    validate_hash_id(document_id, expected_prefix="doc")
+
+    if not isinstance(native_node_id, str) or not native_node_id.strip():
+        raise ValueError("native_node_id must be a non-empty string")
+
+    payload = (
+        document_id.encode("ascii")
+        + b"\0"
+        + native_node_id.encode("utf-8")
+    )
+    return _hash_id("node", payload)
 
 
 def message_id(document_id: str, native_or_deterministic_locator: str) -> str:
