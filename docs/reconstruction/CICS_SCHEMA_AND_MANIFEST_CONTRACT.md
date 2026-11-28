@@ -49,7 +49,7 @@ schemas/
 
 The source-tree design previously used broader placeholder names such as `corpus_metadata_v1.json`. This contract refines that placeholder into distinct source/document/message records because one schema cannot safely represent all three identity layers.
 
-Actual schema files are created only after this contract is accepted as the canonical field definition.
+Schema files already present during reconstruction are provisional until their field definitions and validators conform to this contract. The contract, not the mere existence of a JSON file, is the schema authority.
 
 ## 3. Schema conventions
 
@@ -1090,7 +1090,7 @@ The schema/manifest contract is considered consolidated when canonical implement
 
 ### Graph implementation status
 
-The current `validate_conversation_graph` implementation validates a strict, resolved parent/child tree projection: one root, reciprocal parent/child references, complete reachability, and no cycles. It does not yet validate the general graph-edge record family or unresolved/ambiguous endpoints. The graph-edge schema, identity implementation, parser output, and edge-integrity validator are required before claiming full export-domain graph preservation or passing the source-promotion gate.
+The current `validate_conversation_graph` implementation validates a strict, resolved parent/child tree projection: one root, reciprocal parent/child references, complete reachability, and no cycles. It does not yet validate the general graph-edge record family or unresolved/ambiguous endpoints. The graph-edge schema, document-scoped edge identity helper, and schema tests now exist. Parser emission of graph-edge records and an edge-integrity validator remain unimplemented. Full export-domain graph preservation and the source-promotion gate remain blocked until those pieces exist and are tested.
 
 ## 30. Gate after this document
 
@@ -1109,4 +1109,4 @@ Promotion must still follow dependency order:
 
 No missing feature should be invented merely to make the promoted donor code appear complete. After salvageable donor implementation is consolidated and tested, remaining gaps are reassessed as actual rebuild work.
 
-Until that promotion step begins deliberately, `src/` remains absent on `main`.
+The repository already contains a limited canonical `src/` foundation, including provenance identity and graph-tree validation. This document does not authorize wholesale donor promotion; each additional donor component remains gated by the dependency order and acceptance criteria above.
