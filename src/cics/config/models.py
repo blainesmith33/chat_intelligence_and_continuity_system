@@ -68,26 +68,41 @@ class CICSConfig:
     registry: RegistryConfig
     runtime: RuntimeConfig
 
+    def chunking_policy_projection(self) -> dict[str, object]:
+        """Return chunking settings that affect chunk output identity."""
+
+        return {
+            "chunker_id": self.chunking.chunker_id,
+            "chunker_version": self.chunking.chunker_version,
+        }
+
+    def embedding_policy_projection(self) -> dict[str, object]:
+        """Return embedding settings that affect generated vector identity."""
+
+        return {
+            "model_id": self.embeddings.model_id,
+            "model_revision": self.embeddings.model_revision,
+            "vector_dimension": self.embeddings.vector_dimension,
+            "vector_dtype": self.embeddings.vector_dtype,
+            "normalize": self.embeddings.normalize,
+        }
+
+    def vector_store_policy_projection(self) -> dict[str, object]:
+        """Return vector-store semantics that affect retrieval behavior."""
+
+        return {
+            "distance_metric": self.vector_store.distance_metric,
+        }
+
     def processing_policy_projection(self) -> dict[str, object]:
-        """Return only output-semantic settings suitable for canonical hashing.
+        """Return the composed output-semantic policy for canonical hashing.
 
         Deployment paths, hosts, ports, device selection, checkpoints, and logs
         are deliberately excluded.
         """
 
         return {
-            "chunking": {
-                "chunker_id": self.chunking.chunker_id,
-                "chunker_version": self.chunking.chunker_version,
-            },
-            "embeddings": {
-                "model_id": self.embeddings.model_id,
-                "model_revision": self.embeddings.model_revision,
-                "vector_dimension": self.embeddings.vector_dimension,
-                "vector_dtype": self.embeddings.vector_dtype,
-                "normalize": self.embeddings.normalize,
-            },
-            "vector_store": {
-                "distance_metric": self.vector_store.distance_metric,
-            },
+            "chunking": self.chunking_policy_projection(),
+            "embeddings": self.embedding_policy_projection(),
+            "vector_store": self.vector_store_policy_projection(),
         }
