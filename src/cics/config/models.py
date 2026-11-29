@@ -25,6 +25,8 @@ class CorpusConfig:
 class ChunkingConfig:
     chunker_id: str
     chunker_version: str
+    max_chunk_codepoints: int
+    max_overlap_codepoints: int
 
 
 @dataclass(frozen=True)
@@ -74,6 +76,8 @@ class CICSConfig:
         return {
             "chunker_id": self.chunking.chunker_id,
             "chunker_version": self.chunking.chunker_version,
+            "max_chunk_codepoints": self.chunking.max_chunk_codepoints,
+            "max_overlap_codepoints": self.chunking.max_overlap_codepoints,
         }
 
     def embedding_policy_projection(self) -> dict[str, object]:

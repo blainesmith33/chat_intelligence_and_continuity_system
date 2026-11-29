@@ -52,11 +52,26 @@ node_<value>
 edge_<value>
 chk_<value>
 emb_<value>
+mft_<value>
 art_<value>
 ent_<value>
 ```
 
 The prefix is part of the public identifier string. The value behind the prefix may be deterministic or assigned depending on the object type below.
+
+### Manifest identity
+
+The six canonical intake manifest families use the `mft_` namespace: sources, documents, messages, conversation graphs, graph nodes, and graph edges.
+
+The `manifest_hash` is the BLAKE3 hash of the exact canonical JSONL bytes.
+
+The `manifest_id` is deterministically derived from the manifest schema ID and version, record schema ID, manifest hash, ordered upstream manifest references, and policy hash. Its full identifier uses the `mft_` prefix.
+
+Each upstream reference contains `manifest_family`, `manifest_id`, and `manifest_hash`. References are ordered deterministically by family, manifest ID, and hash. The source manifest has no upstream references; each derived intake manifest identifies its exact upstream manifests.
+
+Creation timestamps, producer identity and version, filesystem locations, and deployment-specific observations are excluded from the identity.
+
+This intake-manifest identity rule does not replace specialized chunk, embedding, or vector build identities.
 
 The exact encoded length is an implementation detail, but canonical IDs must not be shortened so aggressively that collision handling becomes a practical concern. The recovered R2 ten-hex source token is therefore not sufficient as the canonical identifier.
 
@@ -154,7 +169,7 @@ Conceptually:
 
     edge_id = BLAKE3(document_id + NUL + canonical_edge_identity)
 
-The canonical edge identity uses the native edge identifier when the source provides one. Otherwise it uses a deterministic source-local relationship locator together with the source ordinal, relationship type, and the native source/target endpoint identifiers. It must not depend on an output path or on the order in which files happen to be enumerated.
+The canonical edge identity uses the native edge identifier when the source provides one. Otherwise it uses a deterministic source-local relationship locator, relationship type, and the native source/target endpoint identifiers. The locator must be based on stable source evidence and must not encode the edge's output ordinal or depend on sibling enumeration order. It must not depend on an output path or on the order in which files happen to be enumerated.
 
 Endpoint resolution state is not identity. Resolving an endpoint later must not change the edge's identity; the native endpoint identifiers and original relationship evidence remain preserved.
 

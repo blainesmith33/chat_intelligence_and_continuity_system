@@ -7,9 +7,11 @@ from cics.ingestion.chatgpt_export import (
     CONTENT_PROJECTION_POLICY,
     PARSER_ID,
     PARSER_VERSION,
+    PARSER_SCHEMA_NAMES,
     parse_export_bytes,
 )
 from cics.provenance.hashing import blake3_hex
+from cics.provenance.identity import message_id
 
 
 def make_message(
@@ -105,6 +107,7 @@ def test_parses_all_record_families_and_validates_graph() -> None:
 
     assert parsed.source_record["schema_id"] == "cics.source_record.v1"
     assert parsed.document_record["schema_id"] == "cics.document_record.v1"
+    assert "content_hash" not in parsed.document_record
     assert parsed.graph_record["schema_id"] == "cics.conversation_graph_record.v1"
     assert all(r["schema_id"] == "cics.message_record.v1" for r in parsed.message_records)
     assert all(r["schema_id"] == "cics.graph_node_record.v1" for r in parsed.node_records)
@@ -122,6 +125,38 @@ def test_message_order_follows_depth_first_native_child_order() -> None:
     assert parsed.message_records[1]["parent_message_id"] == (
         parsed.message_records[0]["message_id"]
     )
+
+
+@pytest.mark.parametrize(
+    "native_id_state",
+    ["missing", "null", "empty", "non_string"],
+)
+def test_message_identity_falls_back_when_native_id_is_unusable(
+    native_id_state: str,
+) -> None:
+    data = make_export()
+    message = data["mapping"]["user-node"]["message"]
+
+    if native_id_state == "missing":
+        message.pop("id")
+    elif native_id_state == "null":
+        message["id"] = None
+    elif native_id_state == "empty":
+        message["id"] = ""
+    else:
+        message["id"] = 123
+
+    parsed = parse_fixture(data)
+    record = next(
+        item for item in parsed.message_records
+        if item["source_locator"]["value"] == "user-node"
+    )
+
+    assert record["message_id"] == message_id(
+        parsed.document_record["document_id"],
+        "user-node",
+    )
+    assert "native_message_id" not in record
 
 
 def test_structural_nodes_preserve_absent_and_null_message_states() -> None:
@@ -251,3 +286,117 @@ def test_rejects_non_list_text_parts() -> None:
 
     with pytest.raises(ChatGPTExportError, match="non-list parts"):
         parse_fixture(data)
+
+
+def test_parser_loads_only_required_schemas(monkeypatch) -> None:
+    import cics.ingestion.chatgpt_export as parser
+
+    original_loader = parser.load_validators
+    observed = {}
+
+    def tracking_loader(schema_root=None, *, names=None):
+        observed["names"] = tuple(names) if names is not None else None
+        return original_loader(schema_root, names=names)
+
+    monkeypatch.setattr(parser, "load_validators", tracking_loader)
+
+    parse_fixture()
+
+    assert observed["names"] == PARSER_SCHEMA_NAMES
+    assert len(observed["names"]) == 6
+
+def test_edge_identity_survives_native_sibling_reordering() -> None:
+    first_export = make_export()
+    first_export["mapping"]["root"]["children"].append("sibling-node")
+    first_export["mapping"]["sibling-node"] = {
+        "parent": "root",
+        "children": [],
+    }
+
+    reordered_export = make_export()
+    reordered_export["mapping"]["root"]["children"].append("sibling-node")
+    reordered_export["mapping"]["sibling-node"] = {
+        "parent": "root",
+        "children": [],
+    }
+    reordered_export["mapping"]["root"]["children"].reverse()
+
+    first = parse_fixture(first_export)
+    reordered = parse_fixture(reordered_export)
+
+    def edges_by_relationship(parsed):
+        return {
+            (
+                edge["source_endpoint"]["native_node_id"],
+                edge["target_endpoint"]["native_node_id"],
+            ): edge
+            for edge in parsed.edge_records
+        }
+
+    first_edges = edges_by_relationship(first)
+    reordered_edges = edges_by_relationship(reordered)
+
+    assert first_edges.keys() == reordered_edges.keys()
+
+    for relationship, first_edge in first_edges.items():
+        reordered_edge = reordered_edges[relationship]
+        assert first_edge["edge_id"] == reordered_edge["edge_id"]
+
+    # The root's first child changes position, but its identity does not.
+    assert first_edges[("root", "null-node")]["edge_ordinal"] == 0
+    assert reordered_edges[("root", "null-node")]["edge_ordinal"] == 1
+
+
+def test_edge_source_locator_separates_native_ids_containing_delimiters() -> None:
+    data = {
+        "conversation_id": "locator-collision-test",
+        "title": "Locator collision regression",
+        "current_node": None,
+        "mapping": {
+            "root": {
+                "parent": None,
+                "children": ["A->B", "A"],
+            },
+            "A->B": {
+                "parent": "root",
+                "children": ["C"],
+            },
+            "C": {
+                "parent": "A->B",
+                "children": [],
+            },
+            "A": {
+                "parent": "root",
+                "children": ["B->C"],
+            },
+            "B->C": {
+                "parent": "A",
+                "children": [],
+            },
+        },
+    }
+
+    parsed = parse_fixture(data)
+    edges = {
+        (
+            edge["source_endpoint"]["native_node_id"],
+            edge["target_endpoint"]["native_node_id"],
+        ): edge
+        for edge in parsed.edge_records
+    }
+
+    first = edges[("A->B", "C")]
+    second = edges[("A", "B->C")]
+
+    assert first["source_locator"]["locator_type"] == "mapping_parent_child"
+    assert second["source_locator"]["locator_type"] == "mapping_parent_child"
+    assert json.loads(first["source_locator"]["value"]) == {
+        "parent_native_node_id": "A->B",
+        "child_native_node_id": "C",
+    }
+    assert json.loads(second["source_locator"]["value"]) == {
+        "parent_native_node_id": "A",
+        "child_native_node_id": "B->C",
+    }
+    assert first["source_locator"] != second["source_locator"]
+    assert first["edge_id"] != second["edge_id"]

@@ -342,7 +342,7 @@ Endpoint semantics:
 - An unresolved or ambiguous endpoint does not invalidate or delete the edge.
 - `relationship_type` preserves the native relationship semantics; it must not be silently rewritten as parent/child.
 - `edge_ordinal` preserves deterministic source order within the containing document and is not identity.
-- `edge_id` is a canonical document-scoped identity derived from the native edge identity when available, or from a deterministic source-local relationship locator and ordinal when it is not.
+- `edge_id` is a canonical document-scoped identity derived from the native edge identity when available, or from a deterministic source-local relationship locator, relationship type, and native source/target endpoint identifiers when it is not. The locator must use stable source evidence and must not encode `edge_ordinal`.
 
 The graph-edge model is authoritative for explicit relationships. Parent/child fields on graph-node records are a convenience projection for source formats that expose that structure directly. Cycles, multiple roots, and unresolved endpoints are representable in the general graph model; stricter tree constraints apply only to a declared tree projection/profile.
 
@@ -390,7 +390,13 @@ input_manifest_refs
 policy_hash
 ```
 
-For the source manifest, `input_manifest_refs` may be empty because it is the registration boundary. Every derived manifest identifies its exact upstream manifest IDs/hashes.
+For the six intake manifest families, `manifest_id` uses the `mft_` namespace and the identity projection defined in the identity contract. `manifest_hash` is the BLAKE3 hash of the exact canonical JSONL bytes.
+
+Each `input_manifest_refs` item contains `manifest_family`, `manifest_id`, and `manifest_hash`. The array is deterministically ordered by family, manifest ID, and hash.
+
+For the source manifest, `input_manifest_refs` is empty because it is the registration boundary. Every derived manifest identifies its exact upstream manifest IDs and hashes.
+
+The metadata sidecar is not included in the JSONL `manifest_hash`. Its creation timestamp and producer observations do not participate in `manifest_id`.
 
 The conversation-graph manifest depends on the document manifest. The graph-node manifest depends on the document and conversation-graph manifests. The graph-edge manifest depends on the document, conversation-graph, and graph-node manifests. References from graph nodes to messages resolve against the message manifest. Graph-edge endpoints resolve against the graph-node manifest when possible; unresolved and ambiguous endpoint evidence remains in the edge record.
 
@@ -458,33 +464,63 @@ The recovered R2 filename format:
 is not the canonical record. Filenames may be generated for operator convenience, but the JSONL record is authoritative.
 
 ## 11. Chunk manifest
+Canonical chunk output consists of two artifacts:
 
-Canonical chunk output is represented by:
+    chunks_manifest.jsonl
+    chunks_manifest.meta.json
 
-```text
-chunks_manifest.jsonl
-chunks_manifest.meta.json
-```
+The JSONL file is the authoritative ordered sequence of `chunk_record_v1`
+records. The sidecar conforms to `cics.chunk_manifest_metadata.v1`
+(`chunk_manifest_metadata_v1.json`).
 
-The metadata record requires:
+### Required metadata
 
-```text
-manifest_id
-manifest_hash
-record_count
-record_schema_id
-source_manifest_hash
-document_manifest_hash
-message_manifest_hash
-chunker_id
-chunker_version
-chunk_policy_hash
-created_at_utc
-```
+    manifest_id
+    manifest_schema_id
+    manifest_version
+    manifest_hash
+    record_count
+    record_schema_id
+    source_manifest_id
+    source_manifest_hash
+    document_manifest_id
+    document_manifest_hash
+    message_manifest_id
+    message_manifest_hash
+    chunker_id
+    chunker_version
+    chunk_policy_hash
+    created_at_utc
 
-`manifest_id` is deterministically derived from the canonical upstream manifest identities/hashes and chunking-policy identity according to the identity contract.
+`manifest_schema_id` is `cics.chunks_manifest.v1`, `manifest_version` is `1`,
+and `record_schema_id` is `cics.chunk_record.v1`. Manifest IDs use the `mft_`
+namespace. Raw hashes are 64-character lowercase hexadecimal BLAKE3 digests.
 
-A downstream embedding job must consume this exact manifest, not recursively scan a chunk directory.
+The source, document, and message manifest IDs and hashes identify the exact
+normalized input lineage. Graph, graph-node, and graph-edge manifests are
+optional; graph context may be attached where useful but is not required for
+formats without graph topology.
+
+### Serialization and identity
+
+Records are ordered by `(document_id, chunk_ordinal, chunk_id)`.
+`manifest_hash` is the BLAKE3 digest of the exact canonical UTF-8 JSONL bytes;
+`record_count` is the number of records in those bytes. The sidecar is not
+included in that hash. The canonical serializer defines line termination.
+
+`manifest_id` is produced by `chunk_manifest_id` and binds the manifest schema
+ID/version, all three upstream manifest IDs and hashes, chunker ID/version,
+chunk-policy hash, and chunk record schema ID. `created_at_utc` is required
+metadata but excluded from identity. The output hash separately commits to
+the exact serialized records.
+
+### Validation and consumption
+
+Consumers must use this manifest and sidecar, never recursively scan a chunk
+directory. Validation checks the metadata and record schemas, record count,
+exact JSONL hash, canonical ordering, chunk IDs and content hashes, valid
+source spans resolving to normalized message records, upstream lineage, and
+consistent chunker and policy identity.
 
 ## 12. `embedding_manifest_record_v1`
 

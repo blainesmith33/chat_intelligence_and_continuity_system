@@ -15,6 +15,8 @@ manifests_root = "../../runtime/manifests"
 [chunking]
 chunker_id = "cics.chat_chunker"
 chunker_version = "1"
+max_chunk_codepoints = 4000
+max_overlap_codepoints = 400
 
 [embeddings]
 model_id = "nomic-ai/nomic-embed-text-v1.5"

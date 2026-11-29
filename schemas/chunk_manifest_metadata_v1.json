@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "cics.chunk_manifest_metadata.v1",
+  "title": "CICS Chunk Manifest Metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "manifest_id": {
+      "type": "string",
+      "pattern": "^mft_[a-f0-9]{64}$"
+    },
+    "manifest_schema_id": {
+      "const": "cics.chunks_manifest.v1"
+    },
+    "manifest_version": {
+      "const": "1"
+    },
+    "manifest_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "record_schema_id": {
+      "const": "cics.chunk_record.v1"
+    },
+    "source_manifest_id": {
+      "type": "string",
+      "pattern": "^mft_[a-f0-9]{64}$"
+    },
+    "source_manifest_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "document_manifest_id": {
+      "type": "string",
+      "pattern": "^mft_[a-f0-9]{64}$"
+    },
+    "document_manifest_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "message_manifest_id": {
+      "type": "string",
+      "pattern": "^mft_[a-f0-9]{64}$"
+    },
+    "message_manifest_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "chunker_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chunker_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chunk_policy_hash": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "created_at_utc": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "manifest_id",
+    "manifest_schema_id",
+    "manifest_version",
+    "manifest_hash",
+    "record_count",
+    "record_schema_id",
+    "source_manifest_id",
+    "source_manifest_hash",
+    "document_manifest_id",
+    "document_manifest_hash",
+    "message_manifest_id",
+    "message_manifest_hash",
+    "chunker_id",
+    "chunker_version",
+    "chunk_policy_hash",
+    "created_at_utc"
+  ]
+}

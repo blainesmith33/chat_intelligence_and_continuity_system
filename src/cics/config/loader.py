@@ -37,7 +37,12 @@ _SECTION_KEYS = {
     "paths": {"data_root", "runtime_root"},
     "artifacts": {"staging_root", "committed_root"},
     "corpus": {"manifests_root"},
-    "chunking": {"chunker_id", "chunker_version"},
+    "chunking": {
+        "chunker_id",
+        "chunker_version",
+        "max_chunk_codepoints",
+        "max_overlap_codepoints",
+    },
     "embeddings": {
         "model_id",
         "model_revision",
@@ -147,7 +152,6 @@ def load_config(path: str | Path | None = None) -> CICSConfig:
         raise ConfigError(f"Missing required configuration sections: {missing_sections}")
 
     base_dir = selected.parent
-
     paths = _require_section(raw, "paths")
     artifacts = _require_section(raw, "artifacts")
     corpus = _require_section(raw, "corpus")
@@ -156,6 +160,18 @@ def load_config(path: str | Path | None = None) -> CICSConfig:
     vector_store = _require_section(raw, "vector_store")
     registry = _require_section(raw, "registry")
     runtime = _require_section(raw, "runtime")
+
+    max_chunk_codepoints = _require_int(
+        chunking, "max_chunk_codepoints", "chunking", minimum=1
+    )
+    max_overlap_codepoints = _require_int(
+        chunking, "max_overlap_codepoints", "chunking", minimum=0
+    )
+    if max_overlap_codepoints >= max_chunk_codepoints:
+        raise ConfigError(
+            "chunking.max_overlap_codepoints must be less than "
+            "chunking.max_chunk_codepoints"
+        )
 
     return CICSConfig(
         paths=PathsConfig(
@@ -172,6 +188,8 @@ def load_config(path: str | Path | None = None) -> CICSConfig:
         chunking=ChunkingConfig(
             chunker_id=_require_str(chunking, "chunker_id", "chunking"),
             chunker_version=_require_str(chunking, "chunker_version", "chunking"),
+            max_chunk_codepoints=max_chunk_codepoints,
+            max_overlap_codepoints=max_overlap_codepoints,
         ),
         embeddings=EmbeddingsConfig(
             model_id=_require_str(embeddings, "model_id", "embeddings"),

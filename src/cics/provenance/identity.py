@@ -8,8 +8,8 @@ from typing import Any
 from .hashing import HASH_HEX_LENGTH, blake3_hex, canonical_json_bytes
 
 
-_HASH_ID_PREFIXES = {"src", "doc", "node", "edge", "msg", "chk", "emb"}
-_HASH_ID_RE = re.compile(r"^(src|doc|node|edge|msg|chk|emb)_[a-f0-9]{64}$")
+_HASH_ID_PREFIXES = {"src", "doc", "node", "edge", "msg", "chk", "emb", "mft"}
+_HASH_ID_RE = re.compile(r"^(src|doc|node|edge|msg|chk|emb|mft)_[a-f0-9]{64}$")
 _ARTIFACT_ID_RE = re.compile(r"^art_[a-f0-9]{32}$")
 _ENTITY_ID_RE = re.compile(r"^ent_[a-z0-9][a-z0-9._-]*$")
 
@@ -115,7 +115,6 @@ def edge_id(
             "source_native_node_id": source_native_node_id,
             "target_native_node_id": target_native_node_id,
             "source_locator": dict(source_locator),
-            "edge_ordinal": edge_ordinal,
         }
 
     payload = document_id.encode("ascii") + b"\0" + canonical_json_bytes(projection)
@@ -202,6 +201,153 @@ def embedding_build_id(
 
     return _hash_id("emb", canonical_json_bytes(projection))
 
+
+
+def manifest_id(
+    *,
+    manifest_schema_id: str,
+    manifest_version: str,
+    record_schema_id: str,
+    manifest_hash: str,
+    input_manifest_refs: Sequence[Mapping[str, Any]],
+    policy_hash: str,
+) -> str:
+    """Return a deterministic identity for a canonical intake manifest."""
+    for name, value in (
+        ("manifest_schema_id", manifest_schema_id),
+        ("manifest_version", manifest_version),
+        ("record_schema_id", record_schema_id),
+    ):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"{name} must be a non-empty string")
+
+    _validate_raw_hash(manifest_hash, field="manifest_hash")
+    _validate_raw_hash(policy_hash, field="policy_hash")
+
+    if isinstance(input_manifest_refs, (str, bytes)) or not isinstance(
+        input_manifest_refs, Sequence
+    ):
+        raise ValueError("input_manifest_refs must be a sequence of references")
+
+    normalized_refs = []
+    required_fields = {"manifest_family", "manifest_id", "manifest_hash"}
+
+    for index, reference in enumerate(input_manifest_refs):
+        if not isinstance(reference, Mapping):
+            raise ValueError(f"input_manifest_refs[{index}] must be a mapping")
+        if set(reference) != required_fields:
+            raise ValueError(
+                f"input_manifest_refs[{index}] must contain exactly "
+                "manifest_family, manifest_id, and manifest_hash"
+            )
+
+        family = reference["manifest_family"]
+        upstream_id = reference["manifest_id"]
+        upstream_hash = reference["manifest_hash"]
+
+        if not isinstance(family, str) or not family.strip():
+            raise ValueError(
+                f"input_manifest_refs[{index}].manifest_family must be non-empty"
+            )
+
+        validate_hash_id(upstream_id, expected_prefix="mft")
+        _validate_raw_hash(
+            upstream_hash,
+            field=f"input_manifest_refs[{index}].manifest_hash",
+        )
+
+        normalized_refs.append({
+            "manifest_family": family,
+            "manifest_id": upstream_id,
+            "manifest_hash": upstream_hash,
+        })
+
+    normalized_refs.sort(
+        key=lambda ref: (
+            ref["manifest_family"],
+            ref["manifest_id"],
+            ref["manifest_hash"],
+        )
+    )
+
+    if len({
+        (ref["manifest_family"], ref["manifest_id"], ref["manifest_hash"])
+        for ref in normalized_refs
+    }) != len(normalized_refs):
+        raise ValueError("input_manifest_refs must not contain duplicates")
+
+    projection = {
+        "manifest_schema_id": manifest_schema_id,
+        "manifest_version": manifest_version,
+        "record_schema_id": record_schema_id,
+        "manifest_hash": manifest_hash,
+        "input_manifest_refs": normalized_refs,
+        "policy_hash": policy_hash,
+    }
+
+    return _hash_id("mft", canonical_json_bytes(projection))
+
+
+def chunk_manifest_id(
+    *,
+    source_manifest_id: str,
+    source_manifest_hash: str,
+    document_manifest_id: str,
+    document_manifest_hash: str,
+    message_manifest_id: str,
+    message_manifest_hash: str,
+    chunker_id: str,
+    chunker_version: str,
+    chunk_policy_hash: str,
+    record_schema_id: str,
+    manifest_schema_id: str = "cics.chunks_manifest.v1",
+    manifest_version: str = "1",
+) -> str:
+    """Return a deterministic identity for a chunk manifest build.
+
+    Output manifest bytes/count and creation time are intentionally excluded
+    so the identity represents its upstream inputs and processing contract.
+    """
+    for name, value in (
+        ("source_manifest_id", source_manifest_id),
+        ("document_manifest_id", document_manifest_id),
+        ("message_manifest_id", message_manifest_id),
+    ):
+        validate_hash_id(value, expected_prefix="mft")
+
+    for name, value in (
+        ("source_manifest_hash", source_manifest_hash),
+        ("document_manifest_hash", document_manifest_hash),
+        ("message_manifest_hash", message_manifest_hash),
+        ("chunk_policy_hash", chunk_policy_hash),
+    ):
+        _validate_raw_hash(value, field=name)
+
+    for name, value in (
+        ("chunker_id", chunker_id),
+        ("chunker_version", chunker_version),
+        ("record_schema_id", record_schema_id),
+        ("manifest_schema_id", manifest_schema_id),
+        ("manifest_version", manifest_version),
+    ):
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f"{name} must be a non-empty string")
+
+    projection = {
+        "manifest_schema_id": manifest_schema_id,
+        "manifest_version": manifest_version,
+        "source_manifest_id": source_manifest_id,
+        "source_manifest_hash": source_manifest_hash,
+        "document_manifest_id": document_manifest_id,
+        "document_manifest_hash": document_manifest_hash,
+        "message_manifest_id": message_manifest_id,
+        "message_manifest_hash": message_manifest_hash,
+        "chunker_id": chunker_id,
+        "chunker_version": chunker_version,
+        "chunk_policy_hash": chunk_policy_hash,
+        "record_schema_id": record_schema_id,
+    }
+    return _hash_id("mft", canonical_json_bytes(projection))
 
 def new_artifact_id() -> str:
     return f"art_{uuid.uuid4().hex}"

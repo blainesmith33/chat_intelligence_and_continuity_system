@@ -20,6 +20,8 @@ manifests_root = "runtime/manifests"
 [chunking]
 chunker_id = "cics.chat_chunker"
 chunker_version = "1"
+max_chunk_codepoints = 4000
+max_overlap_codepoints = 400
 
 [embeddings]
 model_id = "nomic-ai/nomic-embed-text-v1.5"
@@ -112,6 +114,9 @@ def test_missing_configuration_file_fails_closed(tmp_path: Path) -> None:
         ("port = 6333", "port = false"),
         ("port = 6333", "port = 0"),
         ("normalize = false", 'normalize = "false"'),
+        ("max_chunk_codepoints = 4000", "max_chunk_codepoints = true"),
+        ("max_chunk_codepoints = 4000", "max_chunk_codepoints = 0"),
+        ("max_overlap_codepoints = 400", "max_overlap_codepoints = 4000"),
     ],
 )
 def test_invalid_configuration_types_and_bounds_fail_closed(
@@ -136,6 +141,8 @@ def test_processing_policy_projection_contains_expected_fields(tmp_path: Path) -
         "chunking": {
             "chunker_id": "cics.chat_chunker",
             "chunker_version": "1",
+            "max_chunk_codepoints": 4000,
+            "max_overlap_codepoints": 400,
         },
         "embeddings": {
             "model_id": "nomic-ai/nomic-embed-text-v1.5",
@@ -175,6 +182,8 @@ def test_processing_policy_projection_excludes_deployment_settings(tmp_path: Pat
     ("old", "new"),
     [
         ('chunker_version = "1"', 'chunker_version = "2"'),
+        ("max_chunk_codepoints = 4000", "max_chunk_codepoints = 5000"),
+        ("max_overlap_codepoints = 400", "max_overlap_codepoints = 500"),
         ('vector_dtype = "float32"', 'vector_dtype = "float64"'),
         ("normalize = false", "normalize = true"),
         ('distance_metric = "cosine"', 'distance_metric = "dot"'),
@@ -205,6 +214,8 @@ def test_subsystem_policy_projections(tmp_path: Path) -> None:
     assert config.chunking_policy_projection() == {
         "chunker_id": "cics.chat_chunker",
         "chunker_version": "1",
+        "max_chunk_codepoints": 4000,
+        "max_overlap_codepoints": 400,
     }
     assert config.embedding_policy_projection() == {
         "model_id": "nomic-ai/nomic-embed-text-v1.5",

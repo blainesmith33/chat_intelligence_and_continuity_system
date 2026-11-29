@@ -22,6 +22,8 @@ SCHEMA_FILES = {
     "artifact_metadata": "artifact_metadata_v1.json",
     "artifact_event": "artifact_event_v1.json",
     "entity": "entity_v1.json",
+    "manifest_metadata": "manifest_metadata_v1.json",
+    "chunk_manifest_metadata": "chunk_manifest_metadata_v1.json",
 }
 
 

@@ -11,7 +11,6 @@ from pathlib import Path
 from typing import Any
 
 from cics.schemas import (
-    SCHEMA_FILES,
     SchemaValidationError,
     load_validators,
     validate_record as validate_schema_record,
@@ -36,6 +35,15 @@ SOURCE_FORMAT = "chatgpt_export_json"
 PARSER_ID = "cics.chatgpt_export"
 PARSER_VERSION = "1.0.0"
 CONTENT_PROJECTION_POLICY = "chatgpt_export_text_v1"
+
+PARSER_SCHEMA_NAMES = (
+    "source",
+    "document",
+    "conversation_graph",
+    "message",
+    "graph_node",
+    "graph_edge",
+)
 
 
 
@@ -217,7 +225,7 @@ def parse_export_bytes(
     exact_hash = blake3_hex(raw_bytes)
     source_identifier = source_id(SOURCE_FORMAT, raw_bytes)
     document_identifier = document_id_from_native(
-        "chatgpt_export",
+        SOURCE_FORMAT,
         "conversation",
         conversation_id,
     )
@@ -248,7 +256,6 @@ def parse_export_bytes(
         },
         "native_document_id": conversation_id,
         "title": data.get("title", ""),
-        "content_hash": exact_hash,
         "metadata": {
             "content_projection_policy": CONTENT_PROJECTION_POLICY,
         },
@@ -266,7 +273,7 @@ def parse_export_bytes(
             native_message_id = message.get("id")
             locator = (
                 native_message_id
-                if isinstance(native_message_id, str) and native_message_id
+                if isinstance(native_message_id, str) and native_message_id.strip()
                 else native_id
             )
             message_ids[native_id] = message_id(document_identifier, locator)
@@ -313,6 +320,7 @@ def parse_export_bytes(
             else None
         )
 
+        native_message_id = message.get("id")
         record = {
             "schema_id": "cics.message_record.v1",
             "schema_version": 1,
@@ -328,7 +336,11 @@ def parse_export_bytes(
             },
             "parser_id": PARSER_ID,
             "parser_version": PARSER_VERSION,
-            "native_message_id": message.get("id", native_id),
+            **(
+                {"native_message_id": native_message_id}
+                if isinstance(native_message_id, str) and native_message_id.strip()
+                else {}
+            ),
             "content_type": content_type,
             "parent_message_id": parent_message_id,
             "metadata": {
@@ -408,7 +420,18 @@ def parse_export_bytes(
     edge_ordinal = 0
     for parent_native_id in ordered_native_ids:
         for child_native_id in mapping[parent_native_id].get("children", []):
-            locator_value = f"{parent_native_id}->{child_native_id}"
+            edge_source_locator = {
+                "locator_type": "mapping_parent_child",
+                "value": json.dumps(
+                    {
+                        "parent_native_node_id": parent_native_id,
+                        "child_native_node_id": child_native_id,
+                    },
+                    sort_keys=True,
+                    separators=(",", ":"),
+                    ensure_ascii=False,
+                ),
+            }
             edge_records.append({
                 "schema_id": "cics.graph_edge_record.v1",
                 "schema_version": 1,
@@ -417,10 +440,7 @@ def parse_export_bytes(
                     relationship_type="parent_child",
                     source_native_node_id=parent_native_id,
                     target_native_node_id=child_native_id,
-                    source_locator={
-                        "locator_type": "mapping_parent_child",
-                        "value": locator_value,
-                    },
+                    source_locator=edge_source_locator,
                     edge_ordinal=edge_ordinal,
                 ),
                 "document_id": document_identifier,
@@ -438,10 +458,7 @@ def parse_export_bytes(
                     "candidate_node_ids": [],
                 },
                 "edge_ordinal": edge_ordinal,
-                "source_locator": {
-                    "locator_type": "mapping_parent_child",
-                    "value": locator_value,
-                },
+                "source_locator": edge_source_locator,
                 "parser_id": PARSER_ID,
                 "parser_version": PARSER_VERSION,
             })
@@ -466,7 +483,7 @@ def parse_export_bytes(
         },
     }
 
-    validators = load_validators(schema_root, names=SCHEMA_FILES)
+    validators = load_validators(schema_root, names=PARSER_SCHEMA_NAMES)
 
     _validate_record(validators["source"], source_record, "source")
     _validate_record(validators["document"], document_record, "document")

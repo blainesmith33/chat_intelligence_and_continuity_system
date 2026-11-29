@@ -5,6 +5,13 @@ from pathlib import Path
 import pytest
 from jsonschema import Draft202012Validator, ValidationError
 
+from cics.schemas import (
+    SCHEMA_FILES,
+    SchemaValidationError,
+    load_validators,
+    validate_record,
+)
+
 
 SCHEMA_ROOT = Path(__file__).resolve().parents[2] / "schemas"
 
@@ -21,6 +28,8 @@ EXPECTED_SCHEMAS = {
     "artifact_metadata_v1.json",
     "artifact_event_v1.json",
     "entity_v1.json",
+    "manifest_metadata_v1.json",
+    "chunk_manifest_metadata_v1.json",
 }
 
 
@@ -250,3 +259,127 @@ def test_conversation_graph_record_rejects_undeclared_properties() -> None:
 
     with pytest.raises(ValidationError):
         Draft202012Validator(schema).validate(record)
+
+
+def test_load_validators_loads_registered_schema_family() -> None:
+    validators = load_validators()
+
+    assert set(validators) == set(SCHEMA_FILES)
+    assert all(isinstance(item, Draft202012Validator) for item in validators.values())
+
+
+def test_load_validators_loads_only_requested_schemas() -> None:
+    validators = load_validators(names=("source", "document"))
+
+    assert set(validators) == {"source", "document"}
+
+
+def test_load_validators_rejects_unknown_schema_names() -> None:
+    with pytest.raises(KeyError, match="Unknown CICS schema names"):
+        load_validators(names=("not_registered",))
+
+
+def test_validate_record_accepts_valid_record() -> None:
+    validators = load_validators(names=("graph_node",))
+
+    validate_record(validators["graph_node"], graph_node_record(), "graph_node")
+
+
+def test_validate_record_reports_invalid_record_with_label() -> None:
+    validators = load_validators(names=("graph_node",))
+    record = graph_node_record()
+    record["node_id"] = "invalid"
+
+    with pytest.raises(SchemaValidationError, match=r"graph_node\['node_id'\]"):
+        validate_record(validators["graph_node"], record, "graph_node")
+
+
+
+def chunk_manifest_metadata_record() -> dict:
+    return {
+        "manifest_id": "mft_" + "a" * 64,
+        "manifest_schema_id": "cics.chunks_manifest.v1",
+        "manifest_version": "1",
+        "manifest_hash": "b" * 64,
+        "record_count": 1,
+        "record_schema_id": "cics.chunk_record.v1",
+        "source_manifest_id": "mft_" + "c" * 64,
+        "source_manifest_hash": "d" * 64,
+        "document_manifest_id": "mft_" + "e" * 64,
+        "document_manifest_hash": "f" * 64,
+        "message_manifest_id": "mft_" + "1" * 64,
+        "message_manifest_hash": "2" * 64,
+        "chunker_id": "cics.chat_chunker",
+        "chunker_version": "1",
+        "chunk_policy_hash": "3" * 64,
+        "created_at_utc": "2026-11-29T12:00:00Z",
+    }
+
+
+def test_chunk_manifest_metadata_schema_accepts_valid_sidecar() -> None:
+    validator = load_validators(
+        names=("chunk_manifest_metadata",)
+    )["chunk_manifest_metadata"]
+    validate_record(
+        validator, chunk_manifest_metadata_record(), "chunk_manifest_metadata"
+    )
+
+
+def test_chunk_manifest_metadata_schema_rejects_unknown_fields() -> None:
+    validator = load_validators(
+        names=("chunk_manifest_metadata",)
+    )["chunk_manifest_metadata"]
+    record = chunk_manifest_metadata_record()
+    record["unexpected"] = True
+
+    with pytest.raises(SchemaValidationError):
+        validate_record(validator, record, "chunk_manifest_metadata")
+
+
+def test_chunk_manifest_metadata_schema_rejects_missing_required_fields() -> None:
+    validator = load_validators(
+        names=("chunk_manifest_metadata",)
+    )["chunk_manifest_metadata"]
+    record = chunk_manifest_metadata_record()
+    del record["message_manifest_hash"]
+
+    with pytest.raises(SchemaValidationError):
+        validate_record(validator, record, "chunk_manifest_metadata")
+
+
+def test_manifest_metadata_schema_accepts_valid_sidecar() -> None:
+    validator = load_validators(names=("manifest_metadata",))["manifest_metadata"]
+    record = {
+        "manifest_id": "mft_" + "a" * 64,
+        "manifest_schema_id": "cics.sources_manifest.v1",
+        "manifest_version": "1",
+        "record_schema_id": "cics.source_record.v1",
+        "record_count": 1,
+        "manifest_hash": "b" * 64,
+        "created_at_utc": "2026-11-29T12:00:00Z",
+        "producer_id": "cics",
+        "producer_version": "1.0.0",
+        "input_manifest_refs": [],
+        "policy_hash": "c" * 64,
+    }
+    validate_record(validator, record, "manifest_metadata")
+
+
+def test_manifest_metadata_schema_rejects_unknown_fields() -> None:
+    validator = load_validators(names=("manifest_metadata",))["manifest_metadata"]
+    record = {
+        "manifest_id": "mft_" + "a" * 64,
+        "manifest_schema_id": "cics.sources_manifest.v1",
+        "manifest_version": "1",
+        "record_schema_id": "cics.source_record.v1",
+        "record_count": 0,
+        "manifest_hash": "b" * 64,
+        "created_at_utc": "2026-11-29T12:00:00Z",
+        "producer_id": "cics",
+        "producer_version": "1.0.0",
+        "input_manifest_refs": [],
+        "policy_hash": "c" * 64,
+        "unexpected": True,
+    }
+    with pytest.raises(SchemaValidationError):
+        validate_record(validator, record, "manifest_metadata")

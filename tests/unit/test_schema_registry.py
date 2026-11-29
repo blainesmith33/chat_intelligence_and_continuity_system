@@ -19,7 +19,7 @@ def test_load_validators_loads_all_registered_schemas() -> None:
     validators = load_validators()
 
     assert set(validators) == set(SCHEMA_FILES)
-    assert len(validators) == 12
+    assert len(validators) == 14
 
 
 def test_load_validators_supports_custom_schema_root(tmp_path: Path) -> None:
