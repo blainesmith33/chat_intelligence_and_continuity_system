@@ -1,7 +1,7 @@
 # CICS Implementation Status
 
-Status date: updated 2026-11-28; historical reconstruction baseline through 2026-08-25  
-Current implementation evidence: canonical repository state through commit `65ce216`  
+Status date: updated 2026-11-29; historical reconstruction baseline through 2026-08-25  
+Current implementation evidence: canonical repository state through commit `a34e334`  
 Evidence notation: [CICS_EVIDENCE_INDEX.md](CICS_EVIDENCE_INDEX.md)
 
 ## Status vocabulary
@@ -15,7 +15,7 @@ Evidence notation: [CICS_EVIDENCE_INDEX.md](CICS_EVIDENCE_INDEX.md)
 
 ## Executive status
 
-The canonical Git repository now contains a tested foundation for CICS consolidation: fail-closed configuration loading and semantic policy projections, a shared registry for all 12 canonical JSON schemas, and a deterministic native ChatGPT export parser that emits source, document, message, conversation-graph, node, and edge records. The parser was run against 28 real exports (2,973 mapping nodes, 2,945 messages, 28 structural nodes, and 2,945 graph edges), with all exports parsed and validated. The full project test suite passed 117 tests; the worktree was clean and `main` was synchronized with `origin/main` at commit `65ce216`. This is meaningful consolidation progress, not a complete CICS deployment: canonical source/manifest orchestration, artifact lifecycle integration, chunking, embeddings, vector-store loading, and retrieval remain unfinished. No chunking, embedding, or Qdrant processing was started as part of this checkpoint.
+The canonical Git repository now contains a tested consolidation foundation: fail-closed configuration and semantic policy projections, a registry for all 12 canonical JSON schemas, deterministic native ChatGPT export ingestion with graph integrity validation, and deterministic conversation chunking with explicit retrieval eligibility and chunk-manifest lineage. The ingestion layer was validated against 28 real exports (2,973 mapping nodes, 2,945 messages, 28 structural nodes, and 2,945 graph edges). On 2026-11-29, a single-conversation chunking pilot preserved all 236 parsed messages, admitted 169 retrieval-eligible messages, excluded 67 messages under the fail-closed eligibility policy, and produced 113 chunks. A second in-memory build matched deterministically; upstream intake manifests and chunk lineage both validated. The full project test suite passed 294 tests, and implementation commit `a34e334` is pushed to `main` and synchronized with `origin/main`. This remains a partial CICS implementation, not a complete deployment: the chunk-quality audit, corpus-scale orchestration, embeddings, vector-store loading, and end-to-end retrieval are not complete. No embeddings or Qdrant/vector-store processing has started.
 
 ## Component inventory
 
@@ -57,7 +57,31 @@ The following progress is evidenced by the current canonical repository, not inf
 | Graph integrity | Parsed graph records are checked against conversation-graph, mapping-tree, and edge integrity validators; structural nodes and native edge order are preserved. | Implemented and exercised by parser tests and corpus validation |
 | Test baseline | Full project suite: 117 passed. `git diff --check` passed before commit; post-push worktree was clean and `main` matched `origin/main`. | Confirmed at commit `65ce216` |
 
-This checkpoint does not establish a complete CICS runtime or acceptance of downstream processing. In particular, it does not authorize or imply that chunking, embedding generation, Qdrant loading, or retrieval has begun.
+This 2026-11-28 checkpoint is historical. The subsequent 2026-11-29 checkpoint below records the first approved single-conversation chunking pilot. Neither checkpoint establishes a complete CICS runtime or authorizes corpus-scale processing.
+
+## Current canonical repository checkpoint (2026-11-29)
+
+The following progress is evidenced by the canonical repository at commit `a34e334` and the approved local pilot run:
+
+| Area | Current evidence | Status |
+|---|---|---|
+| Configuration and chunking policy | Chunking configuration is validated and projected into a deterministic semantic policy hash. The pilot explicitly loaded `config/examples/cics.example.toml` for chunker settings (`cics.chat_chunker`, version `1`, 4,000-codepoint maximum, 400-codepoint overlap). | Implemented and unit-tested |
+| Retrieval eligibility | A versioned, fail-closed policy admits nonempty user text/multimodal-text messages and nonempty assistant final text. Other message classes remain preserved in parsed source records but are excluded from retrieval chunking by default. | Implemented and unit-tested |
+| Deterministic chunking | Active-branch messages are filtered by retrieval eligibility and grouped into deterministic conversational chunks under the configured size/overlap policy. | Implemented and unit-tested |
+| Intake and chunk manifests | Canonical source, document, and message intake manifests are built and validated; the chunk manifest binds upstream manifest identities/hashes, chunker identity, policy hash, and source lineage. | Implemented and unit-tested |
+| Single-conversation pilot | One real export (732,508 source bytes; 236 parsed/preserved messages) produced 113 chunks. Eligibility decisions: 169 eligible, 67 excluded. | Successful pilot; not a corpus-scale run |
+| Determinism and lineage | A second in-memory build produced identical serialized chunk records and metadata. Upstream manifest validation and chunk lineage validation passed. | Confirmed in pilot |
+| Pilot artifacts | `chunks_manifest.jsonl` and `chunks_manifest.meta.json` were written under `build/pilots/cics-rag-node-chat-chunking/`. The `build/` directory is Git-ignored; these generated pilot artifacts were not committed. | Present in the user's local working copy; intentionally excluded from Git |
+| Test baseline | Full project suite: 294 passed in 6.86 seconds. `git diff --check` passed. Commit `a34e334` is pushed; local `main` and `origin/main` were verified aligned and the worktree clean before this status-document update. | Confirmed |
+
+### Current boundaries and next work
+
+- The next validation milestone is a read-only chunk-quality audit: inspect chunk record structure, size distribution, source-span coverage, message/turn boundaries, and representative content.
+- The pilot covers one explicitly selected conversation only. It does not establish corpus-wide chunking readiness or retrieval quality.
+- Embedding generation, Qdrant loading, vector-store execution, and end-to-end retrieval have not started.
+- No corpus-scale processing is authorized by this checkpoint.
+
+This checkpoint establishes a successful deterministic chunking pilot and tested implementation foundations, not a complete CICS runtime or operational retrieval system.
 
 ## Recovered source trees
 
