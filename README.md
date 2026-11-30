@@ -2,7 +2,7 @@
 
 CICS is a human-governed conversation intelligence and continuity system. Its purpose is to preserve, retrieve, relate, and evaluate evidence from long-running conversations so that project decisions, requirements, commitments, reversals, unresolved questions, and unfinished work can be recovered with their original context.
 
-CICS is intended to support continuity across chats, models, machines, and workstreams without allowing generated summaries or model assumptions to silently become authoritative project state. It is a partially implemented project: historical prototypes demonstrated parts of the retrieval workflow, and the current repository contains a reconstruction and implementation foundation. It is not yet a complete, portable, end-to-end continuity platform.
+CICS is intended to support continuity across chats, models, machines, and workstreams without allowing generated summaries or model assumptions to silently become authoritative project state. It remains a partially implemented project, not a complete, portable, end-to-end continuity platform. The canonical repository now includes tested configuration/schema foundations, native ChatGPT export ingestion with graph validation, deterministic conversation chunking and retrieval-eligibility policy, and a successful single-conversation chunking pilot. The current evidence and boundaries are summarized below and documented in [the implementation status](docs/reconstruction/CICS_IMPLEMENTATION_STATUS.md).
 
 ## The problem CICS addresses
 
@@ -70,15 +70,17 @@ This is an architectural direction, not a claim that CICS currently operates an 
 
 ## What currently exists in this repository
 
-The current repository contains a reconstruction and foundation layer, including:
+The current canonical repository contains tested implementation foundations and a first bounded chunking pilot:
 
-- **Configuration:** typed configuration models and a strict TOML loader in `src/cics/config/`. The loader requires an explicit configuration file or `CICS_CONFIG`, rejects unknown keys, and resolves relative paths against the configuration file rather than relying on hidden machine-specific defaults.
-- **Provenance foundations:** BLAKE3 hashing, canonical JSON serialization, and namespaced identity helpers for sources, documents, messages, chunks, embeddings, artifacts, and governed entities in `src/cics/provenance/`.
-- **Record contracts:** JSON Schemas for source, document, message, chunk, embedding-manifest, vector-payload, artifact-metadata, artifact-event, and entity records in `schemas/`.
-- **Focused unit tests:** tests covering configuration behavior, selected identity properties, and schema-family validity in `tests/unit/`.
-- **Reconstruction evidence:** project, architecture, implementation-status, evidence-index, and ownership-boundary documents in `docs/reconstruction/`.
+- **Configuration and policy:** typed configuration models and a strict TOML loader in `src/cics/config/`, including deterministic semantic policy projections for chunking and downstream processing. The loader requires an explicit configuration file or `CICS_CONFIG`, rejects unknown keys, and resolves relative paths against the selected configuration file.
+- **Schema registry and record contracts:** a shared registry loads and validates all 12 canonical JSON Schemas; record contracts cover source, document, message, chunk, embedding-manifest, vector-payload, artifact, and entity data.
+- **Native conversation ingestion:** `src/cics/ingestion/chatgpt_export.py` parses native ChatGPT export JSON and emits source, document, message, conversation-graph, graph-node, and graph-edge records while retaining source provenance and original content metadata. The parser and graph validation were exercised against 28 real exports.
+- **Provenance and manifests:** BLAKE3 hashing, canonical JSON serialization, namespaced identities, canonical intake manifests, and chunk-manifest lineage validation provide deterministic record and build provenance.
+- **Deterministic conversation chunking:** `src/cics/corpus/chunking.py` applies active-branch selection, a versioned fail-closed retrieval-eligibility policy, and configured size/overlap rules. Parsed source messages remain preserved even when a message is excluded from retrieval chunks.
+- **Unit tests:** the full project suite passed **294 tests** on 2026-11-29.
+- **Reconstruction evidence:** project, architecture, implementation-status, evidence-index, and ownership-boundary documents are maintained in `docs/reconstruction/`.
 
-These components establish useful contracts and foundations. They do not, by themselves, constitute an integrated ingestion, indexing, retrieval, continuity, or collaboration runtime. The generic RAG-related code and schemas currently present are also subject to the ownership review described above.
+The chunking implementation is a tested foundation, not a complete shared-RAG integration. The generic RAG ownership boundary remains as documented above; implementation placement and interface ownership must be resolved deliberately rather than inferred from current file locations.
 
 ## Historical implementation evidence and limitations
 
@@ -86,11 +88,27 @@ The recovered conversations document several historical implementation efforts, 
 
 Reported historical counts and demonstrations are tied to particular points in time and should not be treated as the current state of this checkout or as proof of a reproducible deployment. The reconstruction documents distinguish direct implementation evidence, user reports, architectural decisions, and unresolved claims.
 
-The defensible status is:
+## Current implementation checkpoint (2026-11-29)
 
-**CICS is partially implemented across historical prototypes and a current reconstruction foundation.** The current repository does not yet demonstrate a fresh-machine, reproducible, end-to-end workflow that imports conversation exports, builds or consumes a shared index, retrieves evidence, performs continuity analysis, and produces governed project-state artifacts.
+The latest verified repository checkpoint is:
 
-The presence of tests in the repository is not a claim that they have been executed successfully in the current environment. Consult the implementation-status and evidence-index documents for the latest documented evidence and limitations.
+| Area | Current evidence | Status |
+|---|---|---|
+| Native ChatGPT export ingestion | 28 real exports parsed; source/document/message and conversation-graph/node/edge records validated. | Implemented and corpus-tested |
+| Configuration, schemas, and policy | Fail-closed configuration, 12-schema registry, deterministic chunking policy, and retrieval-eligibility policy. | Implemented and unit-tested |
+| Conversation chunking | Deterministic chunk records with source lineage and manifest validation. | Implemented and unit-tested |
+| Single-conversation pilot | 732,508-byte source; 236 parsed/preserved messages; 169 eligible and 67 excluded; 113 chunks produced. | Successful bounded pilot |
+| Reproducibility | Second in-memory build matched; upstream manifest and chunk-lineage validation passed. | Confirmed in pilot |
+| Automated tests | Full suite: **294 passed** in 6.86 seconds. | Confirmed 2026-11-29 |
+| Git state | Implementation commit `a34e334` and status-document update are on `main`; the latest documented repository status is in the linked implementation-status file. | Confirmed at checkpoint |
+
+The defensible overall status remains:
+
+**CICS is partially implemented.** The repository now demonstrates native conversation ingestion, graph validation, deterministic chunking, retrieval eligibility, and a successful single-conversation pilot. It does not yet demonstrate a fresh-machine, reproducible, end-to-end workflow that builds or consumes a shared index, retrieves evidence, performs continuity analysis, and produces governed project-state artifacts.
+
+The pilot is limited to one explicitly selected conversation. It is not evidence of corpus-scale readiness or retrieval quality. A read-only chunk-quality audit is the next validation milestone. Embedding generation, Qdrant/vector-store loading, and end-to-end retrieval have **not started**. No corpus-scale processing is authorized by the current checkpoint.
+
+Consult the [implementation-status document](docs/reconstruction/CICS_IMPLEMENTATION_STATUS.md) and [evidence index](docs/reconstruction/CICS_EVIDENCE_INDEX.md) for detailed evidence, limitations, and historical context.
 
 ## Relationship to adjacent projects
 
@@ -129,6 +147,8 @@ This is best described as a human-directed, AI-assisted engineering effort. The 
 - [Evidence index](docs/reconstruction/CICS_EVIDENCE_INDEX.md)
 - [RAG ownership boundary](docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md)
 - [Configuration implementation](src/cics/config/)
+- [Conversation ingestion](src/cics/ingestion/)
+- [Chunking and retrieval policy](src/cics/corpus/)
 - [Provenance implementation](src/cics/provenance/)
 - [Record schemas](schemas/)
 - [Unit tests](tests/unit/)
