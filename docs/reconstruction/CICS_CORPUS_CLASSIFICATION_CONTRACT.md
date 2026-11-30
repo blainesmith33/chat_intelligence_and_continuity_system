@@ -298,19 +298,19 @@ Any future migration must satisfy these requirements:
 |---|---|
 | Historical 15-folder Chat map | Migration evidence; not a complete current registry |
 | Engineering 28-section taxonomy | Recovered R3 `coding_v2` baseline |
-| ALIP folder merge | Historically confirmed |
-| DAIRP folder merge | Historically confirmed |
-| AFGI / Aletheia Forensis identity | Historically confirmed |
+| ALIP folder merge | Confirmed in R2 registry policy: two named ALIP folders are explicitly collapsed to canonical `ALIP` |
+| DAIRP / `Deterministic_AI_Infrastructure` merge | Conflicting evidence: R2 registry policy models `Ai_Diagonstician` as DAIRP and `Deterministic_AI_Infrastructure` as a separate formal project; do not merge until later primary evidence resolves the conflict |
+| AFGI / Aletheia Forensis identity | Retain as a user-confirmed mapping from prior reconstruction; AFGI is absent from the recovered R2 `FOLDER_POLICY`, so the donor policy does not independently corroborate the alias |
 | `ARCHIVE` | Lifecycle/archive bucket, not project |
 | `Non-project_chats` | Non-project corpus bucket |
-| `blAine` identity | Retain as formal identity; registry relationships need verification |
-| Website project display name and identifier | Verify against canonical registry |
+| `blAine` / `blAIne` identity | R2 policy spells the folder/canonical name `blAine`; the later user-corrected project spelling is `blAIne`. Preserve the source spelling as an alias/provenance value; current canonical registry relationships remain unverified |
+| Website project display name and identifier | R2 policy calls it `blaineai.me website`; canonical display/ID still requires current registry verification |
 | Cross-project conversations | One source identity, multiple project relationships |
 | Chat authority vocabulary | Proposed; requires policy evidence and finalization |
 | Engineering authority values | Preserve R3 values pending versioned policy migration |
 | Mixed-language conversations | Preserve source unit; support segment-level language |
 | Relationship vocabulary | Proposed; requires versioning |
-| Complete canonical project registry | Requires reconciliation against authoritative registry evidence |
+| Complete canonical project registry | Not established. R2 contains a 15-entry folder policy, not a validated final registry; its builder is syntactically defective and its output was not demonstrated |
 
 Confirmed historical decisions must not be confused with current registry completeness. Where the evidence does not establish a current canonical value, the contract records the gap rather than inventing one.
 
@@ -359,3 +359,54 @@ The contract is based on the recovered CICS design and implementation evidence, 
 - Historical Pipeline 1 design discussions preserved in the project knowledge archive.
 
 These sources have different authority and completeness. The R2/R3 snapshots are historical implementation evidence; reconstruction documents distinguish recovered behavior from architectural defects; the Pipeline 1 discussions record design intent. Where those sources conflict or leave a gap, this contract explicitly marks the issue unresolved rather than silently reconciling it.
+
+
+## 15. Recovered R2 project-registry evidence reconciliation
+
+This section records a direct comparison with the recovered R2 registry donor. It supersedes any implication that the R2 donor is itself a validated canonical registry.
+
+### 15.1 What the donor actually establishes
+
+`recovery/donor_snapshots/R2/scripts/build_authoritative_registry.py` declares 15 top-level folder-policy entries. The policy explicitly assigns entity types, canonical display names, aliases, statuses, and notes. It then defines exactly one collapsed project family: the two ALIP folder names are grouped under canonical \`ALIP\`.
+
+The policy entries and declared treatment are:
+
+| Legacy folder spelling in R2 | R2 declared treatment | Reconciliation status |
+|---|---|---|
+| \`ALIP-AI_Infrastructure_Provisioning_Platform\` | Formal project; collapsed to \`ALIP\` | Confirmed two-folder family in donor policy |
+| \`ALIP-AI_Lab_Infrastructure_Program\` | Formal project; collapsed to \`ALIP\` | Confirmed two-folder family in donor policy |
+| \`ARCHIVE\` | Archive bucket; archived | Not a project |
+| \`Ai_Diagonstician\` | Formal project; canonical \`DAIRP — Deterministic AI Inspection & Remediation Platform\` | Exact donor spelling retained; conflicts with the proposed merge below |
+| \`Aletheia_Forensis\` | Formal project; canonical \`Aletheia Forensis\` | Donor does not list \`AFGI\` as an alias |
+| \`CICS\` | Formal project; canonical CICS name | Consistent with this contract |
+| \`Deterministic_AI_Infrastructure\` | Separate formal project; canonical \`Deterministic AI Infrastructure\` | Donor does not collapse it into DAIRP |
+| \`ExosWoW_Addon_Project\` | Formal project; canonical \`ExosWoW Addon Project\` | Consistent with this contract |
+| \`ExosWoW_Mod_Ecosystem\` | Formal project; canonical \`ExosWoW Mod Ecosystem\` | Consistent with this contract |
+| \`Imperium_Aletheiae\` | Formal project; canonical \`DAFOS — Deterministic AI Financial Operations System\`; \`Imperium Aletheiae\` is an alias | Conflicts with treating Imperium Aletheiae as the canonical display name |
+| \`Non-project_chats\` | Non-project corpus bucket | Not a project |
+| \`UMB_Cross-Project_Governance_Framework\` | Formal umbrella/governance project | Consistent with this contract |
+| \`blAine\` | Formal project; canonical \`blAine\` | Preserve observed donor spelling; later canonical spelling and relationships require current registry evidence |
+| \`blaineai.me_website\` | Formal website project; canonical \`blaineai.me website\` | Display-name evidence only; canonical registry ID remains unresolved |
+| \`gods_and_men\` | Candidate idea; not a formal project | Not a confirmed formal project |
+
+### 15.2 Conflicts and limits
+
+1. **DAIRP versus Deterministic AI Infrastructure:** the R2 policy treats \`Ai_Diagonstician\` as DAIRP and \`Deterministic_AI_Infrastructure\` as a separate formal project. Its only explicit collapse map concerns ALIP. Therefore, the contract must not claim that these two folders were historically merged on the strength of R2. The later mapping remains unresolved pending stronger primary evidence.
+2. **Imperium Aletheiae versus DAFOS:** R2 uses DAFOS as the canonical display name and Imperium Aletheiae as an alias. This is evidence of a historical naming relationship, not proof that the current canonical display name should be DAFOS. Current project authority must resolve the direction.
+3. **AFGI:** the R2 folder policy does not contain an AFGI folder or alias. The AFGI/Aletheia Forensis relationship may remain in the migration record where supported by the earlier user-confirmed reconstruction, but it is not corroborated by this donor policy.
+4. **blAine spelling:** the donor preserves \`blAine\`; the current spelling decision must be represented as a canonical-name correction with the historical spelling retained for matching and provenance, not by rewriting the donor evidence.
+5. **Website identity:** R2 supports the display phrase \`blaineai.me website\`; it does not establish a stable canonical entity identifier.
+6. **Registry validity:** the recovered builder contains a visibly misindented \`authority_level\` assignment in \`build_entity\`, uses hard-coded machine-specific paths, and does not establish a successfully generated/validated registry. The recovered entity schema also does not close the object with \`additionalProperties: false\`. The donor is therefore evidence of intended folder policy, not a valid registry artifact or a complete proof of entity authority.
+
+### 15.3 Reconciliation rule
+
+Treat the R2 folder policy as a historical declaration to be compared against later user decisions, project charters, current authoritative project repositories, and explicit folder-migration evidence. Do not silently promote its display names or aliases to current canonical truth. Do not silently discard its distinct folder identities either.
+
+For every disputed mapping, preserve:
+- the exact observed legacy folder spelling;
+- the donor's declared entity type, canonical name, aliases, and status;
+- the later proposed/current canonical identity;
+- the evidence source and its authority class;
+- the resolution state (\`confirmed\`, \`conflicted\`, or \`pending\`).
+
+No project registry is finalized by this reconciliation. No source files, chunker, pilot outputs, manifests, embeddings, or vector indexes are changed.
