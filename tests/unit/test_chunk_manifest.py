@@ -4,8 +4,10 @@ import json
 
 import pytest
 
+from cics.corpus.chunking import build_chunk_records
 from cics.corpus.chunk_manifest import (
     ChunkManifestValidationError,
+    build_chunk_manifest_metadata,
     chunk_manifest_hash,
     serialize_chunk_manifest_records,
     validate_chunk_manifest,
@@ -36,7 +38,7 @@ def message_record(content="hello world"):
     }
 
 
-def chunk_record(content="hello", start=0, end=5):
+def chunk_record(content="hello", start=0, end=5, ordinal=0):
     spans = [{
         "message_id": MESSAGE_ID,
         "start_offset": start,
@@ -58,7 +60,7 @@ def chunk_record(content="hello", start=0, end=5):
         "schema_version": 1,
         "chunk_id": chunk_id(**fields),
         "document_id": DOCUMENT_ID,
-        "chunk_ordinal": 0,
+        "chunk_ordinal": ordinal,
         "source_spans": spans,
         "content": content,
         "content_hash": content_hash,
@@ -109,6 +111,88 @@ def test_chunk_jsonl_is_canonical_and_schema_ordered():
     assert data.endswith(b"\n")
     assert data.count(b"\n") == 1
     assert json.loads(data)["chunk_id"] == record["chunk_id"]
+
+
+def build_metadata(data, **overrides):
+    existing = metadata_for(data)
+    arguments = {
+        key: existing[key]
+        for key in (
+            "source_manifest_id",
+            "source_manifest_hash",
+            "document_manifest_id",
+            "document_manifest_hash",
+            "message_manifest_id",
+            "message_manifest_hash",
+            "chunker_id",
+            "chunker_version",
+            "chunk_policy_hash",
+        )
+    }
+    arguments["created_at_utc"] = existing["created_at_utc"]
+    arguments.update(overrides)
+    return build_chunk_manifest_metadata(data, **arguments)
+
+
+def test_chunk_manifest_metadata_builder_derives_output_fields():
+    data = serialize_chunk_manifest_records([
+        chunk_record(),
+        chunk_record(content="world", start=6, end=11, ordinal=1),
+    ])
+    metadata = build_metadata(data)
+
+    assert metadata["record_count"] == 2
+    assert metadata["manifest_hash"] == chunk_manifest_hash(data)
+    assert metadata["manifest_id"] == chunk_manifest_id(
+        source_manifest_id=metadata["source_manifest_id"],
+        source_manifest_hash=metadata["source_manifest_hash"],
+        document_manifest_id=metadata["document_manifest_id"],
+        document_manifest_hash=metadata["document_manifest_hash"],
+        message_manifest_id=metadata["message_manifest_id"],
+        message_manifest_hash=metadata["message_manifest_hash"],
+        chunker_id=metadata["chunker_id"],
+        chunker_version=metadata["chunker_version"],
+        chunk_policy_hash=metadata["chunk_policy_hash"],
+        record_schema_id=metadata["record_schema_id"],
+    )
+    validate_chunk_manifest(metadata, data)
+
+
+def test_chunk_manifest_metadata_builder_accepts_explicit_utc_offset():
+    data = serialize_chunk_manifest_records([chunk_record()])
+    metadata = build_metadata(data, created_at_utc="2026-11-29T12:00:00+00:00")
+    assert metadata["created_at_utc"] == "2026-11-29T12:00:00+00:00"
+    validate_chunk_manifest(metadata, data)
+
+
+def test_chunk_manifest_metadata_builder_accepts_empty_manifest():
+    data = b""
+    metadata = build_metadata(data)
+    assert metadata["record_count"] == 0
+    assert metadata["manifest_hash"] == chunk_manifest_hash(data)
+    validate_chunk_manifest(metadata, data)
+
+
+@pytest.mark.parametrize(
+    ("field", "value"),
+    [
+        ("source_manifest_hash", "invalid"),
+        ("created_at_utc", "not-a-timestamp"),
+        ("created_at_utc", "2026-11-29T12:00:00-07:00"),
+        ("created_at_utc", "2026-11-29T12:00:00"),
+    ],
+)
+def test_chunk_manifest_metadata_builder_rejects_invalid_inputs(field, value):
+    data = serialize_chunk_manifest_records([chunk_record()])
+    with pytest.raises(ChunkManifestValidationError):
+        build_metadata(data, **{field: value})
+
+
+def test_chunk_manifest_metadata_builder_rejects_noncanonical_bytes():
+    data = serialize_chunk_manifest_records([chunk_record()])
+    noncanonical = data.replace(b',', b', ', 1)
+    with pytest.raises(ChunkManifestValidationError, match="canonical JSONL"):
+        build_metadata(noncanonical)
 
 
 def test_empty_chunk_manifest_serializes_to_empty_bytes():
@@ -300,3 +384,109 @@ def test_chunk_lineage_rejects_message_content_hash_mismatch():
         validate_chunk_manifest_lineage(
             metadata_for(data), data, [message]
         )
+
+def test_chunk_lineage_rejects_duplicate_message_ids():
+    message = message_record()
+    data = serialize_chunk_manifest_records([chunk_record()])
+
+    with pytest.raises(ChunkManifestValidationError, match="duplicate message_id"):
+        validate_chunk_manifest_lineage(
+            metadata_for(data), data, [message, dict(message)]
+        )
+
+
+def test_chunk_lineage_rejects_cross_document_message_reference():
+    other_document_message = {
+        **message_record(),
+        "document_id": "doc_" + "e" * 64,
+    }
+    data = serialize_chunk_manifest_records([chunk_record()])
+
+    with pytest.raises(
+        ChunkManifestValidationError,
+        match="references a message from another document",
+    ):
+        validate_chunk_manifest_lineage(
+            metadata_for(data), data, [other_document_message]
+        )
+
+
+def test_chunk_lineage_rejects_reverse_ordered_disjoint_spans():
+    spans = [
+        {"message_id": MESSAGE_ID, "start_offset": 6, "end_offset": 11},
+        {"message_id": MESSAGE_ID, "start_offset": 0, "end_offset": 5},
+    ]
+    record = chunk_record_from_spans(spans, "world\nhello")
+    data = serialize_chunk_manifest_records([record])
+
+    with pytest.raises(ChunkManifestValidationError, match="out of source order"):
+        validate_chunk_manifest_lineage(
+            metadata_for(data), data, [message_record("hello world")]
+        )
+
+def test_chunker_output_passes_manifest_and_lineage_validation():
+    first_id = "msg_" + "e" * 64
+    second_id = "msg_" + "f" * 64
+
+    messages = [
+        {
+            **message_record("Question"),
+            "message_id": first_id,
+            "metadata": {
+                "channel": None,
+                "recipient": "all",
+                "source_content": {"content_type": "text"},
+            },
+        },
+        {
+            **message_record("Answer"),
+            "message_id": second_id,
+            "source_order": 1,
+            "role": "assistant",
+            "metadata": {
+                "end_turn": True,
+                "channel": "final",
+                "recipient": "all",
+                "source_content": {"content_type": "text"},
+            },
+        },
+    ]
+
+    nodes = [
+        {
+            "node_id": "node-1",
+            "document_id": DOCUMENT_ID,
+            "parent_node_id": None,
+            "message_id": first_id,
+        },
+        {
+            "node_id": "node-2",
+            "document_id": DOCUMENT_ID,
+            "parent_node_id": "node-1",
+            "message_id": second_id,
+        },
+    ]
+
+    chunks = build_chunk_records(
+        document_record={
+            "document_id": DOCUMENT_ID,
+            "source_id": SOURCE_ID,
+        },
+        graph_record={
+            "document_id": DOCUMENT_ID,
+            "current_node_id": "node-2",
+        },
+        node_records=nodes,
+        message_records=messages,
+        chunker_id="cics.chat_chunker",
+        chunker_version="1",
+        max_chunk_codepoints=1000,
+        max_overlap_codepoints=0,
+        chunk_policy_hash=POLICY_HASH,
+    )
+
+    assert len(chunks) == 1
+    assert chunks[0]["content"] == "Question\nAnswer"
+
+    data = serialize_chunk_manifest_records(chunks)
+    validate_chunk_manifest_lineage(metadata_for(data), data, messages)

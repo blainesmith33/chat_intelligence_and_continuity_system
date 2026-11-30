@@ -153,6 +153,15 @@ def validate_corpus(
             )
         messages_by_document[document_id].append(message)
 
+    # Source order must be unique, zero-based, and contiguous per document.
+    for document_id, messages in messages_by_document.items():
+        orders = sorted(message["source_order"] for message in messages)
+        if orders != list(range(len(messages))):
+            errors.append(
+                f"Document {document_id!r} has non-unique or non-contiguous "
+                "source_order values"
+            )
+
     nodes_by_document: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for node in records_by_family["graph_nodes"]:
         document_id = node["document_id"]

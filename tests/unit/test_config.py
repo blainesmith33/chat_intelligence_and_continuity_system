@@ -3,6 +3,7 @@ from pathlib import Path
 import pytest
 
 from cics.config import ConfigError, load_config
+from cics.provenance.hashing import hash_canonical_json
 
 
 VALID_CONFIG = """
@@ -138,12 +139,7 @@ def test_processing_policy_projection_contains_expected_fields(tmp_path: Path) -
     projection = load_config(config_path).processing_policy_projection()
 
     assert projection == {
-        "chunking": {
-            "chunker_id": "cics.chat_chunker",
-            "chunker_version": "1",
-            "max_chunk_codepoints": 4000,
-            "max_overlap_codepoints": 400,
-        },
+        "chunking": load_config(config_path).chunking_policy_projection(),
         "embeddings": {
             "model_id": "nomic-ai/nomic-embed-text-v1.5",
             "model_revision": None,
@@ -206,16 +202,86 @@ def test_processing_policy_projection_changes_with_semantic_settings(
 
     assert original != changed
 
+def test_chunking_policy_hash_uses_canonical_chunking_projection(
+    tmp_path: Path,
+) -> None:
+    config_path = tmp_path / "cics.toml"
+    config_path.write_text(VALID_CONFIG, encoding="utf-8")
+    config = load_config(config_path)
+
+    assert config.chunking_policy_hash() == hash_canonical_json(
+        config.chunking_policy_projection()
+    )
+
+
 def test_subsystem_policy_projections(tmp_path: Path) -> None:
     config_path = tmp_path / "cics.toml"
     config_path.write_text(VALID_CONFIG, encoding="utf-8")
     config = load_config(config_path)
 
-    assert config.chunking_policy_projection() == {
-        "chunker_id": "cics.chat_chunker",
-        "chunker_version": "1",
-        "max_chunk_codepoints": 4000,
-        "max_overlap_codepoints": 400,
+    projection = config.chunking_policy_projection()
+    assert projection["policy_schema_id"] == "cics.hybrid_chunking_policy.v1"
+    assert projection["policy_schema_version"] == 1
+    assert projection["chunker_id"] == "cics.chat_chunker"
+    assert projection["chunker_version"] == "1"
+    assert projection["max_chunk_codepoints"] == 4000
+    assert projection["max_overlap_codepoints"] == 400
+    assert projection["retrieval_eligibility"] == {
+        "policy_schema_id": "cics.retrieval_eligibility_policy.v1",
+        "policy_schema_version": 1,
+        "eligible_message_classes": [
+            {
+                "role": "user",
+                "channel": None,
+                "recipient": "all",
+                "content_types": ["text", "multimodal_text"],
+            },
+            {
+                "role": "assistant",
+                "channel": "final",
+                "recipient": "all",
+                "content_types": ["text"],
+            },
+        ],
+        "default_decision": "exclude",
+        "empty_projected_content": "exclude",
+    }
+    assert projection["segmentation"] == {
+        "strategy": "conversational_turn_windows",
+        "active_branch": "root_to_current_node_ancestry",
+        "structural_nodes": "traverse_without_emitting_content",
+        "included_roles": ["user", "assistant"],
+        "turn_boundary": {
+            "preferred_signal": "assistant_metadata_end_turn_true",
+            "fallback_when_end_turn_missing_or_non_boolean": (
+                "next_user_message_starts_new_turn"
+            ),
+            "explicit_false": "assistant_message_continues_current_turn",
+        },
+        "turn_preservation": "preserve_complete_adjacent_turns_when_within_limit",
+    }
+    assert projection["oversized_turn_handling"] == {
+        "strategy": "split_at_message_boundaries_then_content_boundaries",
+    }
+    assert projection["overlap"] == {
+        "maximum_codepoints": 400,
+        "boundary_preference": ["message", "sentence"],
+    }
+    assert projection["offsets"] == {
+        "unit": "unicode_code_points",
+        "convention": "start_inclusive_end_exclusive",
+    }
+    assert projection["content_integrity"] == {
+        "hash_algorithm": "blake3",
+        "encoding": "utf-8",
+        "hash_input": "exact_chunk_content",
+    }
+    assert projection["ordering"] == [
+        "document_id", "chunk_ordinal", "chunk_id"
+    ]
+    assert projection["no_active_branch"] == {
+        "output": "zero_chunks",
+        "reason": "no_active_branch",
     }
     assert config.embedding_policy_projection() == {
         "model_id": "nomic-ai/nomic-embed-text-v1.5",

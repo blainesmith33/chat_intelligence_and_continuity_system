@@ -453,3 +453,70 @@ def test_rejects_graph_nodes_without_conversation_graph_record():
         )
     else:
         raise AssertionError("Expected missing conversation graph failure")
+
+def test_rejects_duplicate_message_source_order():
+    manifests = build_corpus()
+    messages = records_for(manifests, "messages")
+    second = dict(messages[0])
+    second["message_id"] = message_id(
+        second["document_id"], "message-2"
+    )
+    second["source_locator"] = {
+        "locator_type": "test",
+        "value": "fixture-2",
+    }
+    messages.append(second)
+    replace_family_records(manifests, "messages", messages)
+
+    try:
+        validate_corpus(manifests)
+    except CorpusValidationError as exc:
+        assert any(
+            "non-unique or non-contiguous source_order" in error
+            for error in exc.errors
+        )
+    else:
+        raise AssertionError("Expected duplicate source_order failure")
+
+
+def test_rejects_gapped_message_source_order():
+    manifests = build_corpus()
+    messages = records_for(manifests, "messages")
+    second = dict(messages[0])
+    second["message_id"] = message_id(
+        second["document_id"], "message-2"
+    )
+    second["source_order"] = 2
+    second["source_locator"] = {
+        "locator_type": "test",
+        "value": "fixture-2",
+    }
+    messages.append(second)
+    replace_family_records(manifests, "messages", messages)
+
+    try:
+        validate_corpus(manifests)
+    except CorpusValidationError as exc:
+        assert any(
+            "non-unique or non-contiguous source_order" in error
+            for error in exc.errors
+        )
+    else:
+        raise AssertionError("Expected gapped source_order failure")
+
+
+def test_rejects_nonzero_starting_message_source_order():
+    manifests = build_corpus()
+    messages = records_for(manifests, "messages")
+    messages[0]["source_order"] = 1
+    replace_family_records(manifests, "messages", messages)
+
+    try:
+        validate_corpus(manifests)
+    except CorpusValidationError as exc:
+        assert any(
+            "non-unique or non-contiguous source_order" in error
+            for error in exc.errors
+        )
+    else:
+        raise AssertionError("Expected non-zero starting source_order failure")

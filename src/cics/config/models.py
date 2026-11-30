@@ -3,6 +3,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from cics.corpus.chunking_policy import (
+    build_chunking_policy_projection,
+    chunking_policy_hash,
+)
+
 
 @dataclass(frozen=True)
 class PathsConfig:
@@ -71,14 +76,19 @@ class CICSConfig:
     runtime: RuntimeConfig
 
     def chunking_policy_projection(self) -> dict[str, object]:
-        """Return chunking settings that affect chunk output identity."""
+        """Return the complete versioned policy that determines chunk output."""
 
-        return {
-            "chunker_id": self.chunking.chunker_id,
-            "chunker_version": self.chunking.chunker_version,
-            "max_chunk_codepoints": self.chunking.max_chunk_codepoints,
-            "max_overlap_codepoints": self.chunking.max_overlap_codepoints,
-        }
+        return build_chunking_policy_projection(
+            chunker_id=self.chunking.chunker_id,
+            chunker_version=self.chunking.chunker_version,
+            max_chunk_codepoints=self.chunking.max_chunk_codepoints,
+            max_overlap_codepoints=self.chunking.max_overlap_codepoints,
+        )
+
+    def chunking_policy_hash(self) -> str:
+        """Return the canonical BLAKE3 hash of the complete chunking policy."""
+
+        return chunking_policy_hash(self.chunking_policy_projection())
 
     def embedding_policy_projection(self) -> dict[str, object]:
         """Return embedding settings that affect generated vector identity."""

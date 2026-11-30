@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Mapping, Sequence
+from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -203,6 +204,13 @@ def validate_chunk_manifest(
             metadata_record,
             "metadata",
         )
+        created_at = datetime.fromisoformat(
+            metadata_record["created_at_utc"].replace("Z", "+00:00")
+        )
+        if created_at.tzinfo is None or created_at.utcoffset() != timedelta(0):
+            raise ChunkManifestValidationError(
+                ["created_at_utc must use the UTC offset (Z or +00:00)"]
+            )
 
         records = _parse_jsonl(manifest_bytes)
         canonical_bytes = serialize_chunk_manifest_records(
@@ -248,6 +256,66 @@ def validate_chunk_manifest(
 
     if errors:
         raise ChunkManifestValidationError(errors)
+
+
+def build_chunk_manifest_metadata(
+    manifest_bytes: bytes,
+    *,
+    source_manifest_id: str,
+    source_manifest_hash: str,
+    document_manifest_id: str,
+    document_manifest_hash: str,
+    message_manifest_id: str,
+    message_manifest_hash: str,
+    chunker_id: str,
+    chunker_version: str,
+    chunk_policy_hash: str,
+    created_at_utc: str,
+    schema_root: str | Path | None = None,
+) -> dict[str, Any]:
+    """Build and validate metadata for canonical chunk-manifest bytes."""
+    try:
+        records = _parse_jsonl(manifest_bytes)
+        record_schema_id = "cics.chunk_record.v1"
+        manifest_schema_id = "cics.chunks_manifest.v1"
+        manifest_version = "1"
+        metadata = {
+            "manifest_id": chunk_manifest_id(
+                source_manifest_id=source_manifest_id,
+                source_manifest_hash=source_manifest_hash,
+                document_manifest_id=document_manifest_id,
+                document_manifest_hash=document_manifest_hash,
+                message_manifest_id=message_manifest_id,
+                message_manifest_hash=message_manifest_hash,
+                chunker_id=chunker_id,
+                chunker_version=chunker_version,
+                chunk_policy_hash=chunk_policy_hash,
+                record_schema_id=record_schema_id,
+                manifest_schema_id=manifest_schema_id,
+                manifest_version=manifest_version,
+            ),
+            "manifest_schema_id": manifest_schema_id,
+            "manifest_version": manifest_version,
+            "manifest_hash": chunk_manifest_hash(manifest_bytes),
+            "record_count": len(records),
+            "record_schema_id": record_schema_id,
+            "source_manifest_id": source_manifest_id,
+            "source_manifest_hash": source_manifest_hash,
+            "document_manifest_id": document_manifest_id,
+            "document_manifest_hash": document_manifest_hash,
+            "message_manifest_id": message_manifest_id,
+            "message_manifest_hash": message_manifest_hash,
+            "chunker_id": chunker_id,
+            "chunker_version": chunker_version,
+            "chunk_policy_hash": chunk_policy_hash,
+            "created_at_utc": created_at_utc,
+        }
+        validate_chunk_manifest(metadata, manifest_bytes, schema_root=schema_root)
+        return metadata
+    except ChunkManifestValidationError:
+        raise
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ChunkManifestValidationError([str(exc)]) from exc
 
 
 def validate_chunk_manifest_lineage(
