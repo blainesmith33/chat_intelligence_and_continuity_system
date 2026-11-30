@@ -298,18 +298,20 @@ Any future migration must satisfy these requirements:
 |---|---|
 | Historical 15-folder Chat map | Migration evidence; not a complete current registry |
 | Engineering 28-section taxonomy | Recovered R3 `coding_v2` baseline |
-| ALIP folder merge | Confirmed in R2 registry policy: two named ALIP folders are explicitly collapsed to canonical `ALIP` |
-| DAIRP / `Deterministic_AI_Infrastructure` merge | Conflicting evidence: R2 registry policy models `Ai_Diagonstician` as DAIRP and `Deterministic_AI_Infrastructure` as a separate formal project; do not merge until later primary evidence resolves the conflict |
+| ALIP folder merge | R2 explicitly collapses the two legacy folders to `ALIP`; the current ALIP repository README confirms the public identity `ALIP — AI Lab & Infrastructure Program` |
+| DAIRP / `Deterministic_AI_Infrastructure` merge | Do not merge on current evidence. R2 declares them separate. Current DAIDP (nested in `umb-governance-stack`) and DAIOP (separate repository) are distinct identities; whether the historical DAIRP label is a predecessor/alias of DAIDP remains unresolved |
 | AFGI / Aletheia Forensis identity | Retain as a user-confirmed mapping from prior reconstruction; AFGI is absent from the recovered R2 `FOLDER_POLICY`, so the donor policy does not independently corroborate the alias |
 | `ARCHIVE` | Lifecycle/archive bucket, not project |
 | `Non-project_chats` | Non-project corpus bucket |
 | `blAine` / `blAIne` identity | R2 policy spells the folder/canonical name `blAine`; the later user-corrected project spelling is `blAIne`. Preserve the source spelling as an alias/provenance value; current canonical registry relationships remain unverified |
-| Website project display name and identifier | R2 policy calls it `blaineai.me website`; canonical display/ID still requires current registry verification |
+| Website project display name and identifier | Current repository `blaineai.me_website` and its description corroborate the website project; stable canonical entity ID and preferred display capitalization still require registry policy |
 | Cross-project conversations | One source identity, multiple project relationships |
 | Chat authority vocabulary | Proposed; requires policy evidence and finalization |
 | Engineering authority values | Preserve R3 values pending versioned policy migration |
 | Mixed-language conversations | Preserve source unit; support segment-level language |
 | Relationship vocabulary | Proposed; requires versioning |
+| Imperium Aletheiae / DAFOS / GFOS | Current GFOS README explicitly identifies GFOS as canonical public identity and Imperium Aletheiae / DAFOS as prior names |
+| Gods and Men | Dedicated repository and project README now exist; R2's candidate-idea status is stale as a lifecycle observation, though formal registry promotion should be recorded |
 | Complete canonical project registry | Not established. R2 contains a 15-entry folder policy, not a validated final registry; its builder is syntactically defective and its output was not demonstrated |
 
 Confirmed historical decisions must not be confused with current registry completeness. Where the evidence does not establish a current canonical value, the contract records the gap rather than inventing one.
@@ -367,36 +369,36 @@ This section records a direct comparison with the recovered R2 registry donor. I
 
 ### 15.1 What the donor actually establishes
 
-`recovery/donor_snapshots/R2/scripts/build_authoritative_registry.py` declares 15 top-level folder-policy entries. The policy explicitly assigns entity types, canonical display names, aliases, statuses, and notes. It then defines exactly one collapsed project family: the two ALIP folder names are grouped under canonical \`ALIP\`.
+`recovery/donor_snapshots/R2/scripts/build_authoritative_registry.py` declares 15 top-level folder-policy entries. The policy explicitly assigns entity types, canonical display names, aliases, statuses, and notes. It then defines exactly one collapsed project family: the two ALIP folder names are grouped under canonical `ALIP`.
 
 The policy entries and declared treatment are:
 
 | Legacy folder spelling in R2 | R2 declared treatment | Reconciliation status |
 |---|---|---|
-| \`ALIP-AI_Infrastructure_Provisioning_Platform\` | Formal project; collapsed to \`ALIP\` | Confirmed two-folder family in donor policy |
-| \`ALIP-AI_Lab_Infrastructure_Program\` | Formal project; collapsed to \`ALIP\` | Confirmed two-folder family in donor policy |
-| \`ARCHIVE\` | Archive bucket; archived | Not a project |
-| \`Ai_Diagonstician\` | Formal project; canonical \`DAIRP — Deterministic AI Inspection & Remediation Platform\` | Exact donor spelling retained; conflicts with the proposed merge below |
-| \`Aletheia_Forensis\` | Formal project; canonical \`Aletheia Forensis\` | Donor does not list \`AFGI\` as an alias |
-| \`CICS\` | Formal project; canonical CICS name | Consistent with this contract |
-| \`Deterministic_AI_Infrastructure\` | Separate formal project; canonical \`Deterministic AI Infrastructure\` | Donor does not collapse it into DAIRP |
-| \`ExosWoW_Addon_Project\` | Formal project; canonical \`ExosWoW Addon Project\` | Consistent with this contract |
-| \`ExosWoW_Mod_Ecosystem\` | Formal project; canonical \`ExosWoW Mod Ecosystem\` | Consistent with this contract |
-| \`Imperium_Aletheiae\` | Formal project; canonical \`DAFOS — Deterministic AI Financial Operations System\`; \`Imperium Aletheiae\` is an alias | Conflicts with treating Imperium Aletheiae as the canonical display name |
-| \`Non-project_chats\` | Non-project corpus bucket | Not a project |
-| \`UMB_Cross-Project_Governance_Framework\` | Formal umbrella/governance project | Consistent with this contract |
-| \`blAine\` | Formal project; canonical \`blAine\` | Preserve observed donor spelling; later canonical spelling and relationships require current registry evidence |
-| \`blaineai.me_website\` | Formal website project; canonical \`blaineai.me website\` | Display-name evidence only; canonical registry ID remains unresolved |
-| \`gods_and_men\` | Candidate idea; not a formal project | Not a confirmed formal project |
+| `ALIP-AI_Infrastructure_Provisioning_Platform` | Formal project; collapsed to `ALIP` | Confirmed two-folder family in donor policy |
+| `ALIP-AI_Lab_Infrastructure_Program` | Formal project; collapsed to `ALIP` | Confirmed two-folder family in donor policy |
+| `ARCHIVE` | Archive bucket; archived | Not a project |
+| `Ai_Diagonstician` | Formal project; canonical `DAIRP — Deterministic AI Inspection & Remediation Platform` | Exact donor spelling retained; conflicts with the proposed merge below |
+| `Aletheia_Forensis` | Formal project; canonical `Aletheia Forensis` | Donor does not list `AFGI` as an alias |
+| `CICS` | Formal project; canonical CICS name | Consistent with this contract |
+| `Deterministic_AI_Infrastructure` | Separate formal project; canonical `Deterministic AI Infrastructure` | Donor does not collapse it into DAIRP |
+| `ExosWoW_Addon_Project` | Formal project; canonical `ExosWoW Addon Project` | Consistent with this contract |
+| `ExosWoW_Mod_Ecosystem` | Formal project; canonical `ExosWoW Mod Ecosystem` | Consistent with this contract |
+| `Imperium_Aletheiae` | Formal project; canonical `DAFOS — Deterministic AI Financial Operations System`; `Imperium Aletheiae` is an alias | Conflicts with treating Imperium Aletheiae as the canonical display name |
+| `Non-project_chats` | Non-project corpus bucket | Not a project |
+| `UMB_Cross-Project_Governance_Framework` | Formal umbrella/governance project | Consistent with this contract |
+| `blAine` | Formal project; canonical `blAine` | Preserve observed donor spelling; later canonical spelling and relationships require current registry evidence |
+| `blaineai.me_website` | Formal website project; canonical `blaineai.me website` | Display-name evidence only; canonical registry ID remains unresolved |
+| `gods_and_men` | Candidate idea; not a formal project | Not a confirmed formal project |
 
 ### 15.2 Conflicts and limits
 
-1. **DAIRP versus Deterministic AI Infrastructure:** the R2 policy treats \`Ai_Diagonstician\` as DAIRP and \`Deterministic_AI_Infrastructure\` as a separate formal project. Its only explicit collapse map concerns ALIP. Therefore, the contract must not claim that these two folders were historically merged on the strength of R2. The later mapping remains unresolved pending stronger primary evidence.
+1. **DAIRP versus Deterministic AI Infrastructure:** the R2 policy treats `Ai_Diagonstician` as DAIRP and `Deterministic_AI_Infrastructure` as a separate formal project. Its only explicit collapse map concerns ALIP. Therefore, the contract must not claim that these two folders were historically merged on the strength of R2. The later mapping remains unresolved pending stronger primary evidence.
 2. **Imperium Aletheiae versus DAFOS:** R2 uses DAFOS as the canonical display name and Imperium Aletheiae as an alias. This is evidence of a historical naming relationship, not proof that the current canonical display name should be DAFOS. Current project authority must resolve the direction.
 3. **AFGI:** the R2 folder policy does not contain an AFGI folder or alias. The AFGI/Aletheia Forensis relationship may remain in the migration record where supported by the earlier user-confirmed reconstruction, but it is not corroborated by this donor policy.
-4. **blAine spelling:** the donor preserves \`blAine\`; the current spelling decision must be represented as a canonical-name correction with the historical spelling retained for matching and provenance, not by rewriting the donor evidence.
-5. **Website identity:** R2 supports the display phrase \`blaineai.me website\`; it does not establish a stable canonical entity identifier.
-6. **Registry validity:** the recovered builder contains a visibly misindented \`authority_level\` assignment in \`build_entity\`, uses hard-coded machine-specific paths, and does not establish a successfully generated/validated registry. The recovered entity schema also does not close the object with \`additionalProperties: false\`. The donor is therefore evidence of intended folder policy, not a valid registry artifact or a complete proof of entity authority.
+4. **blAine spelling:** the donor preserves `blAine`; the current spelling decision must be represented as a canonical-name correction with the historical spelling retained for matching and provenance, not by rewriting the donor evidence.
+5. **Website identity:** R2 supports the display phrase `blaineai.me website`; it does not establish a stable canonical entity identifier.
+6. **Registry validity:** the recovered builder contains a visibly misindented `authority_level` assignment in `build_entity`, uses hard-coded machine-specific paths, and does not establish a successfully generated/validated registry. The recovered entity schema also does not close the object with `additionalProperties: false`. The donor is therefore evidence of intended folder policy, not a valid registry artifact or a complete proof of entity authority.
 
 ### 15.3 Reconciliation rule
 
@@ -407,6 +409,31 @@ For every disputed mapping, preserve:
 - the donor's declared entity type, canonical name, aliases, and status;
 - the later proposed/current canonical identity;
 - the evidence source and its authority class;
-- the resolution state (\`confirmed\`, \`conflicted\`, or \`pending\`).
+- the resolution state (`confirmed`, `conflicted`, or `pending`).
 
 No project registry is finalized by this reconciliation. No source files, chunker, pilot outputs, manifests, embeddings, or vector indexes are changed.
+
+
+## 16. Current repository cross-check
+
+The R2 folder policy was compared with current project repository metadata and primary README files on the default branches. These checks update current naming and lifecycle evidence; they do not retroactively alter the donor snapshot.
+
+| Identity under review | Current repository evidence | Contract treatment |
+|---|---|---|
+| ALIP | The current repository README identifies the program as **ALIP — AI Lab & Infrastructure Program**. | Current canonical public name is ALIP. Preserve both R2 legacy folder names as aliases/provenance. |
+| Imperium Aletheiae / DAFOS | The current GFOS README explicitly says the project was previously developed under the internal name **Imperium Aletheiae** and working name **DAFOS**, and that **GFOS — Governed Financial Operations System** is the canonical public identity. | Resolved: GFOS is current canonical identity; Imperium Aletheiae and DAFOS are historical aliases. The R2 display name is superseded by current primary project documentation. |
+| DAIRP / DAIDP / DAIOP | The current UMB repository identifies **DAIDP — Deterministic AI Infrastructure Diagnostics Platform** as a nested workstream. Its README explicitly distinguishes DAIDP from the separate **DAIOP — Deterministic AI Operations Platform** repository. The R2 donor's DAIRP expansion is “Deterministic AI Inspection & Remediation Platform.” | Do not conflate DAIRP, DAIDP, and DAIOP. DAIDP and DAIOP are distinct current identities. A predecessor/rename relationship between the R2 DAIRP label and DAIDP is plausible but not established by the inspected evidence. Keep the R2 Deterministic_AI_Infrastructure folder separate pending its own lineage evidence. |
+| blAIne | The current UMB repository describes itself as a governance/infrastructure portfolio under the broader **blAIne** direction. | Use blAIne as the current ecosystem spelling. Retain legacy blAine as an observed folder spelling, not as the preferred current spelling. The relationship between the legacy formal-project folder and the umbrella repository still needs an explicit entity/parent relationship. |
+| blaineai.me website | The installed repository is named **blaineai.me_website** and its repository description identifies it as the official website for blaineai.me and the blAIne ecosystem. | The repository name and description corroborate the project identity. Do not infer a stable CICS entity ID from the repository slug alone. |
+| Gods and Men | The current gods_and_men_card_game repository has a project README describing Gods and Men as a planned strategy card game in architecture/game-design phase. | The R2 candidate_idea status is historical and no longer describes the existence of a dedicated project repository. Record a lifecycle promotion to a repository-backed project; do not infer implementation maturity from repository existence. |
+
+### 16.1 Evidence boundaries
+
+- Repository README statements establish current project naming and declared scope, not necessarily implementation completeness.
+- Repository existence is strong evidence of a maintained project identity, but it does not establish that the project is implemented, operational, or production-ready.
+- The UMB umbrella repository is not a single application and does not absorb every nested or related project into one identity.
+- DAIDP and DAIOP must remain separate entities even though their names are similar.
+- No current repository evidence inspected here resolves the relationship between the historical Deterministic_AI_Infrastructure folder and the DAIRP/DAIDP line.
+- No current repository evidence inspected here establishes the complete alias set for Aletheia Forensis / AFGI.
+
+These repository cross-checks resolve the current public identity of GFOS and corroborate ALIP, DAIDP, DAIOP, blAIne, the website project, and Gods and Men. The canonical registry remains incomplete until the unresolved historical folder relationships and the remaining project set are reconciled.
