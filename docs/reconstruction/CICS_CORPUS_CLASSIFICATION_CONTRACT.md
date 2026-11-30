@@ -435,5 +435,6 @@ The R2 folder policy was compared with current project repository metadata and p
 - DAIDP and DAIOP must remain separate entities even though their names are similar.
 - No current repository evidence inspected here resolves the relationship between the historical Deterministic_AI_Infrastructure folder and the DAIRP/DAIDP line.
 - No current repository evidence inspected here establishes the complete alias set for Aletheia Forensis / AFGI.
+- The accessible owner repository inventory contained 42 repositories. No direct repository-name match was present for AFGI/Aletheia Forensis, either ExosWoW project, or the historical DAIRP label. This is a repository-discovery gap only; it is not evidence that those projects were deleted, merged, or retired. DAIDP is nested in UMB, while DAIOP has its own repository.
 
 These repository cross-checks resolve the current public identity of GFOS and corroborate ALIP, DAIDP, DAIOP, blAIne, the website project, and Gods and Men. The canonical registry remains incomplete until the unresolved historical folder relationships and the remaining project set are reconciled.
