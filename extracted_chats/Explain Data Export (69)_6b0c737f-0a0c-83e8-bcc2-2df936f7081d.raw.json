@@ -1,0 +1,2272 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "90d3a9d4-a29f-431d-8fb2-2a36020d52d7",
+    "source_conversation_gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+    "source_conversation_id": "6b0c71ef-555c-83e8-a6ad-3bf2b62e72a1",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (68)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0c737f-0a0c-83e8-bcc2-2df936f7081d",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1795978111.609237,
+  "current_node": "7390b0cf-17f6-48b2-852d-c90e3ece91dd",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "000722e3-175a-4648-91cf-5153e575257f": {
+      "children": [
+        "7390b0cf-17f6-48b2-852d-c90e3ece91dd"
+      ],
+      "id": "000722e3-175a-4648-91cf-5153e575257f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 4s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795978383.168127,
+        "end_turn": false,
+        "id": "000722e3-175a-4648-91cf-5153e575257f",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 4,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "8de7aa5f-420e-4f5e-a1a4-1b7cafb4d8a4",
+          "reasoning_end_time": 1795978383.1649573,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795978379.039038,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "ea2cd1c3-a580-4178-996b-7933c890397f",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "5531393a-9e8a-45b8-baf6-d5093f1cc978",
+          "turn_id": "cbec6c8c-3a4c-46c7-a240-b80f7896975a",
+          "working_turn_id": "5531393a-9e8a-45b8-baf6-d5093f1cc978"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978383.168127,
+        "weight": 1
+      },
+      "parent": "37d944f8-2531-4d7f-994e-37666796e767"
+    },
+    "16f13f49-308d-4e5c-9124-4f548b177f1f": {
+      "children": [
+        "b1458ead-3558-4a00-b46d-c4a44b50ea91"
+      ],
+      "id": "16f13f49-308d-4e5c-9124-4f548b177f1f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            ".................................F......................................                                                                             [100%] \\\n\\========================================================================= FAILURES ========================================================================= \\\n**\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_ test_accepts_general_graph_with_multiple_roots \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_** \\\n&#x20;\\\n&#x20;   def test_accepts_general_graph_with_multiple_roots(): \\\n&#x20;       manifests = build_corpus() \\\n&#x20;       nodes = records_for(manifests, \"graph_nodes\") \\\n&#x20;       document_identifier = nodes[0][\"document_id\"] \\\n&#x20;       nodes.append({ \\\n&#x20;           \\*\\*nodes[0], \\\n&#x20;           \"node_id\": node_id(document_identifier, \"second-root\"), \\\n&#x20;           \"native_node_id\": \"second-root\", \\\n&#x20;           \"parent_node_id\": None, \\\n&#x20;           \"child_node_ids\": [], \\\n&#x20;           \"message_id\": None, \\\n&#x20;       }) \\\n&#x20;       replace_family_records(manifests, \"graph_nodes\", nodes) \\\n&#x20;    \\\n\\>       validate_corpus(manifests) \\\n&#x20;\\\n**tests/unit/test_corpus_validation.py**:418:  \\\n\\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_ \\_  \\\n&#x20;\\\nmanifests = {'sources': ({'manifest_id': 'mft_b3100ae611d395769136ee30c18af8e5b22d2e6004131d0d26d52ba6703c7415', 'manifest_schema\\_...,\"source_locator\":{\"loc\\\nator_type\":\"test\",\"value\":\"fixture\"},\"parser_id\":\"test-parser\",\"parser_version\":\"1.0\"}\\n'), ...} \\\nschema_root = None \\\n&#x20;\\\n&#x20;   def validate_corpus( \\\n&#x20;       manifests: Mapping[str, tuple[Mapping[str, Any], bytes]], \\\n&#x20;       \\*, \\\n&#x20;       schema_root: str | Path | None = None, \\\n&#x20;   ) -> None: \\\n&#x20;       \"\"\"Validate all six intake manifests and their cross-family references. \\\n&#x20;    \\\n&#x20;       \\`\\`manifests\\`\\` maps each manifest family to \\`\\`(metadata, JSONL bytes)\\`\\`. \\\n&#x20;       Every family is required. The function validates exact lineage against \\\n&#x20;       the supplied upstream manifests before checking record references. \\\n&#x20;       \"\"\" \\\n&#x20;       errors: list[str] = [] \\\n&#x20;       expected_families = set(MANIFEST_FAMILIES) \\\n&#x20;       supplied_families = set(manifests) \\\n&#x20;    \\\n&#x20;       for family in sorted(expected_families - supplied_families): \\\n&#x20;           errors.append(f\"Missing required {family} manifest\") \\\n&#x20;       for family in sorted(supplied_families - expected_families): \\\n&#x20;           errors.append(f\"Unknown manifest family {family!r}\") \\\n&#x20;       if errors: \\\n&#x20;           raise CorpusValidationError(errors) \\\n&#x20;    \\\n&#x20;       metadata_by_family: dict[str, Mapping[str, Any]] = {} \\\n&#x20;       records_by_family: dict[str, list[dict[str, Any]]] = {} \\\n&#x20;    \\\n&#x20;       for family in MANIFEST_FAMILIES: \\\n&#x20;           metadata, data = manifests[family] \\\n&#x20;           try: \\\n&#x20;               validate_manifest(metadata, data, family, schema_root=schema_root) \\\n&#x20;               metadata_by_family[family] = metadata \\\n&#x20;               records_by_family[family] = \\_records_from_jsonl(data) \\\n&#x20;           except (ManifestValidationError, UnicodeDecodeError, json.JSONDecodeError) as exc: \\\n&#x20;               errors.append(f\"{family} manifest is invalid: {exc}\") \\\n&#x20;    \\\n&#x20;       if errors: \\\n\\>           raise CorpusValidationError(errors) \\\n**E           cics.corpus.validation.CorpusValidationError: Corpus validation failed:** \\\n**E           - graph_nodes manifest is invalid: Invalid UTF-8 JSONL: Extra data: line 2 column 1 (char 486)** \\\n&#x20;\\\n**src/cics/corpus/validation.py**:90: CorpusValidationError \\\n**================================================================= short test summary info ==================================================================** \\\nFAILED tests/unit/test_corpus_validation.py::**test_accepts_general_graph_with_multiple_roots** - cics.corpus.validation.CorpusValidationError: Corpus validatio\\\nn failed: \\\n**1 failed**, 71 passed in 3.63s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795978322.46,
+        "end_turn": null,
+        "id": "16f13f49-308d-4e5c-9124-4f548b177f1f",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "6cf3be25-44b6-42b0-80d8-945c691b546b",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "1fc84b9a-2c70-4337-adc7-75c9dc161f96",
+          "turn_id": "1be1f011-d0e9-5464-a3d0-4d88ae73765c",
+          "working_turn_id": "1fc84b9a-2c70-4337-adc7-75c9dc161f96"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978341.795527,
+        "weight": 1
+      },
+      "parent": "1e45892e-20ca-4911-b31f-1e53cad4a1e6"
+    },
+    "1e45892e-20ca-4911-b31f-1e53cad4a1e6": {
+      "children": [
+        "16f13f49-308d-4e5c-9124-4f548b177f1f"
+      ],
+      "id": "1e45892e-20ca-4911-b31f-1e53cad4a1e6",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The project has a `.venv`, and `pytest` is declared in its test extras. Use the project environment:\n\n```bash id=\"cics-focused-tests\"\n.venv/bin/python -m pytest -q \\\n  tests/unit/test_chatgpt_export.py \\\n  tests/unit/test_corpus_validation.py \\\n  tests/unit/test_identity.py\n```\n\nPaste the output. If the virtual environment also lacks pytest, we'll address that separately."
+          ]
+        },
+        "create_time": 1795978301.952145,
+        "end_turn": true,
+        "id": "1e45892e-20ca-4911-b31f-1e53cad4a1e6",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "qsysit",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest -q \\\n  tests/unit/test_chatgpt_export.py \\\n  tests/unit/test_corpus_validation.py \\\n  tests/unit/test_identity.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 255,
+              "matched_text": "```bash\n.venv/bin/python -m pytest -q \\\n  tests/unit/test_chatgpt_export.py \\\n  tests/unit/test_corpus_validation.py \\\n  tests/unit/test_identity.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 103,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "d1496e08-5c12-573c-8106-d4497fc0de55": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),(__dilConstants[\"6\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"5\"]}):__dilConstants[\"6\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"6\"].value}):__dilConstants[\"6\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"6\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"7\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The project has a ",
+              "1": ".venv",
+              "2": ", and ",
+              "3": "pytest",
+              "4": " is declared in its test extras. Use the project environment:",
+              "5": "d1496e08-5c12-573c-8106-d4497fc0de55",
+              "6": null,
+              "7": "Paste the output. If the virtual environment also lacks pytest, we'll address that separately."
+            },
+            "fallbackMarkdown": "The project has a `.venv`, and `pytest` is declared in its test extras. Use the project environment\\:\n\n```bash\n.venv/bin/python -m pytest -q \\\n  tests/unit/test_chatgpt_export.py \\\n  tests/unit/test_corpus_validation.py \\\n  tests/unit/test_identity.py\n```\n\nPaste the output. If the virtual environment also lacks pytest, we'll address that separately.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "734fe8f2-4815-4bb8-a3e7-c855647e87e7",
+          "request_id": "31bb43e0-0b03-4940-9542-0ceeb3e2769f",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "582d0cea-b53f-4a95-ad41-4ec00c833643",
+          "turn_id": "092d8f08-e76f-4626-b7af-000a68018e07",
+          "view_state": {},
+          "working_turn_id": "582d0cea-b53f-4a95-ad41-4ec00c833643"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978523.383636,
+        "weight": 1
+      },
+      "parent": "e7d86b15-a295-4362-9515-d819066ed9c8"
+    },
+    "1e462758-f123-4c97-a833-ea51d6a61c4a": {
+      "children": [
+        "754ac4c9-7591-4a55-ade3-15679226e076"
+      ],
+      "id": "1e462758-f123-4c97-a833-ea51d6a61c4a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "how about you give me those tesets"
+          ]
+        },
+        "create_time": 1795978253.607,
+        "end_turn": null,
+        "id": "1e462758-f123-4c97-a833-ea51d6a61c4a",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "76b5d900-9593-42ad-bd3a-a9ee46439eb9",
+          "turn_exchange_id": "601a23b2-4066-4f1e-9247-695750df93de",
+          "turn_id": "8b6b4d21-d1d3-517d-98c8-b8b6853a0b69",
+          "working_turn_id": "601a23b2-4066-4f1e-9247-695750df93de"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978270.107496,
+        "weight": 1
+      },
+      "parent": "b7a5005b-1ea5-4027-ae35-d123c2d03099"
+    },
+    "1f6e96e3-ce2f-45c4-8132-dc8800af7e9c": {
+      "children": [
+        "b60442dc-bc82-49b9-86ec-752c72c68210"
+      ],
+      "id": "1f6e96e3-ce2f-45c4-8132-dc8800af7e9c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "508f9a64-70a4-4683-9b2f-0a3b6d71787e",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "I’m checking whether the fixture’s `chatgpt_export` label matches the parser’s registered `chatgpt_export_json` format and whether the contract explicitly declares the mapping-tree projection.",
+              "finished": true,
+              "summary": "Clarifying format requirements"
+            },
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Clarified format requirements"
+            }
+          ]
+        },
+        "create_time": 1795978159.938767,
+        "end_turn": false,
+        "id": "1f6e96e3-ce2f-45c4-8132-dc8800af7e9c",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "508f9a64-70a4-4683-9b2f-0a3b6d71787e",
+          "reasoning_group_id": "b42f691b-68c3-412f-aa7c-f96b7e21e092",
+          "reasoning_start_time": 1795978149.8201988,
+          "reasoning_status": "is_reasoning",
+          "request_id": "457119f0-75e3-4ea5-bcc5-7f5392f62c0f",
+          "resolved_model_slug": "gpt-6-mini",
+          "summary_type": "raw_cot",
+          "tool_icons": [],
+          "turn_exchange_id": "56ccd7be-46d3-4424-a863-8b2854379ad9",
+          "turn_id": "e94c905f-8007-41b2-b212-3cfae1f66e0f",
+          "working_turn_id": "56ccd7be-46d3-4424-a863-8b2854379ad9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978160.473893,
+        "weight": 1
+      },
+      "parent": "c0fd0ead-a1b3-4f02-857b-5674158502c1"
+    },
+    "28233f3a-6684-49e7-a839-1b08fb8c7c94": {
+      "children": [
+        "4c0d11c1-b7ff-4853-a8bf-c933d3764e3c"
+      ],
+      "id": "28233f3a-6684-49e7-a839-1b08fb8c7c94",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 12s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795978196.450459,
+        "end_turn": false,
+        "id": "28233f3a-6684-49e7-a839-1b08fb8c7c94",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 12,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "c5dc154c-1b7e-4eb8-97a3-67db3637ed43",
+          "reasoning_end_time": 1795978196.408763,
+          "reasoning_group_id": "19c5e41c-0f3c-4cb6-ab96-5807b31b18c3",
+          "reasoning_recap_type": "collapse",
+          "reasoning_start_time": 1795978183.958479,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "e638fde4-babf-476e-85f8-15f075009966",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "e1039f11-1366-45cb-90b7-e9e6c0df4c60",
+          "turn_id": "8393ebe8-54fe-4973-8e26-c0984ae1fdef",
+          "working_turn_id": "e1039f11-1366-45cb-90b7-e9e6c0df4c60"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978196.450459,
+        "weight": 1
+      },
+      "parent": "c5dc154c-1b7e-4eb8-97a3-67db3637ed43"
+    },
+    "3659da9b-3365-4759-9584-de19da81fd75": {
+      "children": [
+        "46786835-9dab-46c7-a684-fd0b65aa1bcf"
+      ],
+      "id": "3659da9b-3365-4759-9584-de19da81fd75",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The source-format contract gives us a stable discriminator, but there is an inconsistency to resolve before wiring it in:\n\n- The ingestion parser declares `SOURCE_FORMAT = \"chatgpt_export_json\"`.\n- The corpus test fixture uses `\"chatgpt_export\"`.\n- The contract names `chatgpt_export_json` as a registered-format example, but does not explicitly state that every format in that namespace must use mapping-tree validation.\n\nI also noticed the parent-message comment in `validation.py` still describes the constraint we just removed. That stale comment should be corrected as part of the cleanup.Run this targeted inspection:\n\n```bash\nprintf '%s\\n' '--- Mapping-tree contract ---'\nsed -n '930,958p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\nprintf '\\n%s\\n' '--- ChatGPT parser validation ---'\nsed -n '470,510p' src/cics/ingestion/chatgpt_export.py\nprintf '\\n%s\\n' '--- Source-format declarations and fixtures ---'\ngrep -Rni --exclude-dir=__pycache__ -E 'chatgpt_export_json|chatgpt_export|mapping.tree' src tests docs/reconstruction\n```\n\nWe should only enforce mapping-tree rules in corpus validation when the source format's contract explicitly identifies that projection. We should not infer it from the existence of parent/child fields."
+          ]
+        },
+        "create_time": 1795978160.379749,
+        "end_turn": true,
+        "id": "3659da9b-3365-4759-9584-de19da81fd75",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "l7dkgq",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "printf '%s\\n' '--- Mapping-tree contract ---'\nsed -n '930,958p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\nprintf '\\n%s\\n' '--- ChatGPT parser validation ---'\nsed -n '470,510p' src/cics/ingestion/chatgpt_export.py\nprintf '\\n%s\\n' '--- Source-format declarations and fixtures ---'\ngrep -Rni --exclude-dir=__pycache__ -E 'chatgpt_export_json|chatgpt_export|mapping.tree' src tests docs/reconstruction",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1053,
+              "matched_text": "```bash\nprintf '%s\\n' '--- Mapping-tree contract ---'\nsed -n '930,958p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\nprintf '\\n%s\\n' '--- ChatGPT parser validation ---'\nsed -n '470,510p' src/cics/ingestion/chatgpt_export.py\nprintf '\\n%s\\n' '--- Source-format declarations and fixtures ---'\ngrep -Rni --exclude-dir=__pycache__ -E 'chatgpt_export_json|chatgpt_export|mapping.tree' src tests docs/reconstruction\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 629,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "28545f72-0e3b-5a9b-b5d7-eba577bbaf26": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"]))),__dil.jsx(\"text\",null,__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"]),(__dilConstants[\"14\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"13\"]}):__dilConstants[\"14\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"14\"].value}):__dilConstants[\"14\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"14\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"15\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The source-format contract gives us a stable discriminator, but there is an inconsistency to resolve before wiring it in:",
+              "1": "The ingestion parser declares ",
+              "2": "SOURCE_FORMAT = \"chatgpt_export_json\"",
+              "3": ".",
+              "4": "The corpus test fixture uses ",
+              "5": "\"chatgpt_export\"",
+              "6": ".",
+              "7": "The contract names ",
+              "8": "chatgpt_export_json",
+              "9": " as a registered-format example, but does not explicitly state that every format in that namespace must use mapping-tree validation.",
+              "10": "I also noticed the parent-message comment in ",
+              "11": "validation.py",
+              "12": " still describes the constraint we just removed. That stale comment should be corrected as part of the cleanup.Run this targeted inspection:",
+              "13": "28545f72-0e3b-5a9b-b5d7-eba577bbaf26",
+              "14": null,
+              "15": "We should only enforce mapping-tree rules in corpus validation when the source format's contract explicitly identifies that projection. We should not infer it from the existence of parent/child fields."
+            },
+            "fallbackMarkdown": "The source-format contract gives us a stable discriminator, but there is an inconsistency to resolve before wiring it in\\:\n\n- The ingestion parser declares `SOURCE_FORMAT = \"chatgpt_export_json\"`\\.\n- The corpus test fixture uses `\"chatgpt_export\"`\\.\n- The contract names `chatgpt_export_json` as a registered-format example, but does not explicitly state that every format in that namespace must use mapping-tree validation.\n\nI also noticed the parent-message comment in `validation.py` still describes the constraint we just removed. That stale comment should be corrected as part of the cleanup.Run this targeted inspection\\:\n\n```bash\nprintf '%s\\n' '--- Mapping-tree contract ---'\nsed -n '930,958p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\nprintf '\\n%s\\n' '--- ChatGPT parser validation ---'\nsed -n '470,510p' src/cics/ingestion/chatgpt_export.py\nprintf '\\n%s\\n' '--- Source-format declarations and fixtures ---'\ngrep -Rni --exclude-dir=__pycache__ -E 'chatgpt_export_json|chatgpt_export|mapping.tree' src tests docs/reconstruction\n```\n\nWe should only enforce mapping-tree rules in corpus validation when the source format's contract explicitly identifies that projection. We should not infer it from the existence of parent/child fields.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "d5e3e267-2a4d-4a8a-a64a-a94afcd4354b",
+          "request_id": "457119f0-75e3-4ea5-bcc5-7f5392f62c0f",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "56ccd7be-46d3-4424-a863-8b2854379ad9",
+          "turn_id": "e94c905f-8007-41b2-b212-3cfae1f66e0f",
+          "view_state": {},
+          "working_turn_id": "56ccd7be-46d3-4424-a863-8b2854379ad9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978167.762558,
+        "weight": 1
+      },
+      "parent": "d5e3e267-2a4d-4a8a-a64a-a94afcd4354b"
+    },
+    "37d944f8-2531-4d7f-994e-37666796e767": {
+      "children": [
+        "000722e3-175a-4648-91cf-5153e575257f"
+      ],
+      "id": "37d944f8-2531-4d7f-994e-37666796e767",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\"target_endpoint\": {\n                \"native_node_id\": \"missing\",\n                \"node_id\": None,\n                \"resolution_status\": \"unresolved\",\n                \"candidate_node_ids\": [],\n            },\n            \"edge_ordinal\": 0,\n            \"source_locator\": edge_locator,\n            \"parser_id\": \"test-parser\",\n            \"parser_version\": \"1.0\",\n        })\n\n    records = {\n        \"sources\": [source],\n        \"documents\": [document],\n        \"messages\": [message],\n        \"conversation_graphs\": [graph],\n        \"graph_nodes\": [node],\n        \"graph_edges\": edges,\n    }\n\n    manifests = {}\n    for family, family_records in records.items():\n        data = serialize_manifest_records(family_records, family)\n        schema_name, manifest_schema = MANIFEST_FAMILIES[family]\n        record_schema = {\n            \"source\": \"cics.source_record.v1\",\n            \"document\": \"cics.document_record.v1\",\n            \"message\": \"cics.message_record.v1\",\n            \"conversation_graph\": \"cics.conversation_graph_record.v1\",\n            \"graph_node\": \"cics.graph_node_record.v1\",\n            \"graph_edge\": \"cics.graph_edge_record.v1\",\n        }[schema_name]\n\n        upstream_families = {\n            \"sources\": (),\n            \"documents\": (\"sources\",),\n            \"messages\": (\"documents\",),\n            \"conversation_graphs\": (\"documents\",),\n            \"graph_nodes\": (\"documents\", \"conversation_graphs\"),\n            \"graph_edges\": (\"documents\", \"conversation_graphs\", \"graph_nodes\"),\n        }[family]\n        refs = sorted(\n            [\n                {\n                    \"manifest_family\": upstream,\n                    \"manifest_id\": manifests[upstream][0][\"manifest_id\"],\n                    \"manifest_hash\": manifests[upstream][0][\"manifest_hash\"],\n                }\n                for upstream in upstream_families\n            ],\n            key=lambda ref: (\n                ref[\"manifest_family\"],\n                ref[\"manifest_id\"],\n                ref[\"manifest_hash\"],\n            ),\n        )\n        digest = manifest_hash(data)\n        fields = {\n            \"manifest_schema_id\": manifest_schema,\n            \"manifest_version\": \"1\",\n            \"record_schema_id\": record_schema,\n            \"manifest_hash\": digest,\n            \"input_manifest_refs\": refs,\n            \"policy_hash\": POLICY_HASH,\n        }\n        metadata = {\n            \"manifest_id\": manifest_id(**fields),\n            \"manifest_schema_id\": manifest_schema,\n            \"manifest_version\": \"1\",\n            \"record_schema_id\": record_schema,\n            \"record_count\": len(family_records),\n            \"manifest_hash\": digest,\n            \"created_at_utc\": \"2026-11-29T12:00:00Z\",\n            \"producer_id\": \"cics\",\n            \"producer_version\": \"1.0.0\","
+          ]
+        },
+        "create_time": 1795978377.9,
+        "end_turn": null,
+        "id": "37d944f8-2531-4d7f-994e-37666796e767",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "ea2cd1c3-a580-4178-996b-7933c890397f",
+          "turn_exchange_id": "5531393a-9e8a-45b8-baf6-d5093f1cc978",
+          "turn_id": "7df31a53-2898-5db7-b5c5-62e6c8a27885",
+          "working_turn_id": "5531393a-9e8a-45b8-baf6-d5093f1cc978"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978388.016186,
+        "weight": 1
+      },
+      "parent": "b1adf775-8f1d-4ad2-9a7f-5833448828bb"
+    },
+    "46786835-9dab-46c7-a684-fd0b65aa1bcf": {
+      "children": [
+        "95789983-3bed-4bed-837a-81e84134414f"
+      ],
+      "id": "46786835-9dab-46c7-a684-fd0b65aa1bcf",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\--- Mapping-tree contract --- \\\n&#x20;\\\nValidation gates include: \\\n&#x20;\\\n\\### Structural validation \\\n&#x20;\\\n\\- required fields; \\\n\\- field types; \\\n\\- enum/pattern/const constraints; \\\n\\- additional-property policy; \\\n\\- ID namespace prefix; \\\n\\- timestamp format. \\\n&#x20;\\\n\\### Referential validation \\\n&#x20;\\\n\\- Every \\`document.source_id\\` references an existing source. \\\n\\- Every \\`message.document_id\\` references an existing document. \\\n\\- Every conversation-graph record references an existing document; at most one graph envelope exists per document. \\\n\\- Every graph-node record references the graph envelope and document to which it belongs. \\\n\\- Every non-null graph current-node reference resolves to a node in the same document. \\\n\\- Every non-null graph-node message reference resolves to a message in the same document; a message is associated with at most one graph node within a docum\\\nent. \\\n\\- For the declared ChatGPT mapping-tree projection, every non-null parent and child reference resolves within the same document, parent/child references are\\\n&#x20;reciprocal, and the non-empty projection has one root with all nodes reachable and no cycles. \\\n\\- Those single-root/acyclic constraints apply only to the mapping-tree projection. They are not universal constraints on graph-edge records. \\\n\\- Every graph-edge record references an existing document and graph envelope. \\\n\\- Every resolved graph-edge endpoint references a graph node in the same document. \\\n\\- A resolved endpoint has a non-null \\`node_id\\` and no candidate list; an unresolved endpoint has a null \\`node_id\\` and no candidates; an ambiguous endpoint h\\\nas a null \\`node_id\\` and retains its candidate node IDs. \\\n\\- Unresolved and ambiguous graph-edge endpoints remain valid preserved evidence and must not be rejected or discarded solely because they do not resolve. \\\n\\- Every chunk source span references an existing message/source unit. \\\n\\- Every embedding record references an existing chunk. \\\n\\- Every vector payload references an existing chunk and embedding build. \\\n&#x20;\\\n\\--- ChatGPT parser validation --- \\\n&#x20;       \"document_id\": document_identifier, \\\n&#x20;       \"current_node_id\": ( \\\n&#x20;           node_ids[current_native_id] if current_native_id is not None else None \\\n&#x20;       ), \\\n&#x20;       \"source_locator\": { \\\n&#x20;           \"locator_type\": \"conversation\", \\\n&#x20;           \"value\": conversation_id, \\\n&#x20;       }, \\\n&#x20;       \"parser_id\": PARSER_ID, \\\n&#x20;       \"parser_version\": PARSER_VERSION, \\\n&#x20;       \"metadata\": { \\\n&#x20;           \"root_node_id\": node_ids[root_native_id], \\\n&#x20;           \"source_current_node\": data.get(\"current_node\"), \\\n&#x20;       }, \\\n&#x20;   } \\\n&#x20;\\\n&#x20;   validators = load_validators(schema_root, names=PARSER_SCHEMA_NAMES) \\\n&#x20;\\\n&#x20;   \\_validate_record(validators[\"source\"], source_record, \"source\") \\\n&#x20;   \\_validate_record(validators[\"document\"], document_record, \"document\") \\\n&#x20;   \\_validate_record(validators[\"conversation_graph\"], graph_record, \"graph\") \\\n&#x20;\\\n&#x20;   for index, record in enumerate(message_records): \\\n&#x20;       \\_validate_record(validators[\"message\"], record, f\"message[{index}]\") \\\n&#x20;   for index, record in enumerate(node_records): \\\n&#x20;       \\_validate_record(validators[\"graph_node\"], record, f\"node[{index}]\") \\\n&#x20;   for index, record in enumerate(edge_records): \\\n&#x20;       \\_validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\") \\\n&#x20;\\\n&#x20;   validate_conversation_graph(graph_record, node_records, message_records) \\\n&#x20;   validate_mapping_tree_projection(graph_record, node_records, message_records) \\\n&#x20;   validate_graph_edges(graph_record, node_records, message_records, edge_records) \\\n&#x20;\\\n&#x20;   report = { \\\n&#x20;       \"conversation_id\": conversation_id, \\\n&#x20;       \"document_id\": document_identifier, \\\n&#x20;       \"source_id\": source_identifier, \\\n&#x20;       \"mapping_node_count\": len(node_records), \\\n&#x20;       \"message_count\": len(message_records), \\\n&#x20;       \"structural_node_count\": len(node_records) - len(message_records), \\\n&#x20;       \"edge_count\": len(edge_records), \\\n&#x20;\\\n\\--- Source-format declarations and fixtures --- \\\nsrc/chat_intelligence_and_continuity_system.egg-info/SOURCES.txt:15:src/cics/ingestion/**chatgpt_export**.py \\\nsrc/cics/graph/validation.py:306:def validate\\_**mapping_tree**\\_projection( \\\nsrc/cics/graph/validation.py:314:    relationships represent a **mapping tree**. \\\nsrc/cics/graph/validation.py:378:            \"A non-empty **mapping-tree** projection must have exactly one \" \\\nsrc/cics/graph/validation.py:418:                \"Nodes are not reachable from the **mapping-tree** root: \" \\\nsrc/cics/ingestion/chatgpt_export.py:22:    validate\\_**mapping_tree**\\_projection, \\\nsrc/cics/ingestion/chatgpt_export.py:34:SOURCE_FORMAT = \"**chatgpt_export_json**\" \\\nsrc/cics/ingestion/chatgpt_export.py:35:PARSER_ID = \"cics.**chatgpt_export**\" \\\nsrc/cics/ingestion/chatgpt_export.py:37:CONTENT_PROJECTION_POLICY = \"**chatgpt_export**\\_text_v1\" \\\nsrc/cics/ingestion/chatgpt_export.py:228:        \"**chatgpt_export**\", \\\nsrc/cics/ingestion/chatgpt_export.py:500:    validate\\_**mapping_tree**\\_projection(graph_record, node_records, message_records) \\\ntests/unit/test_identity.py:24:    first = source_id(\"**chatgpt_export_json**\", payload) \\\ntests/unit/test_identity.py:25:    second = source_id(\"**chatgpt_export_json**\", payload) \\\ntests/unit/test_identity.py:34:    first = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"abc-123\") \\\ntests/unit/test_identity.py:35:    second = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"abc-123\") \\\ntests/unit/test_identity.py:42:    doc = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"abc-123\") \\\ntests/unit/test_identity.py:43:    other_doc = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"xyz-789\") \\\ntests/unit/test_identity.py:56:    doc = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"abc-123\") \\\ntests/unit/test_identity.py:57:    other_doc = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"xyz-789\") \\\ntests/unit/test_identity.py:75:    doc = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"abc-123\") \\\ntests/unit/test_identity.py:92:    doc = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"abc-123\") \\\ntests/unit/test_identity.py:117:    doc = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"abc-123\") \\\ntests/unit/test_identity.py:125:    doc = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"abc-123\") \\\ntests/unit/test_identity.py:137:    doc = document_id_from_native(\"**chatgpt_export_json**\", \"conversation\", \"abc-123\") \\\ntests/unit/test_chatgpt_export.py:5:from cics.ingestion.**chatgpt_export** import ( \\\ntests/unit/test_chatgpt_export.py:292:    import cics.ingestion.**chatgpt_export** as parser \\\ntests/unit/test_manifest.py:19:        \"source_format\": \"**chatgpt_export**\", \\\ntests/unit/test_graph_validation.py:8:    validate\\_**mapping_tree**\\_projection, \\\ntests/unit/test_graph_validation.py:134:    validate\\_**mapping_tree**\\_projection( \\\ntests/unit/test_graph_validation.py:254:# **Mapping-tree** projection integrity \\\ntests/unit/test_graph_validation.py:257:def test_accepts_valid\\_**mapping_tree**() -> None: \\\ntests/unit/test_graph_validation.py:329:def test_accepts_deep\\_**mapping_tree**\\_without_recursion_failure() -> None: \\\ntests/unit/test_schemas.py:55:        \"parser_id\": \"**chatgpt_export**\", \\\ntests/unit/test_schemas.py:70:        \"parser_id\": \"**chatgpt_export**\", \\\ntests/unit/test_schemas.py:100:        \"parser_id\": \"**chatgpt_export**\", \\\ntests/unit/test_corpus_validation.py:26:        \"source_id\": source_id(\"**chatgpt_export**\", b\"fixture\"), \\\ntests/unit/test_corpus_validation.py:27:        \"source_format\": \"**chatgpt_export**\", \\\ntests/unit/test_corpus_validation.py:32:        \"**chatgpt_export**\", \"conversation\", \"fixture-document\" \\\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md:135:- \\`source_format\\` is a stable namespace such as \\`**chatgpt_export_json**\\`, \\`chatgpt_conversation_js\\\non\\`, \\`markdown_transcript\\`, or another formally registered format. \\\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md:950:- For the declared ChatGPT **mapping-tree** projection, every non-null parent and child reference r\\\nesolves within the same document, parent/child references are reciprocal, and the non-empty projection has one root with all nodes reachable and no cycles. \\\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md:951:- Those single-root/acyclic constraints apply only to the **mapping-tree** projection. They are not\\\n&#x20;universal constraints on graph-edge records. \\\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md:1084:- tree-only constraints are applied only to an explicitly selected **mapping-tree** projection; \\\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md:56:| Native ChatGPT export ingestion | \\`src/cics/ingestion/**chatgpt_export**.py\\` parses exact UTF-8 JSON byte\\\ns, preserves source provenance and original content metadata, projects message text under an explicit policy, and emits canonical source/document/message/gr\\\naph/node/edge records. | Implemented; synthetic regression suite and 28-export corpus validation completed | \\\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md:57:| Graph integrity | Parsed graph records are checked against conversation-graph, **mapping-tree**, and edge\\\n&#x20;integrity validators; structural nodes and native edge order are preserved. | Implemented and exercised by parser tests and corpus validation |\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795978182.995,
+        "end_turn": null,
+        "id": "46786835-9dab-46c7-a684-fd0b65aa1bcf",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "e638fde4-babf-476e-85f8-15f075009966",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "e1039f11-1366-45cb-90b7-e9e6c0df4c60",
+          "turn_id": "0a42689d-c65e-5eaf-a8cf-a58435686a9e",
+          "working_turn_id": "e1039f11-1366-45cb-90b7-e9e6c0df4c60"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978205.651786,
+        "weight": 1
+      },
+      "parent": "3659da9b-3365-4759-9584-de19da81fd75"
+    },
+    "4c0d11c1-b7ff-4853-a8bf-c933d3764e3c": {
+      "children": [
+        "e8d79720-f27c-4816-b6cb-7019e8ec717c"
+      ],
+      "id": "4c0d11c1-b7ff-4853-a8bf-c933d3764e3c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The evidence is now sufficient to establish the intended validation mode: the ChatGPT export parser explicitly invokes `validate_mapping_tree_projection()` for its output. Its declared source format is `chatgpt_export_json`.\n\nTherefore, corpus validation should apply strict mapping-tree checks to documents whose registered source format is `chatgpt_export_json`, while retaining general graph validation for other formats.\n\nThere is also a related identity inconsistency: the parser declares `chatgpt_export_json` but derives its document ID using `chatgpt_export`. The corpus fixture repeats the older namespace. We should resolve that before using `source_format` as the validation discriminator.Run this inspection:\n\n```bash id=\"cics-format-identity\"\nsed -n '215,245p' src/cics/ingestion/chatgpt_export.py\nprintf '\\n--- Identity contract ---\\n'\nsed -n '75,125p' docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md\nprintf '\\n--- Identity tests ---\\n'\nsed -n '1,65p' tests/unit/test_identity.py\n```\n\nI want the parser, identity contract, and tests to agree on one namespace before changing either validation or identity behavior."
+          ]
+        },
+        "create_time": 1795978193.556731,
+        "end_turn": true,
+        "id": "4c0d11c1-b7ff-4853-a8bf-c933d3764e3c",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "4wo2mw",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '215,245p' src/cics/ingestion/chatgpt_export.py\nprintf '\\n--- Identity contract ---\\n'\nsed -n '75,125p' docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md\nprintf '\\n--- Identity tests ---\\n'\nsed -n '1,65p' tests/unit/test_identity.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 990,
+              "matched_text": "```bash\nsed -n '215,245p' src/cics/ingestion/chatgpt_export.py\nprintf '\\n--- Identity contract ---\\n'\nsed -n '75,125p' docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md\nprintf '\\n--- Identity tests ---\\n'\nsed -n '1,65p' tests/unit/test_identity.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 725,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "ce745899-3091-5eb6-a628-80edeab79369": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]),__dil.jsx(\"text\",null,__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"]),(__dilConstants[\"16\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"15\"]}):__dilConstants[\"16\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"16\"].value}):__dilConstants[\"16\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"16\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"17\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The evidence is now sufficient to establish the intended validation mode: the ChatGPT export parser explicitly invokes ",
+              "1": "validate_mapping_tree_projection()",
+              "2": " for its output. Its declared source format is ",
+              "3": "chatgpt_export_json",
+              "4": ".",
+              "5": "Therefore, corpus validation should apply strict mapping-tree checks to documents whose registered source format is ",
+              "6": "chatgpt_export_json",
+              "7": ", while retaining general graph validation for other formats.",
+              "8": "There is also a related identity inconsistency: the parser declares ",
+              "9": "chatgpt_export_json",
+              "10": " but derives its document ID using ",
+              "11": "chatgpt_export",
+              "12": ". The corpus fixture repeats the older namespace. We should resolve that before using ",
+              "13": "source_format",
+              "14": " as the validation discriminator.Run this inspection:",
+              "15": "ce745899-3091-5eb6-a628-80edeab79369",
+              "16": null,
+              "17": "I want the parser, identity contract, and tests to agree on one namespace before changing either validation or identity behavior."
+            },
+            "fallbackMarkdown": "The evidence is now sufficient to establish the intended validation mode: the ChatGPT export parser explicitly invokes `validate_mapping_tree_projection()` for its output. Its declared source format is `chatgpt_export_json`\\.\n\nTherefore, corpus validation should apply strict mapping-tree checks to documents whose registered source format is `chatgpt_export_json`, while retaining general graph validation for other formats.\n\nThere is also a related identity inconsistency: the parser declares `chatgpt_export_json` but derives its document ID using `chatgpt_export`\\. The corpus fixture repeats the older namespace. We should resolve that before using `source_format` as the validation discriminator.Run this inspection\\:\n\n```bash\nsed -n '215,245p' src/cics/ingestion/chatgpt_export.py\nprintf '\\n--- Identity contract ---\\n'\nsed -n '75,125p' docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md\nprintf '\\n--- Identity tests ---\\n'\nsed -n '1,65p' tests/unit/test_identity.py\n```\n\nI want the parser, identity contract, and tests to agree on one namespace before changing either validation or identity behavior.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "28233f3a-6684-49e7-a839-1b08fb8c7c94",
+          "request_id": "e638fde4-babf-476e-85f8-15f075009966",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "e1039f11-1366-45cb-90b7-e9e6c0df4c60",
+          "turn_id": "8393ebe8-54fe-4973-8e26-c0984ae1fdef",
+          "view_state": {},
+          "working_turn_id": "e1039f11-1366-45cb-90b7-e9e6c0df4c60"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978199.467947,
+        "weight": 1
+      },
+      "parent": "28233f3a-6684-49e7-a839-1b08fb8c7c94"
+    },
+    "4d927e15-25f0-4a24-b194-32021fd8b45e": {
+      "children": [
+        "b7a5005b-1ea5-4027-ae35-d123c2d03099"
+      ],
+      "id": "4d927e15-25f0-4a24-b194-32021fd8b45e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 7s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795978227.435675,
+        "end_turn": false,
+        "id": "4d927e15-25f0-4a24-b194-32021fd8b45e",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 7,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "2814301d-bb28-4cc0-92d7-670de3526a7e",
+          "reasoning_end_time": 1795978226.9042277,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795978219.1242156,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "c2fcc822-bc6a-44ca-9da5-220102c1631a",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "d46fe136-aa5c-4ce8-90aa-b205c9b1537a",
+          "turn_id": "4d67047e-079b-4eaf-be4b-413269bf9a4e",
+          "working_turn_id": "d46fe136-aa5c-4ce8-90aa-b205c9b1537a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978227.435675,
+        "weight": 1
+      },
+      "parent": "e8d79720-f27c-4816-b6cb-7019e8ec717c"
+    },
+    "4f8af7d9-407f-4dc8-b9f6-4bf8040935ed": {
+      "children": [
+        "e7d86b15-a295-4362-9515-d819066ed9c8"
+      ],
+      "id": "4f8af7d9-407f-4dc8-b9f6-4bf8040935ed",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "`pytest` is not installed in the system Python environment. The project may have its own virtual environment or development dependency setup.\n\nRun this single inspection command from the CICS repository root:\n\n```bash\nprintf '%s\\n' '--- Python environments ---'\nls -ld .venv venv 2>/dev/null\nprintf '\\n%s\\n' '--- Project test configuration ---'\ngrep -n -A 12 -B 3 -E 'pytest|test' pyproject.toml\nprintf '\\n%s\\n' '--- Available pytest executables ---'\ncommand -v pytest || true\ncommand -v uv || true\n```\n\nI'll use the environment the project already defines rather than installing packages into SteamOS's system Python."
+          ]
+        },
+        "create_time": 1795978275.150994,
+        "end_turn": true,
+        "id": "4f8af7d9-407f-4dc8-b9f6-4bf8040935ed",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "15cade",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "printf '%s\\n' '--- Python environments ---'\nls -ld .venv venv 2>/dev/null\nprintf '\\n%s\\n' '--- Project test configuration ---'\ngrep -n -A 12 -B 3 -E 'pytest|test' pyproject.toml\nprintf '\\n%s\\n' '--- Available pytest executables ---'\ncommand -v pytest || true\ncommand -v uv || true",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 503,
+              "matched_text": "```bash\nprintf '%s\\n' '--- Python environments ---'\nls -ld .venv venv 2>/dev/null\nprintf '\\n%s\\n' '--- Project test configuration ---'\ngrep -n -A 12 -B 3 -E 'pytest|test' pyproject.toml\nprintf '\\n%s\\n' '--- Available pytest executables ---'\ncommand -v pytest || true\ncommand -v uv || true\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 211,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "b7f7935a-d77c-5d3c-bc2b-c96d02e241f7": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"0\"]),__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),(__dilConstants[\"4\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"3\"]}):__dilConstants[\"4\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"4\"].value}):__dilConstants[\"4\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"4\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"5\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "pytest",
+              "1": " is not installed in the system Python environment. The project may have its own virtual environment or development dependency setup.",
+              "2": "Run this single inspection command from the CICS repository root:",
+              "3": "b7f7935a-d77c-5d3c-bc2b-c96d02e241f7",
+              "4": null,
+              "5": "I'll use the environment the project already defines rather than installing packages into SteamOS's system Python."
+            },
+            "fallbackMarkdown": "`pytest` is not installed in the system Python environment. The project may have its own virtual environment or development dependency setup.\n\nRun this single inspection command from the CICS repository root\\:\n\n```bash\nprintf '%s\\n' '--- Python environments ---'\nls -ld .venv venv 2>/dev/null\nprintf '\\n%s\\n' '--- Project test configuration ---'\ngrep -n -A 12 -B 3 -E 'pytest|test' pyproject.toml\nprintf '\\n%s\\n' '--- Available pytest executables ---'\ncommand -v pytest || true\ncommand -v uv || true\n```\n\nI'll use the environment the project already defines rather than installing packages into SteamOS's system Python.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "ce0ee6c0-a8ab-4178-8f63-02da5e018489",
+          "request_id": "fa26b177-9e37-468d-bb35-26fd8864ab5b",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "fe628841-49b3-47aa-bf18-7739a66cb880",
+          "turn_id": "e36988d0-ba66-4b60-b69a-58c2ab9a7ecc",
+          "view_state": {},
+          "working_turn_id": "fe628841-49b3-47aa-bf18-7739a66cb880"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978284.531893,
+        "weight": 1
+      },
+      "parent": "5f604713-923d-46ca-8e31-1b4895d24934"
+    },
+    "5f604713-923d-46ca-8e31-1b4895d24934": {
+      "children": [
+        "4f8af7d9-407f-4dc8-b9f6-4bf8040935ed"
+      ],
+      "id": "5f604713-923d-46ca-8e31-1b4895d24934",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "tests/unit/test_chatgpt_export.py \\\n  tests/unit/test_corpus_validation.py \\\n  tests/unit/test_identity.py\n/usr/bin/python: No module named pytest"
+          ]
+        },
+        "create_time": 1795978270.462,
+        "end_turn": null,
+        "id": "5f604713-923d-46ca-8e31-1b4895d24934",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "fa26b177-9e37-468d-bb35-26fd8864ab5b",
+          "turn_exchange_id": "fe628841-49b3-47aa-bf18-7739a66cb880",
+          "turn_id": "5e1e7c44-036d-5d74-a9f9-f843bf88419a",
+          "working_turn_id": "fe628841-49b3-47aa-bf18-7739a66cb880"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978292.927072,
+        "weight": 1
+      },
+      "parent": "754ac4c9-7591-4a55-ade3-15679226e076"
+    },
+    "7390b0cf-17f6-48b2-852d-c90e3ece91dd": {
+      "children": [],
+      "id": "7390b0cf-17f6-48b2-852d-c90e3ece91dd",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The corpus builder serializes records correctly through `serialize_manifest_records()`. The failure is likely in `replace_family_records()`, which runs after the test appends its second node.\n\nPlease provide the rest of the helper and its call sites:\n\n```bash\nsed -n '180,260p' tests/unit/test_corpus_validation.py\n```\n\nI’ll use that to isolate the JSONL corruption before changing the source-format test setup."
+          ]
+        },
+        "create_time": 1795978383.172442,
+        "end_turn": true,
+        "id": "7390b0cf-17f6-48b2-852d-c90e3ece91dd",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "cnnkw8",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '180,260p' tests/unit/test_corpus_validation.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 320,
+              "matched_text": "```bash\nsed -n '180,260p' tests/unit/test_corpus_validation.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 254,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "097f3947-b2d4-594f-a500-f8f78a1b2506": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),(__dilConstants[\"7\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"6\"]}):__dilConstants[\"7\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"7\"].value}):__dilConstants[\"7\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"7\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"8\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The corpus builder serializes records correctly through ",
+              "1": "serialize_manifest_records()",
+              "2": ". The failure is likely in ",
+              "3": "replace_family_records()",
+              "4": ", which runs after the test appends its second node.",
+              "5": "Please provide the rest of the helper and its call sites:",
+              "6": "097f3947-b2d4-594f-a500-f8f78a1b2506",
+              "7": null,
+              "8": "I’ll use that to isolate the JSONL corruption before changing the source-format test setup."
+            },
+            "fallbackMarkdown": "The corpus builder serializes records correctly through `serialize_manifest_records()`\\. The failure is likely in `replace_family_records()`, which runs after the test appends its second node.\n\nPlease provide the rest of the helper and its call sites\\:\n\n```bash\nsed -n '180,260p' tests/unit/test_corpus_validation.py\n```\n\nI’ll use that to isolate the JSONL corruption before changing the source-format test setup.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "000722e3-175a-4648-91cf-5153e575257f",
+          "request_id": "ea2cd1c3-a580-4178-996b-7933c890397f",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "5531393a-9e8a-45b8-baf6-d5093f1cc978",
+          "turn_id": "cbec6c8c-3a4c-46c7-a240-b80f7896975a",
+          "view_state": {},
+          "working_turn_id": "5531393a-9e8a-45b8-baf6-d5093f1cc978"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978388.895361,
+        "weight": 1
+      },
+      "parent": "000722e3-175a-4648-91cf-5153e575257f"
+    },
+    "754ac4c9-7591-4a55-ade3-15679226e076": {
+      "children": [
+        "5f604713-923d-46ca-8e31-1b4895d24934"
+      ],
+      "id": "754ac4c9-7591-4a55-ade3-15679226e076",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Run the focused tests with this single command from the CICS repository root:\n\n```bash\npython -m pytest -q \\\n  tests/unit/test_chatgpt_export.py \\\n  tests/unit/test_corpus_validation.py \\\n  tests/unit/test_identity.py\n```\n\nPaste the complete output, including any failures."
+          ]
+        },
+        "create_time": 1795978257.238589,
+        "end_turn": true,
+        "id": "754ac4c9-7591-4a55-ade3-15679226e076",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "j9l1sk",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "python -m pytest -q \\\n  tests/unit/test_chatgpt_export.py \\\n  tests/unit/test_corpus_validation.py \\\n  tests/unit/test_identity.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 222,
+              "matched_text": "```bash\npython -m pytest -q \\\n  tests/unit/test_chatgpt_export.py \\\n  tests/unit/test_corpus_validation.py \\\n  tests/unit/test_identity.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 80,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "c202c55b-498a-50c9-b1cb-a6854c2e3320": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Run the focused tests with this single command from the CICS repository root:",
+              "1": "c202c55b-498a-50c9-b1cb-a6854c2e3320",
+              "2": null,
+              "3": "Paste the complete output, including any failures."
+            },
+            "fallbackMarkdown": "Run the focused tests with this single command from the CICS repository root\\:\n\n```bash\npython -m pytest -q \\\n  tests/unit/test_chatgpt_export.py \\\n  tests/unit/test_corpus_validation.py \\\n  tests/unit/test_identity.py\n```\n\nPaste the complete output, including any failures.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "5d6d599b-c34b-480d-8efd-9f052aac3ee9",
+          "request_id": "76b5d900-9593-42ad-bd3a-a9ee46439eb9",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "601a23b2-4066-4f1e-9247-695750df93de",
+          "turn_id": "9d98e57f-c8f7-4539-9d4e-52b8b9d044ea",
+          "view_state": {},
+          "working_turn_id": "601a23b2-4066-4f1e-9247-695750df93de"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978261.919705,
+        "weight": 1
+      },
+      "parent": "1e462758-f123-4c97-a833-ea51d6a61c4a"
+    },
+    "80e346f3-1417-430a-9ecb-fcb73876f2fc": {
+      "children": [
+        "f83b5bf1-8bb9-43ad-8022-c7e8acf3852b"
+      ],
+      "id": "80e346f3-1417-430a-9ecb-fcb73876f2fc",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "from cics.corpus import (\n    CorpusValidationError,\n    manifest_hash,\n    serialize_manifest_records,\n    validate_corpus,\n)\nfrom cics.corpus.manifest import MANIFEST_FAMILIES\nfrom cics.provenance import (\n    document_id_from_native,\n    edge_id,\n    manifest_id,\n    message_id,\n    node_id,\n    source_id,\n)\n\n\nPOLICY_HASH = \"c\" * 64\nLOCATOR = {\"locator_type\": \"test\", \"value\": \"fixture\"}\n\n\ndef build_corpus(*, unresolved_edge=False):\n    source = {\n        \"schema_id\": \"cics.source_record.v1\",\n        \"schema_version\": 1,\n        \"source_id\": source_id(\"chatgpt_export_json\", b\"fixture\"),\n        \"source_format\": \"chatgpt_export_json\",\n        \"content_hash\": \"a\" * 64,\n        \"byte_length\": 7,\n    }\n    document_identifier = document_id_from_native(\n        \"chatgpt_export_json\", \"conversation\", \"fixture-document\"\n    )\n    document = {\n        \"schema_id\": \"cics.document_record.v1\",\n        \"schema_version\": 1,\n        \"document_id\": document_identifier,\n        \"source_id\": source[\"source_id\"],\n        \"document_type\": \"conversation\",\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        \"source_locator\": LOCATOR,\n    }\n    message_identifier = message_id(document_identifier, \"message-1\")\n    message = {\n        \"schema_id\": \"cics.message_record.v1\",\n        \"schema_version\": 1,\n        \"message_id\": message_identifier,\n        \"document_id\": document_identifier,\n        \"source_order\": 0,\n        \"role\": \"user\",\n        \"content\": \"fixture\",\n        \"content_hash\": \"b\" * 64,\n        \"source_locator\": LOCATOR,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n    }\n    native_node = \"root\"\n    node_identifier = node_id(document_identifier, native_node)\n    graph = {\n        \"schema_id\": \"cics.conversation_graph_record.v1\",\n        \"schema_version\": 1,\n        \"document_id\": document_identifier,\n        \"current_node_id\": node_identifier,\n        \"source_locator\": LOCATOR,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n    }\n    node = {\n        \"schema_id\": \"cics.graph_node_record.v1\",\n        \"schema_version\": 1,\n        \"node_id\": node_identifier,\n        \"document_id\": document_identifier,\n        \"native_node_id\": native_node,\n        \"parent_node_id\": None,\n        \"child_node_ids\": [],\n        \"message_id\": message_identifier,\n        \"source_locator\": LOCATOR,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n    }\n\n    edges = []\n    if unresolved_edge:\n        edge_locator = {\"locator_type\": \"test\", \"value\": \"edge-0\"}\n        edges.append({\n            \"schema_id\": \"cics.graph_edge_record.v1\",\n            \"schema_version\": 1,\n            \"edge_id\": edge_id(\n                document_identifier,\n                relationship_type=\"reply\",\n                source_native_node_id=\"root\",\n                target_native_node_id=\"missing\",\n                source_locator=edge_locator,\n                edge_ordinal=0,\n            ),\n            \"document_id\": document_identifier,\n            \"relationship_type\": \"reply\",\n            \"source_endpoint\": {\n                \"native_node_id\": \"root\",\n                \"node_id\": node_identifier,\n                \"resolution_status\": \"resolved\",\n                \"candidate_node_ids\": [],\n            },\n            \"target_endpoint\": {\n                \"native_node_id\": \"missing\",\n                \"node_id\": None,\n                \"resolution_status\": \"unresolved\",\n                \"candidate_node_ids\": [],\n            },\n            \"edge_ordinal\": 0,\n            \"source_locator\": edge_locator,\n            \"parser_id\": \"test-parser\",\n            \"parser_version\": \"1.0\",\n        })\n\n--- Record replacement helper and failing test ---\n    }\n    replace_family_records(manifests, \"graph_edges\", edges)\n\n    try:\n        validate_corpus(manifests)\n    except CorpusValidationError as exc:\n        assert any(\"missing node\" in error.lower() for error in exc.errors)\n    else:\n        raise AssertionError(\"Expected missing resolved endpoint failure\")\n\n\ndef test_accepts_ambiguous_edge_endpoint_with_candidates():\n    manifests = build_corpus(unresolved_edge=True)\n    edges = records_for(manifests, \"graph_edges\")\n    nodes = records_for(manifests, \"graph_nodes\")\n    edges[0][\"target_endpoint\"] = {\n        \"native_node_id\": \"ambiguous-native-id\",\n        \"node_id\": None,\n        \"resolution_status\": \"ambiguous\",\n        \"candidate_node_ids\": [nodes[0][\"node_id\"]],\n    }\n    edges[0][\"edge_id\"] = edge_id(\n        edges[0][\"document_id\"],\n        relationship_type=edges[0][\"relationship_type\"],\n        source_native_node_id=edges[0][\"source_endpoint\"][\"native_node_id\"],\n        target_native_node_id=\"ambiguous-native-id\",\n        source_locator=edges[0][\"source_locator\"],\n        edge_ordinal=edges[0][\"edge_ordinal\"],\n    )\n    replace_family_records(manifests, \"graph_edges\", edges)\n\n    validate_corpus(manifests)\n\n\ndef test_accepts_general_graph_with_multiple_roots():\n    manifests = build_corpus()\n    nodes = records_for(manifests, \"graph_nodes\")\n    document_identifier = nodes[0][\"document_id\"]\n    nodes.append({\n        **nodes[0],\n        \"node_id\": node_id(document_identifier, \"second-root\"),\n        \"native_node_id\": \"second-root\",\n        \"parent_node_id\": None,\n        \"child_node_ids\": [],\n        \"message_id\": None,\n    })\n    replace_family_records(manifests, \"graph_nodes\", nodes)\n\n    validate_corpus(manifests)\n\n\ndef test_rejects_graph_nodes_without_conversation_graph_record():\n    manifests = build_corpus()\n    replace_family_records(manifests, \"conversation_graphs\", [])\n\n    try:\n        validate_corpus(manifests)\n    except CorpusValidationError as exc:\n        assert any(\n            \"have no conversation graph record\" in error\n            for error in exc.errors"
+          ]
+        },
+        "create_time": 1795978353.224,
+        "end_turn": null,
+        "id": "80e346f3-1417-430a-9ecb-fcb73876f2fc",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "d5e48d9b-8c4c-4d8a-98c5-b7945f8287f4",
+          "turn_exchange_id": "574469b2-83c3-41b2-bdf3-c6285990a821",
+          "turn_id": "d2541635-3833-53c2-97d7-bcfdb0774ae1",
+          "working_turn_id": "574469b2-83c3-41b2-bdf3-c6285990a821"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978369.231749,
+        "weight": 1
+      },
+      "parent": "8a4b8e22-7254-44d7-bf0d-16023f581ce7"
+    },
+    "842ad5fa-a278-478b-b9a8-d234de036867": {
+      "children": [
+        "f8bbe2f3-12e4-43cc-8d28-7ad419cd8108"
+      ],
+      "id": "842ad5fa-a278-478b-b9a8-d234de036867",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "1efdabe9-624a-4c19-8cbe-e2037e012c33",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795978121.564552,
+        "end_turn": false,
+        "id": "842ad5fa-a278-478b-b9a8-d234de036867",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "a8881205-46fc-4837-a324-c7f99e9f1ce5",
+          "reasoning_group_id": "2652278b-6a8d-4244-9eac-6cd71ba82cb7",
+          "reasoning_start_time": 1795978112.6807506,
+          "reasoning_status": "is_reasoning",
+          "request_id": "3b676f7d-1721-4f71-bb61-2048032a592b",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "5fab960e-6d3c-4a6f-8c69-7f5fa5af37b3",
+          "turn_id": "99792c3d-faa0-410c-bbc2-0e37271ac21b",
+          "working_turn_id": "5fab960e-6d3c-4a6f-8c69-7f5fa5af37b3"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795978123.85873,
+        "weight": 1
+      },
+      "parent": "c4c68cd1-aa97-43de-97eb-e4b53bdcb5f2"
+    },
+    "8a4b8e22-7254-44d7-bf0d-16023f581ce7": {
+      "children": [
+        "80e346f3-1417-430a-9ecb-fcb73876f2fc"
+      ],
+      "id": "8a4b8e22-7254-44d7-bf0d-16023f581ce7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The result is **71 passed, 1 failed**. The failure is in the corpus test fixture: `graph_nodes` is being supplied as invalid JSONL (`Extra data: line 2`), so validation never reaches the multiple-roots assertion.\n\nThere is also an important semantic point: this test represents a general graph, not a ChatGPT mapping-tree projection. It should remain valid with multiple roots. We need to preserve that distinction in the test data.\n\nRun this inspection:\n\n```bash\nsed -n '1,115p' tests/unit/test_corpus_validation.py\nprintf '\\n--- Record replacement helper and failing test ---\\n'\nsed -n '370,430p' tests/unit/test_corpus_validation.py\n```\n\nI'll identify the fixture serialization issue and the correct source-format setup before changing anything."
+          ]
+        },
+        "create_time": 1795978328.816526,
+        "end_turn": true,
+        "id": "8a4b8e22-7254-44d7-bf0d-16023f581ce7",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "l8zfsw",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,115p' tests/unit/test_corpus_validation.py\nprintf '\\n--- Record replacement helper and failing test ---\\n'\nsed -n '370,430p' tests/unit/test_corpus_validation.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 642,
+              "matched_text": "```bash\nsed -n '1,115p' tests/unit/test_corpus_validation.py\nprintf '\\n--- Record replacement helper and failing test ---\\n'\nsed -n '370,430p' tests/unit/test_corpus_validation.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 459,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "b0214f64-dbdf-516c-b444-b82ebc6ddbb1": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),__dil.jsx(\"text\",null,__dilConstants[\"8\"]),(__dilConstants[\"10\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"9\"]}):__dilConstants[\"10\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"10\"].value}):__dilConstants[\"10\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"10\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"11\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The result is ",
+              "1": "71 passed, 1 failed",
+              "2": ". The failure is in the corpus test fixture: ",
+              "3": "graph_nodes",
+              "4": " is being supplied as invalid JSONL (",
+              "5": "Extra data: line 2",
+              "6": "), so validation never reaches the multiple-roots assertion.",
+              "7": "There is also an important semantic point: this test represents a general graph, not a ChatGPT mapping-tree projection. It should remain valid with multiple roots. We need to preserve that distinction in the test data.",
+              "8": "Run this inspection:",
+              "9": "b0214f64-dbdf-516c-b444-b82ebc6ddbb1",
+              "10": null,
+              "11": "I'll identify the fixture serialization issue and the correct source-format setup before changing anything."
+            },
+            "fallbackMarkdown": "The result is **71 passed, 1 failed**\\. The failure is in the corpus test fixture: `graph_nodes` is being supplied as invalid JSONL (`Extra data: line 2`\\), so validation never reaches the multiple-roots assertion.\n\nThere is also an important semantic point: this test represents a general graph, not a ChatGPT mapping-tree projection. It should remain valid with multiple roots. We need to preserve that distinction in the test data.\n\nRun this inspection\\:\n\n```bash\nsed -n '1,115p' tests/unit/test_corpus_validation.py\nprintf '\\n--- Record replacement helper and failing test ---\\n'\nsed -n '370,430p' tests/unit/test_corpus_validation.py\n```\n\nI'll identify the fixture serialization issue and the correct source-format setup before changing anything.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "b1458ead-3558-4a00-b46d-c4a44b50ea91",
+          "request_id": "6cf3be25-44b6-42b0-80d8-945c691b546b",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "1fc84b9a-2c70-4337-adc7-75c9dc161f96",
+          "turn_id": "ee997f78-4a6f-4dbd-b836-3b068676bdea",
+          "view_state": {},
+          "working_turn_id": "1fc84b9a-2c70-4337-adc7-75c9dc161f96"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978517.427814,
+        "weight": 1
+      },
+      "parent": "b1458ead-3558-4a00-b46d-c4a44b50ea91"
+    },
+    "90d3a9d4-a29f-431d-8fb2-2a36020d52d7": {
+      "children": [
+        "c4c68cd1-aa97-43de-97eb-e4b53bdcb5f2"
+      ],
+      "id": "90d3a9d4-a29f-431d-8fb2-2a36020d52d7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The schemas expose `source_format` on the source record, but neither schema explicitly declares a graph-validation mode. The node schema contains parent/child fields, but their presence alone cannot justify enforcing tree semantics: those fields are optional topology evidence in the general graph model.\n\nThe likely selection point is the source record's `source_format`, resolved through each document's `source_id`. We need to establish the exact declared format identifier from the contract rather than invent one.\n\nRun:\n\n```bash\ngrep -Rni -C 4 -E 'mapping.tree|mapping_tree|ChatGPT.*format|source_format' docs/reconstruction tests/unit src/cics\n```\n\nWe'll use the contract's exact terminology to decide whether the corpus validator can select mapping-tree validation deterministically."
+          ]
+        },
+        "create_time": 1795978066.625477,
+        "end_turn": true,
+        "id": "90d3a9d4-a29f-431d-8fb2-2a36020d52d7",
+        "metadata": {
+          "branching_from_conversation_id": "6b0c71ef-555c-83e8-a6ad-3bf2b62e72a1",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (68)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "rufq0t",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "grep -Rni -C 4 -E 'mapping.tree|mapping_tree|ChatGPT.*format|source_format' docs/reconstruction tests/unit src/cics",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 655,
+              "matched_text": "```bash\ngrep -Rni -C 4 -E 'mapping.tree|mapping_tree|ChatGPT.*format|source_format' docs/reconstruction tests/unit src/cics\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 528,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "bb78d5a0-6888-5f90-acc2-7cd084647aa0": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]),__dil.jsx(\"text\",null,__dilConstants[\"8\"]),(__dilConstants[\"10\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"9\"]}):__dilConstants[\"10\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"10\"].value}):__dilConstants[\"10\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"10\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"11\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The schemas expose ",
+              "1": "source_format",
+              "2": " on the source record, but neither schema explicitly declares a graph-validation mode. The node schema contains parent/child fields, but their presence alone cannot justify enforcing tree semantics: those fields are optional topology evidence in the general graph model.",
+              "3": "The likely selection point is the source record's ",
+              "4": "source_format",
+              "5": ", resolved through each document's ",
+              "6": "source_id",
+              "7": ". We need to establish the exact declared format identifier from the contract rather than invent one.",
+              "8": "Run:",
+              "9": "bb78d5a0-6888-5f90-acc2-7cd084647aa0",
+              "10": null,
+              "11": "We'll use the contract's exact terminology to decide whether the corpus validator can select mapping-tree validation deterministically."
+            },
+            "fallbackMarkdown": "The schemas expose `source_format` on the source record, but neither schema explicitly declares a graph-validation mode. The node schema contains parent/child fields, but their presence alone cannot justify enforcing tree semantics: those fields are optional topology evidence in the general graph model.\n\nThe likely selection point is the source record's `source_format`, resolved through each document's `source_id`\\. We need to establish the exact declared format identifier from the contract rather than invent one.\n\nRun\\:\n\n```bash\ngrep -Rni -C 4 -E 'mapping.tree|mapping_tree|ChatGPT.*format|source_format' docs/reconstruction tests/unit src/cics\n```\n\nWe'll use the contract's exact terminology to decide whether the corpus validator can select mapping-tree validation deterministically.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "baea31c9-46e7-4c9e-b879-b54bcbefecd8",
+          "view_state": {},
+          "working_turn_id": "0b67ee4a-a1ed-4c19-acf7-b3c4e6d6866f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978071.756412,
+        "weight": 1
+      },
+      "parent": "b85c4621-6bca-462a-81a6-dd6e35793083"
+    },
+    "95789983-3bed-4bed-837a-81e84134414f": {
+      "children": [
+        "c5dc154c-1b7e-4eb8-97a3-67db3637ed43"
+      ],
+      "id": "95789983-3bed-4bed-837a-81e84134414f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "8f388ee4-c058-4c6c-9b76-80a5436e1cc1",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "I’m checking whether the fixture, parser, and identity contract use the same ChatGPT export namespace. The apparent mismatch suggests the test data and parser may need coordinated updates rather than an isolated fixture change.",
+              "finished": true,
+              "summary": "Inspecting format consistency"
+            }
+          ]
+        },
+        "create_time": 1795978194.127236,
+        "end_turn": false,
+        "id": "95789983-3bed-4bed-837a-81e84134414f",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "6424d669-e9d9-40ee-a978-16bdf6a9c5fe",
+          "reasoning_group_id": "19c5e41c-0f3c-4cb6-ab96-5807b31b18c3",
+          "reasoning_start_time": 1795978183.958479,
+          "reasoning_status": "is_reasoning",
+          "request_id": "e638fde4-babf-476e-85f8-15f075009966",
+          "resolved_model_slug": "gpt-6-mini",
+          "summary_type": "raw_cot",
+          "tool_icons": [],
+          "turn_exchange_id": "e1039f11-1366-45cb-90b7-e9e6c0df4c60",
+          "turn_id": "8393ebe8-54fe-4973-8e26-c0984ae1fdef",
+          "working_turn_id": "e1039f11-1366-45cb-90b7-e9e6c0df4c60"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978196.559191,
+        "weight": 1
+      },
+      "parent": "46786835-9dab-46c7-a684-fd0b65aa1bcf"
+    },
+    "988c4812-2cbe-4868-8c0d-f33e95373c2f": {
+      "children": [
+        "c0fd0ead-a1b3-4f02-857b-5674158502c1"
+      ],
+      "id": "988c4812-2cbe-4868-8c0d-f33e95373c2f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The repository evidence identifies the current parser's format as `chatgpt_export_json`. That parser already invokes `validate_mapping_tree_projection()` during ingestion, so its mapping-tree constraints are enforced at parse time.\n\nHowever, corpus validation currently appears to enforce only general graph integrity. That leaves a validation gap: a graph could pass corpus validation even if its mapping-tree projection had become invalid after ingestion.\n\nThe correct fix is to select strict validation by the registered source format, not by the mere presence of parent/child fields.Before changing anything, inspect how corpus validation maps documents back to their source records and how its fixtures represent source formats.\n\nRun:\n\n```bash\nsed -n '1,300p' src/cics/corpus/validation.py\nprintf '\\n--- Corpus validation fixtures and graph cases ---\\n'\nsed -n '1,240p' tests/unit/test_corpus_validation.py\nprintf '\\n--- Contract source-format and graph sections ---\\n'\nsed -n '125,145p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\nsed -n '232,330p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\n```\n\nThis will establish the smallest safe integration point and avoid hard-coding a format identifier that the contract has not formally registered."
+          ]
+        },
+        "create_time": 1795978121.531257,
+        "end_turn": true,
+        "id": "988c4812-2cbe-4868-8c0d-f33e95373c2f",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "bww6q5",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,300p' src/cics/corpus/validation.py\nprintf '\\n--- Corpus validation fixtures and graph cases ---\\n'\nsed -n '1,240p' tests/unit/test_corpus_validation.py\nprintf '\\n--- Contract source-format and graph sections ---\\n'\nsed -n '125,145p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\nsed -n '232,330p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1130,
+              "matched_text": "```bash\nsed -n '1,300p' src/cics/corpus/validation.py\nprintf '\\n--- Corpus validation fixtures and graph cases ---\\n'\nsed -n '1,240p' tests/unit/test_corpus_validation.py\nprintf '\\n--- Contract source-format and graph sections ---\\n'\nsed -n '125,145p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\nsed -n '232,330p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 743,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "4060e2fd-11a4-506a-b4d0-41802623fcce": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The repository evidence identifies the current parser's format as ",
+              "1": "chatgpt_export_json",
+              "2": ". That parser already invokes ",
+              "3": "validate_mapping_tree_projection()",
+              "4": " during ingestion, so its mapping-tree constraints are enforced at parse time.",
+              "5": "However, corpus validation currently appears to enforce only general graph integrity. That leaves a validation gap: a graph could pass corpus validation even if its mapping-tree projection had become invalid after ingestion.",
+              "6": "The correct fix is to select strict validation by the registered source format, not by the mere presence of parent/child fields.Before changing anything, inspect how corpus validation maps documents back to their source records and how its fixtures represent source formats.",
+              "7": "Run:",
+              "8": "4060e2fd-11a4-506a-b4d0-41802623fcce",
+              "9": null,
+              "10": "This will establish the smallest safe integration point and avoid hard-coding a format identifier that the contract has not formally registered."
+            },
+            "fallbackMarkdown": "The repository evidence identifies the current parser's format as `chatgpt_export_json`\\. That parser already invokes `validate_mapping_tree_projection()` during ingestion, so its mapping-tree constraints are enforced at parse time.\n\nHowever, corpus validation currently appears to enforce only general graph integrity. That leaves a validation gap: a graph could pass corpus validation even if its mapping-tree projection had become invalid after ingestion.\n\nThe correct fix is to select strict validation by the registered source format, not by the mere presence of parent/child fields.Before changing anything, inspect how corpus validation maps documents back to their source records and how its fixtures represent source formats.\n\nRun\\:\n\n```bash\nsed -n '1,300p' src/cics/corpus/validation.py\nprintf '\\n--- Corpus validation fixtures and graph cases ---\\n'\nsed -n '1,240p' tests/unit/test_corpus_validation.py\nprintf '\\n--- Contract source-format and graph sections ---\\n'\nsed -n '125,145p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\nsed -n '232,330p' docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\n```\n\nThis will establish the smallest safe integration point and avoid hard-coding a format identifier that the contract has not formally registered.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f8bbe2f3-12e4-43cc-8d28-7ad419cd8108",
+          "request_id": "3b676f7d-1721-4f71-bb61-2048032a592b",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "5fab960e-6d3c-4a6f-8c69-7f5fa5af37b3",
+          "turn_id": "99792c3d-faa0-410c-bbc2-0e37271ac21b",
+          "view_state": {},
+          "working_turn_id": "5fab960e-6d3c-4a6f-8c69-7f5fa5af37b3"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978127.869401,
+        "weight": 1
+      },
+      "parent": "f8bbe2f3-12e4-43cc-8d28-7ad419cd8108"
+    },
+    "b1458ead-3558-4a00-b46d-c4a44b50ea91": {
+      "children": [
+        "8a4b8e22-7254-44d7-bf0d-16023f581ce7"
+      ],
+      "id": "b1458ead-3558-4a00-b46d-c4a44b50ea91",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 5s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795978328.811507,
+        "end_turn": false,
+        "id": "b1458ead-3558-4a00-b46d-c4a44b50ea91",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 5,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "119dc040-cf62-4365-b518-08a02ef33952",
+          "reasoning_end_time": 1795978328.8078609,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795978323.730741,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "6cf3be25-44b6-42b0-80d8-945c691b546b",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "1fc84b9a-2c70-4337-adc7-75c9dc161f96",
+          "turn_id": "ee997f78-4a6f-4dbd-b836-3b068676bdea",
+          "working_turn_id": "1fc84b9a-2c70-4337-adc7-75c9dc161f96"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978328.811507,
+        "weight": 1
+      },
+      "parent": "16f13f49-308d-4e5c-9124-4f548b177f1f"
+    },
+    "b1adf775-8f1d-4ad2-9a7f-5833448828bb": {
+      "children": [
+        "37d944f8-2531-4d7f-994e-37666796e767"
+      ],
+      "id": "b1adf775-8f1d-4ad2-9a7f-5833448828bb",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The fixture confirms the test is intended to exercise a general graph, but its source is currently declared as `chatgpt_export_json`. That declaration would make it subject to mapping-tree validation once we add the format-specific gate.\n\nWe need to change this test fixture to a non-mapping-tree source format, rather than weakening the validator. First, inspect the helper that rewrites manifest records:\n\n```bash\nsed -n '105,180p' tests/unit/test_corpus_validation.py\n```\n\nThe malformed JSONL may be caused by that helper's serialization or manifest-hash handling. I want to fix the actual cause rather than mask it."
+          ]
+        },
+        "create_time": 1795978358.643074,
+        "end_turn": true,
+        "id": "b1adf775-8f1d-4ad2-9a7f-5833448828bb",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "cds2ts",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '105,180p' tests/unit/test_corpus_validation.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 476,
+              "matched_text": "```bash\nsed -n '105,180p' tests/unit/test_corpus_validation.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 410,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "dfc65464-2b03-5532-a264-f1d854477166": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The fixture confirms the test is intended to exercise a general graph, but its source is currently declared as ",
+              "1": "chatgpt_export_json",
+              "2": ". That declaration would make it subject to mapping-tree validation once we add the format-specific gate.",
+              "3": "We need to change this test fixture to a non-mapping-tree source format, rather than weakening the validator. First, inspect the helper that rewrites manifest records:",
+              "4": "dfc65464-2b03-5532-a264-f1d854477166",
+              "5": null,
+              "6": "The malformed JSONL may be caused by that helper's serialization or manifest-hash handling. I want to fix the actual cause rather than mask it."
+            },
+            "fallbackMarkdown": "The fixture confirms the test is intended to exercise a general graph, but its source is currently declared as `chatgpt_export_json`\\. That declaration would make it subject to mapping-tree validation once we add the format-specific gate.\n\nWe need to change this test fixture to a non-mapping-tree source format, rather than weakening the validator. First, inspect the helper that rewrites manifest records\\:\n\n```bash\nsed -n '105,180p' tests/unit/test_corpus_validation.py\n```\n\nThe malformed JSONL may be caused by that helper's serialization or manifest-hash handling. I want to fix the actual cause rather than mask it.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f83b5bf1-8bb9-43ad-8022-c7e8acf3852b",
+          "request_id": "d5e48d9b-8c4c-4d8a-98c5-b7945f8287f4",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "574469b2-83c3-41b2-bdf3-c6285990a821",
+          "turn_id": "c2f39a79-03e2-4a49-89e3-30d5f9dcec25",
+          "view_state": {},
+          "working_turn_id": "574469b2-83c3-41b2-bdf3-c6285990a821"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978410.218076,
+        "weight": 1
+      },
+      "parent": "f83b5bf1-8bb9-43ad-8022-c7e8acf3852b"
+    },
+    "b60442dc-bc82-49b9-86ec-752c72c68210": {
+      "children": [
+        "d5e3e267-2a4d-4a8a-a64a-a94afcd4354b"
+      ],
+      "id": "b60442dc-bc82-49b9-86ec-752c72c68210",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "4ca9ed6c-fa82-47d0-8a4b-e806bdb25a9e",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795978160.796289,
+        "end_turn": false,
+        "id": "b60442dc-bc82-49b9-86ec-752c72c68210",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "12dee4e8-bf58-490b-9d50-6d495d5bd502",
+          "reasoning_group_id": "b42f691b-68c3-412f-aa7c-f96b7e21e092",
+          "reasoning_start_time": 1795978149.8201988,
+          "reasoning_status": "is_reasoning",
+          "request_id": "457119f0-75e3-4ea5-bcc5-7f5392f62c0f",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "56ccd7be-46d3-4424-a863-8b2854379ad9",
+          "turn_id": "e94c905f-8007-41b2-b212-3cfae1f66e0f",
+          "working_turn_id": "56ccd7be-46d3-4424-a863-8b2854379ad9"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795978167.747201,
+        "weight": 1
+      },
+      "parent": "1f6e96e3-ce2f-45c4-8132-dc8800af7e9c"
+    },
+    "b7a5005b-1ea5-4027-ae35-d123c2d03099": {
+      "children": [
+        "1e462758-f123-4c97-a833-ea51d6a61c4a"
+      ],
+      "id": "b7a5005b-1ea5-4027-ae35-d123c2d03099",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The identity contract confirms that `document_id` must use the source-format namespace. The parser's current `\"chatgpt_export\"` argument is inconsistent with its declared `SOURCE_FORMAT` and the identity tests.\n\nCorrect the parser and corpus fixture to use `chatgpt_export_json`. Keep `PARSER_ID` and content-projection policy identifiers unchanged; they are separate namespaces.\n\nRun this guarded edit:\n\n```bash\npython - <<'PY'\nfrom pathlib import Path\n\nchanges = {\n    Path(\"src/cics/ingestion/chatgpt_export.py\"): (\n        'document_id_from_native(\\n'\n        '        \"chatgpt_export\",\\n'\n        '        \"conversation\",\\n'\n        '        conversation_id,\\n'\n        '    )',\n        'document_id_from_native(\\n'\n        '        SOURCE_FORMAT,\\n'\n        '        \"conversation\",\\n'\n        '        conversation_id,\\n'\n        '    )',\n    ),\n    Path(\"tests/unit/test_corpus_validation.py\"): (\n        'source_id(\"chatgpt_export\", b\"fixture\")',\n        'source_id(\"chatgpt_export_json\", b\"fixture\")',\n    ),\n}\n\nfor path, (old, new) in changes.items():\n    text = path.read_text()\n    if text.count(old) != 1:\n        raise SystemExit(f\"STOP: expected exactly one target in {path}\")\n    path.write_text(text.replace(old, new))\n\npath = Path(\"tests/unit/test_corpus_validation.py\")\ntext = path.read_text()\nold = 'source_format\": \"chatgpt_export\"'\nnew = 'source_format\": \"chatgpt_export_json\"'\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected exactly one source_format fixture\")\ntext = text.replace(old, new)\n\nold = 'document_id_from_native(\\n        \"chatgpt_export\", \"conversation\", \"fixture-document\"\\n    )'\nnew = 'document_id_from_native(\\n        \"chatgpt_export_json\", \"conversation\", \"fixture-document\"\\n    )'\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected exactly one document identity fixture\")\npath.write_text(text.replace(old, new))\n\nprint(\"Aligned parser and corpus fixture document identity namespaces.\")\nPY\n```\n\nThen run the focused parser, corpus, and identity tests."
+          ]
+        },
+        "create_time": 1795978227.436026,
+        "end_turn": true,
+        "id": "b7a5005b-1ea5-4027-ae35-d123c2d03099",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "3r5dk9",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "python - <<'PY'\nfrom pathlib import Path\n\nchanges = {\n    Path(\"src/cics/ingestion/chatgpt_export.py\"): (\n        'document_id_from_native(\\n'\n        '        \"chatgpt_export\",\\n'\n        '        \"conversation\",\\n'\n        '        conversation_id,\\n'\n        '    )',\n        'document_id_from_native(\\n'\n        '        SOURCE_FORMAT,\\n'\n        '        \"conversation\",\\n'\n        '        conversation_id,\\n'\n        '    )',\n    ),\n    Path(\"tests/unit/test_corpus_validation.py\"): (\n        'source_id(\"chatgpt_export\", b\"fixture\")',\n        'source_id(\"chatgpt_export_json\", b\"fixture\")',\n    ),\n}\n\nfor path, (old, new) in changes.items():\n    text = path.read_text()\n    if text.count(old) != 1:\n        raise SystemExit(f\"STOP: expected exactly one target in {path}\")\n    path.write_text(text.replace(old, new))\n\npath = Path(\"tests/unit/test_corpus_validation.py\")\ntext = path.read_text()\nold = 'source_format\": \"chatgpt_export\"'\nnew = 'source_format\": \"chatgpt_export_json\"'\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected exactly one source_format fixture\")\ntext = text.replace(old, new)\n\nold = 'document_id_from_native(\\n        \"chatgpt_export\", \"conversation\", \"fixture-document\"\\n    )'\nnew = 'document_id_from_native(\\n        \"chatgpt_export_json\", \"conversation\", \"fixture-document\"\\n    )'\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected exactly one document identity fixture\")\npath.write_text(text.replace(old, new))\n\nprint(\"Aligned parser and corpus fixture document identity namespaces.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1963,
+              "matched_text": "```bash\npython - <<'PY'\nfrom pathlib import Path\n\nchanges = {\n    Path(\"src/cics/ingestion/chatgpt_export.py\"): (\n        'document_id_from_native(\\n'\n        '        \"chatgpt_export\",\\n'\n        '        \"conversation\",\\n'\n        '        conversation_id,\\n'\n        '    )',\n        'document_id_from_native(\\n'\n        '        SOURCE_FORMAT,\\n'\n        '        \"conversation\",\\n'\n        '        conversation_id,\\n'\n        '    )',\n    ),\n    Path(\"tests/unit/test_corpus_validation.py\"): (\n        'source_id(\"chatgpt_export\", b\"fixture\")',\n        'source_id(\"chatgpt_export_json\", b\"fixture\")',\n    ),\n}\n\nfor path, (old, new) in changes.items():\n    text = path.read_text()\n    if text.count(old) != 1:\n        raise SystemExit(f\"STOP: expected exactly one target in {path}\")\n    path.write_text(text.replace(old, new))\n\npath = Path(\"tests/unit/test_corpus_validation.py\")\ntext = path.read_text()\nold = 'source_format\": \"chatgpt_export\"'\nnew = 'source_format\": \"chatgpt_export_json\"'\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected exactly one source_format fixture\")\ntext = text.replace(old, new)\n\nold = 'document_id_from_native(\\n        \"chatgpt_export\", \"conversation\", \"fixture-document\"\\n    )'\nnew = 'document_id_from_native(\\n        \"chatgpt_export_json\", \"conversation\", \"fixture-document\"\\n    )'\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected exactly one document identity fixture\")\npath.write_text(text.replace(old, new))\n\nprint(\"Aligned parser and corpus fixture document identity namespaces.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 407,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "94ce1e7a-fea0-5126-8b9b-c01eb8746cb8": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"]),__dil.jsx(\"text\",null,__dilConstants[\"12\"]),(__dilConstants[\"14\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"13\"]}):__dilConstants[\"14\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"14\"].value}):__dilConstants[\"14\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"14\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"15\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The identity contract confirms that ",
+              "1": "document_id",
+              "2": " must use the source-format namespace. The parser's current ",
+              "3": "\"chatgpt_export\"",
+              "4": " argument is inconsistent with its declared ",
+              "5": "SOURCE_FORMAT",
+              "6": " and the identity tests.",
+              "7": "Correct the parser and corpus fixture to use ",
+              "8": "chatgpt_export_json",
+              "9": ". Keep ",
+              "10": "PARSER_ID",
+              "11": " and content-projection policy identifiers unchanged; they are separate namespaces.",
+              "12": "Run this guarded edit:",
+              "13": "94ce1e7a-fea0-5126-8b9b-c01eb8746cb8",
+              "14": null,
+              "15": "Then run the focused parser, corpus, and identity tests."
+            },
+            "fallbackMarkdown": "The identity contract confirms that `document_id` must use the source-format namespace. The parser's current `\"chatgpt_export\"` argument is inconsistent with its declared `SOURCE_FORMAT` and the identity tests.\n\nCorrect the parser and corpus fixture to use `chatgpt_export_json`\\. Keep `PARSER_ID` and content-projection policy identifiers unchanged; they are separate namespaces.\n\nRun this guarded edit\\:\n\n```bash\npython - <<'PY'\nfrom pathlib import Path\n\nchanges = {\n    Path(\"src/cics/ingestion/chatgpt_export.py\"): (\n        'document_id_from_native(\\n'\n        '        \"chatgpt_export\",\\n'\n        '        \"conversation\",\\n'\n        '        conversation_id,\\n'\n        '    )',\n        'document_id_from_native(\\n'\n        '        SOURCE_FORMAT,\\n'\n        '        \"conversation\",\\n'\n        '        conversation_id,\\n'\n        '    )',\n    ),\n    Path(\"tests/unit/test_corpus_validation.py\"): (\n        'source_id(\"chatgpt_export\", b\"fixture\")',\n        'source_id(\"chatgpt_export_json\", b\"fixture\")',\n    ),\n}\n\nfor path, (old, new) in changes.items():\n    text = path.read_text()\n    if text.count(old) != 1:\n        raise SystemExit(f\"STOP: expected exactly one target in {path}\")\n    path.write_text(text.replace(old, new))\n\npath = Path(\"tests/unit/test_corpus_validation.py\")\ntext = path.read_text()\nold = 'source_format\": \"chatgpt_export\"'\nnew = 'source_format\": \"chatgpt_export_json\"'\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected exactly one source_format fixture\")\ntext = text.replace(old, new)\n\nold = 'document_id_from_native(\\n        \"chatgpt_export\", \"conversation\", \"fixture-document\"\\n    )'\nnew = 'document_id_from_native(\\n        \"chatgpt_export_json\", \"conversation\", \"fixture-document\"\\n    )'\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected exactly one document identity fixture\")\npath.write_text(text.replace(old, new))\n\nprint(\"Aligned parser and corpus fixture document identity namespaces.\")\nPY\n```\n\nThen run the focused parser, corpus, and identity tests.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "4d927e15-25f0-4a24-b194-32021fd8b45e",
+          "request_id": "c2fcc822-bc6a-44ca-9da5-220102c1631a",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "d46fe136-aa5c-4ce8-90aa-b205c9b1537a",
+          "turn_id": "4d67047e-079b-4eaf-be4b-413269bf9a4e",
+          "view_state": {},
+          "working_turn_id": "d46fe136-aa5c-4ce8-90aa-b205c9b1537a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978237.680333,
+        "weight": 1
+      },
+      "parent": "4d927e15-25f0-4a24-b194-32021fd8b45e"
+    },
+    "b85c4621-6bca-462a-81a6-dd6e35793083": {
+      "children": [
+        "90d3a9d4-a29f-431d-8fb2-2a36020d52d7"
+      ],
+      "id": "b85c4621-6bca-462a-81a6-dd6e35793083",
+      "message": null,
+      "parent": null
+    },
+    "c0fd0ead-a1b3-4f02-857b-5674158502c1": {
+      "children": [
+        "1f6e96e3-ce2f-45c4-8132-dc8800af7e9c"
+      ],
+      "id": "c0fd0ead-a1b3-4f02-857b-5674158502c1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\"\"\"Cross-manifest corpus integrity and referential validation.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom collections import defaultdict\nfrom collections.abc import Mapping\nfrom pathlib import Path\nfrom typing import Any\n\nfrom cics.corpus.manifest import (\n    MANIFEST_FAMILIES,\n    ManifestValidationError,\n    validate_manifest,\n)\nfrom cics.graph.validation import (\n    GraphValidationError,\n    validate_conversation_graph,\n    validate_graph_edges,\n)\n\n\nclass CorpusValidationError(ValueError):\n    \"\"\"Raised when manifests or cross-family corpus references are invalid.\"\"\"\n\n    def __init__(self, errors: list[str] | tuple[str, ...]) -> None:\n        self.errors = tuple(errors)\n        super().__init__(\"Corpus validation failed:\\n- \" + \"\\n- \".join(self.errors))\n\n\ndef _records_from_jsonl(data: bytes) -> list[dict[str, Any]]:\n    if not data:\n        return []\n    return [json.loads(line) for line in data.decode(\"utf-8\").splitlines()]\n\n\ndef _index_records(\n    records: list[dict[str, Any]],\n    key: str,\n    family: str,\n    errors: list[str],\n) -> dict[str, dict[str, Any]]:\n    indexed: dict[str, dict[str, Any]] = {}\n    for index, record in enumerate(records):\n        identifier = record[key]\n        if identifier in indexed:\n            errors.append(\n                f\"{family} contains duplicate {key} {identifier!r}\"\n            )\n        else:\n            indexed[identifier] = record\n    return indexed\n\n\ndef validate_corpus(\n    manifests: Mapping[str, tuple[Mapping[str, Any], bytes]],\n    *,\n    schema_root: str | Path | None = None,\n) -> None:\n    \"\"\"Validate all six intake manifests and their cross-family references.\n\n    ``manifests`` maps each manifest family to ``(metadata, JSONL bytes)``.\n    Every family is required. The function validates exact lineage against\n    the supplied upstream manifests before checking record references.\n    \"\"\"\n    errors: list[str] = []\n    expected_families = set(MANIFEST_FAMILIES)\n    supplied_families = set(manifests)\n\n    for family in sorted(expected_families - supplied_families):\n        errors.append(f\"Missing required {family} manifest\")\n    for family in sorted(supplied_families - expected_families):\n        errors.append(f\"Unknown manifest family {family!r}\")\n    if errors:\n        raise CorpusValidationError(errors)\n\n    metadata_by_family: dict[str, Mapping[str, Any]] = {}\n    records_by_family: dict[str, list[dict[str, Any]]] = {}\n\n    for family in MANIFEST_FAMILIES:\n        metadata, data = manifests[family]\n        try:\n            validate_manifest(metadata, data, family, schema_root=schema_root)\n            metadata_by_family[family] = metadata\n            records_by_family[family] = _records_from_jsonl(data)\n        except (ManifestValidationError, UnicodeDecodeError, json.JSONDecodeError) as exc:\n            errors.append(f\"{family} manifest is invalid: {exc}\")\n\n    if errors:\n        raise CorpusValidationError(errors)\n\n    # Each declared lineage reference must identify the exact supplied\n    # upstream manifest, not merely a manifest of the same family.\n    for family, metadata in metadata_by_family.items():\n        for ref in metadata[\"input_manifest_refs\"]:\n            upstream_family = ref[\"manifest_family\"]\n            upstream = metadata_by_family.get(upstream_family)\n            if upstream is None:\n                errors.append(\n                    f\"{family} references missing upstream manifest \"\n                    f\"family {upstream_family!r}\"\n                )\n                continue\n            if ref[\"manifest_id\"] != upstream[\"manifest_id\"]:\n                errors.append(\n                    f\"{family} upstream {upstream_family} manifest_id mismatch\"\n                )\n            if ref[\"manifest_hash\"] != upstream[\"manifest_hash\"]:\n                errors.append(\n                    f\"{family} upstream {upstream_family} manifest_hash mismatch\"\n                )\n\n    sources = _index_records(\n        records_by_family[\"sources\"], \"source_id\", \"sources\", errors\n    )\n    documents = _index_records(\n        records_by_family[\"documents\"], \"document_id\", \"documents\", errors\n    )\n    messages = _index_records(\n        records_by_family[\"messages\"], \"message_id\", \"messages\", errors\n    )\n    graphs = _index_records(\n        records_by_family[\"conversation_graphs\"],\n        \"document_id\",\n        \"conversation_graphs\",\n        errors,\n    )\n    _index_records(\n        records_by_family[\"graph_nodes\"], \"node_id\", \"graph_nodes\", errors\n    )\n    _index_records(\n        records_by_family[\"graph_edges\"], \"edge_id\", \"graph_edges\", errors\n    )\n\n    # Documents must resolve to a source in the supplied source manifest.\n    for document in records_by_family[\"documents\"]:\n        source_id = document[\"source_id\"]\n        if source_id not in sources:\n            errors.append(\n                f\"Document {document['document_id']!r} references \"\n                f\"missing source {source_id!r}\"\n            )\n\n    # Messages and their optional parent-message references must resolve\n    # within the same document.\n    messages_by_document: dict[str, list[dict[str, Any]]] = defaultdict(list)\n    for message in records_by_family[\"messages\"]:\n        document_id = message[\"document_id\"]\n        if document_id not in documents:\n            errors.append(\n                f\"Message {message['message_id']!r} references \"\n                f\"missing document {document_id!r}\"\n            )\n        messages_by_document[document_id].append(message)\n\n    nodes_by_document: dict[str, list[dict[str, Any]]] = defaultdict(list)\n    for node in records_by_family[\"graph_nodes\"]:\n        document_id = node[\"document_id\"]\n        if document_id not in documents:\n            errors.append(\n                f\"Graph node {node['node_id']!r} references \"\n                f\"missing document {document_id!r}\"\n            )\n        nodes_by_document[document_id].append(node)\n\n    edges_by_document: dict[str, list[dict[str, Any]]] = defaultdict(list)\n    for edge in records_by_family[\"graph_edges\"]:\n        document_id = edge[\"document_id\"]\n        if document_id not in documents:\n            errors.append(\n                f\"Graph edge {edge['edge_id']!r} references \"\n                f\"missing document {document_id!r}\"\n            )\n        edges_by_document[document_id].append(edge)\n\n    for graph in records_by_family[\"conversation_graphs\"]:\n        document_id = graph[\"document_id\"]\n        if document_id not in documents:\n            errors.append(\n                f\"Conversation graph references missing document {document_id!r}\"\n            )\n            continue\n\n        graph_messages = messages_by_document.get(document_id, [])\n        graph_nodes = nodes_by_document.get(document_id, [])\n        graph_edges = edges_by_document.get(document_id, [])\n\n        try:\n            if graph_edges:\n                validate_graph_edges(\n                    graph,\n                    graph_nodes,\n                    graph_messages,\n                    graph_edges,\n                )\n            else:\n                validate_conversation_graph(\n                    graph,\n                    graph_nodes,\n                    graph_messages,\n                )\n        except GraphValidationError as exc:\n            errors.extend(\n                f\"Document {document_id!r}: {error}\"\n                for error in exc.errors\n            )\n\n    # Nodes or edges without a conversation graph cannot be checked against\n    # that document's graph context.\n    for document_id in sorted(set(nodes_by_document) | set(edges_by_document)):\n        if document_id not in graphs:\n            errors.append(\n                f\"Graph nodes or edges for document {document_id!r} \"\n                \"have no conversation graph record\"\n            )\n\n    if errors:\n        raise CorpusValidationError(errors)\n\n--- Corpus validation fixtures and graph cases ---\nfrom cics.corpus import (\n    CorpusValidationError,\n    manifest_hash,\n    serialize_manifest_records,\n    validate_corpus,\n)\nfrom cics.corpus.manifest import MANIFEST_FAMILIES\nfrom cics.provenance import (\n    document_id_from_native,\n    edge_id,\n    manifest_id,\n    message_id,\n    node_id,\n    source_id,\n)\n\n\nPOLICY_HASH = \"c\" * 64\nLOCATOR = {\"locator_type\": \"test\", \"value\": \"fixture\"}\n\n\ndef build_corpus(*, unresolved_edge=False):\n    source = {\n        \"schema_id\": \"cics.source_record.v1\",\n        \"schema_version\": 1,\n        \"source_id\": source_id(\"chatgpt_export\", b\"fixture\"),\n        \"source_format\": \"chatgpt_export\",\n        \"content_hash\": \"a\" * 64,\n        \"byte_length\": 7,\n    }\n    document_identifier = document_id_from_native(\n        \"chatgpt_export\", \"conversation\", \"fixture-document\"\n    )\n    document = {\n        \"schema_id\": \"cics.document_record.v1\",\n        \"schema_version\": 1,\n        \"document_id\": document_identifier,\n        \"source_id\": source[\"source_id\"],\n        \"document_type\": \"conversation\",\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        \"source_locator\": LOCATOR,\n    }\n    message_identifier = message_id(document_identifier, \"message-1\")\n    message = {\n        \"schema_id\": \"cics.message_record.v1\",\n        \"schema_version\": 1,\n        \"message_id\": message_identifier,\n        \"document_id\": document_identifier,\n        \"source_order\": 0,\n        \"role\": \"user\",\n        \"content\": \"fixture\",\n        \"content_hash\": \"b\" * 64,\n        \"source_locator\": LOCATOR,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n    }\n    native_node = \"root\"\n    node_identifier = node_id(document_identifier, native_node)\n    graph = {\n        \"schema_id\": \"cics.conversation_graph_record.v1\",\n        \"schema_version\": 1,\n        \"document_id\": document_identifier,\n        \"current_node_id\": node_identifier,\n        \"source_locator\": LOCATOR,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n    }\n    node = {\n        \"schema_id\": \"cics.graph_node_record.v1\",\n        \"schema_version\": 1,\n        \"node_id\": node_identifier,\n        \"document_id\": document_identifier,\n        \"native_node_id\": native_node,\n        \"parent_node_id\": None,\n        \"child_node_ids\": [],\n        \"message_id\": message_identifier,\n        \"source_locator\": LOCATOR,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n    }\n\n    edges = []\n    if unresolved_edge:\n        edge_locator = {\"locator_type\": \"test\", \"value\": \"edge-0\"}\n        edges.append({\n            \"schema_id\": \"cics.graph_edge_record.v1\",\n            \"schema_version\": 1,\n            \"edge_id\": edge_id(\n                document_identifier,\n                relationship_type=\"reply\",\n                source_native_node_id=\"root\",\n                target_native_node_id=\"missing\",\n                source_locator=edge_locator,\n                edge_ordinal=0,\n            ),\n            \"document_id\": document_identifier,\n            \"relationship_type\": \"reply\",\n            \"source_endpoint\": {\n                \"native_node_id\": \"root\",\n                \"node_id\": node_identifier,\n                \"resolution_status\": \"resolved\",\n                \"candidate_node_ids\": [],\n            },\n            \"target_endpoint\": {\n                \"native_node_id\": \"missing\",\n                \"node_id\": None,\n                \"resolution_status\": \"unresolved\",\n                \"candidate_node_ids\": [],\n            },\n            \"edge_ordinal\": 0,\n            \"source_locator\": edge_locator,\n            \"parser_id\": \"test-parser\",\n            \"parser_version\": \"1.0\",\n        })\n\n    records = {\n        \"sources\": [source],\n        \"documents\": [document],\n        \"messages\": [message],\n        \"conversation_graphs\": [graph],\n        \"graph_nodes\": [node],\n        \"graph_edges\": edges,\n    }\n\n    manifests = {}\n    for family, family_records in records.items():\n        data = serialize_manifest_records(family_records, family)\n        schema_name, manifest_schema = MANIFEST_FAMILIES[family]\n        record_schema = {\n            \"source\": \"cics.source_record.v1\",\n            \"document\": \"cics.document_record.v1\",\n            \"message\": \"cics.message_record.v1\",\n            \"conversation_graph\": \"cics.conversation_graph_record.v1\",\n            \"graph_node\": \"cics.graph_node_record.v1\",\n            \"graph_edge\": \"cics.graph_edge_record.v1\",\n        }[schema_name]\n\n        upstream_families = {\n            \"sources\": (),\n            \"documents\": (\"sources\",),\n            \"messages\": (\"documents\",),\n            \"conversation_graphs\": (\"documents\",),\n            \"graph_nodes\": (\"documents\", \"conversation_graphs\"),\n            \"graph_edges\": (\"documents\", \"conversation_graphs\", \"graph_nodes\"),\n        }[family]\n        refs = sorted(\n            [\n                {\n                    \"manifest_family\": upstream,\n                    \"manifest_id\": manifests[upstream][0][\"manifest_id\"],\n                    \"manifest_hash\": manifests[upstream][0][\"manifest_hash\"],\n                }\n                for upstream in upstream_families\n            ],\n            key=lambda ref: (\n                ref[\"manifest_family\"],\n                ref[\"manifest_id\"],\n                ref[\"manifest_hash\"],\n            ),\n        )\n        digest = manifest_hash(data)\n        fields = {\n            \"manifest_schema_id\": manifest_schema,\n            \"manifest_version\": \"1\",\n            \"record_schema_id\": record_schema,\n            \"manifest_hash\": digest,\n            \"input_manifest_refs\": refs,\n            \"policy_hash\": POLICY_HASH,\n        }\n        metadata = {\n            \"manifest_id\": manifest_id(**fields),\n            \"manifest_schema_id\": manifest_schema,\n            \"manifest_version\": \"1\",\n            \"record_schema_id\": record_schema,\n            \"record_count\": len(family_records),\n            \"manifest_hash\": digest,\n            \"created_at_utc\": \"2026-11-29T12:00:00Z\",\n            \"producer_id\": \"cics\",\n            \"producer_version\": \"1.0.0\",\n            \"input_manifest_refs\": refs,\n            \"policy_hash\": POLICY_HASH,\n        }\n        manifests[family] = (metadata, data)\n\n    return manifests\n\n\ndef test_accepts_complete_corpus():\n    validate_corpus(build_corpus())\n\n\ndef test_rejects_missing_manifest_family():\n    manifests = build_corpus()\n    del manifests[\"messages\"]\n\n    try:\n        validate_corpus(manifests)\n    except CorpusValidationError as exc:\n        assert any(\"Missing required messages\" in error for error in exc.errors)\n    else:\n        raise AssertionError(\"Expected missing manifest failure\")\n\n\ndef test_rejects_upstream_manifest_identity_mismatch():\n    manifests = build_corpus()\n    metadata, data = manifests[\"documents\"]\n    metadata = dict(metadata)\n    refs = [dict(ref) for ref in metadata[\"input_manifest_refs\"]]\n    refs[0][\"manifest_id\"] = \"mft_\" + \"f\" * 64\n    metadata[\"input_manifest_refs\"] = refs\n    metadata[\"manifest_id\"] = manifest_id(\n        manifest_schema_id=metadata[\"manifest_schema_id\"],\n        manifest_version=metadata[\"manifest_version\"],\n        record_schema_id=metadata[\"record_schema_id\"],\n        manifest_hash=metadata[\"manifest_hash\"],\n        input_manifest_refs=refs,\n        policy_hash=metadata[\"policy_hash\"],\n    )\n    manifests[\"documents\"] = (metadata, data)\n\n    try:\n        validate_corpus(manifests)\n    except CorpusValidationError as exc:\n        assert any(\"manifest_id mismatch\" in error for error in exc.errors)\n    else:\n        raise AssertionError(\"Expected upstream identity mismatch\")\n\n\ndef test_rejects_document_with_unknown_source():\n    manifests = build_corpus()\n    metadata, data = manifests[\"documents\"]\n    import json\n    records = [\n        {\n            **json.loads(line),\n            \"source_id\": \"src_\" + \"f\" * 64,\n        }\n        for line in data.decode().splitlines()\n    ]\n\n--- Contract source-format and graph sections ---\nmedia_type\nobserved_name\ncreated_at_source\nregistration_notes\n```\n\n### Semantics\n\n- `source_id` follows the content-addressed source rule in the identity contract.\n- `content_hash` is the BLAKE3 hash of exact registered bytes and is stored separately even when it participates in `source_id` derivation.\n- `source_format` is a stable namespace such as `chatgpt_export_json`, `chatgpt_conversation_json`, `markdown_transcript`, or another formally registered format.\n- `observed_name` may record the filename presented at registration but is not identity or location authority.\n- `byte_length` is the exact registered byte count.\n\n### Explicit exclusions\n\nThe canonical source record does not require:\n\n- absolute path;\n- machine name;\n- mount point;\n### Graph record family\n\nChatGPT export formats that expose conversation topology use three distinct graph record types. Graph records preserve native topology independently of normalized message content.\n\n#### 8.1 `conversation_graph_record_v1`\n\nOne graph envelope exists per document whose source format exposes conversation topology.\n\n**Required fields**\n\n```text\nschema_id\nschema_version\ndocument_id\ncurrent_node_id\nsource_locator\nparser_id\nparser_version\n```\n\n**Optional fields**\n\n```text\nmetadata\n```\n\n**Semantics**\n\n- `document_id` identifies the containing canonical document.\n- `current_node_id` identifies the current graph node, or is null when the source provides no current-node pointer.\n- `source_locator` identifies the source location from which the graph was parsed.\n- The envelope owns the current-node pointer; it does not duplicate node or edge topology.\n\n#### 8.2 `graph_node_record_v1`\n\nOne node record exists for every native graph node, including structural nodes with no associated message content.\n\n**Required fields**\n\n```text\nschema_id\nschema_version\nnode_id\ndocument_id\nnative_node_id\nparent_node_id\nchild_node_ids\nmessage_id\nsource_locator\nparser_id\nparser_version\n```\n\n**Optional fields**\n\n```text\nmetadata\n```\n\n**Semantics**\n\n- `node_id` is the canonical document-scoped node identity.\n- `native_node_id` preserves the native graph-node identifier.\n- `parent_node_id` and `child_node_ids` preserve the source mapping's parent/child projection where that projection is directly available.\n- `message_id` identifies the independently normalized message associated with the node, or is null for structural nodes.\n- Parent/child fields are a projection, not a universal substitute for all graph relationships.\n- A node may exist without a message. A message remains independently addressable.\n\n#### 8.3 `graph_edge_record_v1`\n\nOne edge record preserves each explicitly observed native relationship between graph endpoints. Edge records are separate from node records so relationships can retain their own type, source locator, ordering, and resolution state.\n\n**Required fields**\n\n```text\nschema_id\nschema_version\nedge_id\ndocument_id\nrelationship_type\nsource_endpoint\ntarget_endpoint\nedge_ordinal\nsource_locator\nparser_id\nparser_version\n```\n\n**Optional fields**\n\n```text\nnative_edge_id\nmetadata\n```\n\nEach endpoint is an object with:\n\n```text\nnative_node_id"
+          ]
+        },
+        "create_time": 1795978148.434,
+        "end_turn": null,
+        "id": "c0fd0ead-a1b3-4f02-857b-5674158502c1",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "457119f0-75e3-4ea5-bcc5-7f5392f62c0f",
+          "turn_exchange_id": "56ccd7be-46d3-4424-a863-8b2854379ad9",
+          "turn_id": "14dc5ca2-08db-5825-8dcb-17008b450b2e",
+          "working_turn_id": "56ccd7be-46d3-4424-a863-8b2854379ad9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978173.90927,
+        "weight": 1
+      },
+      "parent": "988c4812-2cbe-4868-8c0d-f33e95373c2f"
+    },
+    "c4c68cd1-aa97-43de-97eb-e4b53bdcb5f2": {
+      "children": [
+        "842ad5fa-a278-478b-b9a8-d234de036867"
+      ],
+      "id": "c4c68cd1-aa97-43de-97eb-e4b53bdcb5f2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-85-\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-86-Conceptually:\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-87-\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-88-```text\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md:89:source_id = BLAKE3(source_format + NUL + exact_source_bytes)\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-90-```\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-91-\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-92-Properties:\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-93-\n--\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-106-\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-107-When the source format contains a stable native object ID, canonical `document_id` is derived from:\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-108-\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-109-```text\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md:110:source_format namespace + native object type + native object ID\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-111-```\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-112-\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-113-The registered `source_id` remains a provenance link but is not required to be part of the document identity when the native ID is authoritative and stable. This allows the same logical exported conversation to remain the same document across repeated archive exports.\ndocs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md-114-\n--\ndocs/reconstruction/CICS_EVIDENCE_INDEX.md-5-Git worktree used: `/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/Project_Cleanup`\ndocs/reconstruction/CICS_EVIDENCE_INDEX.md-6-\ndocs/reconstruction/CICS_EVIDENCE_INDEX.md-7-## Scope and method\ndocs/reconstruction/CICS_EVIDENCE_INDEX.md-8-\ndocs/reconstruction/CICS_EVIDENCE_INDEX.md:9:The immutable provenance directory contains 56 files: 28 Markdown transcripts and 28 matching `.raw.json` conversation exports. There are no unmatched or extra files. All 28 JSON documents parsed successfully, each contains a ChatGPT conversation mapping, and all 28 Markdown files were read. The two formats are treated as paired representations of 28 conversations, not as 56 independent conversations.\ndocs/reconstruction/CICS_EVIDENCE_INDEX.md-10-\ndocs/reconstruction/CICS_EVIDENCE_INDEX.md-11-The files total 14,148,561 bytes. A reproducibility digest formed by sorting every provenance filename, hashing every file, concatenating those hash records, and SHA-256 hashing the result was:\ndocs/reconstruction/CICS_EVIDENCE_INDEX.md-12-\ndocs/reconstruction/CICS_EVIDENCE_INDEX.md-13-`22f16a399f20b44ea2859b6e8a571b3338f6f0d169b7720e32c274e283d9c54d`\n--\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-113-```text\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-114-schema_id\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-115-schema_version\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-116-source_id\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md:117:source_format\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-118-content_hash\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-119-byte_length\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-120-```\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-121-\n--\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-131-### Semantics\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-132-\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-133-- `source_id` follows the content-addressed source rule in the identity contract.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-134-- `content_hash` is the BLAKE3 hash of exact registered bytes and is stored separately even when it participates in `source_id` derivation.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md:135:- `source_format` is a stable namespace such as `chatgpt_export_json`, `chatgpt_conversation_json`, `markdown_transcript`, or another formally registered format.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-136-- `observed_name` may record the filename presented at registration but is not identity or location authority.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-137-- `byte_length` is the exact registered byte count.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-138-\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-139-### Explicit exclusions\n--\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-230-This schema exists specifically because the recovered chat chunker operated on flattened `.txt` input and did not preserve message-level roles/timestamps/spans.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-231-\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-232-### Graph record family\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-233-\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md:234:ChatGPT export formats that expose conversation topology use three distinct graph record types. Graph records preserve native topology independently of normalized message content.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-235-\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-236-#### 8.1 `conversation_graph_record_v1`\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-237-\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-238-One graph envelope exists per document whose source format exposes conversation topology.\n--\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-946-- Every conversation-graph record references an existing document; at most one graph envelope exists per document.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-947-- Every graph-node record references the graph envelope and document to which it belongs.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-948-- Every non-null graph current-node reference resolves to a node in the same document.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-949-- Every non-null graph-node message reference resolves to a message in the same document; a message is associated with at most one graph node within a document.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md:950:- For the declared ChatGPT mapping-tree projection, every non-null parent and child reference resolves within the same document, parent/child references are reciprocal, and the non-empty projection has one root with all nodes reachable and no cycles.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md:951:- Those single-root/acyclic constraints apply only to the mapping-tree projection. They are not universal constraints on graph-edge records.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-952-- Every graph-edge record references an existing document and graph envelope.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-953-- Every resolved graph-edge endpoint references a graph node in the same document.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-954-- A resolved endpoint has a non-null `node_id` and no candidate list; an unresolved endpoint has a null `node_id` and no candidates; an ambiguous endpoint has a null `node_id` and retains its candidate node IDs.\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-955-- Unresolved and ambiguous graph-edge endpoints remain valid preserved evidence and must not be rejected or discarded solely because they do not resolve.\n--\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-1080-\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-1081-- source, document, message, graph-node, graph-edge, and chunk identities are explicit fields;\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-1082-- graph-node records preserve structural nodes independently of message records;\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-1083-- graph-edge records preserve observed relationship types and unresolved/ambiguous endpoints;\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md:1084:- tree-only constraints are applied only to an explicitly selected mapping-tree projection;\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-1085-- no canonical record requires an absolute machine path;\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-1086-- every derived stage identifies the upstream manifest/build it consumed;\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-1087-- manifest hashing uses canonical serialized bytes;\ndocs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md-1088-- record order is canonical and independent of filesystem path order;\n--\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md-53-|---|---|---|\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md-54-| Configuration | Required sections/keys, TOML validity, types, and bounds fail closed; chunking, embedding, vector-store, and composed processing-policy projections are covered by unit tests. Deployment-only paths, hosts, ports, and device selection are excluded from the semantic projection. | Implemented and unit-tested in commit `65ce216` |\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md-55-| Canonical schema registry | `src/cics/schemas.py` registers and loads all 12 canonical schemas, checks each schema against Draft 2020-12, and validates records with format checking and deterministic error reporting. | Implemented and unit-tested in commit `65ce216` |\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md-56-| Native ChatGPT export ingestion | `src/cics/ingestion/chatgpt_export.py` parses exact UTF-8 JSON bytes, preserves source provenance and original content metadata, projects message text under an explicit policy, and emits canonical source/document/message/graph/node/edge records. | Implemented; synthetic regression suite and 28-export corpus validation completed |\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md:57:| Graph integrity | Parsed graph records are checked against conversation-graph, mapping-tree, and edge integrity validators; structural nodes and native edge order are preserved. | Implemented and exercised by parser tests and corpus validation |\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md-58-| Test baseline | Full project suite: 117 passed. `git diff --check` passed before commit; post-push worktree was clean and `main` matched `origin/main`. | Confirmed at commit `65ce216` |\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md-59-\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md-60-This checkpoint does not establish a complete CICS runtime or acceptance of downstream processing. In particular, it does not authorize or imply that chunking, embedding generation, Qdrant loading, or retrieval has begun.\ndocs/reconstruction/CICS_IMPLEMENTATION_STATUS.md-61-\ngrep: tests/unit/__pycache__/test_manifest.cpython-314-pytest-9.2.0.pyc: binary file matches\ngrep: tests/unit/__pycache__/test_graph_validation.cpython-314-pytest-9.2.0.pyc: binary file matches\ngrep: tests/unit/__pycache__/test_corpus_validation.cpython-314-pytest-9.2.0.pyc: binary file matches\n--\ntests/unit/test_manifest.py-15-    return {\ntests/unit/test_manifest.py-16-        \"schema_id\": \"cics.source_record.v1\",\ntests/unit/test_manifest.py-17-        \"schema_version\": 1,\ntests/unit/test_manifest.py-18-        \"source_id\": \"src_\" + \"a\" * 64,\ntests/unit/test_manifest.py:19:        \"source_format\": \"chatgpt_export\",\ntests/unit/test_manifest.py-20-        \"content_hash\": \"b\" * 64,\ntests/unit/test_manifest.py-21-        \"byte_length\": 12,\ntests/unit/test_manifest.py-22-    }\ntests/unit/test_manifest.py-23-\n--\ntests/unit/test_graph_validation.py-4-from cics.graph.validation import (\ntests/unit/test_graph_validation.py-5-    GraphValidationError,\ntests/unit/test_graph_validation.py-6-    validate_conversation_graph,\ntests/unit/test_graph_validation.py-7-    validate_graph_edges,\ntests/unit/test_graph_validation.py:8:    validate_mapping_tree_projection,\ntests/unit/test_graph_validation.py-9-)\ntests/unit/test_graph_validation.py-10-from cics.provenance.identity import edge_id, node_id\ntests/unit/test_graph_validation.py-11-\ntests/unit/test_graph_validation.py-12-\n--\ntests/unit/test_graph_validation.py-130-    nodes: list[dict],\ntests/unit/test_graph_validation.py-131-    messages: list[dict] | None = None,\ntests/unit/test_graph_validation.py-132-    current: str | None = None,\ntests/unit/test_graph_validation.py-133-) -> None:\ntests/unit/test_graph_validation.py:134:    validate_mapping_tree_projection(\ntests/unit/test_graph_validation.py-135-        make_graph(current),\ntests/unit/test_graph_validation.py-136-        nodes,\ntests/unit/test_graph_validation.py-137-        messages or [],\ntests/unit/test_graph_validation.py-138-    )\n--\ntests/unit/test_graph_validation.py-250-    with pytest.raises(GraphValidationError, match=\"empty graph\"):\ntests/unit/test_graph_validation.py-251-        validate([], current=\"missing\")\ntests/unit/test_graph_validation.py-252-\ntests/unit/test_graph_validation.py-253-\ntests/unit/test_graph_validation.py:254:# Mapping-tree projection integrity\ntests/unit/test_graph_validation.py-255-\ntests/unit/test_graph_validation.py-256-\ntests/unit/test_graph_validation.py:257:def test_accepts_valid_mapping_tree() -> None:\ntests/unit/test_graph_validation.py-258-    nodes = [\ntests/unit/test_graph_validation.py-259-        make_node(\"root\", children=[\"left\", \"right\"]),\ntests/unit/test_graph_validation.py-260-        make_node(\"left\", parent=\"root\"),\ntests/unit/test_graph_validation.py-261-        make_node(\"right\", parent=\"root\"),\n--\ntests/unit/test_graph_validation.py-325-    with pytest.raises(GraphValidationError, match=\"not reachable\"):\ntests/unit/test_graph_validation.py-326-        validate_tree(nodes)\ntests/unit/test_graph_validation.py-327-\ntests/unit/test_graph_validation.py-328-\ntests/unit/test_graph_validation.py:329:def test_accepts_deep_mapping_tree_without_recursion_failure() -> None:\ntests/unit/test_graph_validation.py-330-    depth = 1200\ntests/unit/test_graph_validation.py-331-    nodes = [\ntests/unit/test_graph_validation.py-332-        make_node(\ntests/unit/test_graph_validation.py-333-            f\"deep-{index}\",\n--\ntests/unit/test_corpus_validation.py-23-    source = {\ntests/unit/test_corpus_validation.py-24-        \"schema_id\": \"cics.source_record.v1\",\ntests/unit/test_corpus_validation.py-25-        \"schema_version\": 1,\ntests/unit/test_corpus_validation.py-26-        \"source_id\": source_id(\"chatgpt_export\", b\"fixture\"),\ntests/unit/test_corpus_validation.py:27:        \"source_format\": \"chatgpt_export\",\ntests/unit/test_corpus_validation.py-28-        \"content_hash\": \"a\" * 64,\ntests/unit/test_corpus_validation.py-29-        \"byte_length\": 7,\ntests/unit/test_corpus_validation.py-30-    }\ntests/unit/test_corpus_validation.py-31-    document_identifier = document_id_from_native(\ngrep: src/cics/graph/__pycache__/validation.cpython-314.pyc: binary file matches\n--\nsrc/cics/graph/validation.py-302-    if errors:\nsrc/cics/graph/validation.py-303-        raise GraphValidationError(errors)\nsrc/cics/graph/validation.py-304-\nsrc/cics/graph/validation.py-305-\nsrc/cics/graph/validation.py:306:def validate_mapping_tree_projection(\nsrc/cics/graph/validation.py-307-    graph_record: Mapping[str, Any],\nsrc/cics/graph/validation.py-308-    node_records: Iterable[Mapping[str, Any]],\nsrc/cics/graph/validation.py-309-    message_records: Iterable[Mapping[str, Any]],\nsrc/cics/graph/validation.py-310-) -> None:\nsrc/cics/graph/validation.py-311-    \"\"\"Validate the strict tree projection of a conversation graph.\nsrc/cics/graph/validation.py-312-\nsrc/cics/graph/validation.py-313-    Call this explicitly when validating a source format whose parent/child\nsrc/cics/graph/validation.py:314:    relationships represent a mapping tree.\nsrc/cics/graph/validation.py-315-\nsrc/cics/graph/validation.py-316-    In addition to general graph integrity, this requires reciprocal\nsrc/cics/graph/validation.py-317-    parent/child references, exactly one root, complete reachability, and\nsrc/cics/graph/validation.py-318-    acyclic topology.\n--\nsrc/cics/graph/validation.py-374-                )\nsrc/cics/graph/validation.py-375-\nsrc/cics/graph/validation.py-376-    if len(roots) != 1:\nsrc/cics/graph/validation.py-377-        errors.append(\nsrc/cics/graph/validation.py:378:            \"A non-empty mapping-tree projection must have exactly one \"\nsrc/cics/graph/validation.py-379-            f\"root; found {len(roots)}\"\nsrc/cics/graph/validation.py-380-        )\nsrc/cics/graph/validation.py-381-\nsrc/cics/graph/validation.py-382-    if len(roots) == 1:\n--\nsrc/cics/graph/validation.py-414-\nsrc/cics/graph/validation.py-415-        unreachable = set(node_by_id) - visited\nsrc/cics/graph/validation.py-416-        if unreachable:\nsrc/cics/graph/validation.py-417-            errors.append(\nsrc/cics/graph/validation.py:418:                \"Nodes are not reachable from the mapping-tree root: \"\nsrc/cics/graph/validation.py-419-                + \", \".join(sorted(unreachable))\nsrc/cics/graph/validation.py-420-            )\nsrc/cics/graph/validation.py-421-\nsrc/cics/graph/validation.py-422-    if errors:\ngrep: src/cics/provenance/__pycache__/identity.cpython-314.pyc: binary file matches\ngrep: src/cics/provenance/__pycache__/identity.cpython-313.pyc: binary file matches\n--\nsrc/cics/provenance/identity.py-29-        raise ValueError(f\"Unsupported hash ID prefix: {prefix}\")\nsrc/cics/provenance/identity.py-30-    return f\"{prefix}_{blake3_hex(payload)}\"\nsrc/cics/provenance/identity.py-31-\nsrc/cics/provenance/identity.py-32-\nsrc/cics/provenance/identity.py:33:def source_id(source_format: str, exact_source_bytes: bytes) -> str:\nsrc/cics/provenance/identity.py:34:    if not source_format.strip():\nsrc/cics/provenance/identity.py:35:        raise ValueError(\"source_format must be non-empty\")\nsrc/cics/provenance/identity.py:36:    return _hash_id(\"src\", source_format.encode(\"utf-8\") + b\"\\0\" + exact_source_bytes)\nsrc/cics/provenance/identity.py-37-\nsrc/cics/provenance/identity.py-38-\nsrc/cics/provenance/identity.py-39-def document_id_from_native(\nsrc/cics/provenance/identity.py:40:    source_format: str,\nsrc/cics/provenance/identity.py-41-    native_object_type: str,\nsrc/cics/provenance/identity.py-42-    native_document_id: str,\nsrc/cics/provenance/identity.py-43-) -> str:\nsrc/cics/provenance/identity.py:44:    parts = (source_format, native_object_type, native_document_id)\nsrc/cics/provenance/identity.py-45-    if any(not part.strip() for part in parts):\nsrc/cics/provenance/identity.py-46-        raise ValueError(\"Native document identity fields must be non-empty\")\nsrc/cics/provenance/identity.py-47-    payload = b\"\\0\".join(part.encode(\"utf-8\") for part in parts)\nsrc/cics/provenance/identity.py-48-    return _hash_id(\"doc\", payload)\nsrc/cics/provenance/identity.py-49-\nsrc/cics/provenance/identity.py-50-\nsrc/cics/provenance/identity.py-51-def document_id_from_fingerprint(\nsrc/cics/provenance/identity.py:52:    source_format: str,\nsrc/cics/provenance/identity.py-53-    canonicalization_version: str,\nsrc/cics/provenance/identity.py-54-    canonical_document: Mapping[str, Any] | Sequence[Any],\nsrc/cics/provenance/identity.py-55-) -> str:\nsrc/cics/provenance/identity.py:56:    if not source_format.strip() or not canonicalization_version.strip():\nsrc/cics/provenance/identity.py:57:        raise ValueError(\"source_format and canonicalization_version must be non-empty\")\nsrc/cics/provenance/identity.py-58-    payload = (\nsrc/cics/provenance/identity.py:59:        source_format.encode(\"utf-8\")\nsrc/cics/provenance/identity.py-60-        + b\"\\0\"\nsrc/cics/provenance/identity.py-61-        + canonicalization_version.encode(\"utf-8\")\nsrc/cics/provenance/identity.py-62-        + b\"\\0\"\nsrc/cics/provenance/identity.py-63-        + canonical_json_bytes(canonical_document)\ngrep: src/cics/ingestion/__pycache__/chatgpt_export.cpython-314.pyc: binary file matches\n--\nsrc/cics/ingestion/chatgpt_export.py-18-\nsrc/cics/ingestion/chatgpt_export.py-19-from cics.graph.validation import (\nsrc/cics/ingestion/chatgpt_export.py-20-    validate_conversation_graph,\nsrc/cics/ingestion/chatgpt_export.py-21-    validate_graph_edges,\nsrc/cics/ingestion/chatgpt_export.py:22:    validate_mapping_tree_projection,\nsrc/cics/ingestion/chatgpt_export.py-23-)\nsrc/cics/ingestion/chatgpt_export.py-24-from cics.provenance.hashing import blake3_hex\nsrc/cics/ingestion/chatgpt_export.py-25-from cics.provenance.identity import (\nsrc/cics/ingestion/chatgpt_export.py-26-    document_id_from_native,\n--\nsrc/cics/ingestion/chatgpt_export.py-30-    source_id,\nsrc/cics/ingestion/chatgpt_export.py-31-)\nsrc/cics/ingestion/chatgpt_export.py-32-\nsrc/cics/ingestion/chatgpt_export.py-33-\nsrc/cics/ingestion/chatgpt_export.py:34:SOURCE_FORMAT = \"chatgpt_export_json\"\nsrc/cics/ingestion/chatgpt_export.py-35-PARSER_ID = \"cics.chatgpt_export\"\nsrc/cics/ingestion/chatgpt_export.py-36-PARSER_VERSION = \"1.0.0\"\nsrc/cics/ingestion/chatgpt_export.py-37-CONTENT_PROJECTION_POLICY = \"chatgpt_export_text_v1\"\nsrc/cics/ingestion/chatgpt_export.py-38-\n--\nsrc/cics/ingestion/chatgpt_export.py-222-            f\"Current node {current_native_id!r} is absent from mapping.\"\nsrc/cics/ingestion/chatgpt_export.py-223-        )\nsrc/cics/ingestion/chatgpt_export.py-224-\nsrc/cics/ingestion/chatgpt_export.py-225-    exact_hash = blake3_hex(raw_bytes)\nsrc/cics/ingestion/chatgpt_export.py:226:    source_identifier = source_id(SOURCE_FORMAT, raw_bytes)\nsrc/cics/ingestion/chatgpt_export.py-227-    document_identifier = document_id_from_native(\nsrc/cics/ingestion/chatgpt_export.py-228-        \"chatgpt_export\",\nsrc/cics/ingestion/chatgpt_export.py-229-        \"conversation\",\nsrc/cics/ingestion/chatgpt_export.py-230-        conversation_id,\n--\nsrc/cics/ingestion/chatgpt_export.py-233-    source_record = {\nsrc/cics/ingestion/chatgpt_export.py-234-        \"schema_id\": \"cics.source_record.v1\",\nsrc/cics/ingestion/chatgpt_export.py-235-        \"schema_version\": 1,\nsrc/cics/ingestion/chatgpt_export.py-236-        \"source_id\": source_identifier,\nsrc/cics/ingestion/chatgpt_export.py:237:        \"source_format\": SOURCE_FORMAT,\nsrc/cics/ingestion/chatgpt_export.py-238-        \"content_hash\": exact_hash,\nsrc/cics/ingestion/chatgpt_export.py-239-        \"byte_length\": len(raw_bytes),\nsrc/cics/ingestion/chatgpt_export.py-240-        \"media_type\": \"application/json\",\nsrc/cics/ingestion/chatgpt_export.py-241-    }\n--\nsrc/cics/ingestion/chatgpt_export.py-496-    for index, record in enumerate(edge_records):\nsrc/cics/ingestion/chatgpt_export.py-497-        _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\nsrc/cics/ingestion/chatgpt_export.py-498-\nsrc/cics/ingestion/chatgpt_export.py-499-    validate_conversation_graph(graph_record, node_records, message_records)\nsrc/cics/ingestion/chatgpt_export.py:500:    validate_mapping_tree_projection(graph_record, node_records, message_records)\nsrc/cics/ingestion/chatgpt_export.py-501-    validate_graph_edges(graph_record, node_records, message_records, edge_records)\nsrc/cics/ingestion/chatgpt_export.py-502-\nsrc/cics/ingestion/chatgpt_export.py-503-    report = {\nsrc/cics/ingestion/chatgpt_export.py-504-        \"conversation_id\": conversation_id,"
+          ]
+        },
+        "create_time": 1795978111.419,
+        "end_turn": null,
+        "id": "c4c68cd1-aa97-43de-97eb-e4b53bdcb5f2",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "3b676f7d-1721-4f71-bb61-2048032a592b",
+          "turn_exchange_id": "5fab960e-6d3c-4a6f-8c69-7f5fa5af37b3",
+          "turn_id": "e6bcc51b-9fbe-51c7-9fa6-828402949bf3",
+          "working_turn_id": "5fab960e-6d3c-4a6f-8c69-7f5fa5af37b3"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978132.587547,
+        "weight": 1
+      },
+      "parent": "90d3a9d4-a29f-431d-8fb2-2a36020d52d7"
+    },
+    "c5dc154c-1b7e-4eb8-97a3-67db3637ed43": {
+      "children": [
+        "28233f3a-6684-49e7-a839-1b08fb8c7c94"
+      ],
+      "id": "c5dc154c-1b7e-4eb8-97a3-67db3637ed43",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "484dee99-dc08-4a1e-a20e-b9828f4c4ab0",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795978196.438373,
+        "end_turn": false,
+        "id": "c5dc154c-1b7e-4eb8-97a3-67db3637ed43",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "95789983-3bed-4bed-837a-81e84134414f",
+          "reasoning_group_id": "19c5e41c-0f3c-4cb6-ab96-5807b31b18c3",
+          "reasoning_start_time": 1795978183.958479,
+          "reasoning_status": "is_reasoning",
+          "request_id": "e638fde4-babf-476e-85f8-15f075009966",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "e1039f11-1366-45cb-90b7-e9e6c0df4c60",
+          "turn_id": "8393ebe8-54fe-4973-8e26-c0984ae1fdef",
+          "working_turn_id": "e1039f11-1366-45cb-90b7-e9e6c0df4c60"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795978196.438373,
+        "weight": 1
+      },
+      "parent": "95789983-3bed-4bed-837a-81e84134414f"
+    },
+    "d5e3e267-2a4d-4a8a-a64a-a94afcd4354b": {
+      "children": [
+        "3659da9b-3365-4759-9584-de19da81fd75"
+      ],
+      "id": "d5e3e267-2a4d-4a8a-a64a-a94afcd4354b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 13s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795978167.746611,
+        "end_turn": false,
+        "id": "d5e3e267-2a4d-4a8a-a64a-a94afcd4354b",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 13,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "ff991883-7b12-481f-ac88-2f2546679924",
+          "reasoning_end_time": 1795978163.5906808,
+          "reasoning_group_id": "b42f691b-68c3-412f-aa7c-f96b7e21e092",
+          "reasoning_recap_type": "collapse",
+          "reasoning_start_time": 1795978149.8201988,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "457119f0-75e3-4ea5-bcc5-7f5392f62c0f",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "56ccd7be-46d3-4424-a863-8b2854379ad9",
+          "turn_id": "e94c905f-8007-41b2-b212-3cfae1f66e0f",
+          "working_turn_id": "56ccd7be-46d3-4424-a863-8b2854379ad9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978167.746611,
+        "weight": 1
+      },
+      "parent": "b60442dc-bc82-49b9-86ec-752c72c68210"
+    },
+    "e7d86b15-a295-4362-9515-d819066ed9c8": {
+      "children": [
+        "1e45892e-20ca-4911-b31f-1e53cad4a1e6"
+      ],
+      "id": "e7d86b15-a295-4362-9515-d819066ed9c8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\--- Python environments --- \\\ndrwxr-xr-x 5 deck deck 4096 Nov 28 11:58 **.venv** \\\n&#x20;\\\n\\--- Project test configuration --- \\\n14-] \\\n15- \\\n16-[project.optional-dependencies] \\\n17:**test** = [\"**pytest**>=8,<10\"] \\\n18- \\\n19-[tool.setuptools.packages.find] \\\n20-where = [\"src\"] \\\n21- \\\n22:[tool.**pytest**.ini_options] \\\n23-pythonpath = [\"src\"] \\\n24:**test**paths = [\"**test**s\"] \\\n&#x20;\\\n\\--- Available pytest executables ---\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795978297.62,
+        "end_turn": null,
+        "id": "e7d86b15-a295-4362-9515-d819066ed9c8",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "31bb43e0-0b03-4940-9542-0ceeb3e2769f",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "582d0cea-b53f-4a95-ad41-4ec00c833643",
+          "turn_id": "26e3813e-5ab1-5d14-86bb-293783f7a0dd",
+          "working_turn_id": "582d0cea-b53f-4a95-ad41-4ec00c833643"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978317.96426,
+        "weight": 1
+      },
+      "parent": "4f8af7d9-407f-4dc8-b9f6-4bf8040935ed"
+    },
+    "e8d79720-f27c-4816-b6cb-7019e8ec717c": {
+      "children": [
+        "4d927e15-25f0-4a24-b194-32021fd8b45e"
+      ],
+      "id": "e8d79720-f27c-4816-b6cb-7019e8ec717c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "ordered_native_ids = _ordered_node_ids(mapping, root_native_id)\n\n    current_native_id = data.get(\"current_node\")\n    if current_native_id in (None, \"\"):\n        current_native_id = None\n    elif current_native_id not in mapping:\n        raise ChatGPTExportError(\n            f\"Current node {current_native_id!r} is absent from mapping.\"\n        )\n\n    exact_hash = blake3_hex(raw_bytes)\n    source_identifier = source_id(SOURCE_FORMAT, raw_bytes)\n    document_identifier = document_id_from_native(\n        \"chatgpt_export\",\n        \"conversation\",\n        conversation_id,\n    )\n\n    source_record = {\n        \"schema_id\": \"cics.source_record.v1\",\n        \"schema_version\": 1,\n        \"source_id\": source_identifier,\n        \"source_format\": SOURCE_FORMAT,\n        \"content_hash\": exact_hash,\n        \"byte_length\": len(raw_bytes),\n        \"media_type\": \"application/json\",\n    }\n    if observed_name:\n        source_record[\"observed_name\"] = Path(observed_name).name\n\n    document_record = {\n\n--- Identity contract ---\n\nThe exact encoded length is an implementation detail, but canonical IDs must not be shortened so aggressively that collision handling becomes a practical concern. The recovered R2 ten-hex source token is therefore not sufficient as the canonical identifier.\n\n## 4. Source identity\n\nA **registered source** is the immutable input object supplied to CICS, such as a raw exported conversation file or another registered evidence file.\n\n### Canonical rule\n\n`source_id` is content-addressed from the exact registered source bytes plus an explicit source-format namespace.\n\nConceptually:\n\n```text\nsource_id = BLAKE3(source_format + NUL + exact_source_bytes)\n```\n\nProperties:\n\n- moving or renaming the source does not change `source_id`;\n- two byte-identical copies of the same source format resolve to the same source identity;\n- modifying any source byte produces a different identity;\n- source format is included so equal byte strings under materially different input contracts do not silently collapse.\n\nObserved filename, absolute path, machine, mount point, import time, and storage URI are provenance fields, not identity inputs.\n\n## 5. Document / conversation identity\n\nA **document** is the logical unit parsed from a registered source. For ChatGPT exports this normally means a conversation.\n\n### Preferred rule\n\nWhen the source format contains a stable native object ID, canonical `document_id` is derived from:\n\n```text\nsource_format namespace + native object type + native object ID\n```\n\nThe registered `source_id` remains a provenance link but is not required to be part of the document identity when the native ID is authoritative and stable. This allows the same logical exported conversation to remain the same document across repeated archive exports.\n\n### Fallback rule\n\nWhen no stable native ID exists, derive `document_id` from a canonical document fingerprint based on normalized logical content and stable source-local structure, not path or filename.\n\nFallback identity must be versioned because changes to canonicalization rules can change the resulting identifier.\n\n### Required provenance fields\n\nA document record must retain at least:\n\n- `document_id`;\n\n--- Identity tests ---\nimport re\n\nimport pytest\n\nfrom cics.provenance import (\n    chunk_id,\n    document_id_from_native,\n    edge_id,\n    embedding_build_id,\n    message_id,\n    new_artifact_id,\n    node_id,\n    source_id,\n    validate_entity_id,\n    validate_hash_id,\n)\nfrom cics.provenance.hashing import blake3_hex\nfrom cics.provenance.identity import manifest_id\n\n\n\ndef test_source_identity_depends_on_format_and_exact_bytes() -> None:\n    payload = b'{\"conversation\":\"same bytes\"}'\n    first = source_id(\"chatgpt_export_json\", payload)\n    second = source_id(\"chatgpt_export_json\", payload)\n    different_format = source_id(\"other_json\", payload)\n\n    assert first == second\n    assert first != different_format\n    assert re.fullmatch(r\"src_[a-f0-9]{64}\", first)\n\n\ndef test_native_document_identity_is_location_independent() -> None:\n    first = document_id_from_native(\"chatgpt_export_json\", \"conversation\", \"abc-123\")\n    second = document_id_from_native(\"chatgpt_export_json\", \"conversation\", \"abc-123\")\n\n    assert first == second\n    assert re.fullmatch(r\"doc_[a-f0-9]{64}\", first)\n\n\ndef test_graph_node_identity_is_stable_and_document_scoped() -> None:\n    doc = document_id_from_native(\"chatgpt_export_json\", \"conversation\", \"abc-123\")\n    other_doc = document_id_from_native(\"chatgpt_export_json\", \"conversation\", \"xyz-789\")\n\n    first = node_id(doc, \"native-node-1\")\n\n    assert first == node_id(doc, \"native-node-1\")\n    assert first != node_id(doc, \"native-node-2\")\n    assert first != node_id(other_doc, \"native-node-1\")\n    assert re.fullmatch(r\"node_[a-f0-9]{64}\", first)\n    assert validate_hash_id(first, expected_prefix=\"node\") == first\n\n\n\ndef test_graph_edge_identity_is_stable_and_document_scoped() -> None:\n    doc = document_id_from_native(\"chatgpt_export_json\", \"conversation\", \"abc-123\")\n    other_doc = document_id_from_native(\"chatgpt_export_json\", \"conversation\", \"xyz-789\")\n    arguments = {\n        \"relationship_type\": \"parent_child\",\n        \"source_native_node_id\": \"native-parent\",\n        \"target_native_node_id\": \"native-child\",\n        \"source_locator\": {\"locator_type\": \"mapping_edge\", \"value\": \"native-parent/children/0\"},\n        \"edge_ordinal\": 0,\n    }"
+          ]
+        },
+        "create_time": 1795978217.692,
+        "end_turn": null,
+        "id": "e8d79720-f27c-4816-b6cb-7019e8ec717c",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "c2fcc822-bc6a-44ca-9da5-220102c1631a",
+          "turn_exchange_id": "d46fe136-aa5c-4ce8-90aa-b205c9b1537a",
+          "turn_id": "2f569860-c3fc-5b48-b10d-144363ed7504",
+          "working_turn_id": "d46fe136-aa5c-4ce8-90aa-b205c9b1537a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978240.706208,
+        "weight": 1
+      },
+      "parent": "4c0d11c1-b7ff-4853-a8bf-c933d3764e3c"
+    },
+    "f83b5bf1-8bb9-43ad-8022-c7e8acf3852b": {
+      "children": [
+        "b1adf775-8f1d-4ad2-9a7f-5833448828bb"
+      ],
+      "id": "f83b5bf1-8bb9-43ad-8022-c7e8acf3852b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 4s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795978358.63859,
+        "end_turn": false,
+        "id": "f83b5bf1-8bb9-43ad-8022-c7e8acf3852b",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 4,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "d6901031-3935-48c6-80b8-f1bb8f99fda7",
+          "reasoning_end_time": 1795978358.6358674,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795978354.0343242,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "d5e48d9b-8c4c-4d8a-98c5-b7945f8287f4",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "574469b2-83c3-41b2-bdf3-c6285990a821",
+          "turn_id": "c2f39a79-03e2-4a49-89e3-30d5f9dcec25",
+          "working_turn_id": "574469b2-83c3-41b2-bdf3-c6285990a821"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978358.63859,
+        "weight": 1
+      },
+      "parent": "80e346f3-1417-430a-9ecb-fcb73876f2fc"
+    },
+    "f8bbe2f3-12e4-43cc-8d28-7ad419cd8108": {
+      "children": [
+        "988c4812-2cbe-4868-8c0d-f33e95373c2f"
+      ],
+      "id": "f8bbe2f3-12e4-43cc-8d28-7ad419cd8108",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 11s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795978123.851523,
+        "end_turn": false,
+        "id": "f8bbe2f3-12e4-43cc-8d28-7ad419cd8108",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 11,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "ddfbd5f7-bffe-451e-8385-f95b68e35dda",
+          "reasoning_end_time": 1795978123.8464768,
+          "reasoning_group_id": "2652278b-6a8d-4244-9eac-6cd71ba82cb7",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795978112.6807506,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "3b676f7d-1721-4f71-bb61-2048032a592b",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "5fab960e-6d3c-4a6f-8c69-7f5fa5af37b3",
+          "turn_id": "99792c3d-faa0-410c-bbc2-0e37271ac21b",
+          "working_turn_id": "5fab960e-6d3c-4a6f-8c69-7f5fa5af37b3"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795978123.851523,
+        "weight": 1
+      },
+      "parent": "842ad5fa-a278-478b-b9a8-d234de036867"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://json-schema.org/draft/2020-12/schema",
+    "t.name",
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (69)",
+  "update_time": 1795978523.417683,
+  "voice": null
+}

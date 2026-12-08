@@ -1,0 +1,2534 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "b38c075a-9c81-4f13-bde6-35834aa4ec81",
+    "source_conversation_gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+    "source_conversation_id": "6b0c526a-5824-83e8-a323-a5641792d33b",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (54)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0c5396-80b0-83e8-aeb3-937e7db8bb8b",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1795969943.169874,
+  "current_node": "f159d369-7f31-4675-86ad-25dfd615c776",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "1052a38f-36eb-41ad-bdaf-a2278f3f916f": {
+      "children": [
+        "ada06bfe-6ad8-4ddc-9358-495fe66250a6"
+      ],
+      "id": "1052a38f-36eb-41ad-bdaf-a2278f3f916f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Confirmed: line 315 contains the literal two-character sequence `\\n`, causing the syntax error.\n\nRemove only that trailing sequence:\n\n```bash id=\"p4v2jb\"\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nif not data.endswith(b'\\\\n'):\n    raise SystemExit(\"ABORT: expected malformed trailing literal not found.\")\n\npath.write_bytes(data[:-2] + b'\\n')\nprint(\"Removed malformed trailing literal.\")\nPY\n```\n\nThen rerun:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```\n\nPaste the test result."
+          ]
+        },
+        "create_time": 1795970137.447092,
+        "end_turn": true,
+        "id": "1052a38f-36eb-41ad-bdaf-a2278f3f916f",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "0y34lo",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "r3a9xe",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nif not data.endswith(b'\\\\n'):\n    raise SystemExit(\"ABORT: expected malformed trailing literal not found.\")\n\npath.write_bytes(data[:-2] + b'\\n')\nprint(\"Removed malformed trailing literal.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 466,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nif not data.endswith(b'\\\\n'):\n    raise SystemExit(\"ABORT: expected malformed trailing literal not found.\")\n\npath.write_bytes(data[:-2] + b'\\n')\nprint(\"Removed malformed trailing literal.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 135,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 557,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 482,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "1e6aac3a-3951-544b-af03-de4cbce8d3e9": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              },
+              "70bc8ad3-1fb9-5777-86fc-a2b1d73fbd96": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),(__dilConstants[\"8\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"7\"]}):__dilConstants[\"8\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"8\"].value}):__dilConstants[\"8\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"8\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"9\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Confirmed: line 315 contains the literal two-character sequence ",
+              "1": "\\n",
+              "2": ", causing the syntax error.",
+              "3": "Remove only that trailing sequence:",
+              "4": "1e6aac3a-3951-544b-af03-de4cbce8d3e9",
+              "5": null,
+              "6": "Then rerun:",
+              "7": "70bc8ad3-1fb9-5777-86fc-a2b1d73fbd96",
+              "8": null,
+              "9": "Paste the test result."
+            },
+            "fallbackMarkdown": "Confirmed: line 315 contains the literal two-character sequence `\\n`, causing the syntax error.\n\nRemove only that trailing sequence\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nif not data.endswith(b'\\\\n'):\n    raise SystemExit(\"ABORT: expected malformed trailing literal not found.\")\n\npath.write_bytes(data[:-2] + b'\\n')\nprint(\"Removed malformed trailing literal.\")\nPY\n```\n\nThen rerun\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```\n\nPaste the test result.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "c1b548b1-bc5d-494f-86c1-585196e935a6",
+          "request_id": "5ac38650-7c50-4f86-8898-c8cedebe84c7",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "32c4bd1f-4bf0-48d9-a374-08f2fe2cdd91",
+          "turn_id": "4c26ccb3-de9a-4084-b170-d0decbaf2ca9",
+          "view_state": {},
+          "working_turn_id": "32c4bd1f-4bf0-48d9-a374-08f2fe2cdd91"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970149.029273,
+        "weight": 1
+      },
+      "parent": "4c24cf9e-ff80-41fc-ab8c-eb7b8d4b6b89"
+    },
+    "1614109a-dfcd-4b1d-b6cd-da0d1e5babaa": {
+      "children": [
+        "f1cb7b1e-87b4-49b1-924f-b9a02d8abad2"
+      ],
+      "id": "1614109a-dfcd-4b1d-b6cd-da0d1e5babaa",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">119 tests passed</badge>\n\nThe full suite passes. `git diff --check` found one minor formatting issue: an extra blank line at the end of `test_chatgpt_export.py`.\n\nRemove it with:\n\n```bash id=\"7sbf4k\"\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\npath.write_text(source.rstrip() + \"\\n\")\nprint(\"Normalized trailing whitespace and final newline.\")\nPY\n```\n\nThen verify:\n\n```bash id=\"c5xw8q\"\ngit diff --check && git status --short && git diff --stat\n```\n\nThat will establish the clean patch state before we review the final changes."
+          ]
+        },
+        "create_time": 1795970221.503029,
+        "end_turn": true,
+        "id": "1614109a-dfcd-4b1d-b6cd-da0d1e5babaa",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "6aldb6",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "urtq7l",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\npath.write_text(source.rstrip() + \"\\n\")\nprint(\"Normalized trailing whitespace and final newline.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 416,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\npath.write_text(source.rstrip() + \"\\n\")\nprint(\"Normalized trailing whitespace and final newline.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 176,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git diff --check && git status --short && git diff --stat",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 502,
+              "matched_text": "```bash\ngit diff --check && git status --short && git diff --stat\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 433,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "7a6a31fb-b520-50a8-805b-f9751db9f955": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              },
+              "88e3d309-f341-5db6-aa0a-6146ee3481c2": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),(__dilConstants[\"8\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"7\"]}):__dilConstants[\"8\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"8\"].value}):__dilConstants[\"8\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"8\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"9\"]),(__dilConstants[\"11\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"10\"]}):__dilConstants[\"11\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"11\"].value}):__dilConstants[\"11\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"11\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"12\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "119 tests passed",
+              "1": "The full suite passes. ",
+              "2": "git diff --check",
+              "3": " found one minor formatting issue: an extra blank line at the end of ",
+              "4": "test_chatgpt_export.py",
+              "5": ".",
+              "6": "Remove it with:",
+              "7": "7a6a31fb-b520-50a8-805b-f9751db9f955",
+              "8": null,
+              "9": "Then verify:",
+              "10": "88e3d309-f341-5db6-aa0a-6146ee3481c2",
+              "11": null,
+              "12": "That will establish the clean patch state before we review the final changes."
+            },
+            "fallbackMarkdown": "(119 tests passed)\n\nThe full suite passes. `git diff --check` found one minor formatting issue: an extra blank line at the end of `test_chatgpt_export.py`\\.\n\nRemove it with\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\npath.write_text(source.rstrip() + \"\\n\")\nprint(\"Normalized trailing whitespace and final newline.\")\nPY\n```\n\nThen verify\\:\n\n```bash\ngit diff --check && git status --short && git diff --stat\n```\n\nThat will establish the clean patch state before we review the final changes.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "9df9924a-c3c1-41dc-bdda-c52803fdc3ad",
+          "request_id": "a2cde49e-2aaf-4993-a03c-11edd7ea7e97",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "7c886b87-a651-4c84-98e2-c5d838f99fd6",
+          "turn_id": "80a1cc1a-f101-4910-ba89-d430571127fa",
+          "view_state": {},
+          "working_turn_id": "7c886b87-a651-4c84-98e2-c5d838f99fd6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970238.25239,
+        "weight": 1
+      },
+      "parent": "86820dab-3784-4762-b93a-da7fa1fd94b7"
+    },
+    "1c3c4124-6629-4644-ac2e-256f915b3161": {
+      "children": [
+        "b943f791-5137-4d32-b39f-f7c64325cc34"
+      ],
+      "id": "1c3c4124-6629-4644-ac2e-256f915b3161",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 6s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795970113.879984,
+        "end_turn": false,
+        "id": "1c3c4124-6629-4644-ac2e-256f915b3161",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 6,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "2f0fb925-b205-4bcd-8593-52109bd0a102",
+          "reasoning_end_time": 1795970113.7908063,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795970107.1250534,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "70fa210d-407f-466f-9c6a-f59e40cdc97c",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "63c666c3-a094-465e-92e2-ef0ed1a5dc78",
+          "turn_id": "197de3f2-08eb-4877-a990-de7828e8ab47",
+          "working_turn_id": "63c666c3-a094-465e-92e2-ef0ed1a5dc78"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970113.879984,
+        "weight": 1
+      },
+      "parent": "2f0fb925-b205-4bcd-8593-52109bd0a102"
+    },
+    "243823e9-0094-491b-ba3c-7dc3a9c4e095": {
+      "children": [
+        "2f0fb925-b205-4bcd-8593-52109bd0a102"
+      ],
+      "id": "243823e9-0094-491b-ba3c-7dc3a9c4e095",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "$\n    assert observed[\"names\"] == PARSER_SCHEMA_NAMES$\n    assert len(observed[\"names\"]) == 6$\n$\ndef test_edge_identity_survives_native_sibling_reordering() -> None:$\n    first_export = make_export()$\n    first_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")$\n    first_export[\"mapping\"][\"sibling-node\"] = {$\n        \"parent\": \"root\",$\n        \"children\": [],$\n    }$\n$\n    reordered_export = make_export()$\n    reordered_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")$\n    reordered_export[\"mapping\"][\"sibling-node\"] = {$\n        \"parent\": \"root\",$\n        \"children\": [],$\n    }$\n    reordered_export[\"mapping\"][\"root\"][\"children\"].reverse()$\n$\n    first = parse_fixture(first_export)$\n    reordered = parse_fixture(reordered_export)$\n$\n    def edges_by_relationship(parsed):$\n        return {$\n            ($\n                edge[\"source_endpoint\"][\"native_node_id\"],$\n                edge[\"target_endpoint\"][\"native_node_id\"],$\n            ): edge$\n            for edge in parsed.edge_records$\n        }$\n$\n    first_edges = edges_by_relationship(first)$\n    reordered_edges = edges_by_relationship(reordered)$\n$\n    assert first_edges.keys() == reordered_edges.keys()$\n$\n    for relationship, first_edge in first_edges.items():$\n        reordered_edge = reordered_edges[relationship]$\n        assert first_edge[\"edge_id\"] == reordered_edge[\"edge_id\"]$\n$\n    # The root's first child changes position, but its identity does not.$\n    assert first_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 0$\n    assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2$"
+          ]
+        },
+        "create_time": 1795970104.836,
+        "end_turn": null,
+        "id": "243823e9-0094-491b-ba3c-7dc3a9c4e095",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "70fa210d-407f-466f-9c6a-f59e40cdc97c",
+          "turn_exchange_id": "63c666c3-a094-465e-92e2-ef0ed1a5dc78",
+          "turn_id": "3b1ca909-c5bb-5140-8524-fb24dd12dde0",
+          "working_turn_id": "63c666c3-a094-465e-92e2-ef0ed1a5dc78"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970130.512777,
+        "weight": 1
+      },
+      "parent": "bedeb7f6-5094-4ad0-9a54-dfe732a56ef3"
+    },
+    "2e5f1bc0-40ac-42bb-9502-9fc06675d53c": {
+      "children": [
+        "86820dab-3784-4762-b93a-da7fa1fd94b7"
+      ],
+      "id": "2e5f1bc0-40ac-42bb-9502-9fc06675d53c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">19 passed</badge>\n\nThe parser regression now passes. We have verified the intended behavior:\n\n- Reordering native siblings changes `edge_ordinal`.\n- The same native relationship retains its `edge_id`.\n- The source locator and relationship type still contribute to fallback identity.\n- Native-edge identity behavior remains unchanged.\n\nThe edge identity correction is now covered at both the identity-function and parser levels.\n\n**Step 6 — run the complete unit suite and whitespace validation.**\n\n```bash\n.venv/bin/python -m pytest -q && git diff --check\n```\n\nThis checks for regressions across CICS and malformed patch artifacts. Afterward, we'll review the final diff and status. No commit or push."
+          ]
+        },
+        "create_time": 1795970200.474817,
+        "end_turn": true,
+        "id": "2e5f1bc0-40ac-42bb-9502-9fc06675d53c",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "vgemqt",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest -q && git diff --check",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 556,
+              "matched_text": "```bash\n.venv/bin/python -m pytest -q && git diff --check\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 495,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "9ab00aa1-9389-50e3-9804-99a40d8a6ad8": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"9\"]))),__dil.jsx(\"text\",null,__dilConstants[\"10\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"11\"])),(__dilConstants[\"13\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"12\"]}):__dilConstants[\"13\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"13\"].value}):__dilConstants[\"13\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"13\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"14\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "19 passed",
+              "1": "The parser regression now passes. We have verified the intended behavior:",
+              "2": "Reordering native siblings changes ",
+              "3": "edge_ordinal",
+              "4": ".",
+              "5": "The same native relationship retains its ",
+              "6": "edge_id",
+              "7": ".",
+              "8": "The source locator and relationship type still contribute to fallback identity.",
+              "9": "Native-edge identity behavior remains unchanged.",
+              "10": "The edge identity correction is now covered at both the identity-function and parser levels.",
+              "11": "Step 6 — run the complete unit suite and whitespace validation.",
+              "12": "9ab00aa1-9389-50e3-9804-99a40d8a6ad8",
+              "13": null,
+              "14": "This checks for regressions across CICS and malformed patch artifacts. Afterward, we'll review the final diff and status. No commit or push."
+            },
+            "fallbackMarkdown": "(19 passed)\n\nThe parser regression now passes. We have verified the intended behavior\\:\n\n- Reordering native siblings changes `edge_ordinal`\\.\n- The same native relationship retains its `edge_id`\\.\n- The source locator and relationship type still contribute to fallback identity.\n- Native-edge identity behavior remains unchanged.\n\nThe edge identity correction is now covered at both the identity-function and parser levels.\n\n**Step 6 — run the complete unit suite and whitespace validation.**\n\n```bash\n.venv/bin/python -m pytest -q && git diff --check\n```\n\nThis checks for regressions across CICS and malformed patch artifacts. Afterward, we'll review the final diff and status. No commit or push.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "cdbfb0b2-bc20-48d8-887b-1fbb2db4b152",
+          "request_id": "14cafc2b-7a41-41ad-adae-50807daca331",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "536ed083-3007-49f0-83e6-3e008c15844b",
+          "turn_id": "51b93401-4bf7-4939-8067-2ba62d2bcb32",
+          "view_state": {},
+          "working_turn_id": "536ed083-3007-49f0-83e6-3e008c15844b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970206.605707,
+        "weight": 1
+      },
+      "parent": "cdbfb0b2-bc20-48d8-887b-1fbb2db4b152"
+    },
+    "2f0fb925-b205-4bcd-8593-52109bd0a102": {
+      "children": [
+        "1c3c4124-6629-4644-ac2e-256f915b3161"
+      ],
+      "id": "2f0fb925-b205-4bcd-8593-52109bd0a102",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "36b46451-a514-4e34-b1c5-813e99c29795",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795970113.844461,
+        "end_turn": false,
+        "id": "2f0fb925-b205-4bcd-8593-52109bd0a102",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "01691108-16da-45ef-8819-443d45fd7f27",
+          "reasoning_start_time": 1795970107.1250534,
+          "reasoning_status": "is_reasoning",
+          "request_id": "70fa210d-407f-466f-9c6a-f59e40cdc97c",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "63c666c3-a094-465e-92e2-ef0ed1a5dc78",
+          "turn_id": "197de3f2-08eb-4877-a990-de7828e8ab47",
+          "working_turn_id": "63c666c3-a094-465e-92e2-ef0ed1a5dc78"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795970113.844461,
+        "weight": 1
+      },
+      "parent": "243823e9-0094-491b-ba3c-7dc3a9c4e095"
+    },
+    "44a72464-37ed-41e9-8ca6-e12e90f5057d": {
+      "children": [
+        "ba2a91b3-f977-4564-bce2-ef7c90dede96"
+      ],
+      "id": "44a72464-37ed-41e9-8ca6-e12e90f5057d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">30 passed</badge>\n\nThe focused identity tests pass. The revised behavior now treats `edge_ordinal` as ordering metadata rather than identity, while preserving locator- and relationship-based identity.\n\n**Step 3 — check parser and graph-validation compatibility.**\n\nRun:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py tests/unit/test_graph_validation.py -q\n```\n\nPaste the results. If these pass, we'll add a parser-level regression test to verify edge IDs remain stable when source ordering changes."
+          ]
+        },
+        "create_time": 1795969945.819682,
+        "end_turn": true,
+        "id": "44a72464-37ed-41e9-8ca6-e12e90f5057d",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "5pjquw",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_chatgpt_export.py tests/unit/test_graph_validation.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 377,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py tests/unit/test_graph_validation.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 266,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "912f6b93-86f2-53b2-971e-265d9bc3f5bc": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"4\"])),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),(__dilConstants[\"7\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"6\"]}):__dilConstants[\"7\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"7\"].value}):__dilConstants[\"7\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"7\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"8\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "30 passed",
+              "1": "The focused identity tests pass. The revised behavior now treats ",
+              "2": "edge_ordinal",
+              "3": " as ordering metadata rather than identity, while preserving locator- and relationship-based identity.",
+              "4": "Step 3 — check parser and graph-validation compatibility.",
+              "5": "Run:",
+              "6": "912f6b93-86f2-53b2-971e-265d9bc3f5bc",
+              "7": null,
+              "8": "Paste the results. If these pass, we'll add a parser-level regression test to verify edge IDs remain stable when source ordering changes."
+            },
+            "fallbackMarkdown": "(30 passed)\n\nThe focused identity tests pass. The revised behavior now treats `edge_ordinal` as ordering metadata rather than identity, while preserving locator- and relationship-based identity.\n\n**Step 3 — check parser and graph-validation compatibility.**\n\nRun\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py tests/unit/test_graph_validation.py -q\n```\n\nPaste the results. If these pass, we'll add a parser-level regression test to verify edge IDs remain stable when source ordering changes.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "a5092d22-040f-420d-8715-11b5360c2722",
+          "request_id": "167edcb8-968d-498a-a830-c038a2023cd2",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "95d7bd72-5ee2-4c88-8f47-9a21b42a5758",
+          "turn_id": "df7afe1f-1d79-4a70-a1c6-560d12842d87",
+          "view_state": {},
+          "working_turn_id": "95d7bd72-5ee2-4c88-8f47-9a21b42a5758"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795969950.036408,
+        "weight": 1
+      },
+      "parent": "a5092d22-040f-420d-8715-11b5360c2722"
+    },
+    "4c24cf9e-ff80-41fc-ab8c-eb7b8d4b6b89": {
+      "children": [
+        "1052a38f-36eb-41ad-bdaf-a2278f3f916f"
+      ],
+      "id": "4c24cf9e-ff80-41fc-ab8c-eb7b8d4b6b89",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "b'de\")][\"edge_ordinal\"] == 0\\n    assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2\\n\\\\n'\n308: '    for relationship, first_edge in first_edges.items():'\n309: '        reordered_edge = reordered_edges[relationship]'\n310: '        assert first_edge[\"edge_id\"] == reordered_edge[\"edge_id\"]'\n311: ''\n312: \"    # The root's first child changes position, but its identity does not.\"\n313: '    assert first_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 0'\n314: '    assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2'\n315: '\\\\n'"
+          ]
+        },
+        "create_time": 1795970135.352,
+        "end_turn": null,
+        "id": "4c24cf9e-ff80-41fc-ab8c-eb7b8d4b6b89",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "5ac38650-7c50-4f86-8898-c8cedebe84c7",
+          "turn_exchange_id": "32c4bd1f-4bf0-48d9-a374-08f2fe2cdd91",
+          "turn_id": "494b5bc7-cfdc-5f02-bff9-16cbc75e69f3",
+          "working_turn_id": "32c4bd1f-4bf0-48d9-a374-08f2fe2cdd91"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970169.72939,
+        "weight": 1
+      },
+      "parent": "b943f791-5137-4d32-b39f-f7c64325cc34"
+    },
+    "67f733c8-0ebb-4caf-8480-4aadd3f48578": {
+      "children": [
+        "cdbfb0b2-bc20-48d8-887b-1fbb2db4b152"
+      ],
+      "id": "67f733c8-0ebb-4caf-8480-4aadd3f48578",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "...................                                                                                                                                  [100%] \\\n**19 passed** in 0.80s \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795970196.873,
+        "end_turn": null,
+        "id": "67f733c8-0ebb-4caf-8480-4aadd3f48578",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "14cafc2b-7a41-41ad-adae-50807daca331",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "536ed083-3007-49f0-83e6-3e008c15844b",
+          "turn_id": "35d49f13-8eb6-53d0-9c4b-3ef56c2d3de9",
+          "working_turn_id": "536ed083-3007-49f0-83e6-3e008c15844b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970234.05058,
+        "weight": 1
+      },
+      "parent": "e70059e2-922e-4e9d-af04-075116b9a6a2"
+    },
+    "77e93cf9-f755-4633-a6e7-dbcf4e17fdcf": {
+      "children": [
+        "e6a0503d-6078-4f0c-9357-f595fa103565"
+      ],
+      "id": "77e93cf9-f755-4633-a6e7-dbcf4e17fdcf",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795969987.527623,
+        "end_turn": false,
+        "id": "77e93cf9-f755-4633-a6e7-dbcf4e17fdcf",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "5d907561-45da-4228-8a0e-47f7f830995b",
+          "reasoning_end_time": 1795969987.5243475,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795969986.4592218,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "38bf9a14-705f-41a6-ab18-8750c8113e8e",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "36d29957-e2e8-4abc-9ee1-1184612117d8",
+          "turn_id": "794f2231-1f0c-4f73-b7a7-cd3c588542e9",
+          "working_turn_id": "36d29957-e2e8-4abc-9ee1-1184612117d8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795969987.527623,
+        "weight": 1
+      },
+      "parent": "dc12f014-5b87-4a4f-9955-6c0d0b5e15e9"
+    },
+    "7ce79bfb-4ce1-4da8-beb4-b317d7146509": {
+      "children": [
+        "b3343661-2f07-4b95-baf0-8b4d5d8432f4"
+      ],
+      "id": "7ce79bfb-4ce1-4da8-beb4-b317d7146509",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 5s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795970032.637335,
+        "end_turn": false,
+        "id": "7ce79bfb-4ce1-4da8-beb4-b317d7146509",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 5,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "de327de3-2187-481d-8e8c-69ab8a361eb2",
+          "reasoning_end_time": 1795970032.6324182,
+          "reasoning_group_id": "52c33758-d84b-4fa3-8ba3-96279ebe6ba1",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795970026.7520683,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "d9b25ac8-bf5b-48bd-a15e-9930448b36c0",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "d8a52f86-c792-4196-afc4-d87ced8393aa",
+          "turn_id": "ea38e0f4-a153-45d1-9465-08503c568045",
+          "working_turn_id": "d8a52f86-c792-4196-afc4-d87ced8393aa"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970032.648083,
+        "weight": 1
+      },
+      "parent": "eeecf577-ce78-410b-aeb3-d3cec0a8b279"
+    },
+    "7f2eb764-7234-404f-916c-098a922dde51": {
+      "children": [
+        "c8dcd51d-ebe2-4c02-bd05-ba406c5a9ce7"
+      ],
+      "id": "7f2eb764-7234-404f-916c-098a922dde51",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\\n\\========================================================================== ERRORS ========================================================================== \\\n**\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_ ERROR collecting tests/unit/test_chatgpt_export.py \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_** \\\n.venv/lib/python3.14/site-packages/\\_pytest/python.py:528: in importtestmodule \\\n&#x20;   mod = import_path( \\\n.venv/lib/python3.14/site-packages/\\_pytest/pathlib.py:640: in import_path \\\n&#x20;   importlib.import_module(module_name) \\\n/usr/lib/python3.14/importlib/\\_\\_init\\_\\_.py:88: in import_module \\\n&#x20;   return \\_bootstrap.\\_gcd_import(name[level:], package, level) \\\n&#x20;          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ \\\n\\<frozen importlib.\\_bootstrap>:1406: in \\_gcd_import \\\n&#x20;   ??? \\\n\\<frozen importlib.\\_bootstrap>:1371: in \\_find_and_load \\\n&#x20;   ??? \\\n\\<frozen importlib.\\_bootstrap>:1342: in \\_find_and_load_unlocked \\\n&#x20;   ??? \\\n\\<frozen importlib.\\_bootstrap>:938: in \\_load_unlocked \\\n&#x20;   ??? \\\n.venv/lib/python3.14/site-packages/\\_pytest/assertion/rewrite.py:176: in exec_module \\\n&#x20;   source_hash, co = \\_rewrite_test(fn, self.config) \\\n&#x20;                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ \\\n.venv/lib/python3.14/site-packages/\\_pytest/assertion/rewrite.py:339: in \\_rewrite_test \\\n&#x20;   tree = ast.parse(source, filename=strfn) \\\n&#x20;          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ \\\n/usr/lib/python3.14/ast.py:46: in parse \\\n&#x20;   return compile(source, filename, mode, flags, \\\nE     File \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system/tests/unit/test_chatgpt_export.py\", line 315 \\\nE       \\n \\\nE        ^ \\\nE   SyntaxError: unexpected character after line continuation character \\\n**================================================================= short test summary info ==================================================================** \\\nERROR tests/unit/test_chatgpt_export.py \\\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! \\\n**1 error** in 0.25s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795970079.83,
+        "end_turn": null,
+        "id": "7f2eb764-7234-404f-916c-098a922dde51",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "e11c624c-c935-4054-8a04-6f5cf7fbe857",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "b75df516-3c28-4095-a53d-aac18bca52b8",
+          "turn_id": "e06bf615-b72e-5cbf-bdfd-e4dad0966d6a",
+          "working_turn_id": "b75df516-3c28-4095-a53d-aac18bca52b8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970104.828028,
+        "weight": 1
+      },
+      "parent": "ddd5f2df-c420-4f30-9b53-b6de37357fbe"
+    },
+    "86820dab-3784-4762-b93a-da7fa1fd94b7": {
+      "children": [
+        "1614109a-dfcd-4b1d-b6cd-da0d1e5babaa"
+      ],
+      "id": "86820dab-3784-4762-b93a-da7fa1fd94b7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            ".......................................................................................................................                              [100%] \\\n**119 passed** in 1.20s \\\ntests/unit/test_chatgpt_export.py:315: new blank line at EOF.\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795970217.478,
+        "end_turn": null,
+        "id": "86820dab-3784-4762-b93a-da7fa1fd94b7",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "a2cde49e-2aaf-4993-a03c-11edd7ea7e97",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "7c886b87-a651-4c84-98e2-c5d838f99fd6",
+          "turn_id": "a4ce091e-3734-5415-813b-43d5ee40a6b6",
+          "working_turn_id": "7c886b87-a651-4c84-98e2-c5d838f99fd6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970253.750642,
+        "weight": 1
+      },
+      "parent": "2e5f1bc0-40ac-42bb-9502-9fc06675d53c"
+    },
+    "88a64b52-18db-4aea-8934-964b45f2ac2a": {
+      "children": [
+        "ddd5f2df-c420-4f30-9b53-b6de37357fbe"
+      ],
+      "id": "88a64b52-18db-4aea-8934-964b45f2ac2a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Added sibling-reordering edge identity regression test. \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795970061.782,
+        "end_turn": null,
+        "id": "88a64b52-18db-4aea-8934-964b45f2ac2a",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "702e5db8-4572-42a2-9f10-c3ae9a21f04d",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "3164a4b1-0041-49ff-ab41-9dae11c176c8",
+          "turn_id": "41efe35e-127b-56bb-ac4f-333e43440e8d",
+          "working_turn_id": "3164a4b1-0041-49ff-ab41-9dae11c176c8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970079.71741,
+        "weight": 1
+      },
+      "parent": "b3343661-2f07-4b95-baf0-8b4d5d8432f4"
+    },
+    "8a8171e1-b30e-45e6-be3d-68ba4df690f1": {
+      "children": [
+        "dc12f014-5b87-4a4f-9955-6c0d0b5e15e9"
+      ],
+      "id": "8a8171e1-b30e-45e6-be3d-68ba4df690f1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">47 passed</badge>\n\nBoth parser and graph-validation test modules pass. The identity change has not broken existing graph construction or validation.\n\nOne remaining issue: the current ChatGPT parser locator is:\n\n```python\n\"value\": f\"{parent_native_id}->{child_native_id}\"\n```\n\nThat locator is independent of traversal position, which is exactly what we need for stable edge identity.\n\n**Step 4 — inspect the existing parser fixture and edge assertions** so we can add a regression test without changing production code unnecessarily.\n\n```bash\nsed -n '90,165p' tests/unit/test_chatgpt_export.py\n```\n\nPaste the output. We'll test that reordering sibling relationships changes `edge_ordinal` but preserves each relationship's `edge_id`."
+          ]
+        },
+        "create_time": 1795969961.235104,
+        "end_turn": true,
+        "id": "8a8171e1-b30e-45e6-be3d-68ba4df690f1",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "tiniji",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "0k9osk",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "\"value\": f\"{parent_native_id}->{child_native_id}\"",
+                "language": "python",
+                "widget_type": "code_block"
+              },
+              "end_idx": 269,
+              "matched_text": "```python\n\"value\": f\"{parent_native_id}->{child_native_id}\"\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 206,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '90,165p' tests/unit/test_chatgpt_export.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 591,
+              "matched_text": "```bash\nsed -n '90,165p' tests/unit/test_chatgpt_export.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 529,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "79ead851-16b8-56c1-b6bc-95e77bbd0038": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              },
+              "ac3acc11-94ef-5442-b2fc-83f893743f9e": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),(__dilConstants[\"4\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"3\"]}):__dilConstants[\"4\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"4\"].value}):__dilConstants[\"4\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"4\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "47 passed",
+              "1": "Both parser and graph-validation test modules pass. The identity change has not broken existing graph construction or validation.",
+              "2": "One remaining issue: the current ChatGPT parser locator is:",
+              "3": "79ead851-16b8-56c1-b6bc-95e77bbd0038",
+              "4": null,
+              "5": "That locator is independent of traversal position, which is exactly what we need for stable edge identity.",
+              "6": "Step 4 — inspect the existing parser fixture and edge assertions",
+              "7": " so we can add a regression test without changing production code unnecessarily.",
+              "8": "ac3acc11-94ef-5442-b2fc-83f893743f9e",
+              "9": null,
+              "10": "Paste the output. We'll test that reordering sibling relationships changes ",
+              "11": "edge_ordinal",
+              "12": " but preserves each relationship's ",
+              "13": "edge_id",
+              "14": "."
+            },
+            "fallbackMarkdown": "(47 passed)\n\nBoth parser and graph-validation test modules pass. The identity change has not broken existing graph construction or validation.\n\nOne remaining issue: the current ChatGPT parser locator is\\:\n\n```python\n\"value\": f\"{parent_native_id}->{child_native_id}\"\n```\n\nThat locator is independent of traversal position, which is exactly what we need for stable edge identity.\n\n**Step 4 — inspect the existing parser fixture and edge assertions** so we can add a regression test without changing production code unnecessarily.\n\n```bash\nsed -n '90,165p' tests/unit/test_chatgpt_export.py\n```\n\nPaste the output. We'll test that reordering sibling relationships changes `edge_ordinal` but preserves each relationship's `edge_id`\\.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "2e093fe4-a4b4-45b9-a261-0eca9d4065aa",
+          "request_id": "63f1ab38-f8fa-4717-be47-6dd4a079c095",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "92b9f171-e6da-471b-9f08-4e08c433f26e",
+          "turn_id": "26a74c17-749c-4165-ac8b-c9a11f0b8bd3",
+          "view_state": {},
+          "working_turn_id": "92b9f171-e6da-471b-9f08-4e08c433f26e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795969973.313006,
+        "weight": 1
+      },
+      "parent": "ba2a91b3-f977-4564-bce2-ef7c90dede96"
+    },
+    "a5092d22-040f-420d-8715-11b5360c2722": {
+      "children": [
+        "44a72464-37ed-41e9-8ca6-e12e90f5057d"
+      ],
+      "id": "a5092d22-040f-420d-8715-11b5360c2722",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795969945.81549,
+        "end_turn": false,
+        "id": "a5092d22-040f-420d-8715-11b5360c2722",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "f5600150-3780-45b9-8edc-3d5744a680d1",
+          "reasoning_end_time": 1795969945.8130178,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795969944.3094482,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "167edcb8-968d-498a-a830-c038a2023cd2",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "95d7bd72-5ee2-4c88-8f47-9a21b42a5758",
+          "turn_id": "df7afe1f-1d79-4a70-a1c6-560d12842d87",
+          "working_turn_id": "95d7bd72-5ee2-4c88-8f47-9a21b42a5758"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795969945.81549,
+        "weight": 1
+      },
+      "parent": "a941147a-25ee-4f1b-b753-6689a2dc2832"
+    },
+    "a941147a-25ee-4f1b-b753-6689a2dc2832": {
+      "children": [
+        "a5092d22-040f-420d-8715-11b5360c2722"
+      ],
+      "id": "a941147a-25ee-4f1b-b753-6689a2dc2832",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "..............................                                                                                                                       [100%] \\\n**30 passed** in 0.07s \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795969942.878,
+        "end_turn": null,
+        "id": "a941147a-25ee-4f1b-b753-6689a2dc2832",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "167edcb8-968d-498a-a830-c038a2023cd2",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "95d7bd72-5ee2-4c88-8f47-9a21b42a5758",
+          "turn_id": "803c6121-5c23-559a-8ee1-673b63579748",
+          "working_turn_id": "95d7bd72-5ee2-4c88-8f47-9a21b42a5758"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795969972.219609,
+        "weight": 1
+      },
+      "parent": "b38c075a-9c81-4f13-bde6-35834aa4ec81"
+    },
+    "ac57a2c5-c991-4e58-bd16-6d11ac89942f": {
+      "children": [
+        "e70059e2-922e-4e9d-af04-075116b9a6a2"
+      ],
+      "id": "ac57a2c5-c991-4e58-bd16-6d11ac89942f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 7s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795970172.614602,
+        "end_turn": false,
+        "id": "ac57a2c5-c991-4e58-bd16-6d11ac89942f",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 7,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "c926be58-0d5c-43d2-8328-aa7ceb0c719e",
+          "reasoning_end_time": 1795970172.1635532,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795970164.8509505,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "23f4243c-2062-414a-af49-ee0072083664",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "b0605cee-d7f2-4031-942e-8c7b76297d9a",
+          "turn_id": "5e305019-b98b-4e91-a2c9-941a45059a19",
+          "working_turn_id": "b0605cee-d7f2-4031-942e-8c7b76297d9a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970172.614602,
+        "weight": 1
+      },
+      "parent": "ada06bfe-6ad8-4ddc-9358-495fe66250a6"
+    },
+    "ada06bfe-6ad8-4ddc-9358-495fe66250a6": {
+      "children": [
+        "ac57a2c5-c991-4e58-bd16-6d11ac89942f"
+      ],
+      "id": "ada06bfe-6ad8-4ddc-9358-495fe66250a6",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "..................F                                                                                                                                  [100%] \\\n\\========================================================================= FAILURES ========================================================================= \\\n**\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_ test_edge_identity_survives_native_sibling_reordering \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_** \\\n&#x20;\\\n&#x20;   def test_edge_identity_survives_native_sibling_reordering() -> None: \\\n&#x20;       first_export = make_export() \\\n&#x20;       first_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\") \\\n&#x20;       first_export[\"mapping\"][\"sibling-node\"] = { \\\n&#x20;           \"parent\": \"root\", \\\n&#x20;           \"children\": [], \\\n&#x20;       } \\\n&#x20;    \\\n&#x20;       reordered_export = make_export() \\\n&#x20;       reordered_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\") \\\n&#x20;       reordered_export[\"mapping\"][\"sibling-node\"] = { \\\n&#x20;           \"parent\": \"root\", \\\n&#x20;           \"children\": [], \\\n&#x20;       } \\\n&#x20;       reordered_export[\"mapping\"][\"root\"][\"children\"].reverse() \\\n&#x20;    \\\n&#x20;       first = parse_fixture(first_export) \\\n&#x20;       reordered = parse_fixture(reordered_export) \\\n&#x20;    \\\n&#x20;       def edges_by_relationship(parsed): \\\n&#x20;           return { \\\n&#x20;               ( \\\n&#x20;                   edge[\"source_endpoint\"][\"native_node_id\"], \\\n&#x20;                   edge[\"target_endpoint\"][\"native_node_id\"], \\\n&#x20;               ): edge \\\n&#x20;               for edge in parsed.edge_records \\\n&#x20;           } \\\n&#x20;    \\\n&#x20;       first_edges = edges_by_relationship(first) \\\n&#x20;       reordered_edges = edges_by_relationship(reordered) \\\n&#x20;    \\\n&#x20;       assert first_edges.keys() == reordered_edges.keys() \\\n&#x20;    \\\n&#x20;       for relationship, first_edge in first_edges.items(): \\\n&#x20;           reordered_edge = reordered_edges[relationship] \\\n&#x20;           assert first_edge[\"edge_id\"] == reordered_edge[\"edge_id\"] \\\n&#x20;    \\\n&#x20;       # The root's first child changes position, but its identity does not. \\\n&#x20;       assert first_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 0 \\\n\\>       assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2 \\\n**E       assert 1 == 2** \\\n&#x20;\\\n**tests/unit/test_chatgpt_export.py**:314: AssertionError \\\n**================================================================= short test summary info ==================================================================** \\\nFAILED tests/unit/test_chatgpt_export.py::**test_edge_identity_survives_native_sibling_reordering** - assert 1 == 2 \\\n**1 failed**, 18 passed in 0.87s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795970163.934,
+        "end_turn": null,
+        "id": "ada06bfe-6ad8-4ddc-9358-495fe66250a6",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "23f4243c-2062-414a-af49-ee0072083664",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "b0605cee-d7f2-4031-942e-8c7b76297d9a",
+          "turn_id": "c24b2c47-8288-5fbf-a887-28fdbb617925",
+          "working_turn_id": "b0605cee-d7f2-4031-942e-8c7b76297d9a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970184.651521,
+        "weight": 1
+      },
+      "parent": "1052a38f-36eb-41ad-bdaf-a2278f3f916f"
+    },
+    "b3343661-2f07-4b95-baf0-8b4d5d8432f4": {
+      "children": [
+        "88a64b52-18db-4aea-8934-964b45f2ac2a"
+      ],
+      "id": "b3343661-2f07-4b95-baf0-8b4d5d8432f4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The fixture is a linear tree, so it cannot demonstrate reordering yet. We'll extend a copy of it with one additional structural child under `root`, then parse two versions with the root's child order reversed.\n\nThe test will compare edge IDs by `(source_native_node_id, target_native_node_id)`, not by list position. It will also verify that the ordinals change while the IDs remain stable. The production parser remains untouched.**Step 5 — add the regression test.**\n\nRun this guarded patch:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\n\ntest = '''\n\ndef test_edge_identity_survives_native_sibling_reordering() -> None:\n    first_export = make_export()\n    first_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")\n    first_export[\"mapping\"][\"sibling-node\"] = {\n        \"parent\": \"root\",\n        \"children\": [],\n    }\n\n    reordered_export = make_export()\n    reordered_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")\n    reordered_export[\"mapping\"][\"sibling-node\"] = {\n        \"parent\": \"root\",\n        \"children\": [],\n    }\n    reordered_export[\"mapping\"][\"root\"][\"children\"].reverse()\n\n    first = parse_fixture(first_export)\n    reordered = parse_fixture(reordered_export)\n\n    def edges_by_relationship(parsed):\n        return {\n            (\n                edge[\"source_endpoint\"][\"native_node_id\"],\n                edge[\"target_endpoint\"][\"native_node_id\"],\n            ): edge\n            for edge in parsed.edge_records\n        }\n\n    first_edges = edges_by_relationship(first)\n    reordered_edges = edges_by_relationship(reordered)\n\n    assert first_edges.keys() == reordered_edges.keys()\n\n    for relationship, first_edge in first_edges.items():\n        reordered_edge = reordered_edges[relationship]\n        assert first_edge[\"edge_id\"] == reordered_edge[\"edge_id\"]\n\n    # The root's first child changes position, but its identity does not.\n    assert first_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 0\n    assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2\n'''\n\nif source.count(\"def test_edge_identity_survives_native_sibling_reordering\") != 0:\n    raise SystemExit(\"ABORT: regression test already exists.\")\nif \"def test_edges_preserve_native_order_and_resolved_endpoints()\" not in source:\n    raise SystemExit(\"ABORT: expected parser test anchor not found.\")\n\npath.write_text(source.rstrip() + test + \"\\\\n\")\nprint(\"Added sibling-reordering edge identity regression test.\")\nPY\n```\n\nThen run:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```\n\nPaste the result."
+          ]
+        },
+        "create_time": 1795970030.697241,
+        "end_turn": true,
+        "id": "b3343661-2f07-4b95-baf0-8b4d5d8432f4",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "g6t9pg",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "233bj0",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\n\ntest = '''\n\ndef test_edge_identity_survives_native_sibling_reordering() -> None:\n    first_export = make_export()\n    first_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")\n    first_export[\"mapping\"][\"sibling-node\"] = {\n        \"parent\": \"root\",\n        \"children\": [],\n    }\n\n    reordered_export = make_export()\n    reordered_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")\n    reordered_export[\"mapping\"][\"sibling-node\"] = {\n        \"parent\": \"root\",\n        \"children\": [],\n    }\n    reordered_export[\"mapping\"][\"root\"][\"children\"].reverse()\n\n    first = parse_fixture(first_export)\n    reordered = parse_fixture(reordered_export)\n\n    def edges_by_relationship(parsed):\n        return {\n            (\n                edge[\"source_endpoint\"][\"native_node_id\"],\n                edge[\"target_endpoint\"][\"native_node_id\"],\n            ): edge\n            for edge in parsed.edge_records\n        }\n\n    first_edges = edges_by_relationship(first)\n    reordered_edges = edges_by_relationship(reordered)\n\n    assert first_edges.keys() == reordered_edges.keys()\n\n    for relationship, first_edge in first_edges.items():\n        reordered_edge = reordered_edges[relationship]\n        assert first_edge[\"edge_id\"] == reordered_edge[\"edge_id\"]\n\n    # The root's first child changes position, but its identity does not.\n    assert first_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 0\n    assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2\n'''\n\nif source.count(\"def test_edge_identity_survives_native_sibling_reordering\") != 0:\n    raise SystemExit(\"ABORT: regression test already exists.\")\nif \"def test_edges_preserve_native_order_and_resolved_endpoints()\" not in source:\n    raise SystemExit(\"ABORT: expected parser test anchor not found.\")\n\npath.write_text(source.rstrip() + test + \"\\\\n\")\nprint(\"Added sibling-reordering edge identity regression test.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2630,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\n\ntest = '''\n\ndef test_edge_identity_survives_native_sibling_reordering() -> None:\n    first_export = make_export()\n    first_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")\n    first_export[\"mapping\"][\"sibling-node\"] = {\n        \"parent\": \"root\",\n        \"children\": [],\n    }\n\n    reordered_export = make_export()\n    reordered_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")\n    reordered_export[\"mapping\"][\"sibling-node\"] = {\n        \"parent\": \"root\",\n        \"children\": [],\n    }\n    reordered_export[\"mapping\"][\"root\"][\"children\"].reverse()\n\n    first = parse_fixture(first_export)\n    reordered = parse_fixture(reordered_export)\n\n    def edges_by_relationship(parsed):\n        return {\n            (\n                edge[\"source_endpoint\"][\"native_node_id\"],\n                edge[\"target_endpoint\"][\"native_node_id\"],\n            ): edge\n            for edge in parsed.edge_records\n        }\n\n    first_edges = edges_by_relationship(first)\n    reordered_edges = edges_by_relationship(reordered)\n\n    assert first_edges.keys() == reordered_edges.keys()\n\n    for relationship, first_edge in first_edges.items():\n        reordered_edge = reordered_edges[relationship]\n        assert first_edge[\"edge_id\"] == reordered_edge[\"edge_id\"]\n\n    # The root's first child changes position, but its identity does not.\n    assert first_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 0\n    assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2\n'''\n\nif source.count(\"def test_edge_identity_survives_native_sibling_reordering\") != 0:\n    raise SystemExit(\"ABORT: regression test already exists.\")\nif \"def test_edges_preserve_native_order_and_resolved_endpoints()\" not in source:\n    raise SystemExit(\"ABORT: expected parser test anchor not found.\")\n\npath.write_text(source.rstrip() + test + \"\\\\n\")\nprint(\"Added sibling-reordering edge identity regression test.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 496,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2719,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 2644,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "316b96df-4c66-5a41-82f5-8b32fb18deca": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              },
+              "c6bca711-5cae-5bea-9700-2397dc0d04be": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"bold\",null,__dilConstants[\"6\"])),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"]),(__dilConstants[\"12\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"11\"]}):__dilConstants[\"12\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"12\"].value}):__dilConstants[\"12\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"12\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"13\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The fixture is a linear tree, so it cannot demonstrate reordering yet. We'll extend a copy of it with one additional structural child under ",
+              "1": "root",
+              "2": ", then parse two versions with the root's child order reversed.",
+              "3": "The test will compare edge IDs by ",
+              "4": "(source_native_node_id, target_native_node_id)",
+              "5": ", not by list position. It will also verify that the ordinals change while the IDs remain stable. The production parser remains untouched.",
+              "6": "Step 5 — add the regression test.",
+              "7": "Run this guarded patch:",
+              "8": "c6bca711-5cae-5bea-9700-2397dc0d04be",
+              "9": null,
+              "10": "Then run:",
+              "11": "316b96df-4c66-5a41-82f5-8b32fb18deca",
+              "12": null,
+              "13": "Paste the result."
+            },
+            "fallbackMarkdown": "The fixture is a linear tree, so it cannot demonstrate reordering yet. We'll extend a copy of it with one additional structural child under `root`, then parse two versions with the root's child order reversed.\n\nThe test will compare edge IDs by `(source_native_node_id, target_native_node_id)`, not by list position. It will also verify that the ordinals change while the IDs remain stable. The production parser remains untouched.**Step 5 — add the regression test.**\n\nRun this guarded patch\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\n\ntest = '''\n\ndef test_edge_identity_survives_native_sibling_reordering() -> None:\n    first_export = make_export()\n    first_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")\n    first_export[\"mapping\"][\"sibling-node\"] = {\n        \"parent\": \"root\",\n        \"children\": [],\n    }\n\n    reordered_export = make_export()\n    reordered_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")\n    reordered_export[\"mapping\"][\"sibling-node\"] = {\n        \"parent\": \"root\",\n        \"children\": [],\n    }\n    reordered_export[\"mapping\"][\"root\"][\"children\"].reverse()\n\n    first = parse_fixture(first_export)\n    reordered = parse_fixture(reordered_export)\n\n    def edges_by_relationship(parsed):\n        return {\n            (\n                edge[\"source_endpoint\"][\"native_node_id\"],\n                edge[\"target_endpoint\"][\"native_node_id\"],\n            ): edge\n            for edge in parsed.edge_records\n        }\n\n    first_edges = edges_by_relationship(first)\n    reordered_edges = edges_by_relationship(reordered)\n\n    assert first_edges.keys() == reordered_edges.keys()\n\n    for relationship, first_edge in first_edges.items():\n        reordered_edge = reordered_edges[relationship]\n        assert first_edge[\"edge_id\"] == reordered_edge[\"edge_id\"]\n\n    # The root's first child changes position, but its identity does not.\n    assert first_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 0\n    assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2\n'''\n\nif source.count(\"def test_edge_identity_survives_native_sibling_reordering\") != 0:\n    raise SystemExit(\"ABORT: regression test already exists.\")\nif \"def test_edges_preserve_native_order_and_resolved_endpoints()\" not in source:\n    raise SystemExit(\"ABORT: expected parser test anchor not found.\")\n\npath.write_text(source.rstrip() + test + \"\\\\n\")\nprint(\"Added sibling-reordering edge identity regression test.\")\nPY\n```\n\nThen run\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```\n\nPaste the result.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "7ce79bfb-4ce1-4da8-beb4-b317d7146509",
+          "request_id": "d9b25ac8-bf5b-48bd-a15e-9930448b36c0",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "d8a52f86-c792-4196-afc4-d87ced8393aa",
+          "turn_id": "ea38e0f4-a153-45d1-9465-08503c568045",
+          "view_state": {},
+          "working_turn_id": "d8a52f86-c792-4196-afc4-d87ced8393aa"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970037.567277,
+        "weight": 1
+      },
+      "parent": "7ce79bfb-4ce1-4da8-beb4-b317d7146509"
+    },
+    "b38c075a-9c81-4f13-bde6-35834aa4ec81": {
+      "children": [
+        "a941147a-25ee-4f1b-b753-6689a2dc2832"
+      ],
+      "id": "b38c075a-9c81-4f13-bde6-35834aa4ec81",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The patch applied successfully. Next, run the focused identity tests:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_identity.py -q\n```\n\nPaste the results. If they pass, we'll run the parser and graph-validation tests to check for downstream effects."
+          ]
+        },
+        "create_time": 1795969929.565547,
+        "end_turn": true,
+        "id": "b38c075a-9c81-4f13-bde6-35834aa4ec81",
+        "metadata": {
+          "branching_from_conversation_id": "6b0c526a-5824-83e8-a323-a5641792d33b",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (54)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "ktjwoj",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_identity.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 141,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_identity.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 72,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "eed43fc9-501c-5521-aac6-8fef8af629fa": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The patch applied successfully. Next, run the focused identity tests:",
+              "1": "eed43fc9-501c-5521-aac6-8fef8af629fa",
+              "2": null,
+              "3": "Paste the results. If they pass, we'll run the parser and graph-validation tests to check for downstream effects."
+            },
+            "fallbackMarkdown": "The patch applied successfully. Next, run the focused identity tests\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_identity.py -q\n```\n\nPaste the results. If they pass, we'll run the parser and graph-validation tests to check for downstream effects.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_id": "0a905a01-1e59-420a-85f0-ed911882bee8",
+          "view_state": {},
+          "working_turn_id": "5bbcef51-fb87-4585-b8f1-5dbfd496d541"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795969933.163036,
+        "weight": 1
+      },
+      "parent": "b40490aa-366f-431f-9ad7-709f8173b6d0"
+    },
+    "b40490aa-366f-431f-9ad7-709f8173b6d0": {
+      "children": [
+        "b38c075a-9c81-4f13-bde6-35834aa4ec81"
+      ],
+      "id": "b40490aa-366f-431f-9ad7-709f8173b6d0",
+      "message": null,
+      "parent": null
+    },
+    "b943f791-5137-4d32-b39f-f7c64325cc34": {
+      "children": [
+        "4c24cf9e-ff80-41fc-ab8c-eb7b8d4b6b89"
+      ],
+      "id": "b943f791-5137-4d32-b39f-f7c64325cc34",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The displayed test body looks structurally correct. The syntax error points to an extra character sequence after it, which isn't visible in the pasted tail.\n\nRun this to expose the exact final bytes and line numbers:\n\n```bash\n.venv/bin/python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chatgpt_export.py\"); b=p.read_bytes(); print(repr(b[-100:])); print(\"\\n\".join(f\"{i}: {line!r}\" for i,line in enumerate(p.read_text().splitlines()[-8:], start=len(p.read_text().splitlines())-7)))'\n```\n\nI'll use that output to make a precise correction rather than rewriting the test."
+          ]
+        },
+        "create_time": 1795970113.927388,
+        "end_turn": true,
+        "id": "b943f791-5137-4d32-b39f-f7c64325cc34",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "papzex",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chatgpt_export.py\"); b=p.read_bytes(); print(repr(b[-100:])); print(\"\\n\".join(f\"{i}: {line!r}\" for i,line in enumerate(p.read_text().splitlines()[-8:], start=len(p.read_text().splitlines())-7)))'",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 497,
+              "matched_text": "```bash\n.venv/bin/python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chatgpt_export.py\"); b=p.read_bytes(); print(repr(b[-100:])); print(\"\\n\".join(f\"{i}: {line!r}\" for i,line in enumerate(p.read_text().splitlines()[-8:], start=len(p.read_text().splitlines())-7)))'\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 219,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "3f55793a-4c2e-593d-9537-2ab269bbc75f": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The displayed test body looks structurally correct. The syntax error points to an extra character sequence after it, which isn't visible in the pasted tail.",
+              "1": "Run this to expose the exact final bytes and line numbers:",
+              "2": "3f55793a-4c2e-593d-9537-2ab269bbc75f",
+              "3": null,
+              "4": "I'll use that output to make a precise correction rather than rewriting the test."
+            },
+            "fallbackMarkdown": "The displayed test body looks structurally correct. The syntax error points to an extra character sequence after it, which isn't visible in the pasted tail.\n\nRun this to expose the exact final bytes and line numbers\\:\n\n```bash\n.venv/bin/python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chatgpt_export.py\"); b=p.read_bytes(); print(repr(b[-100:])); print(\"\\n\".join(f\"{i}: {line!r}\" for i,line in enumerate(p.read_text().splitlines()[-8:], start=len(p.read_text().splitlines())-7)))'\n```\n\nI'll use that output to make a precise correction rather than rewriting the test.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "1c3c4124-6629-4644-ac2e-256f915b3161",
+          "request_id": "70fa210d-407f-466f-9c6a-f59e40cdc97c",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "63c666c3-a094-465e-92e2-ef0ed1a5dc78",
+          "turn_id": "197de3f2-08eb-4877-a990-de7828e8ab47",
+          "view_state": {},
+          "working_turn_id": "63c666c3-a094-465e-92e2-ef0ed1a5dc78"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970119.313015,
+        "weight": 1
+      },
+      "parent": "1c3c4124-6629-4644-ac2e-256f915b3161"
+    },
+    "ba2a91b3-f977-4564-bce2-ef7c90dede96": {
+      "children": [
+        "8a8171e1-b30e-45e6-be3d-68ba4df690f1"
+      ],
+      "id": "ba2a91b3-f977-4564-bce2-ef7c90dede96",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "...............................................                                                                                                      [100%] \\\n**47 passed** in 0.69s \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795969959.74,
+        "end_turn": null,
+        "id": "ba2a91b3-f977-4564-bce2-ef7c90dede96",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "63f1ab38-f8fa-4717-be47-6dd4a079c095",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "92b9f171-e6da-471b-9f08-4e08c433f26e",
+          "turn_id": "00a15693-e357-52ff-b014-9be366366dcb",
+          "working_turn_id": "92b9f171-e6da-471b-9f08-4e08c433f26e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795969984.483644,
+        "weight": 1
+      },
+      "parent": "44a72464-37ed-41e9-8ca6-e12e90f5057d"
+    },
+    "bedeb7f6-5094-4ad0-9a54-dfe732a56ef3": {
+      "children": [
+        "243823e9-0094-491b-ba3c-7dc3a9c4e095"
+      ],
+      "id": "bedeb7f6-5094-4ad0-9a54-dfe732a56ef3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The test file contains a literal `\\n` sequence instead of an actual newline at the end. This is a patch-generation error, not a parser or identity failure.\n\nLet's inspect the affected lines before correcting them:\n\n```bash\ntail -n 45 tests/unit/test_chatgpt_export.py | cat -A\n```\n\nPaste the output. I'll correct only the malformed ending, preserving the test itself."
+          ]
+        },
+        "create_time": 1795970082.537172,
+        "end_turn": true,
+        "id": "bedeb7f6-5094-4ad0-9a54-dfe732a56ef3",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "ssl9wl",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "tail -n 45 tests/unit/test_chatgpt_export.py | cat -A",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 281,
+              "matched_text": "```bash\ntail -n 45 tests/unit/test_chatgpt_export.py | cat -A\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 216,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "b242419b-867e-51d9-a9d8-3f8d474b4f07": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The test file contains a literal ",
+              "1": "\\n",
+              "2": " sequence instead of an actual newline at the end. This is a patch-generation error, not a parser or identity failure.",
+              "3": "Let's inspect the affected lines before correcting them:",
+              "4": "b242419b-867e-51d9-a9d8-3f8d474b4f07",
+              "5": null,
+              "6": "Paste the output. I'll correct only the malformed ending, preserving the test itself."
+            },
+            "fallbackMarkdown": "The test file contains a literal `\\n` sequence instead of an actual newline at the end. This is a patch-generation error, not a parser or identity failure.\n\nLet's inspect the affected lines before correcting them\\:\n\n```bash\ntail -n 45 tests/unit/test_chatgpt_export.py | cat -A\n```\n\nPaste the output. I'll correct only the malformed ending, preserving the test itself.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "c8dcd51d-ebe2-4c02-bd05-ba406c5a9ce7",
+          "request_id": "e11c624c-c935-4054-8a04-6f5cf7fbe857",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "b75df516-3c28-4095-a53d-aac18bca52b8",
+          "turn_id": "fdab8db9-cf9b-4698-ac9c-2868893c181d",
+          "view_state": {},
+          "working_turn_id": "b75df516-3c28-4095-a53d-aac18bca52b8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970093.671029,
+        "weight": 1
+      },
+      "parent": "c8dcd51d-ebe2-4c02-bd05-ba406c5a9ce7"
+    },
+    "c8dcd51d-ebe2-4c02-bd05-ba406c5a9ce7": {
+      "children": [
+        "bedeb7f6-5094-4ad0-9a54-dfe732a56ef3"
+      ],
+      "id": "c8dcd51d-ebe2-4c02-bd05-ba406c5a9ce7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795970082.532761,
+        "end_turn": false,
+        "id": "c8dcd51d-ebe2-4c02-bd05-ba406c5a9ce7",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "ba8f00bb-7904-4c4a-8540-049462d4334f",
+          "reasoning_end_time": 1795970082.529608,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795970080.684662,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "e11c624c-c935-4054-8a04-6f5cf7fbe857",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "b75df516-3c28-4095-a53d-aac18bca52b8",
+          "turn_id": "fdab8db9-cf9b-4698-ac9c-2868893c181d",
+          "working_turn_id": "b75df516-3c28-4095-a53d-aac18bca52b8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970082.532761,
+        "weight": 1
+      },
+      "parent": "7f2eb764-7234-404f-916c-098a922dde51"
+    },
+    "cdbfb0b2-bc20-48d8-887b-1fbb2db4b152": {
+      "children": [
+        "2e5f1bc0-40ac-42bb-9502-9fc06675d53c"
+      ],
+      "id": "cdbfb0b2-bc20-48d8-887b-1fbb2db4b152",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 5s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795970203.149234,
+        "end_turn": false,
+        "id": "cdbfb0b2-bc20-48d8-887b-1fbb2db4b152",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 5,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "df6aab7a-d855-4dfa-8c06-5cd14eaf2230",
+          "reasoning_end_time": 1795970203.143769,
+          "reasoning_group_id": "59b0e0c7-54f3-444a-8ea1-9ddb4f39041a",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795970197.925287,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "14cafc2b-7a41-41ad-adae-50807daca331",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "536ed083-3007-49f0-83e6-3e008c15844b",
+          "turn_id": "51b93401-4bf7-4939-8067-2ba62d2bcb32",
+          "working_turn_id": "536ed083-3007-49f0-83e6-3e008c15844b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970203.158142,
+        "weight": 1
+      },
+      "parent": "67f733c8-0ebb-4caf-8480-4aadd3f48578"
+    },
+    "d7eabca3-685f-4e3e-b959-603191682811": {
+      "children": [
+        "f159d369-7f31-4675-86ad-25dfd615c776"
+      ],
+      "id": "d7eabca3-685f-4e3e-b959-603191682811",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a few seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795970252.466206,
+        "end_turn": false,
+        "id": "d7eabca3-685f-4e3e-b959-603191682811",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 3,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "5c73a194-3a43-4a9f-9b6a-166616514dd4",
+          "reasoning_end_time": 1795970252.4629157,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795970248.6920052,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "18f909e8-2210-4626-bfd5-d8ad2bc79549",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "07727bec-1726-4385-90ba-e03229f1194e",
+          "turn_id": "b6ed69c1-d079-4a43-86fd-0b6b805e0d28",
+          "working_turn_id": "07727bec-1726-4385-90ba-e03229f1194e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970252.466206,
+        "weight": 1
+      },
+      "parent": "f1cb7b1e-87b4-49b1-924f-b9a02d8abad2"
+    },
+    "dc12f014-5b87-4a4f-9955-6c0d0b5e15e9": {
+      "children": [
+        "77e93cf9-f755-4633-a6e7-dbcf4e17fdcf"
+      ],
+      "id": "dc12f014-5b87-4a4f-9955-6c0d0b5e15e9",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "separators=(\",\", \":\"),\n    ).encode(\"utf-8\")\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n\n\ndef test_parses_all_record_families_and_validates_graph() -> None:\n    parsed = parse_fixture()\n\n    assert parsed.report[\"mapping_node_count\"] == 4\n    assert parsed.report[\"message_count\"] == 2\n    assert parsed.report[\"structural_node_count\"] == 2\n    assert parsed.report[\"edge_count\"] == 3\n\n    assert len(parsed.message_records) == 2\n    assert len(parsed.node_records) == 4\n    assert len(parsed.edge_records) == 3\n\n    assert parsed.source_record[\"schema_id\"] == \"cics.source_record.v1\"\n    assert parsed.document_record[\"schema_id\"] == \"cics.document_record.v1\"\n    assert \"content_hash\" not in parsed.document_record\n    assert parsed.graph_record[\"schema_id\"] == \"cics.conversation_graph_record.v1\"\n    assert all(r[\"schema_id\"] == \"cics.message_record.v1\" for r in parsed.message_records)\n    assert all(r[\"schema_id\"] == \"cics.graph_node_record.v1\" for r in parsed.node_records)\n    assert all(r[\"schema_id\"] == \"cics.graph_edge_record.v1\" for r in parsed.edge_records)\n\n\ndef test_message_order_follows_depth_first_native_child_order() -> None:\n    parsed = parse_fixture()\n\n    assert [r[\"native_message_id\"] for r in parsed.message_records] == [\n        \"native-user-message\",\n        \"native-assistant-message\",\n    ]\n    assert [r[\"source_order\"] for r in parsed.message_records] == [0, 1]\n    assert parsed.message_records[1][\"parent_message_id\"] == (\n        parsed.message_records[0][\"message_id\"]\n    )\n\n\ndef test_structural_nodes_preserve_absent_and_null_message_states() -> None:\n    parsed = parse_fixture()\n    states = {\n        record[\"native_node_id\"]: record[\"metadata\"][\"message_state\"]\n        for record in parsed.node_records\n    }\n\n    assert states == {\n        \"root\": \"absent\",\n        \"null-node\": \"null\",\n        \"user-node\": \"present\",\n        \"assistant-node\": \"present\",\n    }\n\n\ndef test_edges_preserve_native_order_and_resolved_endpoints() -> None:\n    parsed = parse_fixture()\n\n    assert [r[\"edge_ordinal\"] for r in parsed.edge_records] == [0, 1, 2]\n    assert [\n        (\n            r[\"source_endpoint\"][\"native_node_id\"],\n            r[\"target_endpoint\"][\"native_node_id\"],\n        )\n        for r in parsed.edge_records\n    ] == [\n        (\"root\", \"null-node\"),\n        (\"null-node\", \"user-node\"),\n        (\"user-node\", \"assistant-node\"),\n    ]\n    assert all(\n        r[\"source_endpoint\"][\"resolution_status\"] == \"resolved\"\n        and r[\"target_endpoint\"][\"resolution_status\"] == \"resolved\"\n        for r in parsed.edge_records\n    )"
+          ]
+        },
+        "create_time": 1795969985.634,
+        "end_turn": null,
+        "id": "dc12f014-5b87-4a4f-9955-6c0d0b5e15e9",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "38bf9a14-705f-41a6-ab18-8750c8113e8e",
+          "turn_exchange_id": "36d29957-e2e8-4abc-9ee1-1184612117d8",
+          "turn_id": "fc571c38-bf55-5928-a72c-babd232d3bd3",
+          "working_turn_id": "36d29957-e2e8-4abc-9ee1-1184612117d8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970006.009986,
+        "weight": 1
+      },
+      "parent": "8a8171e1-b30e-45e6-be3d-68ba4df690f1"
+    },
+    "ddd5f2df-c420-4f30-9b53-b6de37357fbe": {
+      "children": [
+        "7f2eb764-7234-404f-916c-098a922dde51"
+      ],
+      "id": "ddd5f2df-c420-4f30-9b53-b6de37357fbe",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The regression test has been added. Now execute it:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```\n\nThis verifies that reordering sibling nodes changes their `edge_ordinal` values without changing their canonical `edge_id` values."
+          ]
+        },
+        "create_time": 1795970062.924302,
+        "end_turn": true,
+        "id": "ddd5f2df-c420-4f30-9b53-b6de37357fbe",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "40zuw7",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 129,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 54,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "9f072d66-4fca-536b-8141-0a678764f3cf": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The regression test has been added. Now execute it:",
+              "1": "9f072d66-4fca-536b-8141-0a678764f3cf",
+              "2": null,
+              "3": "This verifies that reordering sibling nodes changes their ",
+              "4": "edge_ordinal",
+              "5": " values without changing their canonical ",
+              "6": "edge_id",
+              "7": " values."
+            },
+            "fallbackMarkdown": "The regression test has been added. Now execute it\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```\n\nThis verifies that reordering sibling nodes changes their `edge_ordinal` values without changing their canonical `edge_id` values.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "c31ada85-9037-4e34-991c-ef80d76b2154",
+          "request_id": "702e5db8-4572-42a2-9f10-c3ae9a21f04d",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "3164a4b1-0041-49ff-ab41-9dae11c176c8",
+          "turn_id": "35dc8988-d69a-4925-b147-b89a6464a3a9",
+          "view_state": {},
+          "working_turn_id": "3164a4b1-0041-49ff-ab41-9dae11c176c8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970066.603843,
+        "weight": 1
+      },
+      "parent": "88a64b52-18db-4aea-8934-964b45f2ac2a"
+    },
+    "e6a0503d-6078-4f0c-9357-f595fa103565": {
+      "children": [
+        "eeecf577-ce78-410b-aeb3-d3cec0a8b279"
+      ],
+      "id": "e6a0503d-6078-4f0c-9357-f595fa103565",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The existing parser tests confirm that edge ordinals follow depth-first native child order. They do not yet test identity stability under reordering.\n\nTo build that regression test correctly, I need to see how `parse_fixture()` constructs its synthetic conversation.\n\nRun:\n\n```bash\nsed -n '1,100p' tests/unit/test_chatgpt_export.py\n```\n\nI'll use the existing fixture structure to create two differently ordered inputs and compare edge IDs by their native endpoint pairs. No production-code changes are needed for this test."
+          ]
+        },
+        "create_time": 1795969987.532732,
+        "end_turn": true,
+        "id": "e6a0503d-6078-4f0c-9357-f595fa103565",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "5odp6d",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,100p' tests/unit/test_chatgpt_export.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 336,
+              "matched_text": "```bash\nsed -n '1,100p' tests/unit/test_chatgpt_export.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 275,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "4b1d85b8-e0de-55a1-98df-a5c5ae893a78": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dilConstants[\"4\"]),(__dilConstants[\"6\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"5\"]}):__dilConstants[\"6\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"6\"].value}):__dilConstants[\"6\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"6\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"7\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The existing parser tests confirm that edge ordinals follow depth-first native child order. They do not yet test identity stability under reordering.",
+              "1": "To build that regression test correctly, I need to see how ",
+              "2": "parse_fixture()",
+              "3": " constructs its synthetic conversation.",
+              "4": "Run:",
+              "5": "4b1d85b8-e0de-55a1-98df-a5c5ae893a78",
+              "6": null,
+              "7": "I'll use the existing fixture structure to create two differently ordered inputs and compare edge IDs by their native endpoint pairs. No production-code changes are needed for this test."
+            },
+            "fallbackMarkdown": "The existing parser tests confirm that edge ordinals follow depth-first native child order. They do not yet test identity stability under reordering.\n\nTo build that regression test correctly, I need to see how `parse_fixture()` constructs its synthetic conversation.\n\nRun\\:\n\n```bash\nsed -n '1,100p' tests/unit/test_chatgpt_export.py\n```\n\nI'll use the existing fixture structure to create two differently ordered inputs and compare edge IDs by their native endpoint pairs. No production-code changes are needed for this test.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "77e93cf9-f755-4633-a6e7-dbcf4e17fdcf",
+          "request_id": "38bf9a14-705f-41a6-ab18-8750c8113e8e",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "36d29957-e2e8-4abc-9ee1-1184612117d8",
+          "turn_id": "794f2231-1f0c-4f73-b7a7-cd3c588542e9",
+          "view_state": {},
+          "working_turn_id": "36d29957-e2e8-4abc-9ee1-1184612117d8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970014.463828,
+        "weight": 1
+      },
+      "parent": "77e93cf9-f755-4633-a6e7-dbcf4e17fdcf"
+    },
+    "e70059e2-922e-4e9d-af04-075116b9a6a2": {
+      "children": [
+        "67f733c8-0ebb-4caf-8480-4aadd3f48578"
+      ],
+      "id": "e70059e2-922e-4e9d-af04-075116b9a6a2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The identity assertions passed. The failure is only in our expected ordinal.\n\nEdge ordinals are assigned globally in depth-first traversal order:\n\n- Original: `root → null-node` is ordinal `0`.\n- Reordered: `root → sibling-node` is ordinal `0`, so `root → null-node` becomes ordinal `1`, not `2`.\n\nThe parser is behaving correctly. Correct the test expectation with this guarded patch:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\nold = 'assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2'\nnew = 'assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 1'\n\nif source.count(old) != 1:\n    raise SystemExit(\"ABORT: expected assertion not found exactly once.\")\n\npath.write_text(source.replace(old, new, 1))\nprint(\"Corrected reordered edge ordinal expectation to 1.\")\nPY\n```\n\nThen rerun:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```"
+          ]
+        },
+        "create_time": 1795970172.614902,
+        "end_turn": true,
+        "id": "e70059e2-922e-4e9d-af04-075116b9a6a2",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "htf266",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "g6poby",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\nold = 'assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2'\nnew = 'assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 1'\n\nif source.count(old) != 1:\n    raise SystemExit(\"ABORT: expected assertion not found exactly once.\")\n\npath.write_text(source.replace(old, new, 1))\nprint(\"Corrected reordered edge ordinal expectation to 1.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 890,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\nold = 'assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2'\nnew = 'assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 1'\n\nif source.count(old) != 1:\n    raise SystemExit(\"ABORT: expected assertion not found exactly once.\")\n\npath.write_text(source.replace(old, new, 1))\nprint(\"Corrected reordered edge ordinal expectation to 1.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 391,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 981,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 906,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "578cb871-cf99-50a0-870a-b1cfe1d1fad0": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              },
+              "62eeaef6-18ea-550e-a6a0-e5efc0599f23": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"],__dil.jsx(\"code\",null,__dilConstants[\"12\"]),__dilConstants[\"13\"],__dil.jsx(\"code\",null,__dilConstants[\"14\"]),__dilConstants[\"15\"],__dil.jsx(\"code\",null,__dilConstants[\"16\"]),__dilConstants[\"17\"]))),__dil.jsx(\"text\",null,__dilConstants[\"18\"]),(__dilConstants[\"20\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"19\"]}):__dilConstants[\"20\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"20\"].value}):__dilConstants[\"20\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"20\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"21\"]),(__dilConstants[\"23\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"22\"]}):__dilConstants[\"23\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"23\"].value}):__dilConstants[\"23\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"23\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The identity assertions passed. The failure is only in our expected ordinal.",
+              "1": "Edge ordinals are assigned globally in depth-first traversal order:",
+              "2": "Original: ",
+              "3": "root → null-node",
+              "4": " is ordinal ",
+              "5": "0",
+              "6": ".",
+              "7": "Reordered: ",
+              "8": "root → sibling-node",
+              "9": " is ordinal ",
+              "10": "0",
+              "11": ", so ",
+              "12": "root → null-node",
+              "13": " becomes ordinal ",
+              "14": "1",
+              "15": ", not ",
+              "16": "2",
+              "17": ".",
+              "18": "The parser is behaving correctly. Correct the test expectation with this guarded patch:",
+              "19": "62eeaef6-18ea-550e-a6a0-e5efc0599f23",
+              "20": null,
+              "21": "Then rerun:",
+              "22": "578cb871-cf99-50a0-870a-b1cfe1d1fad0",
+              "23": null
+            },
+            "fallbackMarkdown": "The identity assertions passed. The failure is only in our expected ordinal.\n\nEdge ordinals are assigned globally in depth-first traversal order\\:\n\n- Original: `root → null-node` is ordinal `0`\\.\n- Reordered: `root → sibling-node` is ordinal `0`, so `root → null-node` becomes ordinal `1`, not `2`\\.\n\nThe parser is behaving correctly. Correct the test expectation with this guarded patch\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\nsource = path.read_text()\nold = 'assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 2'\nnew = 'assert reordered_edges[(\"root\", \"null-node\")][\"edge_ordinal\"] == 1'\n\nif source.count(old) != 1:\n    raise SystemExit(\"ABORT: expected assertion not found exactly once.\")\n\npath.write_text(source.replace(old, new, 1))\nprint(\"Corrected reordered edge ordinal expectation to 1.\")\nPY\n```\n\nThen rerun\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "ac57a2c5-c991-4e58-bd16-6d11ac89942f",
+          "request_id": "23f4243c-2062-414a-af49-ee0072083664",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "b0605cee-d7f2-4031-942e-8c7b76297d9a",
+          "turn_id": "5e305019-b98b-4e91-a2c9-941a45059a19",
+          "view_state": {},
+          "working_turn_id": "b0605cee-d7f2-4031-942e-8c7b76297d9a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970240.888706,
+        "weight": 1
+      },
+      "parent": "ac57a2c5-c991-4e58-bd16-6d11ac89942f"
+    },
+    "eeecf577-ce78-410b-aeb3-d3cec0a8b279": {
+      "children": [
+        "7ce79bfb-4ce1-4da8-beb4-b317d7146509"
+      ],
+      "id": "eeecf577-ce78-410b-aeb3-d3cec0a8b279",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "import json\n\nimport pytest\n\nfrom cics.ingestion.chatgpt_export import (\n    ChatGPTExportError,\n    CONTENT_PROJECTION_POLICY,\n    PARSER_ID,\n    PARSER_VERSION,\n    PARSER_SCHEMA_NAMES,\n    parse_export_bytes,\n)\nfrom cics.provenance.hashing import blake3_hex\n\n\ndef make_message(\n    native_id: str,\n    role: str,\n    content: dict,\n    *,\n    parent_timestamp: float | None = None,\n) -> dict:\n    message = {\n        \"id\": native_id,\n        \"author\": {\"role\": role, \"name\": role},\n        \"content\": content,\n        \"recipient\": \"all\",\n        \"channel\": None,\n        \"status\": \"finished_successfully\",\n        \"weight\": 1,\n        \"end_turn\": role == \"assistant\",\n        \"create_time\": parent_timestamp,\n        \"update_time\": None,\n    }\n    return message\n\n\ndef make_export() -> dict:\n    return {\n        \"conversation_id\": \"test-conversation-001\",\n        \"title\": \"Synthetic parser regression\",\n        \"current_node\": \"assistant-node\",\n        \"mapping\": {\n            \"root\": {\n                \"parent\": None,\n                \"children\": [\"null-node\"],\n            },\n            \"null-node\": {\n                \"parent\": \"root\",\n                \"children\": [\"user-node\"],\n                \"message\": None,\n            },\n            \"user-node\": {\n                \"parent\": \"null-node\",\n                \"children\": [\"assistant-node\"],\n                \"message\": make_message(\n                    \"native-user-message\",\n                    \"user\",\n                    {\n                        \"content_type\": \"text\",\n                        \"parts\": [\n                            \"first line\",\n                            {\"asset_pointer\": \"asset://preserved\"},\n                            \"second line\",\n                        ],\n                    },\n                    parent_timestamp=1700000000.25,\n                ),\n            },\n            \"assistant-node\": {\n                \"parent\": \"user-node\",\n                \"children\": [],\n                \"message\": make_message(\n                    \"native-assistant-message\",\n                    \"assistant\",\n                    {\n                        \"content_type\": \"reasoning_recap\",\n                        \"content\": \"This must not enter retrieval text.\",\n                    },\n                ),\n            },\n        },\n    }\n\n\ndef parse_fixture(data: dict | None = None):\n    payload = json.dumps(\n        data if data is not None else make_export(),\n        ensure_ascii=False,\n        separators=(\",\", \":\"),\n    ).encode(\"utf-8\")\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n\n\ndef test_parses_all_record_families_and_validates_graph() -> None:\n    parsed = parse_fixture()\n\n    assert parsed.report[\"mapping_node_count\"] == 4\n    assert parsed.report[\"message_count\"] == 2\n    assert parsed.report[\"structural_node_count\"] == 2"
+          ]
+        },
+        "create_time": 1795970025.543,
+        "end_turn": null,
+        "id": "eeecf577-ce78-410b-aeb3-d3cec0a8b279",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "d9b25ac8-bf5b-48bd-a15e-9930448b36c0",
+          "turn_exchange_id": "d8a52f86-c792-4196-afc4-d87ced8393aa",
+          "turn_id": "5313f554-69c0-5fe5-9886-91482ff24df5",
+          "working_turn_id": "d8a52f86-c792-4196-afc4-d87ced8393aa"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970049.23225,
+        "weight": 1
+      },
+      "parent": "e6a0503d-6078-4f0c-9357-f595fa103565"
+    },
+    "f159d369-7f31-4675-86ad-25dfd615c776": {
+      "children": [],
+      "id": "f159d369-7f31-4675-86ad-25dfd615c776",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The working tree contains exactly the four expected modified files. The diff is limited to parser schema loading, document hash handling, edge identity semantics, and their regression tests.\n\n- **4 files modified**\n- **81 insertions, 5 deletions**\n- **119 tests passed**\n- No whitespace errors reported after the cleanup.\n- No commit or push performed.\n\n**Next: inspect the complete patch** to confirm there are no unintended changes.\n\n```bash\ngit diff -- src/cics/ingestion/chatgpt_export.py src/cics/provenance/identity.py tests/unit/test_chatgpt_export.py tests/unit/test_identity.py\n```"
+          ]
+        },
+        "create_time": 1795970252.470868,
+        "end_turn": true,
+        "id": "f159d369-7f31-4675-86ad-25dfd615c776",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "hitu8v",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git diff -- src/cics/ingestion/chatgpt_export.py src/cics/provenance/identity.py tests/unit/test_chatgpt_export.py tests/unit/test_identity.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 590,
+              "matched_text": "```bash\ngit diff -- src/cics/ingestion/chatgpt_export.py src/cics/provenance/identity.py tests/unit/test_chatgpt_export.py tests/unit/test_identity.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 436,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "e285772a-9717-5bf0-8eff-0e528fb1a5fa": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"1\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"2\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"3\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"5\"]))),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The working tree contains exactly the four expected modified files. The diff is limited to parser schema loading, document hash handling, edge identity semantics, and their regression tests.",
+              "1": "4 files modified",
+              "2": "81 insertions, 5 deletions",
+              "3": "119 tests passed",
+              "4": "No whitespace errors reported after the cleanup.",
+              "5": "No commit or push performed.",
+              "6": "Next: inspect the complete patch",
+              "7": " to confirm there are no unintended changes.",
+              "8": "e285772a-9717-5bf0-8eff-0e528fb1a5fa",
+              "9": null
+            },
+            "fallbackMarkdown": "The working tree contains exactly the four expected modified files. The diff is limited to parser schema loading, document hash handling, edge identity semantics, and their regression tests.\n\n- **4 files modified**\n- **81 insertions, 5 deletions**\n- **119 tests passed**\n- No whitespace errors reported after the cleanup.\n- No commit or push performed.\n\n**Next: inspect the complete patch** to confirm there are no unintended changes.\n\n```bash\ngit diff -- src/cics/ingestion/chatgpt_export.py src/cics/provenance/identity.py tests/unit/test_chatgpt_export.py tests/unit/test_identity.py\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "d7eabca3-685f-4e3e-b959-603191682811",
+          "request_id": "18f909e8-2210-4626-bfd5-d8ad2bc79549",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "07727bec-1726-4385-90ba-e03229f1194e",
+          "turn_id": "b6ed69c1-d079-4a43-86fd-0b6b805e0d28",
+          "view_state": {},
+          "working_turn_id": "07727bec-1726-4385-90ba-e03229f1194e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970258.504529,
+        "weight": 1
+      },
+      "parent": "d7eabca3-685f-4e3e-b959-603191682811"
+    },
+    "f1cb7b1e-87b4-49b1-924f-b9a02d8abad2": {
+      "children": [
+        "d7eabca3-685f-4e3e-b959-603191682811"
+      ],
+      "id": "f1cb7b1e-87b4-49b1-924f-b9a02d8abad2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "M src/cics/ingestion/chatgpt_export.py\n M src/cics/provenance/identity.py\n M tests/unit/test_chatgpt_export.py\n M tests/unit/test_identity.py\n src/cics/ingestion/chatgpt_export.py | 13 ++++++++++---\n src/cics/provenance/identity.py      |  1 -\n tests/unit/test_chatgpt_export.py    | 61 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n tests/unit/test_identity.py          | 11 ++++++++++-\n 4 files changed, 81 insertions(+), 5 deletions(-)"
+          ]
+        },
+        "create_time": 1795970247.865,
+        "end_turn": null,
+        "id": "f1cb7b1e-87b4-49b1-924f-b9a02d8abad2",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "18f909e8-2210-4626-bfd5-d8ad2bc79549",
+          "turn_exchange_id": "07727bec-1726-4385-90ba-e03229f1194e",
+          "turn_id": "7647e15b-683b-571d-88ee-30e8027c2b38",
+          "working_turn_id": "07727bec-1726-4385-90ba-e03229f1194e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970257.50362,
+        "weight": 1
+      },
+      "parent": "1614109a-dfcd-4b1d-b6cd-da0d1e5babaa"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://json-schema.org/draft/2020-12/schema",
+    "https://www.openai.com",
+    "t.name"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (55)",
+  "update_time": 1795970258.537159,
+  "voice": null
+}

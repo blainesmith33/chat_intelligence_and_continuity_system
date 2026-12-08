@@ -1,0 +1,2138 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "9f0e3ef2-c478-451f-b0af-176b2f4336f3",
+    "source_conversation_gizmo_id": null,
+    "source_conversation_id": "6b0b3235-e530-83e8-8f96-45d451900319",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (27)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0b349d-efb4-83e8-96d2-912afa9cfd18",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1795896478.806903,
+  "current_node": "1368e760-9656-4773-97af-496916156514",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "06ba43e4-e090-4353-81b6-67e3c2e4c2fe": {
+      "children": [
+        "1368e760-9656-4773-97af-496916156514"
+      ],
+      "id": "06ba43e4-e090-4353-81b6-67e3c2e4c2fe",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "src/cics/\\_\\_init\\_\\_.py \\\nsrc/cics/config/\\_\\_init\\_\\_.py \\\nsrc/cics/config/loader.py \\\nsrc/cics/config/models.py \\\nsrc/cics/provenance/identity.py \\\nsrc/cics/provenance/\\_\\_init\\_\\_.py \\\nsrc/cics/provenance/hashing.py \\\nsrc/cics/graph/validation.py \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795896870.7,
+        "end_turn": null,
+        "id": "06ba43e4-e090-4353-81b6-67e3c2e4c2fe",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "b2b3f64d-f9e2-43f3-a855-55fc2a3d0c67",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "769dc02a-d989-4103-80ee-30eaf8cf403a",
+          "turn_id": "844688df-3c64-5b31-bb27-725ccd96a28e",
+          "working_turn_id": "769dc02a-d989-4103-80ee-30eaf8cf403a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896879.94438,
+        "weight": 1
+      },
+      "parent": "e38bb348-794f-47aa-98e9-64e9f85ef37e"
+    },
+    "1368e760-9656-4773-97af-496916156514": {
+      "children": [],
+      "id": "1368e760-9656-4773-97af-496916156514",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This establishes that the repository is currently at an early architectural stage. The `src/cics` package contains only:\n\n- Configuration loading and models.\n- Provenance identity and hashing.\n- Graph validation.\n\nThere is no ingestion, parsing, graph-record construction, persistence, or reconstruction implementation under `src/cics` yet.\n\n**We should address the next architectural dependency: the canonical record schemas and their Python model/validation boundary.** That gives future ingestion code a stable contract instead of embedding assumptions into a parser.\n\nBefore writing anything, let's inspect the existing schema inventory:\n\n```bash\nrg --files schemas docs/reconstruction\n```\n\nPaste the output. We'll compare the actual files against the identity, schema, and manifest contracts already established, then choose the next implementation unit."
+          ]
+        },
+        "create_time": 1795896874.963949,
+        "end_turn": true,
+        "id": "1368e760-9656-4773-97af-496916156514",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "nnn85p",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "rg --files schemas docs/reconstruction",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 695,
+              "matched_text": "```bash\nrg --files schemas docs/reconstruction\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 645,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "07543e57-a4c2-5b95-b8b8-9acb0a733c1d": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"5\"]))),__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"]),__dil.jsx(\"text\",null,__dilConstants[\"11\"]),(__dilConstants[\"13\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"12\"]}):__dilConstants[\"13\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"13\"].value}):__dilConstants[\"13\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"13\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"14\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "This establishes that the repository is currently at an early architectural stage. The ",
+              "1": "src/cics",
+              "2": " package contains only:",
+              "3": "Configuration loading and models.",
+              "4": "Provenance identity and hashing.",
+              "5": "Graph validation.",
+              "6": "There is no ingestion, parsing, graph-record construction, persistence, or reconstruction implementation under ",
+              "7": "src/cics",
+              "8": " yet.",
+              "9": "We should address the next architectural dependency: the canonical record schemas and their Python model/validation boundary.",
+              "10": " That gives future ingestion code a stable contract instead of embedding assumptions into a parser.",
+              "11": "Before writing anything, let's inspect the existing schema inventory:",
+              "12": "07543e57-a4c2-5b95-b8b8-9acb0a733c1d",
+              "13": null,
+              "14": "Paste the output. We'll compare the actual files against the identity, schema, and manifest contracts already established, then choose the next implementation unit."
+            },
+            "fallbackMarkdown": "This establishes that the repository is currently at an early architectural stage. The `src/cics` package contains only\\:\n\n- Configuration loading and models.\n- Provenance identity and hashing.\n- Graph validation.\n\nThere is no ingestion, parsing, graph-record construction, persistence, or reconstruction implementation under `src/cics` yet.\n\n**We should address the next architectural dependency: the canonical record schemas and their Python model/validation boundary.** That gives future ingestion code a stable contract instead of embedding assumptions into a parser.\n\nBefore writing anything, let's inspect the existing schema inventory\\:\n\n```bash\nrg --files schemas docs/reconstruction\n```\n\nPaste the output. We'll compare the actual files against the identity, schema, and manifest contracts already established, then choose the next implementation unit.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "e3b7e324-c057-4422-ad7d-108b7535e418",
+          "request_id": "b2b3f64d-f9e2-43f3-a855-55fc2a3d0c67",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "769dc02a-d989-4103-80ee-30eaf8cf403a",
+          "turn_id": "cfc3be80-6dfa-47d1-b14b-dff7749095b4",
+          "view_state": {},
+          "working_turn_id": "769dc02a-d989-4103-80ee-30eaf8cf403a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896893.19892,
+        "weight": 1
+      },
+      "parent": "06ba43e4-e090-4353-81b6-67e3c2e4c2fe"
+    },
+    "1bd013d6-d92b-406b-81b9-226ccf8ff300": {
+      "children": [
+        "70be162f-0777-40ff-af3f-d00970f20ccd"
+      ],
+      "id": "1bd013d6-d92b-406b-81b9-226ccf8ff300",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "can we push what we have"
+          ]
+        },
+        "create_time": 1795896649.361,
+        "end_turn": null,
+        "id": "1bd013d6-d92b-406b-81b9-226ccf8ff300",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "a1eb05de-79bf-4752-93f1-5d43fd01c621",
+          "turn_exchange_id": "8d86ec46-0c37-4c87-917a-d6da4453463f",
+          "turn_id": "19ea118a-621c-52f7-a69b-0c0cde295f21",
+          "working_turn_id": "8d86ec46-0c37-4c87-917a-d6da4453463f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896666.740169,
+        "weight": 1
+      },
+      "parent": "7a5eccc7-ee1e-4478-8ce3-331f01180660"
+    },
+    "1bd74f82-7ada-44f9-af8a-e730d804c022": {
+      "children": [
+        "78c9aad2-bd9c-4964-b238-6d7ac1ff25f1"
+      ],
+      "id": "1bd74f82-7ada-44f9-af8a-e730d804c022",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 4s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795896765.415223,
+        "end_turn": false,
+        "id": "1bd74f82-7ada-44f9-af8a-e730d804c022",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 4,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "08d2a0cf-791a-4829-9bb0-a2379d4049ac",
+          "reasoning_end_time": 1795896765.4120033,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795896760.6665032,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "0529f38b-73a7-485a-9573-67b5dfadf36b",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "709fd377-8fa0-4e55-a1cb-07bc5c97e2b6",
+          "turn_id": "575d30a9-8536-4f46-852a-1b7b164d560e",
+          "working_turn_id": "709fd377-8fa0-4e55-a1cb-07bc5c97e2b6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896765.415223,
+        "weight": 1
+      },
+      "parent": "89c320cb-a9e2-48c2-b9f1-70779286b2ef"
+    },
+    "3584221d-a215-40cc-a771-e7f924a72573": {
+      "children": [
+        "5e5b9dce-b95f-4f4e-997c-2aac31170cd7"
+      ],
+      "id": "3584221d-a215-40cc-a771-e7f924a72573",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The search confirms an important gap: **all three validators are currently referenced only by the validation module and its unit tests.** Nothing in `src/` calls them from the production pipeline yet.\n\nWe should integrate them at the point where graph records are assembled or persisted—not add arbitrary calls elsewhere.\n\nNext, locate the graph-record construction and handling code:\n\n```bash\nrg -n \"conversation_graph_record_v1|graph_node_record_v1|graph_edge_record_v1|child_node_ids|current_node_id\" src\n```\n\nPaste the output. We'll identify the correct integration boundary and preserve the distinction between general graph validation and source-specific tree validation."
+          ]
+        },
+        "create_time": 1795896796.53626,
+        "end_turn": true,
+        "id": "3584221d-a215-40cc-a771-e7f924a72573",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "wkgcxk",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "rg -n \"conversation_graph_record_v1|graph_node_record_v1|graph_edge_record_v1|child_node_ids|current_node_id\" src",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 512,
+              "matched_text": "```bash\nrg -n \"conversation_graph_record_v1|graph_node_record_v1|graph_edge_record_v1|child_node_ids|current_node_id\" src\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 387,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "824a1631-7938-5ead-ae27-75c0e77e9563": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),(__dilConstants[\"8\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"7\"]}):__dilConstants[\"8\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"8\"].value}):__dilConstants[\"8\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"8\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"9\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The search confirms an important gap: ",
+              "1": "all three validators are currently referenced only by the validation module and its unit tests.",
+              "2": " Nothing in ",
+              "3": "src/",
+              "4": " calls them from the production pipeline yet.",
+              "5": "We should integrate them at the point where graph records are assembled or persisted—not add arbitrary calls elsewhere.",
+              "6": "Next, locate the graph-record construction and handling code:",
+              "7": "824a1631-7938-5ead-ae27-75c0e77e9563",
+              "8": null,
+              "9": "Paste the output. We'll identify the correct integration boundary and preserve the distinction between general graph validation and source-specific tree validation."
+            },
+            "fallbackMarkdown": "The search confirms an important gap: **all three validators are currently referenced only by the validation module and its unit tests.** Nothing in `src/` calls them from the production pipeline yet.\n\nWe should integrate them at the point where graph records are assembled or persisted—not add arbitrary calls elsewhere.\n\nNext, locate the graph-record construction and handling code\\:\n\n```bash\nrg -n \"conversation_graph_record_v1|graph_node_record_v1|graph_edge_record_v1|child_node_ids|current_node_id\" src\n```\n\nPaste the output. We'll identify the correct integration boundary and preserve the distinction between general graph validation and source-specific tree validation.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7b0aff1a-250a-4296-9613-7a974082136a",
+          "request_id": "cdf125ef-48d0-4277-9400-7858de5a0663",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "fff09628-13f5-43c5-b83a-4c0bd4e3bb38",
+          "turn_id": "ec2c1d42-61b5-4b2d-88fb-2d4769ef184d",
+          "view_state": {},
+          "working_turn_id": "fff09628-13f5-43c5-b83a-4c0bd4e3bb38"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896807.571118,
+        "weight": 1
+      },
+      "parent": "7b0aff1a-250a-4296-9613-7a974082136a"
+    },
+    "3afb901d-1ef6-435b-8f12-d779f55093d0": {
+      "children": [
+        "d98fdf99-d256-4400-b26e-3ce7fcf2eadb"
+      ],
+      "id": "3afb901d-1ef6-435b-8f12-d779f55093d0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "that function doesn't exist\n\n\nimport pytest\n\nfrom cics.graph.validation import (\n    GraphValidationError,\n    validate_conversation_graph,\n    validate_graph_edges,\n    validate_mapping_tree_projection,\n)\nfrom cics.provenance.identity import edge_id, node_id\n\n\nDOCUMENT_ID = \"doc_\" + \"b\" * 64\n\n\ndef make_node(\n    native_id: str,\n    *,\n    parent: str | None = None,\n    children: list[str] | None = None,\n    message: str | None = None,\n) -> dict:\n    return {\n        \"node_id\": node_id(DOCUMENT_ID, native_id),\n        \"document_id\": DOCUMENT_ID,\n        \"native_node_id\": native_id,\n        \"parent_node_id\": (\n            node_id(DOCUMENT_ID, parent) if parent is not None else None\n        ),\n        \"child_node_ids\": [\n            node_id(DOCUMENT_ID, child)\n            for child in (children or [])\n        ],\n        \"message_id\": message,\n    }\n\n\ndef make_graph(current: str | None = None) -> dict:\n    return {\n        \"document_id\": DOCUMENT_ID,\n        \"current_node_id\": (\n            node_id(DOCUMENT_ID, current) if current is not None else None\n        ),\n    }\n\n\ndef make_message(identifier: str = \"msg_\" + \"f\" * 64) -> dict:\n    return {\n        \"message_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n    }\n\n\ndef make_endpoint(\n    native_id: str,\n    *,\n    status: str = \"resolved\",\n    resolved_id: str | None = None,\n    candidates: list[str] | None = None,\n) -> dict:\n    return {\n        \"native_node_id\": native_id,\n        \"node_id\": (\n            resolved_id\n            if resolved_id is not None\n            else node_id(DOCUMENT_ID, native_id)\n            if status == \"resolved\"\n            else None\n        ),\n        \"resolution_status\": status,\n        \"candidate_node_ids\": candidates or [],\n    }\n\n\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = f\"conversation.edges[{ordinal}]\"\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n\n\ndef validate(\n    nodes: list[dict],\n    messages: list[dict] | None = None,\n    current: str | None = None,\n) -> None:\n    validate_conversation_graph(\n        make_graph(current),\n        nodes,\n        messages or [],\n    )\n\n\ndef validate_tree(\n    nodes: list[dict],\n    messages: list[dict] | None = None,\n    current: str | None = None,\n) -> None:\n    validate_mapping_tree_projection(\n        make_graph(current),\n        nodes,\n        messages or [],\n    )\n\n\n# General graph integrity\n\n\ndef test_accepts_single_root_without_message() -> None:\n    validate([make_node(\"root\")])\n\n\ndef test_accepts_branching_graph_with_ordered_children() -> None:\n    nodes = [\n        make_node(\"root\", children=[\"left\", \"right\"]),\n        make_node(\"left\", parent=\"root\"),\n        make_node(\"right\", parent=\"root\"),\n    ]\n\n    validate(nodes, current=\"right\")\n\n\ndef test_accepts_node_with_message_and_message_less_nodes() -> None:\n    message_id = \"msg_\" + \"f\" * 64\n    nodes = [\n        make_node(\"root\", children=[\"child\"]),\n        make_node(\"child\", parent=\"root\", message=message_id),\n    ]\n\n    validate(nodes, [make_message(message_id)])\n\n\ndef test_accepts_multiple_roots_in_general_graph() -> None:\n    validate([\n        make_node(\"root-a\"),\n        make_node(\"root-b\"),\n    ])\n\n\ndef test_accepts_cycles_in_general_graph() -> None:\n    nodes = [\n        make_node(\"node-a\", parent=\"node-b\", children=[\"node-b\"]),\n        make_node(\"node-b\", parent=\"node-a\", children=[\"node-a\"]),\n    ]\n\n    validate(nodes)\n\n\ndef test_general_graph_does_not_require_parent_child_projection() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\", parent=\"missing\"),\n    ]\n\n    validate(nodes)\n\n\ndef test_rejects_node_from_another_document() -> None:\n    node = make_node(\"root\")\n    node[\"document_id\"] = \"doc_\" + \"c\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"belongs to document\"):\n        validate([node])\n\n\ndef test_rejects_noncanonical_node_identity() -> None:\n    node = make_node(\"root\")\n    node[\"node_id\"] = \"node_\" + \"a\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"canonical identity\"):\n        validate([node])\n\n\ndef test_rejects_missing_message_reference() -> None:\n    nodes = [\n        make_node(\"root\", message=\"msg_\" + \"f\" * 64),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"missing message\"):\n        validate(nodes)\n\n\ndef test_rejects_message_from_another_document() -> None:\n    message = make_message()\n    message[\"document_id\"] = \"doc_\" + \"c\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"belongs to document\"):\n        validate([make_node(\"root\")], [message])\n\n\ndef test_rejects_missing_current_node() -> None:\n    with pytest.raises(GraphValidationError, match=\"current_node_id\"):\n        validate([make_node(\"root\")], current=\"missing\")\n\n\ndef test_rejects_message_referenced_by_multiple_nodes() -> None:\n    message_id = \"msg_\" + \"f\" * 64\n    nodes = [\n        make_node(\"root\", message=message_id),\n        make_node(\"child\", message=message_id),\n    ]\n\n    with pytest.raises(\n        GraphValidationError,\n        match=\"referenced by multiple graph nodes\",\n    ):\n        validate(nodes, [make_message(message_id)])\n\n\ndef test_accepts_empty_graph_without_current_node() -> None:\n    validate([])\n\n\ndef test_rejects_empty_graph_with_current_node() -> None:\n    with pytest.raises(GraphValidationError, match=\"empty graph\"):\n        validate([], current=\"missing\")\n\n\n# Mapping-tree projection integrity\n\n\ndef test_accepts_valid_mapping_tree() -> None:\n    nodes = [\n        make_node(\"root\", children=[\"left\", \"right\"]),\n        make_node(\"left\", parent=\"root\"),\n        make_node(\"right\", parent=\"root\"),\n    ]\n\n    validate_tree(nodes, current=\"right\")\n\n\ndef test_rejects_missing_parent() -> None:\n    node = make_node(\"child\", parent=\"missing\")\n\n    with pytest.raises(GraphValidationError, match=\"missing parent\"):\n        validate_tree([node])\n\n\ndef test_rejects_missing_child() -> None:\n    node = make_node(\"root\", children=[\"missing\"])\n\n    with pytest.raises(GraphValidationError, match=\"missing child\"):\n        validate_tree([node])\n\n\ndef test_rejects_nonreciprocal_parent_child_relationship() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\", parent=\"root\"),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"does not list node\"):\n        validate_tree(nodes)\n\n\ndef test_rejects_multiple_roots() -> None:\n    nodes = [\n        make_node(\"root-a\"),\n        make_node(\"root-b\"),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"exactly one root\"):\n        validate_tree(nodes)\n\n\ndef test_rejects_self_parent_and_self_child() -> None:\n    node = make_node(\"root\")\n    node[\"parent_node_id\"] = node[\"node_id\"]\n    node[\"child_node_ids\"] = [node[\"node_id\"]]\n\n    with pytest.raises(GraphValidationError):\n        validate_tree([node])\n\n\ndef test_rejects_disconnected_nodes() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\n            \"isolated-a\",\n            parent=\"isolated-b\",\n            children=[\"isolated-b\"],\n        ),\n        make_node(\n            \"isolated-b\",\n            parent=\"isolated-a\",\n            children=[\"isolated-a\"],\n        ),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"not reachable\"):\n        validate_tree(nodes)\n\n\ndef test_accepts_deep_mapping_tree_without_recursion_failure() -> None:\n    depth = 1200\n    nodes = [\n        make_node(\n            f\"deep-{index}\",\n            parent=f\"deep-{index - 1}\" if index > 0 else None,\n            children=[f\"deep-{index + 1}\"] if index < depth - 1 else [],\n        )\n        for index in range(depth)\n    ]\n\n    validate_tree(nodes)\n\n\n# Explicit graph-edge integrity\n\n\ndef test_accepts_resolved_graph_edge() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\"),\n    ]\n    edges = [make_edge(\"root\", \"child\")]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_accepts_unresolved_graph_edge_endpoint() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"missing\",\n            target_endpoint=make_endpoint(\n                \"missing\",\n                status=\"unresolved\",\n            ),\n        )\n    ]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_accepts_ambiguous_graph_edge_endpoint() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"candidate-a\"),\n        make_node(\"candidate-b\"),\n    ]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous-native-id\",\n            target_endpoint=make_endpoint(\n                \"ambiguous-native-id\",\n                status=\"ambiguous\",\n                candidates=[\n                    node_id(DOCUMENT_ID, \"candidate-a\"),\n                    node_id(DOCUMENT_ID, \"candidate-b\"),\n                ],\n            ),\n        )\n    ]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_resolved_endpoint_referencing_missing_node() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"missing\",\n            target_endpoint=make_endpoint(\n                \"missing\",\n                resolved_id=node_id(DOCUMENT_ID, \"missing\"),\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"references missing node\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_ambiguous_endpoint_without_candidates() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous\",\n            target_endpoint=make_endpoint(\n                \"ambiguous\",\n                status=\"ambiguous\",\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"must preserve candidate\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_ambiguous_endpoint_with_missing_candidate() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous\",\n            target_endpoint=make_endpoint(\n                \"ambiguous\",\n                status=\"ambiguous\",\n                candidates=[node_id(DOCUMENT_ID, \"missing\")],\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"missing candidate node\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_duplicate_edge_identity() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\"),\n    ]\n    edge = make_edge(\"root\", \"child\")\n\n    with pytest.raises(GraphValidationError, match=\"Duplicate edge_id\"):\n        validate_graph_edges(make_graph(), nodes, [], [edge, edge])"
+          ]
+        },
+        "create_time": 1795896537.609,
+        "end_turn": null,
+        "id": "3afb901d-1ef6-435b-8f12-d779f55093d0",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "33c567cd-ea1d-45ae-9468-c688e4a7e216",
+          "turn_exchange_id": "5a97cf6a-cd86-4fb0-a17b-47860f2324a8",
+          "turn_id": "070cf7cb-2f70-5d09-9f4f-b30578f05659",
+          "working_turn_id": "5a97cf6a-cd86-4fb0-a17b-47860f2324a8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896552.069519,
+        "weight": 1
+      },
+      "parent": "6d5747d2-7ddf-4bae-81ba-6e9844f3ccc0"
+    },
+    "4709513f-5c52-4ff0-8038-c1ba619d81a1": {
+      "children": [
+        "8142976a-1562-496e-a046-55d63f6a2e5b"
+      ],
+      "id": "4709513f-5c52-4ff0-8038-c1ba619d81a1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The working tree contains exactly the two expected files, both modified, with no untracked files:\n\n- `src/cics/graph/validation.py`\n- `tests/unit/test_graph_validation.py`\n\n`main` is aligned with `origin/main`. The 64 tests pass.\n\nFirst, check for whitespace errors:\n\n```bash\ngit diff --check\n```\n\nIf that returns no output, commit the two files:\n\n```bash\ngit add src/cics/graph/validation.py tests/unit/test_graph_validation.py && git commit -m \"Separate general graph and tree validation\"\n```\n\nThen push over the existing SSH remote:\n\n```bash\ngit push origin main\n```\n\nNo other files will be included in this commit."
+          ]
+        },
+        "create_time": 1795896681.976296,
+        "end_turn": true,
+        "id": "4709513f-5c52-4ff0-8038-c1ba619d81a1",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "uhds3z",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "341zgf",
+              "preview_language": null,
+              "previewable": false
+            },
+            "2": {
+              "edited": false,
+              "id": "186n2p",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git diff --check",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 299,
+              "matched_text": "```bash\ngit diff --check\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 271,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git add src/cics/graph/validation.py tests/unit/test_graph_validation.py && git commit -m \"Separate general graph and tree validation\"",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 498,
+              "matched_text": "```bash\ngit add src/cics/graph/validation.py tests/unit/test_graph_validation.py && git commit -m \"Separate general graph and tree validation\"\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 352,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git push origin main",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 574,
+              "matched_text": "```bash\ngit push origin main\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 542,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "16b581a6-950b-56fc-996b-b31ae87c15bb": {
+                "isStreaming": false,
+                "refIndex": 2,
+                "status": "resolved"
+              },
+              "43bab0cb-d5fa-5e9a-9dea-0d332adc8976": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              },
+              "6f4faff6-19d5-57bf-9d98-fccd7ce9fc2f": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"1\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"2\"])))),__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"]),(__dilConstants[\"12\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"11\"]}):__dilConstants[\"12\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"12\"].value}):__dilConstants[\"12\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"12\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"13\"]),(__dilConstants[\"15\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:2\",\"invocationId\":__dilConstants[\"14\"]}):__dilConstants[\"15\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:2\",\"value\":__dilConstants[\"15\"].value}):__dilConstants[\"15\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:2\"},__dilConstants[\"15\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"16\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The working tree contains exactly the two expected files, both modified, with no untracked files:",
+              "1": "src/cics/graph/validation.py",
+              "2": "tests/unit/test_graph_validation.py",
+              "3": "main",
+              "4": " is aligned with ",
+              "5": "origin/main",
+              "6": ". The 64 tests pass.",
+              "7": "First, check for whitespace errors:",
+              "8": "6f4faff6-19d5-57bf-9d98-fccd7ce9fc2f",
+              "9": null,
+              "10": "If that returns no output, commit the two files:",
+              "11": "43bab0cb-d5fa-5e9a-9dea-0d332adc8976",
+              "12": null,
+              "13": "Then push over the existing SSH remote:",
+              "14": "16b581a6-950b-56fc-996b-b31ae87c15bb",
+              "15": null,
+              "16": "No other files will be included in this commit."
+            },
+            "fallbackMarkdown": "The working tree contains exactly the two expected files, both modified, with no untracked files\\:\n\n- `src/cics/graph/validation.py`\n- `tests/unit/test_graph_validation.py`\n\n`main` is aligned with `origin/main`\\. The 64 tests pass.\n\nFirst, check for whitespace errors\\:\n\n```bash\ngit diff --check\n```\n\nIf that returns no output, commit the two files\\:\n\n```bash\ngit add src/cics/graph/validation.py tests/unit/test_graph_validation.py && git commit -m \"Separate general graph and tree validation\"\n```\n\nThen push over the existing SSH remote\\:\n\n```bash\ngit push origin main\n```\n\nNo other files will be included in this commit.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f16ca91c-4885-45ae-ba06-c8a7d807ad7c",
+          "request_id": "54446a56-1fec-4035-a524-67e147a9442c",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "2237c8b4-578f-4b64-9798-39b798644aff",
+          "turn_id": "e4cec7b1-6baf-461e-b01f-0aff2a25b39a",
+          "view_state": {},
+          "working_turn_id": "2237c8b4-578f-4b64-9798-39b798644aff"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896694.610714,
+        "weight": 1
+      },
+      "parent": "f16ca91c-4885-45ae-ba06-c8a7d807ad7c"
+    },
+    "483c850e-7345-4561-be56-c1c9e2818d1b": {
+      "children": [
+        "89c320cb-a9e2-48c2-b9f1-70779286b2ef"
+      ],
+      "id": "483c850e-7345-4561-be56-c1c9e2818d1b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Commit created successfully:\n\n```text\n87ccae7 Separate general graph and tree validation\n2 files changed, 516 insertions(+), 87 deletions(-)\n```\n\nNow push it to `origin/main`:\n\n```bash\ngit push origin main\n```\n\nPaste the result so we can confirm the remote has the commit."
+          ]
+        },
+        "create_time": 1795896719.394005,
+        "end_turn": true,
+        "id": "483c850e-7345-4561-be56-c1c9e2818d1b",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "qow2hb",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "5lra8d",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "87ccae7 Separate general graph and tree validation\n2 files changed, 516 insertions(+), 87 deletions(-)",
+                "language": "text",
+                "widget_type": "code_block"
+              },
+              "end_idx": 145,
+              "matched_text": "```text\n87ccae7 Separate general graph and tree validation\n2 files changed, 516 insertions(+), 87 deletions(-)\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 31,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git push origin main",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 211,
+              "matched_text": "```bash\ngit push origin main\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 179,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "1837a3a2-7e74-5843-9daa-d7d1f268520b": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              },
+              "d7f994db-901c-58d9-81a4-25f808fb95e8": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]),(__dilConstants[\"7\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"6\"]}):__dilConstants[\"7\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"7\"].value}):__dilConstants[\"7\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"7\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"8\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Commit created successfully:",
+              "1": "d7f994db-901c-58d9-81a4-25f808fb95e8",
+              "2": null,
+              "3": "Now push it to ",
+              "4": "origin/main",
+              "5": ":",
+              "6": "1837a3a2-7e74-5843-9daa-d7d1f268520b",
+              "7": null,
+              "8": "Paste the result so we can confirm the remote has the commit."
+            },
+            "fallbackMarkdown": "Commit created successfully\\:\n\n```text\n87ccae7 Separate general graph and tree validation\n2 files changed, 516 insertions(+), 87 deletions(-)\n```\n\nNow push it to `origin/main`\\:\n\n```bash\ngit push origin main\n```\n\nPaste the result so we can confirm the remote has the commit.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "cbc19326-dd35-4566-b2ff-b57d8dfe5233",
+          "request_id": "573b58f9-9b11-407c-b6f5-dd17bea96447",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "f7e513b4-fb46-4987-bd4a-b8a12127c9c9",
+          "turn_id": "29a47616-313d-40c0-bfe4-d27a10d268c0",
+          "view_state": {},
+          "working_turn_id": "f7e513b4-fb46-4987-bd4a-b8a12127c9c9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896745.335391,
+        "weight": 1
+      },
+      "parent": "8142976a-1562-496e-a046-55d63f6a2e5b"
+    },
+    "5e5b9dce-b95f-4f4e-997c-2aac31170cd7": {
+      "children": [
+        "8df84b36-d0e8-480b-8dd3-ef7c78d50487"
+      ],
+      "id": "5e5b9dce-b95f-4f4e-997c-2aac31170cd7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\## main...origin/main \\\n&#x20;M src/cics/graph/validation.py \\\n&#x20;M tests/unit/test_graph_validation.py \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ git diff --check \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ git add src/cics/graph/validation.py tests/unit/test_graph_validation.py && git commit -m \"Sep\\\narate general graph and tree validation\" \\\n[main 87ccae7] Separate general graph and tree validation \\\n&#x20;2 files changed, 516 insertions(+), 87 deletions(-) \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ git push origin main \\\nEnumerating objects: 17, done. \\\nCounting objects: 100% (17/17), done. \\\nDelta compression using up to 8 threads \\\nCompressing objects: 100% (6/6), done. \\\nWriting objects: 100% (9/9), 4.57 KiB | 4.57 MiB/s, done. \\\nTotal 9 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0) \\\nremote: Resolving deltas: 100% (3/3), completed with 3 local objects. \\\nTo ssh://ssh.github.com:443/blainesmith33/chat_intelligence_and_continuity_system.git \\\n&#x20;  3139ba1..87ccae7  main -> main \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ rg -n \"validate_conversation_graph|validate_graph_edges|validate_mapping_tree_projection\" src \\\ntests \\\ntests/unit/test_graph_validation.py \\\n6:    **validate_conversation_graph**, \\\n7:    **validate_graph_edges**, \\\n8:    **validate_mapping_tree_projection**, \\\n122:    **validate_conversation_graph**( \\\n134:    **validate_mapping_tree_projection**( \\\n353:    **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n369:    **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n393:    **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n410:        **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n427:        **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n445:        **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n456:        **validate_graph_edges**(make_graph(), nodes, [], [edge, edge]) \\\n&#x20;\\\nsrc/cics/graph/validation.py \\\n23:def **validate_conversation_graph**( \\\n147:def **validate_graph_edges**( \\\n168:    **validate_conversation_graph**(graph_record, nodes, message_records) \\\n306:def **validate_mapping_tree_projection**( \\\n322:    **validate_conversation_graph**(graph_record, nodes, message_records) \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ rg -n \"conversation_graph_record_v1|graph_node_record_v1|graph_edge_record_v1|child_node_ids|c\\\nurrent_node_id\" src \\\nsrc/cics/graph/validation.py \\\n133:    **current_node_id** = graph_record.get(\"**current_node_id**\") \\\n134:    if **current_node_id** is not None and **current_node_id** not in node_by_id: \\\n136:            f\"Graph **current_node_id** references missing node \" \\\n137:            f\"{**current_node_id**!r}\" \\\n140:    if not nodes and **current_node_id** is not None: \\\n141:        errors.append(\"An empty graph cannot have a **current_node_id**\") \\\n337:        child_ids = node.get(\"**child_node_ids**\", []) \\\n352:                \"**child_node_ids**\", [] \\\n408:                \"**child_node_ids**\", [] \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795896846.239,
+        "end_turn": null,
+        "id": "5e5b9dce-b95f-4f4e-997c-2aac31170cd7",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "f2e4ea24-f4b1-45bc-9bc5-383bb8b361b6",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "f33cf29c-c74b-411b-a4f3-0203987b2c8f",
+          "turn_id": "4caad2a9-3647-5c05-8850-d35a2822392b",
+          "working_turn_id": "f33cf29c-c74b-411b-a4f3-0203987b2c8f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896867.138931,
+        "weight": 1
+      },
+      "parent": "3584221d-a215-40cc-a771-e7f924a72573"
+    },
+    "642c079a-c294-4a16-879a-edbf5848ff44": {
+      "children": [
+        "6d5747d2-7ddf-4bae-81ba-6e9844f3ccc0"
+      ],
+      "id": "642c079a-c294-4a16-879a-edbf5848ff44",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 4s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795896484.508359,
+        "end_turn": false,
+        "id": "642c079a-c294-4a16-879a-edbf5848ff44",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 4,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "a20b0b3e-a597-456f-a752-848ea5a99ab3",
+          "reasoning_end_time": 1795896484.5052376,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795896479.8697767,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "35f884ee-07e7-4607-b87f-788c8a5be228",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "863e2f35-b0c6-4249-b777-6d4c9e4a3cdc",
+          "turn_id": "2a2cd6c2-c661-4e83-ab8f-168ead0881cc",
+          "working_turn_id": "863e2f35-b0c6-4249-b777-6d4c9e4a3cdc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896484.508359,
+        "weight": 1
+      },
+      "parent": "b8f4d6fe-8690-4464-b1e7-5b6d15cca836"
+    },
+    "6d5747d2-7ddf-4bae-81ba-6e9844f3ccc0": {
+      "children": [
+        "3afb901d-1ef6-435b-8f12-d779f55093d0"
+      ],
+      "id": "6d5747d2-7ddf-4bae-81ba-6e9844f3ccc0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The failure is isolated to the test fixture, not the validator. The traceback confirms that `edge_id()` requires `source_locator` to be a non-empty **mapping**, but my test helper supplied a string. I gave you the wrong shape.\n\nIn `tests/unit/test_graph_validation.py`, replace the entire `make_edge()` function with this corrected version:\n\n<CodeBlock language=\"python\" editable>\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = {\n        \"path\": f\"conversation.edges[{ordinal}]\",\n    }\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n</CodeBlock>\n\nThen rerun:\n\n```bash\n./.venv/bin/pytest -q\n```\n\nThis corrects the fixture to match the actual identity API without changing production code."
+          ]
+        },
+        "create_time": 1795896484.512388,
+        "end_turn": true,
+        "id": "6d5747d2-7ddf-4bae-81ba-6e9844f3ccc0",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "k1jz61",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = {\n        \"path\": f\"conversation.edges[{ordinal}]\",\n    }\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n",
+                "editable": true,
+                "language": "python",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1576,
+              "matched_text": "```python\n\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = {\n        \"path\": f\"conversation.edges[{ordinal}]\",\n    }\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 343,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "./.venv/bin/pytest -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1625,
+              "matched_text": "```bash\n./.venv/bin/pytest -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1592,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "9c1c1407-6776-530d-b6d4-bce4c5483b6d": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              },
+              "acda3076-430a-531a-8320-7b78f11593ee": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"bold\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"]),(__dilConstants[\"13\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"12\"]}):__dilConstants[\"13\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"13\"].value}):__dilConstants[\"13\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"13\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"14\"]),(__dilConstants[\"16\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"15\"]}):__dilConstants[\"16\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"16\"].value}):__dilConstants[\"16\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"16\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"17\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The failure is isolated to the test fixture, not the validator. The traceback confirms that ",
+              "1": "edge_id()",
+              "2": " requires ",
+              "3": "source_locator",
+              "4": " to be a non-empty ",
+              "5": "mapping",
+              "6": ", but my test helper supplied a string. I gave you the wrong shape.",
+              "7": "In ",
+              "8": "tests/unit/test_graph_validation.py",
+              "9": ", replace the entire ",
+              "10": "make_edge()",
+              "11": " function with this corrected version:",
+              "12": "9c1c1407-6776-530d-b6d4-bce4c5483b6d",
+              "13": null,
+              "14": "Then rerun:",
+              "15": "acda3076-430a-531a-8320-7b78f11593ee",
+              "16": null,
+              "17": "This corrects the fixture to match the actual identity API without changing production code."
+            },
+            "fallbackMarkdown": "The failure is isolated to the test fixture, not the validator. The traceback confirms that `edge_id()` requires `source_locator` to be a non-empty **mapping**, but my test helper supplied a string. I gave you the wrong shape.\n\nIn `tests/unit/test_graph_validation.py`, replace the entire `make_edge()` function with this corrected version\\:\n\n```python\n\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = {\n        \"path\": f\"conversation.edges[{ordinal}]\",\n    }\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n```\n\nThen rerun\\:\n\n```bash\n./.venv/bin/pytest -q\n```\n\nThis corrects the fixture to match the actual identity API without changing production code.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "642c079a-c294-4a16-879a-edbf5848ff44",
+          "request_id": "35f884ee-07e7-4607-b87f-788c8a5be228",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "863e2f35-b0c6-4249-b777-6d4c9e4a3cdc",
+          "turn_id": "2a2cd6c2-c661-4e83-ab8f-168ead0881cc",
+          "view_state": {},
+          "working_turn_id": "863e2f35-b0c6-4249-b777-6d4c9e4a3cdc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896536.098049,
+        "weight": 1
+      },
+      "parent": "642c079a-c294-4a16-879a-edbf5848ff44"
+    },
+    "70be162f-0777-40ff-af3f-d00970f20ccd": {
+      "children": [
+        "d3b35c0e-349e-4c60-bbeb-e6f52ad5a23a"
+      ],
+      "id": "70be162f-0777-40ff-af3f-d00970f20ccd",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 7s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795896658.146051,
+        "end_turn": false,
+        "id": "70be162f-0777-40ff-af3f-d00970f20ccd",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 7,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "79e64aee-b3a7-4800-92c8-eefc55e85d83",
+          "reasoning_end_time": 1795896658.138203,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795896650.5066836,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "a1eb05de-79bf-4752-93f1-5d43fd01c621",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "8d86ec46-0c37-4c87-917a-d6da4453463f",
+          "turn_id": "b1230c6e-f31b-461c-93b5-027068dd6bb2",
+          "working_turn_id": "8d86ec46-0c37-4c87-917a-d6da4453463f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896658.146051,
+        "weight": 1
+      },
+      "parent": "1bd013d6-d92b-406b-81b9-226ccf8ff300"
+    },
+    "78c9aad2-bd9c-4964-b238-6d7ac1ff25f1": {
+      "children": [
+        "9c02bb56-af26-41d9-a6cf-9bd272ccfaf8"
+      ],
+      "id": "78c9aad2-bd9c-4964-b238-6d7ac1ff25f1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Push confirmed. `origin/main` now contains commit `87ccae7`; local and remote `main` are synchronized at that commit.\n\nNext, we'll trace validator usage through the CICS pipeline. We need to establish whether the new validation functions are actually called during ingestion and reconstruction, and whether strict tree validation is applied only to sources that declare a tree projection.\n\nFrom the repository root, run:\n\n```bash\nrg -n \"validate_conversation_graph|validate_graph_edges|validate_mapping_tree_projection\" src tests\n```\n\nPaste the output. We'll use it to identify the exact integration points before changing anything."
+          ]
+        },
+        "create_time": 1795896765.418811,
+        "end_turn": true,
+        "id": "78c9aad2-bd9c-4964-b238-6d7ac1ff25f1",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "gzub7z",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "rg -n \"validate_conversation_graph|validate_graph_edges|validate_mapping_tree_projection\" src tests",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 534,
+              "matched_text": "```bash\nrg -n \"validate_conversation_graph|validate_graph_edges|validate_mapping_tree_projection\" src tests\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 423,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "c589ddf3-5c91-5a6f-8ffa-9b423db647ee": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),__dil.jsx(\"text\",null,__dilConstants[\"8\"]),(__dilConstants[\"10\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"9\"]}):__dilConstants[\"10\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"10\"].value}):__dilConstants[\"10\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"10\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"11\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Push confirmed. ",
+              "1": "origin/main",
+              "2": " now contains commit ",
+              "3": "87ccae7",
+              "4": "; local and remote ",
+              "5": "main",
+              "6": " are synchronized at that commit.",
+              "7": "Next, we'll trace validator usage through the CICS pipeline. We need to establish whether the new validation functions are actually called during ingestion and reconstruction, and whether strict tree validation is applied only to sources that declare a tree projection.",
+              "8": "From the repository root, run:",
+              "9": "c589ddf3-5c91-5a6f-8ffa-9b423db647ee",
+              "10": null,
+              "11": "Paste the output. We'll use it to identify the exact integration points before changing anything."
+            },
+            "fallbackMarkdown": "Push confirmed. `origin/main` now contains commit `87ccae7`; local and remote `main` are synchronized at that commit.\n\nNext, we'll trace validator usage through the CICS pipeline. We need to establish whether the new validation functions are actually called during ingestion and reconstruction, and whether strict tree validation is applied only to sources that declare a tree projection.\n\nFrom the repository root, run\\:\n\n```bash\nrg -n \"validate_conversation_graph|validate_graph_edges|validate_mapping_tree_projection\" src tests\n```\n\nPaste the output. We'll use it to identify the exact integration points before changing anything.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "1bd74f82-7ada-44f9-af8a-e730d804c022",
+          "request_id": "0529f38b-73a7-485a-9573-67b5dfadf36b",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "709fd377-8fa0-4e55-a1cb-07bc5c97e2b6",
+          "turn_id": "575d30a9-8536-4f46-852a-1b7b164d560e",
+          "view_state": {},
+          "working_turn_id": "709fd377-8fa0-4e55-a1cb-07bc5c97e2b6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896773.525379,
+        "weight": 1
+      },
+      "parent": "1bd74f82-7ada-44f9-af8a-e730d804c022"
+    },
+    "7a5eccc7-ee1e-4478-8ce3-331f01180660": {
+      "children": [
+        "1bd013d6-d92b-406b-81b9-226ccf8ff300"
+      ],
+      "id": "7a5eccc7-ee1e-4478-8ce3-331f01180660",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">64 passed</badge>\n\nThe fixture correction resolved all seven failures. The complete test suite now passes:\n\n```text\n64 passed in 0.32s\n```\n\nThat confirms the current graph validation and edge-validation tests are passing. It does **not** yet establish that the validators are integrated into the corpus pipeline or that the schema and manifest contracts are fully enforced.\n\n**Next step:** inspect the current integration points and determine where the new validators must be called. We should do that before moving on to another subsystem."
+          ]
+        },
+        "create_time": 1795896616.227424,
+        "end_turn": true,
+        "id": "7a5eccc7-ee1e-4478-8ce3-331f01180660",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "outv16",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "64 passed in 0.32s",
+                "language": "text",
+                "widget_type": "code_block"
+              },
+              "end_idx": 133,
+              "matched_text": "```text\n64 passed in 0.32s\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 103,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "731feff9-d42e-549c-adec-b278ec6b998e": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"],__dil.jsx(\"bold\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "64 passed",
+              "1": "The fixture correction resolved all seven failures. The complete test suite now passes:",
+              "2": "731feff9-d42e-549c-adec-b278ec6b998e",
+              "3": null,
+              "4": "That confirms the current graph validation and edge-validation tests are passing. It does ",
+              "5": "not",
+              "6": " yet establish that the validators are integrated into the corpus pipeline or that the schema and manifest contracts are fully enforced.",
+              "7": "Next step:",
+              "8": " inspect the current integration points and determine where the new validators must be called. We should do that before moving on to another subsystem."
+            },
+            "fallbackMarkdown": "(64 passed)\n\nThe fixture correction resolved all seven failures. The complete test suite now passes\\:\n\n```text\n64 passed in 0.32s\n```\n\nThat confirms the current graph validation and edge-validation tests are passing. It does **not** yet establish that the validators are integrated into the corpus pipeline or that the schema and manifest contracts are fully enforced.\n\n**Next step\\:** inspect the current integration points and determine where the new validators must be called. We should do that before moving on to another subsystem.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "4a37394b-1551-4537-a05b-b183af15bd3b",
+          "request_id": "ec4585a0-bab5-4fc9-8241-1f9bf37204ba",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "93d6ec25-c373-47ed-b829-60e25d4d863b",
+          "turn_id": "e3d406dc-fc8b-45ea-99a5-9bab3d14e1b2",
+          "view_state": {},
+          "working_turn_id": "93d6ec25-c373-47ed-b829-60e25d4d863b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896619.134991,
+        "weight": 1
+      },
+      "parent": "af1f2cfe-14a6-48a5-9810-167ad3dea358"
+    },
+    "7b0aff1a-250a-4296-9613-7a974082136a": {
+      "children": [
+        "3584221d-a215-40cc-a771-e7f924a72573"
+      ],
+      "id": "7b0aff1a-250a-4296-9613-7a974082136a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a few seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795896796.531949,
+        "end_turn": false,
+        "id": "7b0aff1a-250a-4296-9613-7a974082136a",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 3,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "6d521e53-da3e-4af3-b3df-9bf98f0d8f34",
+          "reasoning_end_time": 1795896796.5288465,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795896792.9454331,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "cdf125ef-48d0-4277-9400-7858de5a0663",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "fff09628-13f5-43c5-b83a-4c0bd4e3bb38",
+          "turn_id": "ec2c1d42-61b5-4b2d-88fb-2d4769ef184d",
+          "working_turn_id": "fff09628-13f5-43c5-b83a-4c0bd4e3bb38"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896796.531949,
+        "weight": 1
+      },
+      "parent": "9c02bb56-af26-41d9-a6cf-9bd272ccfaf8"
+    },
+    "8142976a-1562-496e-a046-55d63f6a2e5b": {
+      "children": [
+        "483c850e-7345-4561-be56-c1c9e2818d1b"
+      ],
+      "id": "8142976a-1562-496e-a046-55d63f6a2e5b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "[main 87ccae7] Separate general graph and tree validation \\\n&#x20;2 files changed, 516 insertions(+), 87 deletions(-) \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795896716.06,
+        "end_turn": null,
+        "id": "8142976a-1562-496e-a046-55d63f6a2e5b",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "573b58f9-9b11-407c-b6f5-dd17bea96447",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "f7e513b4-fb46-4987-bd4a-b8a12127c9c9",
+          "turn_id": "05010975-60dd-5089-9904-2fa27c8f1bb0",
+          "working_turn_id": "f7e513b4-fb46-4987-bd4a-b8a12127c9c9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896734.772067,
+        "weight": 1
+      },
+      "parent": "4709513f-5c52-4ff0-8038-c1ba619d81a1"
+    },
+    "89c320cb-a9e2-48c2-b9f1-70779286b2ef": {
+      "children": [
+        "1bd74f82-7ada-44f9-af8a-e730d804c022"
+      ],
+      "id": "89c320cb-a9e2-48c2-b9f1-70779286b2ef",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Enumerating objects: 17, done. \\\nCounting objects: 100% (17/17), done. \\\nDelta compression using up to 8 threads \\\nCompressing objects: 100% (6/6), done. \\\nWriting objects: 100% (9/9), 4.57 KiB | 4.57 MiB/s, done. \\\nTotal 9 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0) \\\nremote: Resolving deltas: 100% (3/3), completed with 3 local objects. \\\nTo ssh://ssh.github.com:443/blainesmith33/chat_intelligence_and_continuity_system.git \\\n&#x20;  3139ba1..87ccae7  main -> main \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;&#x20;\n\nnow lets continue"
+          ]
+        },
+        "create_time": 1795896759.94,
+        "end_turn": null,
+        "id": "89c320cb-a9e2-48c2-b9f1-70779286b2ef",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "0529f38b-73a7-485a-9573-67b5dfadf36b",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "709fd377-8fa0-4e55-a1cb-07bc5c97e2b6",
+          "turn_id": "4f152d65-f3f9-5163-9a88-50a031b99bec",
+          "working_turn_id": "709fd377-8fa0-4e55-a1cb-07bc5c97e2b6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896785.529525,
+        "weight": 1
+      },
+      "parent": "483c850e-7345-4561-be56-c1c9e2818d1b"
+    },
+    "8db40b77-edf3-4808-a0ed-6feee9f36d70": {
+      "children": [
+        "9f0e3ef2-c478-451f-b0af-176b2f4336f3"
+      ],
+      "id": "8db40b77-edf3-4808-a0ed-6feee9f36d70",
+      "message": null,
+      "parent": null
+    },
+    "8df84b36-d0e8-480b-8dd3-ef7c78d50487": {
+      "children": [
+        "e38bb348-794f-47aa-98e9-64e9f85ef37e"
+      ],
+      "id": "8df84b36-d0e8-480b-8dd3-ef7c78d50487",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 5s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795896852.596435,
+        "end_turn": false,
+        "id": "8df84b36-d0e8-480b-8dd3-ef7c78d50487",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 5,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "50cf23a6-0051-4fab-971f-b5a529136160",
+          "reasoning_end_time": 1795896852.5931334,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795896847.0412345,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "f2e4ea24-f4b1-45bc-9bc5-383bb8b361b6",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "f33cf29c-c74b-411b-a4f3-0203987b2c8f",
+          "turn_id": "a00c0e2a-fddc-4b49-a1c6-ebf48b9875c1",
+          "working_turn_id": "f33cf29c-c74b-411b-a4f3-0203987b2c8f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896852.596435,
+        "weight": 1
+      },
+      "parent": "5e5b9dce-b95f-4f4e-997c-2aac31170cd7"
+    },
+    "9c02bb56-af26-41d9-a6cf-9bd272ccfaf8": {
+      "children": [
+        "7b0aff1a-250a-4296-9613-7a974082136a"
+      ],
+      "id": "9c02bb56-af26-41d9-a6cf-9bd272ccfaf8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "tests/unit/test_graph_validation.py \\\n6:    **validate_conversation_graph**, \\\n7:    **validate_graph_edges**, \\\n8:    **validate_mapping_tree_projection**, \\\n122:    **validate_conversation_graph**( \\\n134:    **validate_mapping_tree_projection**( \\\n353:    **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n369:    **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n393:    **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n410:        **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n427:        **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n445:        **validate_graph_edges**(make_graph(), nodes, [], edges) \\\n456:        **validate_graph_edges**(make_graph(), nodes, [], [edge, edge]) \\\n&#x20;\\\nsrc/cics/graph/validation.py \\\n23:def **validate_conversation_graph**( \\\n147:def **validate_graph_edges**( \\\n168:    **validate_conversation_graph**(graph_record, nodes, message_records) \\\n306:def **validate_mapping_tree_projection**( \\\n322:    **validate_conversation_graph**(graph_record, nodes, message_records) \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795896790.889,
+        "end_turn": null,
+        "id": "9c02bb56-af26-41d9-a6cf-9bd272ccfaf8",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "cdf125ef-48d0-4277-9400-7858de5a0663",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "fff09628-13f5-43c5-b83a-4c0bd4e3bb38",
+          "turn_id": "d1a8ee4e-105e-5abb-9728-bf5d1ceea663",
+          "working_turn_id": "fff09628-13f5-43c5-b83a-4c0bd4e3bb38"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896813.055851,
+        "weight": 1
+      },
+      "parent": "78c9aad2-bd9c-4964-b238-6d7ac1ff25f1"
+    },
+    "9f0e3ef2-c478-451f-b0af-176b2f4336f3": {
+      "children": [
+        "b8f4d6fe-8690-4464-b1e7-5b6d15cca836"
+      ],
+      "id": "9f0e3ef2-c478-451f-b0af-176b2f4336f3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The test file needs more than changing six function calls. I've kept the existing integrity tests, moved topology-specific tests to the tree validator, and added tests proving that general graphs can represent multiple roots, cycles, and unresolved relationships.\n\nReplace the entire contents of `tests/unit/test_graph_validation.py` with:\n\n<CodeBlock language=\"python\" editable>\nimport pytest\n\nfrom cics.graph.validation import (\n    GraphValidationError,\n    validate_conversation_graph,\n    validate_graph_edges,\n    validate_mapping_tree_projection,\n)\nfrom cics.provenance.identity import edge_id, node_id\n\n\nDOCUMENT_ID = \"doc_\" + \"b\" * 64\n\n\ndef make_node(\n    native_id: str,\n    *,\n    parent: str | None = None,\n    children: list[str] | None = None,\n    message: str | None = None,\n) -> dict:\n    return {\n        \"node_id\": node_id(DOCUMENT_ID, native_id),\n        \"document_id\": DOCUMENT_ID,\n        \"native_node_id\": native_id,\n        \"parent_node_id\": (\n            node_id(DOCUMENT_ID, parent) if parent is not None else None\n        ),\n        \"child_node_ids\": [\n            node_id(DOCUMENT_ID, child)\n            for child in (children or [])\n        ],\n        \"message_id\": message,\n    }\n\n\ndef make_graph(current: str | None = None) -> dict:\n    return {\n        \"document_id\": DOCUMENT_ID,\n        \"current_node_id\": (\n            node_id(DOCUMENT_ID, current) if current is not None else None\n        ),\n    }\n\n\ndef make_message(identifier: str = \"msg_\" + \"f\" * 64) -> dict:\n    return {\n        \"message_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n    }\n\n\ndef make_endpoint(\n    native_id: str,\n    *,\n    status: str = \"resolved\",\n    resolved_id: str | None = None,\n    candidates: list[str] | None = None,\n) -> dict:\n    return {\n        \"native_node_id\": native_id,\n        \"node_id\": (\n            resolved_id\n            if resolved_id is not None\n            else node_id(DOCUMENT_ID, native_id)\n            if status == \"resolved\"\n            else None\n        ),\n        \"resolution_status\": status,\n        \"candidate_node_ids\": candidates or [],\n    }\n\n\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = f\"conversation.edges[{ordinal}]\"\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n\n\ndef validate(\n    nodes: list[dict],\n    messages: list[dict] | None = None,\n    current: str | None = None,\n) -> None:\n    validate_conversation_graph(\n        make_graph(current),\n        nodes,\n        messages or [],\n    )\n\n\ndef validate_tree(\n    nodes: list[dict],\n    messages: list[dict] | None = None,\n    current: str | None = None,\n) -> None:\n    validate_mapping_tree_projection(\n        make_graph(current),\n        nodes,\n        messages or [],\n    )\n\n\n# General graph integrity\n\n\ndef test_accepts_single_root_without_message() -> None:\n    validate([make_node(\"root\")])\n\n\ndef test_accepts_branching_graph_with_ordered_children() -> None:\n    nodes = [\n        make_node(\"root\", children=[\"left\", \"right\"]),\n        make_node(\"left\", parent=\"root\"),\n        make_node(\"right\", parent=\"root\"),\n    ]\n\n    validate(nodes, current=\"right\")\n\n\ndef test_accepts_node_with_message_and_message_less_nodes() -> None:\n    message_id = \"msg_\" + \"f\" * 64\n    nodes = [\n        make_node(\"root\", children=[\"child\"]),\n        make_node(\"child\", parent=\"root\", message=message_id),\n    ]\n\n    validate(nodes, [make_message(message_id)])\n\n\ndef test_accepts_multiple_roots_in_general_graph() -> None:\n    validate([\n        make_node(\"root-a\"),\n        make_node(\"root-b\"),\n    ])\n\n\ndef test_accepts_cycles_in_general_graph() -> None:\n    nodes = [\n        make_node(\"node-a\", parent=\"node-b\", children=[\"node-b\"]),\n        make_node(\"node-b\", parent=\"node-a\", children=[\"node-a\"]),\n    ]\n\n    validate(nodes)\n\n\ndef test_general_graph_does_not_require_parent_child_projection() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\", parent=\"missing\"),\n    ]\n\n    validate(nodes)\n\n\ndef test_rejects_node_from_another_document() -> None:\n    node = make_node(\"root\")\n    node[\"document_id\"] = \"doc_\" + \"c\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"belongs to document\"):\n        validate([node])\n\n\ndef test_rejects_noncanonical_node_identity() -> None:\n    node = make_node(\"root\")\n    node[\"node_id\"] = \"node_\" + \"a\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"canonical identity\"):\n        validate([node])\n\n\ndef test_rejects_missing_message_reference() -> None:\n    nodes = [\n        make_node(\"root\", message=\"msg_\" + \"f\" * 64),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"missing message\"):\n        validate(nodes)\n\n\ndef test_rejects_message_from_another_document() -> None:\n    message = make_message()\n    message[\"document_id\"] = \"doc_\" + \"c\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"belongs to document\"):\n        validate([make_node(\"root\")], [message])\n\n\ndef test_rejects_missing_current_node() -> None:\n    with pytest.raises(GraphValidationError, match=\"current_node_id\"):\n        validate([make_node(\"root\")], current=\"missing\")\n\n\ndef test_rejects_message_referenced_by_multiple_nodes() -> None:\n    message_id = \"msg_\" + \"f\" * 64\n    nodes = [\n        make_node(\"root\", message=message_id),\n        make_node(\"child\", message=message_id),\n    ]\n\n    with pytest.raises(\n        GraphValidationError,\n        match=\"referenced by multiple graph nodes\",\n    ):\n        validate(nodes, [make_message(message_id)])\n\n\ndef test_accepts_empty_graph_without_current_node() -> None:\n    validate([])\n\n\ndef test_rejects_empty_graph_with_current_node() -> None:\n    with pytest.raises(GraphValidationError, match=\"empty graph\"):\n        validate([], current=\"missing\")\n\n\n# Mapping-tree projection integrity\n\n\ndef test_accepts_valid_mapping_tree() -> None:\n    nodes = [\n        make_node(\"root\", children=[\"left\", \"right\"]),\n        make_node(\"left\", parent=\"root\"),\n        make_node(\"right\", parent=\"root\"),\n    ]\n\n    validate_tree(nodes, current=\"right\")\n\n\ndef test_rejects_missing_parent() -> None:\n    node = make_node(\"child\", parent=\"missing\")\n\n    with pytest.raises(GraphValidationError, match=\"missing parent\"):\n        validate_tree([node])\n\n\ndef test_rejects_missing_child() -> None:\n    node = make_node(\"root\", children=[\"missing\"])\n\n    with pytest.raises(GraphValidationError, match=\"missing child\"):\n        validate_tree([node])\n\n\ndef test_rejects_nonreciprocal_parent_child_relationship() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\", parent=\"root\"),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"does not list node\"):\n        validate_tree(nodes)\n\n\ndef test_rejects_multiple_roots() -> None:\n    nodes = [\n        make_node(\"root-a\"),\n        make_node(\"root-b\"),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"exactly one root\"):\n        validate_tree(nodes)\n\n\ndef test_rejects_self_parent_and_self_child() -> None:\n    node = make_node(\"root\")\n    node[\"parent_node_id\"] = node[\"node_id\"]\n    node[\"child_node_ids\"] = [node[\"node_id\"]]\n\n    with pytest.raises(GraphValidationError):\n        validate_tree([node])\n\n\ndef test_rejects_disconnected_nodes() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\n            \"isolated-a\",\n            parent=\"isolated-b\",\n            children=[\"isolated-b\"],\n        ),\n        make_node(\n            \"isolated-b\",\n            parent=\"isolated-a\",\n            children=[\"isolated-a\"],\n        ),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"not reachable\"):\n        validate_tree(nodes)\n\n\ndef test_accepts_deep_mapping_tree_without_recursion_failure() -> None:\n    depth = 1200\n    nodes = [\n        make_node(\n            f\"deep-{index}\",\n            parent=f\"deep-{index - 1}\" if index > 0 else None,\n            children=[f\"deep-{index + 1}\"] if index < depth - 1 else [],\n        )\n        for index in range(depth)\n    ]\n\n    validate_tree(nodes)\n\n\n# Explicit graph-edge integrity\n\n\ndef test_accepts_resolved_graph_edge() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\"),\n    ]\n    edges = [make_edge(\"root\", \"child\")]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_accepts_unresolved_graph_edge_endpoint() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"missing\",\n            target_endpoint=make_endpoint(\n                \"missing\",\n                status=\"unresolved\",\n            ),\n        )\n    ]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_accepts_ambiguous_graph_edge_endpoint() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"candidate-a\"),\n        make_node(\"candidate-b\"),\n    ]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous-native-id\",\n            target_endpoint=make_endpoint(\n                \"ambiguous-native-id\",\n                status=\"ambiguous\",\n                candidates=[\n                    node_id(DOCUMENT_ID, \"candidate-a\"),\n                    node_id(DOCUMENT_ID, \"candidate-b\"),\n                ],\n            ),\n        )\n    ]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_resolved_endpoint_referencing_missing_node() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"missing\",\n            target_endpoint=make_endpoint(\n                \"missing\",\n                resolved_id=node_id(DOCUMENT_ID, \"missing\"),\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"references missing node\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_ambiguous_endpoint_without_candidates() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous\",\n            target_endpoint=make_endpoint(\n                \"ambiguous\",\n                status=\"ambiguous\",\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"must preserve candidate\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_ambiguous_endpoint_with_missing_candidate() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous\",\n            target_endpoint=make_endpoint(\n                \"ambiguous\",\n                status=\"ambiguous\",\n                candidates=[node_id(DOCUMENT_ID, \"missing\")],\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"missing candidate node\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_duplicate_edge_identity() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\"),\n    ]\n    edge = make_edge(\"root\", \"child\")\n\n    with pytest.raises(GraphValidationError, match=\"Duplicate edge_id\"):\n        validate_graph_edges(make_graph(), nodes, [], [edge, edge])\n</CodeBlock>\n\nThen run:\n\n```bash\n./.venv/bin/pytest -q\n```\n\nOne thing to watch: the edge tests deliberately exercise the current `edge_id()` API and the endpoint contract. If those tests expose a mismatch, we'll correct the implementation against the actual schema and identity function rather than weakening the tests."
+          ]
+        },
+        "create_time": 1795896404.752876,
+        "end_turn": true,
+        "id": "9f0e3ef2-c478-451f-b0af-176b2f4336f3",
+        "metadata": {
+          "branching_from_conversation_id": "6b0b3235-e530-83e8-8f96-45d451900319",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (27)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "gnmx8e",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "\nimport pytest\n\nfrom cics.graph.validation import (\n    GraphValidationError,\n    validate_conversation_graph,\n    validate_graph_edges,\n    validate_mapping_tree_projection,\n)\nfrom cics.provenance.identity import edge_id, node_id\n\n\nDOCUMENT_ID = \"doc_\" + \"b\" * 64\n\n\ndef make_node(\n    native_id: str,\n    *,\n    parent: str | None = None,\n    children: list[str] | None = None,\n    message: str | None = None,\n) -> dict:\n    return {\n        \"node_id\": node_id(DOCUMENT_ID, native_id),\n        \"document_id\": DOCUMENT_ID,\n        \"native_node_id\": native_id,\n        \"parent_node_id\": (\n            node_id(DOCUMENT_ID, parent) if parent is not None else None\n        ),\n        \"child_node_ids\": [\n            node_id(DOCUMENT_ID, child)\n            for child in (children or [])\n        ],\n        \"message_id\": message,\n    }\n\n\ndef make_graph(current: str | None = None) -> dict:\n    return {\n        \"document_id\": DOCUMENT_ID,\n        \"current_node_id\": (\n            node_id(DOCUMENT_ID, current) if current is not None else None\n        ),\n    }\n\n\ndef make_message(identifier: str = \"msg_\" + \"f\" * 64) -> dict:\n    return {\n        \"message_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n    }\n\n\ndef make_endpoint(\n    native_id: str,\n    *,\n    status: str = \"resolved\",\n    resolved_id: str | None = None,\n    candidates: list[str] | None = None,\n) -> dict:\n    return {\n        \"native_node_id\": native_id,\n        \"node_id\": (\n            resolved_id\n            if resolved_id is not None\n            else node_id(DOCUMENT_ID, native_id)\n            if status == \"resolved\"\n            else None\n        ),\n        \"resolution_status\": status,\n        \"candidate_node_ids\": candidates or [],\n    }\n\n\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = f\"conversation.edges[{ordinal}]\"\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n\n\ndef validate(\n    nodes: list[dict],\n    messages: list[dict] | None = None,\n    current: str | None = None,\n) -> None:\n    validate_conversation_graph(\n        make_graph(current),\n        nodes,\n        messages or [],\n    )\n\n\ndef validate_tree(\n    nodes: list[dict],\n    messages: list[dict] | None = None,\n    current: str | None = None,\n) -> None:\n    validate_mapping_tree_projection(\n        make_graph(current),\n        nodes,\n        messages or [],\n    )\n\n\n# General graph integrity\n\n\ndef test_accepts_single_root_without_message() -> None:\n    validate([make_node(\"root\")])\n\n\ndef test_accepts_branching_graph_with_ordered_children() -> None:\n    nodes = [\n        make_node(\"root\", children=[\"left\", \"right\"]),\n        make_node(\"left\", parent=\"root\"),\n        make_node(\"right\", parent=\"root\"),\n    ]\n\n    validate(nodes, current=\"right\")\n\n\ndef test_accepts_node_with_message_and_message_less_nodes() -> None:\n    message_id = \"msg_\" + \"f\" * 64\n    nodes = [\n        make_node(\"root\", children=[\"child\"]),\n        make_node(\"child\", parent=\"root\", message=message_id),\n    ]\n\n    validate(nodes, [make_message(message_id)])\n\n\ndef test_accepts_multiple_roots_in_general_graph() -> None:\n    validate([\n        make_node(\"root-a\"),\n        make_node(\"root-b\"),\n    ])\n\n\ndef test_accepts_cycles_in_general_graph() -> None:\n    nodes = [\n        make_node(\"node-a\", parent=\"node-b\", children=[\"node-b\"]),\n        make_node(\"node-b\", parent=\"node-a\", children=[\"node-a\"]),\n    ]\n\n    validate(nodes)\n\n\ndef test_general_graph_does_not_require_parent_child_projection() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\", parent=\"missing\"),\n    ]\n\n    validate(nodes)\n\n\ndef test_rejects_node_from_another_document() -> None:\n    node = make_node(\"root\")\n    node[\"document_id\"] = \"doc_\" + \"c\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"belongs to document\"):\n        validate([node])\n\n\ndef test_rejects_noncanonical_node_identity() -> None:\n    node = make_node(\"root\")\n    node[\"node_id\"] = \"node_\" + \"a\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"canonical identity\"):\n        validate([node])\n\n\ndef test_rejects_missing_message_reference() -> None:\n    nodes = [\n        make_node(\"root\", message=\"msg_\" + \"f\" * 64),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"missing message\"):\n        validate(nodes)\n\n\ndef test_rejects_message_from_another_document() -> None:\n    message = make_message()\n    message[\"document_id\"] = \"doc_\" + \"c\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"belongs to document\"):\n        validate([make_node(\"root\")], [message])\n\n\ndef test_rejects_missing_current_node() -> None:\n    with pytest.raises(GraphValidationError, match=\"current_node_id\"):\n        validate([make_node(\"root\")], current=\"missing\")\n\n\ndef test_rejects_message_referenced_by_multiple_nodes() -> None:\n    message_id = \"msg_\" + \"f\" * 64\n    nodes = [\n        make_node(\"root\", message=message_id),\n        make_node(\"child\", message=message_id),\n    ]\n\n    with pytest.raises(\n        GraphValidationError,\n        match=\"referenced by multiple graph nodes\",\n    ):\n        validate(nodes, [make_message(message_id)])\n\n\ndef test_accepts_empty_graph_without_current_node() -> None:\n    validate([])\n\n\ndef test_rejects_empty_graph_with_current_node() -> None:\n    with pytest.raises(GraphValidationError, match=\"empty graph\"):\n        validate([], current=\"missing\")\n\n\n# Mapping-tree projection integrity\n\n\ndef test_accepts_valid_mapping_tree() -> None:\n    nodes = [\n        make_node(\"root\", children=[\"left\", \"right\"]),\n        make_node(\"left\", parent=\"root\"),\n        make_node(\"right\", parent=\"root\"),\n    ]\n\n    validate_tree(nodes, current=\"right\")\n\n\ndef test_rejects_missing_parent() -> None:\n    node = make_node(\"child\", parent=\"missing\")\n\n    with pytest.raises(GraphValidationError, match=\"missing parent\"):\n        validate_tree([node])\n\n\ndef test_rejects_missing_child() -> None:\n    node = make_node(\"root\", children=[\"missing\"])\n\n    with pytest.raises(GraphValidationError, match=\"missing child\"):\n        validate_tree([node])\n\n\ndef test_rejects_nonreciprocal_parent_child_relationship() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\", parent=\"root\"),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"does not list node\"):\n        validate_tree(nodes)\n\n\ndef test_rejects_multiple_roots() -> None:\n    nodes = [\n        make_node(\"root-a\"),\n        make_node(\"root-b\"),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"exactly one root\"):\n        validate_tree(nodes)\n\n\ndef test_rejects_self_parent_and_self_child() -> None:\n    node = make_node(\"root\")\n    node[\"parent_node_id\"] = node[\"node_id\"]\n    node[\"child_node_ids\"] = [node[\"node_id\"]]\n\n    with pytest.raises(GraphValidationError):\n        validate_tree([node])\n\n\ndef test_rejects_disconnected_nodes() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\n            \"isolated-a\",\n            parent=\"isolated-b\",\n            children=[\"isolated-b\"],\n        ),\n        make_node(\n            \"isolated-b\",\n            parent=\"isolated-a\",\n            children=[\"isolated-a\"],\n        ),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"not reachable\"):\n        validate_tree(nodes)\n\n\ndef test_accepts_deep_mapping_tree_without_recursion_failure() -> None:\n    depth = 1200\n    nodes = [\n        make_node(\n            f\"deep-{index}\",\n            parent=f\"deep-{index - 1}\" if index > 0 else None,\n            children=[f\"deep-{index + 1}\"] if index < depth - 1 else [],\n        )\n        for index in range(depth)\n    ]\n\n    validate_tree(nodes)\n\n\n# Explicit graph-edge integrity\n\n\ndef test_accepts_resolved_graph_edge() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\"),\n    ]\n    edges = [make_edge(\"root\", \"child\")]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_accepts_unresolved_graph_edge_endpoint() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"missing\",\n            target_endpoint=make_endpoint(\n                \"missing\",\n                status=\"unresolved\",\n            ),\n        )\n    ]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_accepts_ambiguous_graph_edge_endpoint() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"candidate-a\"),\n        make_node(\"candidate-b\"),\n    ]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous-native-id\",\n            target_endpoint=make_endpoint(\n                \"ambiguous-native-id\",\n                status=\"ambiguous\",\n                candidates=[\n                    node_id(DOCUMENT_ID, \"candidate-a\"),\n                    node_id(DOCUMENT_ID, \"candidate-b\"),\n                ],\n            ),\n        )\n    ]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_resolved_endpoint_referencing_missing_node() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"missing\",\n            target_endpoint=make_endpoint(\n                \"missing\",\n                resolved_id=node_id(DOCUMENT_ID, \"missing\"),\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"references missing node\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_ambiguous_endpoint_without_candidates() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous\",\n            target_endpoint=make_endpoint(\n                \"ambiguous\",\n                status=\"ambiguous\",\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"must preserve candidate\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_ambiguous_endpoint_with_missing_candidate() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous\",\n            target_endpoint=make_endpoint(\n                \"ambiguous\",\n                status=\"ambiguous\",\n                candidates=[node_id(DOCUMENT_ID, \"missing\")],\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"missing candidate node\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\n\ndef test_rejects_duplicate_edge_identity() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\"),\n    ]\n    edge = make_edge(\"root\", \"child\")\n\n    with pytest.raises(GraphValidationError, match=\"Duplicate edge_id\"):\n        validate_graph_edges(make_graph(), nodes, [], [edge, edge])\n",
+                "editable": true,
+                "language": "python",
+                "widget_type": "code_block"
+              },
+              "end_idx": 0,
+              "matched_text": "",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 0,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "./.venv/bin/pytest -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 11994,
+              "matched_text": "```bash\n./.venv/bin/pytest -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 11961,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "6057c24f-70bc-5002-b14f-fd1858e846b7": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              },
+              "926b1b71-5898-5a6f-ad41-ee5b1b01fb12": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),(__dilConstants[\"8\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"7\"]}):__dilConstants[\"8\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"8\"].value}):__dilConstants[\"8\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"8\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The test file needs more than changing six function calls. I've kept the existing integrity tests, moved topology-specific tests to the tree validator, and added tests proving that general graphs can represent multiple roots, cycles, and unresolved relationships.",
+              "1": "Replace the entire contents of ",
+              "2": "tests/unit/test_graph_validation.py",
+              "3": " with:",
+              "4": "6057c24f-70bc-5002-b14f-fd1858e846b7",
+              "5": null,
+              "6": "Then run:",
+              "7": "926b1b71-5898-5a6f-ad41-ee5b1b01fb12",
+              "8": null,
+              "9": "One thing to watch: the edge tests deliberately exercise the current ",
+              "10": "edge_id()",
+              "11": " API and the endpoint contract. If those tests expose a mismatch, we'll correct the implementation against the actual schema and identity function rather than weakening the tests."
+            },
+            "fallbackMarkdown": "The test file needs more than changing six function calls. I've kept the existing integrity tests, moved topology-specific tests to the tree validator, and added tests proving that general graphs can represent multiple roots, cycles, and unresolved relationships.\n\nReplace the entire contents of `tests/unit/test_graph_validation.py` with\\:\n\n```python\n\nimport pytest\n\nfrom cics.graph.validation import (\n    GraphValidationError,\n    validate_conversation_graph,\n    validate_graph_edges,\n    validate_mapping_tree_projection,\n)\nfrom cics.provenance.identity import edge_id, node_id\n\nDOCUMENT_ID = \"doc_\" + \"b\" * 64\n\ndef make_node(\n    native_id: str,\n    *,\n    parent: str | None = None,\n    children: list[str] | None = None,\n    message: str | None = None,\n) -> dict:\n    return {\n        \"node_id\": node_id(DOCUMENT_ID, native_id),\n        \"document_id\": DOCUMENT_ID,\n        \"native_node_id\": native_id,\n        \"parent_node_id\": (\n            node_id(DOCUMENT_ID, parent) if parent is not None else None\n        ),\n        \"child_node_ids\": [\n            node_id(DOCUMENT_ID, child)\n            for child in (children or [])\n        ],\n        \"message_id\": message,\n    }\n\ndef make_graph(current: str | None = None) -> dict:\n    return {\n        \"document_id\": DOCUMENT_ID,\n        \"current_node_id\": (\n            node_id(DOCUMENT_ID, current) if current is not None else None\n        ),\n    }\n\ndef make_message(identifier: str = \"msg_\" + \"f\" * 64) -> dict:\n    return {\n        \"message_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n    }\n\ndef make_endpoint(\n    native_id: str,\n    *,\n    status: str = \"resolved\",\n    resolved_id: str | None = None,\n    candidates: list[str] | None = None,\n) -> dict:\n    return {\n        \"native_node_id\": native_id,\n        \"node_id\": (\n            resolved_id\n            if resolved_id is not None\n            else node_id(DOCUMENT_ID, native_id)\n            if status == \"resolved\"\n            else None\n        ),\n        \"resolution_status\": status,\n        \"candidate_node_ids\": candidates or [],\n    }\n\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = f\"conversation.edges[{ordinal}]\"\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n\ndef validate(\n    nodes: list[dict],\n    messages: list[dict] | None = None,\n    current: str | None = None,\n) -> None:\n    validate_conversation_graph(\n        make_graph(current),\n        nodes,\n        messages or [],\n    )\n\ndef validate_tree(\n    nodes: list[dict],\n    messages: list[dict] | None = None,\n    current: str | None = None,\n) -> None:\n    validate_mapping_tree_projection(\n        make_graph(current),\n        nodes,\n        messages or [],\n    )\n\n# General graph integrity\n\ndef test_accepts_single_root_without_message() -> None:\n    validate([make_node(\"root\")])\n\ndef test_accepts_branching_graph_with_ordered_children() -> None:\n    nodes = [\n        make_node(\"root\", children=[\"left\", \"right\"]),\n        make_node(\"left\", parent=\"root\"),\n        make_node(\"right\", parent=\"root\"),\n    ]\n\n    validate(nodes, current=\"right\")\n\ndef test_accepts_node_with_message_and_message_less_nodes() -> None:\n    message_id = \"msg_\" + \"f\" * 64\n    nodes = [\n        make_node(\"root\", children=[\"child\"]),\n        make_node(\"child\", parent=\"root\", message=message_id),\n    ]\n\n    validate(nodes, [make_message(message_id)])\n\ndef test_accepts_multiple_roots_in_general_graph() -> None:\n    validate([\n        make_node(\"root-a\"),\n        make_node(\"root-b\"),\n    ])\n\ndef test_accepts_cycles_in_general_graph() -> None:\n    nodes = [\n        make_node(\"node-a\", parent=\"node-b\", children=[\"node-b\"]),\n        make_node(\"node-b\", parent=\"node-a\", children=[\"node-a\"]),\n    ]\n\n    validate(nodes)\n\ndef test_general_graph_does_not_require_parent_child_projection() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\", parent=\"missing\"),\n    ]\n\n    validate(nodes)\n\ndef test_rejects_node_from_another_document() -> None:\n    node = make_node(\"root\")\n    node[\"document_id\"] = \"doc_\" + \"c\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"belongs to document\"):\n        validate([node])\n\ndef test_rejects_noncanonical_node_identity() -> None:\n    node = make_node(\"root\")\n    node[\"node_id\"] = \"node_\" + \"a\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"canonical identity\"):\n        validate([node])\n\ndef test_rejects_missing_message_reference() -> None:\n    nodes = [\n        make_node(\"root\", message=\"msg_\" + \"f\" * 64),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"missing message\"):\n        validate(nodes)\n\ndef test_rejects_message_from_another_document() -> None:\n    message = make_message()\n    message[\"document_id\"] = \"doc_\" + \"c\" * 64\n\n    with pytest.raises(GraphValidationError, match=\"belongs to document\"):\n        validate([make_node(\"root\")], [message])\n\ndef test_rejects_missing_current_node() -> None:\n    with pytest.raises(GraphValidationError, match=\"current_node_id\"):\n        validate([make_node(\"root\")], current=\"missing\")\n\ndef test_rejects_message_referenced_by_multiple_nodes() -> None:\n    message_id = \"msg_\" + \"f\" * 64\n    nodes = [\n        make_node(\"root\", message=message_id),\n        make_node(\"child\", message=message_id),\n    ]\n\n    with pytest.raises(\n        GraphValidationError,\n        match=\"referenced by multiple graph nodes\",\n    ):\n        validate(nodes, [make_message(message_id)])\n\ndef test_accepts_empty_graph_without_current_node() -> None:\n    validate([])\n\ndef test_rejects_empty_graph_with_current_node() -> None:\n    with pytest.raises(GraphValidationError, match=\"empty graph\"):\n        validate([], current=\"missing\")\n\n# Mapping-tree projection integrity\n\ndef test_accepts_valid_mapping_tree() -> None:\n    nodes = [\n        make_node(\"root\", children=[\"left\", \"right\"]),\n        make_node(\"left\", parent=\"root\"),\n        make_node(\"right\", parent=\"root\"),\n    ]\n\n    validate_tree(nodes, current=\"right\")\n\ndef test_rejects_missing_parent() -> None:\n    node = make_node(\"child\", parent=\"missing\")\n\n    with pytest.raises(GraphValidationError, match=\"missing parent\"):\n        validate_tree([node])\n\ndef test_rejects_missing_child() -> None:\n    node = make_node(\"root\", children=[\"missing\"])\n\n    with pytest.raises(GraphValidationError, match=\"missing child\"):\n        validate_tree([node])\n\ndef test_rejects_nonreciprocal_parent_child_relationship() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\", parent=\"root\"),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"does not list node\"):\n        validate_tree(nodes)\n\ndef test_rejects_multiple_roots() -> None:\n    nodes = [\n        make_node(\"root-a\"),\n        make_node(\"root-b\"),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"exactly one root\"):\n        validate_tree(nodes)\n\ndef test_rejects_self_parent_and_self_child() -> None:\n    node = make_node(\"root\")\n    node[\"parent_node_id\"] = node[\"node_id\"]\n    node[\"child_node_ids\"] = [node[\"node_id\"]]\n\n    with pytest.raises(GraphValidationError):\n        validate_tree([node])\n\ndef test_rejects_disconnected_nodes() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\n            \"isolated-a\",\n            parent=\"isolated-b\",\n            children=[\"isolated-b\"],\n        ),\n        make_node(\n            \"isolated-b\",\n            parent=\"isolated-a\",\n            children=[\"isolated-a\"],\n        ),\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"not reachable\"):\n        validate_tree(nodes)\n\ndef test_accepts_deep_mapping_tree_without_recursion_failure() -> None:\n    depth = 1200\n    nodes = [\n        make_node(\n            f\"deep-{index}\",\n            parent=f\"deep-{index - 1}\" if index > 0 else None,\n            children=[f\"deep-{index + 1}\"] if index < depth - 1 else [],\n        )\n        for index in range(depth)\n    ]\n\n    validate_tree(nodes)\n\n# Explicit graph-edge integrity\n\ndef test_accepts_resolved_graph_edge() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\"),\n    ]\n    edges = [make_edge(\"root\", \"child\")]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\ndef test_accepts_unresolved_graph_edge_endpoint() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"missing\",\n            target_endpoint=make_endpoint(\n                \"missing\",\n                status=\"unresolved\",\n            ),\n        )\n    ]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\ndef test_accepts_ambiguous_graph_edge_endpoint() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"candidate-a\"),\n        make_node(\"candidate-b\"),\n    ]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous-native-id\",\n            target_endpoint=make_endpoint(\n                \"ambiguous-native-id\",\n                status=\"ambiguous\",\n                candidates=[\n                    node_id(DOCUMENT_ID, \"candidate-a\"),\n                    node_id(DOCUMENT_ID, \"candidate-b\"),\n                ],\n            ),\n        )\n    ]\n\n    validate_graph_edges(make_graph(), nodes, [], edges)\n\ndef test_rejects_resolved_endpoint_referencing_missing_node() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"missing\",\n            target_endpoint=make_endpoint(\n                \"missing\",\n                resolved_id=node_id(DOCUMENT_ID, \"missing\"),\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"references missing node\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\ndef test_rejects_ambiguous_endpoint_without_candidates() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous\",\n            target_endpoint=make_endpoint(\n                \"ambiguous\",\n                status=\"ambiguous\",\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"must preserve candidate\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\ndef test_rejects_ambiguous_endpoint_with_missing_candidate() -> None:\n    nodes = [make_node(\"root\")]\n    edges = [\n        make_edge(\n            \"root\",\n            \"ambiguous\",\n            target_endpoint=make_endpoint(\n                \"ambiguous\",\n                status=\"ambiguous\",\n                candidates=[node_id(DOCUMENT_ID, \"missing\")],\n            ),\n        )\n    ]\n\n    with pytest.raises(GraphValidationError, match=\"missing candidate node\"):\n        validate_graph_edges(make_graph(), nodes, [], edges)\n\ndef test_rejects_duplicate_edge_identity() -> None:\n    nodes = [\n        make_node(\"root\"),\n        make_node(\"child\"),\n    ]\n    edge = make_edge(\"root\", \"child\")\n\n    with pytest.raises(GraphValidationError, match=\"Duplicate edge_id\"):\n        validate_graph_edges(make_graph(), nodes, [], [edge, edge])\n```\n\nThen run\\:\n\n```bash\n./.venv/bin/pytest -q\n```\n\nOne thing to watch: the edge tests deliberately exercise the current `edge_id()` API and the endpoint contract. If those tests expose a mismatch, we'll correct the implementation against the actual schema and identity function rather than weakening the tests.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "c65bee70-56c2-4d8e-8532-175f1815ca37",
+          "view_state": {},
+          "working_turn_id": "30077563-005a-4ae8-afc9-88aff11122b4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896455.611134,
+        "weight": 1
+      },
+      "parent": "8db40b77-edf3-4808-a0ed-6feee9f36d70"
+    },
+    "af1f2cfe-14a6-48a5-9810-167ad3dea358": {
+      "children": [
+        "7a5eccc7-ee1e-4478-8ce3-331f01180660"
+      ],
+      "id": "af1f2cfe-14a6-48a5-9810-167ad3dea358",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "(**1**)(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ ./.venv/bin/pytest -q \\\n................................................................                                                                                     [100%] \\\n**64 passed** in 0.32s \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795896612.209,
+        "end_turn": null,
+        "id": "af1f2cfe-14a6-48a5-9810-167ad3dea358",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "ec4585a0-bab5-4fc9-8241-1f9bf37204ba",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "93d6ec25-c373-47ed-b829-60e25d4d863b",
+          "turn_id": "baaa42dc-f7ba-5f3d-b7dd-6c3b5f11cc41",
+          "working_turn_id": "93d6ec25-c373-47ed-b829-60e25d4d863b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896631.32627,
+        "weight": 1
+      },
+      "parent": "d98fdf99-d256-4400-b26e-3ce7fcf2eadb"
+    },
+    "b8f4d6fe-8690-4464-b1e7-5b6d15cca836": {
+      "children": [
+        "642c079a-c294-4a16-879a-edbf5848ff44"
+      ],
+      "id": "b8f4d6fe-8690-4464-b1e7-5b6d15cca836",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            ".........................FFFFFFF................................                                                                                     [100%]\n========================================================================= FAILURES =========================================================================\n_____________________________________________________________ test_accepts_resolved_graph_edge _____________________________________________________________\n\n    def test_accepts_resolved_graph_edge() -> None:\n        nodes = [\n            make_node(\"root\"),\n            make_node(\"child\"),\n        ]\n>       edges = [make_edge(\"root\", \"child\")]\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/unit/test_graph_validation.py:349: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_graph_validation.py:87: in make_edge\n    identifier = edge_id(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ndocument_id = 'doc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', relationship_type = 'reply', source_native_node_id = 'root'\ntarget_native_node_id = 'child', source_locator = 'conversation.edges[0]', edge_ordinal = 0, native_edge_id = None\n\n    def edge_id(\n        document_id: str,\n        *,\n        relationship_type: str,\n        source_native_node_id: str,\n        target_native_node_id: str,\n        source_locator: Mapping[str, Any],\n        edge_ordinal: int,\n        native_edge_id: str | None = None,\n    ) -> str:\n        \"\"\"Return a deterministic, document-scoped identity for a graph edge.\"\"\"\n        validate_hash_id(document_id, expected_prefix=\"doc\")\n        required = {\n            \"relationship_type\": relationship_type,\n            \"source_native_node_id\": source_native_node_id,\n            \"target_native_node_id\": target_native_node_id,\n        }\n        for name, value in required.items():\n            if not isinstance(value, str) or not value.strip():\n                raise ValueError(f\"{name} must be a non-empty string\")\n        if not isinstance(source_locator, Mapping) or not source_locator:\n>           raise ValueError(\"source_locator must be a non-empty mapping\")\nE           ValueError: source_locator must be a non-empty mapping\n\nsrc/cics/provenance/identity.py:94: ValueError\n_______________________________________________________ test_accepts_unresolved_graph_edge_endpoint ________________________________________________________\n\n    def test_accepts_unresolved_graph_edge_endpoint() -> None:\n        nodes = [make_node(\"root\")]\n        edges = [\n>           make_edge(\n                \"root\",\n                \"missing\",\n                target_endpoint=make_endpoint(\n                    \"missing\",\n                    status=\"unresolved\",\n                ),\n            )\n        ]\n\ntests/unit/test_graph_validation.py:357: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_graph_validation.py:87: in make_edge\n    identifier = edge_id(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ndocument_id = 'doc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', relationship_type = 'reply', source_native_node_id = 'root'\ntarget_native_node_id = 'missing', source_locator = 'conversation.edges[0]', edge_ordinal = 0, native_edge_id = None\n\n    def edge_id(\n        document_id: str,\n        *,\n        relationship_type: str,\n        source_native_node_id: str,\n        target_native_node_id: str,\n        source_locator: Mapping[str, Any],\n        edge_ordinal: int,\n        native_edge_id: str | None = None,\n    ) -> str:\n        \"\"\"Return a deterministic, document-scoped identity for a graph edge.\"\"\"\n        validate_hash_id(document_id, expected_prefix=\"doc\")\n        required = {\n            \"relationship_type\": relationship_type,\n            \"source_native_node_id\": source_native_node_id,\n            \"target_native_node_id\": target_native_node_id,\n        }\n        for name, value in required.items():\n            if not isinstance(value, str) or not value.strip():\n                raise ValueError(f\"{name} must be a non-empty string\")\n        if not isinstance(source_locator, Mapping) or not source_locator:\n>           raise ValueError(\"source_locator must be a non-empty mapping\")\nE           ValueError: source_locator must be a non-empty mapping\n\nsrc/cics/provenance/identity.py:94: ValueError\n________________________________________________________ test_accepts_ambiguous_graph_edge_endpoint ________________________________________________________\n\n    def test_accepts_ambiguous_graph_edge_endpoint() -> None:\n        nodes = [\n            make_node(\"root\"),\n            make_node(\"candidate-a\"),\n            make_node(\"candidate-b\"),\n        ]\n        edges = [\n>           make_edge(\n                \"root\",\n                \"ambiguous-native-id\",\n                target_endpoint=make_endpoint(\n                    \"ambiguous-native-id\",\n                    status=\"ambiguous\",\n                    candidates=[\n                        node_id(DOCUMENT_ID, \"candidate-a\"),\n                        node_id(DOCUMENT_ID, \"candidate-b\"),\n                    ],\n                ),\n            )\n        ]\n\ntests/unit/test_graph_validation.py:377: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_graph_validation.py:87: in make_edge\n    identifier = edge_id(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ndocument_id = 'doc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', relationship_type = 'reply', source_native_node_id = 'root'\ntarget_native_node_id = 'ambiguous-native-id', source_locator = 'conversation.edges[0]', edge_ordinal = 0, native_edge_id = None\n\n    def edge_id(\n        document_id: str,\n        *,\n        relationship_type: str,\n        source_native_node_id: str,\n        target_native_node_id: str,\n        source_locator: Mapping[str, Any],\n        edge_ordinal: int,\n        native_edge_id: str | None = None,\n    ) -> str:\n        \"\"\"Return a deterministic, document-scoped identity for a graph edge.\"\"\"\n        validate_hash_id(document_id, expected_prefix=\"doc\")\n        required = {\n            \"relationship_type\": relationship_type,\n            \"source_native_node_id\": source_native_node_id,\n            \"target_native_node_id\": target_native_node_id,\n        }\n        for name, value in required.items():\n            if not isinstance(value, str) or not value.strip():\n                raise ValueError(f\"{name} must be a non-empty string\")\n        if not isinstance(source_locator, Mapping) or not source_locator:\n>           raise ValueError(\"source_locator must be a non-empty mapping\")\nE           ValueError: source_locator must be a non-empty mapping\n\nsrc/cics/provenance/identity.py:94: ValueError\n_________________________________________________ test_rejects_resolved_endpoint_referencing_missing_node __________________________________________________\n\n    def test_rejects_resolved_endpoint_referencing_missing_node() -> None:\n        nodes = [make_node(\"root\")]\n        edges = [\n>           make_edge(\n                \"root\",\n                \"missing\",\n                target_endpoint=make_endpoint(\n                    \"missing\",\n                    resolved_id=node_id(DOCUMENT_ID, \"missing\"),\n                ),\n            )\n        ]\n\ntests/unit/test_graph_validation.py:397: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_graph_validation.py:87: in make_edge\n    identifier = edge_id(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ndocument_id = 'doc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', relationship_type = 'reply', source_native_node_id = 'root'\ntarget_native_node_id = 'missing', source_locator = 'conversation.edges[0]', edge_ordinal = 0, native_edge_id = None\n\n    def edge_id(\n        document_id: str,\n        *,\n        relationship_type: str,\n        source_native_node_id: str,\n        target_native_node_id: str,\n        source_locator: Mapping[str, Any],\n        edge_ordinal: int,\n        native_edge_id: str | None = None,\n    ) -> str:\n        \"\"\"Return a deterministic, document-scoped identity for a graph edge.\"\"\"\n        validate_hash_id(document_id, expected_prefix=\"doc\")\n        required = {\n            \"relationship_type\": relationship_type,\n            \"source_native_node_id\": source_native_node_id,\n            \"target_native_node_id\": target_native_node_id,\n        }\n        for name, value in required.items():\n            if not isinstance(value, str) or not value.strip():\n                raise ValueError(f\"{name} must be a non-empty string\")\n        if not isinstance(source_locator, Mapping) or not source_locator:\n>           raise ValueError(\"source_locator must be a non-empty mapping\")\nE           ValueError: source_locator must be a non-empty mapping\n\nsrc/cics/provenance/identity.py:94: ValueError\n____________________________________________________ test_rejects_ambiguous_endpoint_without_candidates ____________________________________________________\n\n    def test_rejects_ambiguous_endpoint_without_candidates() -> None:\n        nodes = [make_node(\"root\")]\n        edges = [\n>           make_edge(\n                \"root\",\n                \"ambiguous\",\n                target_endpoint=make_endpoint(\n                    \"ambiguous\",\n                    status=\"ambiguous\",\n                ),\n            )\n        ]\n\ntests/unit/test_graph_validation.py:414: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_graph_validation.py:87: in make_edge\n    identifier = edge_id(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ndocument_id = 'doc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', relationship_type = 'reply', source_native_node_id = 'root'\ntarget_native_node_id = 'ambiguous', source_locator = 'conversation.edges[0]', edge_ordinal = 0, native_edge_id = None\n\n    def edge_id(\n        document_id: str,\n        *,\n        relationship_type: str,\n        source_native_node_id: str,\n        target_native_node_id: str,\n        source_locator: Mapping[str, Any],\n        edge_ordinal: int,\n        native_edge_id: str | None = None,\n    ) -> str:\n        \"\"\"Return a deterministic, document-scoped identity for a graph edge.\"\"\"\n        validate_hash_id(document_id, expected_prefix=\"doc\")\n        required = {\n            \"relationship_type\": relationship_type,\n            \"source_native_node_id\": source_native_node_id,\n            \"target_native_node_id\": target_native_node_id,\n        }\n        for name, value in required.items():\n            if not isinstance(value, str) or not value.strip():\n                raise ValueError(f\"{name} must be a non-empty string\")\n        if not isinstance(source_locator, Mapping) or not source_locator:\n>           raise ValueError(\"source_locator must be a non-empty mapping\")\nE           ValueError: source_locator must be a non-empty mapping\n\nsrc/cics/provenance/identity.py:94: ValueError\n__________________________________________________ test_rejects_ambiguous_endpoint_with_missing_candidate __________________________________________________\n\n    def test_rejects_ambiguous_endpoint_with_missing_candidate() -> None:\n        nodes = [make_node(\"root\")]\n        edges = [\n>           make_edge(\n                \"root\",\n                \"ambiguous\",\n                target_endpoint=make_endpoint(\n                    \"ambiguous\",\n                    status=\"ambiguous\",\n                    candidates=[node_id(DOCUMENT_ID, \"missing\")],\n                ),\n            )\n        ]\n\ntests/unit/test_graph_validation.py:431: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_graph_validation.py:87: in make_edge\n    identifier = edge_id(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ndocument_id = 'doc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', relationship_type = 'reply', source_native_node_id = 'root'\ntarget_native_node_id = 'ambiguous', source_locator = 'conversation.edges[0]', edge_ordinal = 0, native_edge_id = None\n\n    def edge_id(\n        document_id: str,\n        *,\n        relationship_type: str,\n        source_native_node_id: str,\n        target_native_node_id: str,\n        source_locator: Mapping[str, Any],\n        edge_ordinal: int,\n        native_edge_id: str | None = None,\n    ) -> str:\n        \"\"\"Return a deterministic, document-scoped identity for a graph edge.\"\"\"\n        validate_hash_id(document_id, expected_prefix=\"doc\")\n        required = {\n            \"relationship_type\": relationship_type,\n            \"source_native_node_id\": source_native_node_id,\n            \"target_native_node_id\": target_native_node_id,\n        }\n        for name, value in required.items():\n            if not isinstance(value, str) or not value.strip():\n                raise ValueError(f\"{name} must be a non-empty string\")\n        if not isinstance(source_locator, Mapping) or not source_locator:\n>           raise ValueError(\"source_locator must be a non-empty mapping\")\nE           ValueError: source_locator must be a non-empty mapping\n\nsrc/cics/provenance/identity.py:94: ValueError\n___________________________________________________________ test_rejects_duplicate_edge_identity ___________________________________________________________\n\n    def test_rejects_duplicate_edge_identity() -> None:\n        nodes = [\n            make_node(\"root\"),\n            make_node(\"child\"),\n        ]\n>       edge = make_edge(\"root\", \"child\")\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/unit/test_graph_validation.py:451: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_graph_validation.py:87: in make_edge\n    identifier = edge_id(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\ndocument_id = 'doc_bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb', relationship_type = 'reply', source_native_node_id = 'root'\ntarget_native_node_id = 'child', source_locator = 'conversation.edges[0]', edge_ordinal = 0, native_edge_id = None\n\n    def edge_id(\n        document_id: str,\n        *,\n        relationship_type: str,\n        source_native_node_id: str,\n        target_native_node_id: str,\n        source_locator: Mapping[str, Any],\n        edge_ordinal: int,\n        native_edge_id: str | None = None,\n    ) -> str:\n        \"\"\"Return a deterministic, document-scoped identity for a graph edge.\"\"\"\n        validate_hash_id(document_id, expected_prefix=\"doc\")\n        required = {\n            \"relationship_type\": relationship_type,\n            \"source_native_node_id\": source_native_node_id,\n            \"target_native_node_id\": target_native_node_id,\n        }\n        for name, value in required.items():\n            if not isinstance(value, str) or not value.strip():\n                raise ValueError(f\"{name} must be a non-empty string\")\n        if not isinstance(source_locator, Mapping) or not source_locator:\n>           raise ValueError(\"source_locator must be a non-empty mapping\")\nE           ValueError: source_locator must be a non-empty mapping\n\nsrc/cics/provenance/identity.py:94: ValueError\n================================================================= short test summary info ==================================================================\nFAILED tests/unit/test_graph_validation.py::test_accepts_resolved_graph_edge - ValueError: source_locator must be a non-empty mapping\nFAILED tests/unit/test_graph_validation.py::test_accepts_unresolved_graph_edge_endpoint - ValueError: source_locator must be a non-empty mapping\nFAILED tests/unit/test_graph_validation.py::test_accepts_ambiguous_graph_edge_endpoint - ValueError: source_locator must be a non-empty mapping\nFAILED tests/unit/test_graph_validation.py::test_rejects_resolved_endpoint_referencing_missing_node - ValueError: source_locator must be a non-empty mapping\nFAILED tests/unit/test_graph_validation.py::test_rejects_ambiguous_endpoint_without_candidates - ValueError: source_locator must be a non-empty mapping\nFAILED tests/unit/test_graph_validation.py::test_rejects_ambiguous_endpoint_with_missing_candidate - ValueError: source_locator must be a non-empty mapping\nFAILED tests/unit/test_graph_validation.py::test_rejects_duplicate_edge_identity - ValueError: source_locator must be a non-empty mapping\n7 failed, 57 passed in 0.51s\n(1)(deck@ExosSteamDeck chat_intelligence_and_continuity_system)$"
+          ]
+        },
+        "create_time": 1795896478.654,
+        "end_turn": null,
+        "id": "b8f4d6fe-8690-4464-b1e7-5b6d15cca836",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "35f884ee-07e7-4607-b87f-788c8a5be228",
+          "turn_exchange_id": "863e2f35-b0c6-4249-b777-6d4c9e4a3cdc",
+          "turn_id": "7e0405d4-c839-5fa8-89ea-1ce187709228",
+          "working_turn_id": "863e2f35-b0c6-4249-b777-6d4c9e4a3cdc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896495.696568,
+        "weight": 1
+      },
+      "parent": "9f0e3ef2-c478-451f-b0af-176b2f4336f3"
+    },
+    "d3b35c0e-349e-4c60-bbeb-e6f52ad5a23a": {
+      "children": [
+        "ecce301f-44bb-415a-b903-9ce296dc0961"
+      ],
+      "id": "d3b35c0e-349e-4c60-bbeb-e6f52ad5a23a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Yes. The 64 passing tests give us a good checkpoint to preserve.\n\nBefore committing, let's verify exactly what will be included. From the repository root, run:\n\n```bash\ngit status --short --branch\n```\n\nPaste the output. I'll review the changed and untracked files, then give you the precise commit and SSH push commands. We will not include unrelated files, and we won't change branches or remotes."
+          ]
+        },
+        "create_time": 1795896658.152136,
+        "end_turn": true,
+        "id": "d3b35c0e-349e-4c60-bbeb-e6f52ad5a23a",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "bpj388",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git status --short --branch",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 201,
+              "matched_text": "```bash\ngit status --short --branch\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 162,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "1b248d93-bd48-54fb-ac1b-8ef4114d09da": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Yes. The 64 passing tests give us a good checkpoint to preserve.",
+              "1": "Before committing, let's verify exactly what will be included. From the repository root, run:",
+              "2": "1b248d93-bd48-54fb-ac1b-8ef4114d09da",
+              "3": null,
+              "4": "Paste the output. I'll review the changed and untracked files, then give you the precise commit and SSH push commands. We will not include unrelated files, and we won't change branches or remotes."
+            },
+            "fallbackMarkdown": "Yes. The 64 passing tests give us a good checkpoint to preserve.\n\nBefore committing, let's verify exactly what will be included. From the repository root, run\\:\n\n```bash\ngit status --short --branch\n```\n\nPaste the output. I'll review the changed and untracked files, then give you the precise commit and SSH push commands. We will not include unrelated files, and we won't change branches or remotes.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "70be162f-0777-40ff-af3f-d00970f20ccd",
+          "request_id": "a1eb05de-79bf-4752-93f1-5d43fd01c621",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "8d86ec46-0c37-4c87-917a-d6da4453463f",
+          "turn_id": "b1230c6e-f31b-461c-93b5-027068dd6bb2",
+          "view_state": {},
+          "working_turn_id": "8d86ec46-0c37-4c87-917a-d6da4453463f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896663.729901,
+        "weight": 1
+      },
+      "parent": "70be162f-0777-40ff-af3f-d00970f20ccd"
+    },
+    "d98fdf99-d256-4400-b26e-3ce7fcf2eadb": {
+      "children": [
+        "af1f2cfe-14a6-48a5-9810-167ad3dea358"
+      ],
+      "id": "d98fdf99-d256-4400-b26e-3ce7fcf2eadb",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "You're right. The function does exist in the file you pasted, but my previous instruction wasn't precise enough: I should have identified the exact function by its opening lines and the exact replacement boundaries.\n\nIn your current file, find this line:\n\n```python\ndef make_edge(\n```\n\nReplace everything from that line through the end of that function, stopping immediately before:\n\n```python\ndef validate(\n```\n\nUse this replacement:\n\n<CodeBlock language=\"python\" editable>\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = {\n        \"path\": f\"conversation.edges[{ordinal}]\",\n    }\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n</CodeBlock>\n\nThe only functional change is that `source_locator` is now a mapping, matching the actual `edge_id()` signature. No other test code needs to change for this error.\n\nThen rerun `./.venv/bin/pytest -q`."
+          ]
+        },
+        "create_time": 1795896541.130626,
+        "end_turn": true,
+        "id": "d98fdf99-d256-4400-b26e-3ce7fcf2eadb",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "x1yq13",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "m938ea",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "def make_edge(",
+                "language": "python",
+                "widget_type": "code_block"
+              },
+              "end_idx": 285,
+              "matched_text": "```python\ndef make_edge(\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 257,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "def validate(",
+                "language": "python",
+                "widget_type": "code_block"
+              },
+              "end_idx": 413,
+              "matched_text": "```python\ndef validate(\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 386,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = {\n        \"path\": f\"conversation.edges[{ordinal}]\",\n    }\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n",
+                "editable": true,
+                "language": "python",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1672,
+              "matched_text": "```python\n\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = {\n        \"path\": f\"conversation.edges[{ordinal}]\",\n    }\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 439,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "234bb1a6-6ee2-5edd-a0bc-36850afbd28b": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              },
+              "3264f39d-6a59-5cf4-8702-b30ce4fc9f2f": {
+                "isStreaming": false,
+                "refIndex": 2,
+                "status": "resolved"
+              },
+              "3347f7c5-6b31-5452-9c7d-4e31dcdeb959": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"]),(__dilConstants[\"6\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"5\"]}):__dilConstants[\"6\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"6\"].value}):__dilConstants[\"6\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"6\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:2\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:2\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:2\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"]),__dil.jsx(\"text\",null,__dilConstants[\"15\"],__dil.jsx(\"code\",null,__dilConstants[\"16\"]),__dilConstants[\"17\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "You're right. The function does exist in the file you pasted, but my previous instruction wasn't precise enough: I should have identified the exact function by its opening lines and the exact replacement boundaries.",
+              "1": "In your current file, find this line:",
+              "2": "3347f7c5-6b31-5452-9c7d-4e31dcdeb959",
+              "3": null,
+              "4": "Replace everything from that line through the end of that function, stopping immediately before:",
+              "5": "234bb1a6-6ee2-5edd-a0bc-36850afbd28b",
+              "6": null,
+              "7": "Use this replacement:",
+              "8": "3264f39d-6a59-5cf4-8702-b30ce4fc9f2f",
+              "9": null,
+              "10": "The only functional change is that ",
+              "11": "source_locator",
+              "12": " is now a mapping, matching the actual ",
+              "13": "edge_id()",
+              "14": " signature. No other test code needs to change for this error.",
+              "15": "Then rerun ",
+              "16": "./.venv/bin/pytest -q",
+              "17": "."
+            },
+            "fallbackMarkdown": "You're right. The function does exist in the file you pasted, but my previous instruction wasn't precise enough: I should have identified the exact function by its opening lines and the exact replacement boundaries.\n\nIn your current file, find this line\\:\n\n```python\ndef make_edge(\n```\n\nReplace everything from that line through the end of that function, stopping immediately before\\:\n\n```python\ndef validate(\n```\n\nUse this replacement\\:\n\n```python\n\ndef make_edge(\n    source_native_id: str,\n    target_native_id: str,\n    *,\n    source_endpoint: dict | None = None,\n    target_endpoint: dict | None = None,\n    ordinal: int = 0,\n    relationship_type: str = \"reply\",\n    native_edge_id: str | None = None,\n) -> dict:\n    source_locator = {\n        \"path\": f\"conversation.edges[{ordinal}]\",\n    }\n\n    identifier = edge_id(\n        DOCUMENT_ID,\n        relationship_type=relationship_type,\n        source_native_node_id=source_native_id,\n        target_native_node_id=target_native_id,\n        source_locator=source_locator,\n        edge_ordinal=ordinal,\n        native_edge_id=native_edge_id,\n    )\n\n    return {\n        \"edge_id\": identifier,\n        \"document_id\": DOCUMENT_ID,\n        \"relationship_type\": relationship_type,\n        \"source_endpoint\": source_endpoint or make_endpoint(source_native_id),\n        \"target_endpoint\": target_endpoint or make_endpoint(target_native_id),\n        \"edge_ordinal\": ordinal,\n        \"source_locator\": source_locator,\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n        **(\n            {\"native_edge_id\": native_edge_id}\n            if native_edge_id is not None\n            else {}\n        ),\n    }\n```\n\nThe only functional change is that `source_locator` is now a mapping, matching the actual `edge_id()` signature. No other test code needs to change for this error.\n\nThen rerun `./.venv/bin/pytest -q`\\.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "08cc6ffb-2835-4bea-a611-9a9e3490b7de",
+          "request_id": "33c567cd-ea1d-45ae-9468-c688e4a7e216",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "5a97cf6a-cd86-4fb0-a17b-47860f2324a8",
+          "turn_id": "9e507819-8b4e-4b81-9884-f7a0daf8533e",
+          "view_state": {},
+          "working_turn_id": "5a97cf6a-cd86-4fb0-a17b-47860f2324a8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896599.796482,
+        "weight": 1
+      },
+      "parent": "3afb901d-1ef6-435b-8f12-d779f55093d0"
+    },
+    "e38bb348-794f-47aa-98e9-64e9f85ef37e": {
+      "children": [
+        "06ba43e4-e090-4353-81b6-67e3c2e4c2fe"
+      ],
+      "id": "e38bb348-794f-47aa-98e9-64e9f85ef37e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "That confirms the current state:\n\n- The validator functions exist and their tests pass.\n- No production code currently constructs or references the three graph record types.\n- No ingestion or reconstruction code calls the validators.\n- The graph-specific fields appear only inside `validation.py`.\n\nThis means we should **not force validator calls into an unrelated module**. We first need to locate the actual CICS ingestion and persistence architecture. It may be that graph-record production is still a planned consolidation step rather than implemented functionality.\n\nRun this one command:\n\n```bash\nrg --files src/cics\n```\n\nPaste the output. I'll map the existing modules against the graph contract and identify the next legitimate implementation step."
+          ]
+        },
+        "create_time": 1795896852.600918,
+        "end_turn": true,
+        "id": "e38bb348-794f-47aa-98e9-64e9f85ef37e",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "f6ai6l",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "rg --files src/cics",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 631,
+              "matched_text": "```bash\nrg --files src/cics\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 600,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "ec617341-99f3-52a4-a2e9-14ea53c73dc8": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"1\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]))),__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"bold\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"]),__dil.jsx(\"text\",null,__dilConstants[\"10\"]),(__dilConstants[\"12\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"11\"]}):__dilConstants[\"12\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"12\"].value}):__dilConstants[\"12\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"12\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"13\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "That confirms the current state:",
+              "1": "The validator functions exist and their tests pass.",
+              "2": "No production code currently constructs or references the three graph record types.",
+              "3": "No ingestion or reconstruction code calls the validators.",
+              "4": "The graph-specific fields appear only inside ",
+              "5": "validation.py",
+              "6": ".",
+              "7": "This means we should ",
+              "8": "not force validator calls into an unrelated module",
+              "9": ". We first need to locate the actual CICS ingestion and persistence architecture. It may be that graph-record production is still a planned consolidation step rather than implemented functionality.",
+              "10": "Run this one command:",
+              "11": "ec617341-99f3-52a4-a2e9-14ea53c73dc8",
+              "12": null,
+              "13": "Paste the output. I'll map the existing modules against the graph contract and identify the next legitimate implementation step."
+            },
+            "fallbackMarkdown": "That confirms the current state\\:\n\n- The validator functions exist and their tests pass.\n- No production code currently constructs or references the three graph record types.\n- No ingestion or reconstruction code calls the validators.\n- The graph-specific fields appear only inside `validation.py`\\.\n\nThis means we should **not force validator calls into an unrelated module**\\. We first need to locate the actual CICS ingestion and persistence architecture. It may be that graph-record production is still a planned consolidation step rather than implemented functionality.\n\nRun this one command\\:\n\n```bash\nrg --files src/cics\n```\n\nPaste the output. I'll map the existing modules against the graph contract and identify the next legitimate implementation step.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "8df84b36-d0e8-480b-8dd3-ef7c78d50487",
+          "request_id": "f2e4ea24-f4b1-45bc-9bc5-383bb8b361b6",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "f33cf29c-c74b-411b-a4f3-0203987b2c8f",
+          "turn_id": "a00c0e2a-fddc-4b49-a1c6-ebf48b9875c1",
+          "view_state": {},
+          "working_turn_id": "f33cf29c-c74b-411b-a4f3-0203987b2c8f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896858.326208,
+        "weight": 1
+      },
+      "parent": "8df84b36-d0e8-480b-8dd3-ef7c78d50487"
+    },
+    "ecce301f-44bb-415a-b903-9ce296dc0961": {
+      "children": [
+        "f16ca91c-4885-45ae-ba06-c8a7d807ad7c"
+      ],
+      "id": "ecce301f-44bb-415a-b903-9ce296dc0961",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\## main...origin/main \\\n&#x20;M src/cics/graph/validation.py \\\n&#x20;M tests/unit/test_graph_validation.py \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795896675.451,
+        "end_turn": null,
+        "id": "ecce301f-44bb-415a-b903-9ce296dc0961",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "54446a56-1fec-4035-a524-67e147a9442c",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "2237c8b4-578f-4b64-9798-39b798644aff",
+          "turn_id": "b0ca4ca3-2264-56ad-aebf-377782fed816",
+          "working_turn_id": "2237c8b4-578f-4b64-9798-39b798644aff"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896695.070556,
+        "weight": 1
+      },
+      "parent": "d3b35c0e-349e-4c60-bbeb-e6f52ad5a23a"
+    },
+    "f16ca91c-4885-45ae-ba06-c8a7d807ad7c": {
+      "children": [
+        "4709513f-5c52-4ff0-8038-c1ba619d81a1"
+      ],
+      "id": "f16ca91c-4885-45ae-ba06-c8a7d807ad7c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 5s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795896681.97159,
+        "end_turn": false,
+        "id": "f16ca91c-4885-45ae-ba06-c8a7d807ad7c",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 5,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "08c5c76f-6263-41ac-9f29-3a6165e1348b",
+          "reasoning_end_time": 1795896681.968345,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795896676.4401906,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "54446a56-1fec-4035-a524-67e147a9442c",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "2237c8b4-578f-4b64-9798-39b798644aff",
+          "turn_id": "e4cec7b1-6baf-461e-b01f-0aff2a25b39a",
+          "working_turn_id": "2237c8b4-578f-4b64-9798-39b798644aff"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795896681.97159,
+        "weight": 1
+      },
+      "parent": "ecce301f-44bb-415a-b903-9ce296dc0961"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://raw.githubusercontent.com/blainesmith33/chat_intelligence_and_continuity_system/main/docs/reconstruction/CICS_EXPORT_DOMAIN_MODEL.md",
+    "https://raw.githubusercontent.com/blainesmith33/chat_intelligence_and_continuity_system/main/docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md",
+    "https://www.openai.com",
+    "https://raw.githubusercontent.com/blainesmith33/chat_intelligence_and_continuity_system/main/docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md",
+    "t.name"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (28)",
+  "update_time": 1795967969.062812,
+  "voice": null
+}

@@ -1,0 +1,2198 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "2ac90bc5-815d-491b-aa00-ce2bdbf0b24e",
+    "source_conversation_gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+    "source_conversation_id": "6b0c97bf-fdac-83e8-8ebd-a1759f91f06d",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (83)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0ca978-65c8-83e8-b490-f7e2c3ef3a25",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1795991929.003992,
+  "current_node": "ea9cab8d-30f5-46fd-9918-f889271ffe99",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "05c92d77-4b11-49bb-8e28-622a43a59e86": {
+      "children": [
+        "41686e78-0e1b-4976-966d-48e4c71f9eb4"
+      ],
+      "id": "05c92d77-4b11-49bb-8e28-622a43a59e86",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Rerun the focused suite:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python -m pytest tests/unit/test_chunk_manifest.py -q\n```"
+          ]
+        },
+        "create_time": 1795992080.057673,
+        "end_turn": true,
+        "id": "05c92d77-4b11-49bb-8e28-622a43a59e86",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "4ggxbi",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python -m pytest tests/unit/test_chunk_manifest.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 203,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python -m pytest tests/unit/test_chunk_manifest.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 27,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "e12e2239-6934-55a5-ae1e-c8e53ef4a7c1": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Rerun the focused suite:",
+              "1": "e12e2239-6934-55a5-ae1e-c8e53ef4a7c1",
+              "2": null
+            },
+            "fallbackMarkdown": "Rerun the focused suite\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python -m pytest tests/unit/test_chunk_manifest.py -q\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "530f03ba-02db-4577-ab80-050dc9887625",
+          "request_id": "9e4640a7-fad2-4c37-b302-a15a32417f3e",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "d54b8df2-035a-4a05-99f0-b937727a4c99",
+          "turn_id": "c529d6d3-3a2c-42d3-a237-2a544eea94bb",
+          "view_state": {},
+          "working_turn_id": "d54b8df2-035a-4a05-99f0-b937727a4c99"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992082.40046,
+        "weight": 1
+      },
+      "parent": "c8bf56ff-12d7-4245-8f00-bd13aee4f60a"
+    },
+    "075facb4-d1d6-4310-9213-edfd8d8b8d4e": {
+      "children": [
+        "c8bf56ff-12d7-4245-8f00-bd13aee4f60a"
+      ],
+      "id": "075facb4-d1d6-4310-9213-edfd8d8b8d4e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "`blake3_hex` is exported by `cics.provenance`, but the test file does not import it. Add it to the existing import:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chunk_manifest.py\")\ntext = path.read_text()\n\nold = \"from cics.provenance import chunk_id, chunk_manifest_id\"\nnew = \"from cics.provenance import blake3_hex, chunk_id, chunk_manifest_id\"\n\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected provenance import not found exactly once\")\n\npath.write_text(text.replace(old, new, 1))\nprint(\"Added blake3_hex import.\")\nPY\n```\n\nThen rerun the focused tests."
+          ]
+        },
+        "create_time": 1795992056.939236,
+        "end_turn": true,
+        "id": "075facb4-d1d6-4310-9213-edfd8d8b8d4e",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "tfsp9q",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chunk_manifest.py\")\ntext = path.read_text()\n\nold = \"from cics.provenance import chunk_id, chunk_manifest_id\"\nnew = \"from cics.provenance import blake3_hex, chunk_id, chunk_manifest_id\"\n\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected provenance import not found exactly once\")\n\npath.write_text(text.replace(old, new, 1))\nprint(\"Added blake3_hex import.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 683,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chunk_manifest.py\")\ntext = path.read_text()\n\nold = \"from cics.provenance import chunk_id, chunk_manifest_id\"\nnew = \"from cics.provenance import blake3_hex, chunk_id, chunk_manifest_id\"\n\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected provenance import not found exactly once\")\n\npath.write_text(text.replace(old, new, 1))\nprint(\"Added blake3_hex import.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 118,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "2a96d328-fb1f-58fb-9db2-15bbc0f77864": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"0\"]),__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "blake3_hex",
+              "1": " is exported by ",
+              "2": "cics.provenance",
+              "3": ", but the test file does not import it. Add it to the existing import:",
+              "4": "2a96d328-fb1f-58fb-9db2-15bbc0f77864",
+              "5": null,
+              "6": "Then rerun the focused tests."
+            },
+            "fallbackMarkdown": "`blake3_hex` is exported by `cics.provenance`, but the test file does not import it. Add it to the existing import\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chunk_manifest.py\")\ntext = path.read_text()\n\nold = \"from cics.provenance import chunk_id, chunk_manifest_id\"\nnew = \"from cics.provenance import blake3_hex, chunk_id, chunk_manifest_id\"\n\nif text.count(old) != 1:\n    raise SystemExit(\"STOP: expected provenance import not found exactly once\")\n\npath.write_text(text.replace(old, new, 1))\nprint(\"Added blake3_hex import.\")\nPY\n```\n\nThen rerun the focused tests.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "28f85074-74d6-4ac6-9eca-87491d004559",
+          "request_id": "da8db63c-ab74-4eb7-9a06-00b70a5df171",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "8a4f531e-0633-4801-9640-81a004c2d95b",
+          "turn_id": "9397c573-7c51-49c9-b670-850e8ff91572",
+          "view_state": {},
+          "working_turn_id": "8a4f531e-0633-4801-9640-81a004c2d95b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992060.741601,
+        "weight": 1
+      },
+      "parent": "86dc87bc-d86e-48ae-b4fa-6c050679a108"
+    },
+    "087166c3-b4c2-4277-b68e-2127b9b23b85": {
+      "children": [
+        "acd4f227-32c8-49b8-9314-10ab75fb3012"
+      ],
+      "id": "087166c3-b4c2-4277-b68e-2127b9b23b85",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "/test_chunk_manifest.py && git diff --cached --check && git diff --cached --stat\n config/examples/cics.example.toml                               |   2 +\n docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md |  17 +++-\n docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md        |  94 ++++++++++++------\n schemas/chunk_manifest_metadata_v1.json                         |  88 +++++++++++++++++\n schemas/manifest_metadata_v1.json                               |  89 +++++++++++++++++\n src/cics/config/loader.py                                       |  22 ++++-\n src/cics/config/models.py                                       |   4 +\n src/cics/corpus/__init__.py                                     |  34 +++++++\n src/cics/corpus/chunk_manifest.py                               | 362 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n src/cics/corpus/manifest.py                                     | 253 +++++++++++++++++++++++++++++++++++++++++++++++\n src/cics/corpus/validation.py                                   | 230 ++++++++++++++++++++++++++++++++++++++++++\n src/cics/ingestion/chatgpt_export.py                            |  47 ++++++---\n src/cics/provenance/__init__.py                                 |   4 +\n src/cics/provenance/identity.py                                 | 152 +++++++++++++++++++++++++++-\n src/cics/schemas.py                                             |   2 +\n tests/unit/test_chatgpt_export.py                               | 149 ++++++++++++++++++++++++++++\n tests/unit/test_chunk_manifest.py                               | 302 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n tests/unit/test_config.py                                       |  11 +++\n tests/unit/test_corpus_validation.py                            | 455 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n tests/unit/test_identity.py                                     | 177 ++++++++++++++++++++++++++++++++-\n tests/unit/test_manifest.py                                     | 264 +++++++++++++++++++++++++++++++++++++++++++++++++\n tests/unit/test_schema_registry.py                              |   2 +-\n tests/unit/test_schemas.py                                      | 133 +++++++++++++++++++++++++\n 23 files changed, 2841 insertions(+), 52 deletions(-)"
+          ]
+        },
+        "create_time": 1795992226.09,
+        "end_turn": null,
+        "id": "087166c3-b4c2-4277-b68e-2127b9b23b85",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "27f679fd-bcd2-49e7-9dc5-3b2adf868aa4",
+          "turn_exchange_id": "c66a1036-7d5c-4acb-89cf-2dc0eb093dad",
+          "turn_id": "4b47220a-5f04-5436-bed4-fc7591af7f36",
+          "working_turn_id": "c66a1036-7d5c-4acb-89cf-2dc0eb093dad"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992231.504191,
+        "weight": 1
+      },
+      "parent": "272adc83-cb3b-471a-ac2c-9520347f3895"
+    },
+    "121ce59e-2221-4aea-bbcc-dc2c6bf651b1": {
+      "children": [
+        "f47fad6a-1c23-413b-a563-a70b32916831"
+      ],
+      "id": "121ce59e-2221-4aea-bbcc-dc2c6bf651b1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": "container.exec",
+          "role": "tool"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "execution_output",
+          "text": "--- USER ---\nroot\n--- /run/media/deck ---\nls: cannot access '/run/media/deck': No such file or directory\n--- MOUNTS ---\n--- HOME CANDIDATES ---\n"
+        },
+        "create_time": 1795992141.192918,
+        "end_turn": null,
+        "id": "121ce59e-2221-4aea-bbcc-dc2c6bf651b1",
+        "metadata": {
+          "aggregate_result": {
+            "final_expression_output": "--- USER ---\nroot\n--- /run/media/deck ---\nls: cannot access '/run/media/deck': No such file or directory\n--- MOUNTS ---\n--- HOME CANDIDATES ---\n",
+            "messages": [],
+            "status": "success"
+          },
+          "can_save": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "parent_id": "f290fa19-6d56-4d4e-a1a6-6bc0b24569dc",
+          "reasoning_group_id": "2a032488-e86e-4f66-b0fd-a199d9366e86",
+          "reasoning_start_time": 1795992130.6678908,
+          "reasoning_status": "is_reasoning",
+          "reasoning_title": null,
+          "reasoning_titles": null,
+          "request_id": "1a124af0-958d-4928-a948-3dfb63a5ece1",
+          "resolved_model_slug": "gpt-6-mini",
+          "tool_icons": [
+            "code"
+          ],
+          "turn_exchange_id": "6599c76f-e0a5-4c26-8930-da2224300145",
+          "turn_id": "d8086c3c-d8e2-422e-81a1-3a821a6b7779",
+          "working_turn_id": "6599c76f-e0a5-4c26-8930-da2224300145"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992141.192918,
+        "weight": 1
+      },
+      "parent": "662ea5d7-578f-48e6-be38-5775d2146b1d"
+    },
+    "19a55af9-e107-4edd-b46c-3225f29de6dc": {
+      "children": [
+        "edd05824-f8dc-4f1b-afeb-f705ff085a33"
+      ],
+      "id": "19a55af9-e107-4edd-b46c-3225f29de6dc",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The full unit suite passes: **231 passed**. Since the combined command completed, `git diff --check` also passed.\n\nBefore pushing, I’m checking the current branch, remote, and complete worktree state so the push includes the intended CICS changes without overwriting or accidentally including unrelated work.The repository’s external-drive path is not currently accessible at its recorded location. I won’t guess another path or risk pushing from the wrong checkout. I’m checking the mounted volumes and repository location next.This execution environment cannot see your Steam Deck’s mounted drive; that does not mean the drive is disconnected on your Deck.\n\nRun this in your Steam Deck Konsole to capture the repository state:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && printf '%s\\n' '--- BRANCH ---' && git branch --show-current && printf '%s\\n' '--- REMOTES ---' && git remote -v && printf '%s\\n' '--- STATUS ---' && git status --short && printf '%s\\n' '--- DIFF STAT ---' && git diff --stat && printf '%s\\n' '--- UNTRACKED ---' && git ls-files --others --exclude-standard\n```\n\nPaste the output. I’ll identify the exact files to include, then handle the commit and push sequence without staging unrelated changes."
+          ]
+        },
+        "create_time": 1795992132.629606,
+        "end_turn": true,
+        "id": "19a55af9-e107-4edd-b46c-3225f29de6dc",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "mz849w",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && printf '%s\\n' '--- BRANCH ---' && git branch --show-current && printf '%s\\n' '--- REMOTES ---' && git remote -v && printf '%s\\n' '--- STATUS ---' && git status --short && printf '%s\\n' '--- DIFF STAT ---' && git diff --stat && printf '%s\\n' '--- UNTRACKED ---' && git ls-files --others --exclude-standard",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1147,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && printf '%s\\n' '--- BRANCH ---' && git branch --show-current && printf '%s\\n' '--- REMOTES ---' && git remote -v && printf '%s\\n' '--- STATUS ---' && git status --short && printf '%s\\n' '--- DIFF STAT ---' && git diff --stat && printf '%s\\n' '--- UNTRACKED ---' && git ls-files --others --exclude-standard\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 732,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "aa925dd7-94b2-5a46-b4e6-ee033cceb3f3": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),(__dilConstants[\"8\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"7\"]}):__dilConstants[\"8\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"8\"].value}):__dilConstants[\"8\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"8\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"9\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The full unit suite passes: ",
+              "1": "231 passed",
+              "2": ". Since the combined command completed, ",
+              "3": "git diff --check",
+              "4": " also passed.",
+              "5": "Before pushing, I’m checking the current branch, remote, and complete worktree state so the push includes the intended CICS changes without overwriting or accidentally including unrelated work.The repository’s external-drive path is not currently accessible at its recorded location. I won’t guess another path or risk pushing from the wrong checkout. I’m checking the mounted volumes and repository location next.This execution environment cannot see your Steam Deck’s mounted drive; that does not mean the drive is disconnected on your Deck.",
+              "6": "Run this in your Steam Deck Konsole to capture the repository state:",
+              "7": "aa925dd7-94b2-5a46-b4e6-ee033cceb3f3",
+              "8": null,
+              "9": "Paste the output. I’ll identify the exact files to include, then handle the commit and push sequence without staging unrelated changes."
+            },
+            "fallbackMarkdown": "The full unit suite passes: **231 passed**\\. Since the combined command completed, `git diff --check` also passed.\n\nBefore pushing, I’m checking the current branch, remote, and complete worktree state so the push includes the intended CICS changes without overwriting or accidentally including unrelated work.The repository’s external-drive path is not currently accessible at its recorded location. I won’t guess another path or risk pushing from the wrong checkout. I’m checking the mounted volumes and repository location next.This execution environment cannot see your Steam Deck’s mounted drive; that does not mean the drive is disconnected on your Deck.\n\nRun this in your Steam Deck Konsole to capture the repository state\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && printf '%s\\n' '--- BRANCH ---' && git branch --show-current && printf '%s\\n' '--- REMOTES ---' && git remote -v && printf '%s\\n' '--- STATUS ---' && git status --short && printf '%s\\n' '--- DIFF STAT ---' && git diff --stat && printf '%s\\n' '--- UNTRACKED ---' && git ls-files --others --exclude-standard\n```\n\nPaste the output. I’ll identify the exact files to include, then handle the commit and push sequence without staging unrelated changes.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "3862e9aa-324a-4c91-ae89-7b96c7247edf",
+          "request_id": "1a124af0-958d-4928-a948-3dfb63a5ece1",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "6599c76f-e0a5-4c26-8930-da2224300145",
+          "turn_id": "d8086c3c-d8e2-422e-81a1-3a821a6b7779",
+          "view_state": {},
+          "working_turn_id": "6599c76f-e0a5-4c26-8930-da2224300145"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992147.366869,
+        "weight": 1
+      },
+      "parent": "3862e9aa-324a-4c91-ae89-7b96c7247edf"
+    },
+    "1ae9d4fe-2561-4947-b2c4-0fcb8b53faf0": {
+      "children": [
+        "b3cc32cb-52e4-4387-b971-e02b0c61ef87"
+      ],
+      "id": "1ae9d4fe-2561-4947-b2c4-0fcb8b53faf0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "lets go ahead and push what we've done to git"
+          ]
+        },
+        "create_time": 1795992125.35,
+        "end_turn": null,
+        "id": "1ae9d4fe-2561-4947-b2c4-0fcb8b53faf0",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "d487e96a-189e-4035-a315-c2dc675c1c9b",
+          "turn_exchange_id": "9e0165b4-e6b5-47c2-8467-54b8de33fc58",
+          "turn_id": "aa580650-edd3-5e8d-b27c-71add2dee854",
+          "working_turn_id": "9e0165b4-e6b5-47c2-8467-54b8de33fc58"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992145.782148,
+        "weight": 1
+      },
+      "parent": "e75ffe62-85c9-416e-84e5-05dbdfaabe3b"
+    },
+    "1e92ea50-44f6-458c-8035-c9fc363cd22e": {
+      "children": [
+        "e75ffe62-85c9-416e-84e5-05dbdfaabe3b"
+      ],
+      "id": "1e92ea50-44f6-458c-8035-c9fc363cd22e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a second",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795992094.703028,
+        "end_turn": false,
+        "id": "1e92ea50-44f6-458c-8035-c9fc363cd22e",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 0,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "5008a109-1075-4b66-9753-37780a69b915",
+          "reasoning_end_time": 1795992094.6933022,
+          "reasoning_group_id": "565e64fa-5338-40e5-b29a-8b94ee5a01f0",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795992093.7202878,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "31ebf82c-2cce-4bda-957c-d0a52f40d477",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "fde672a5-3175-4e86-a60a-8b1be4abef0f",
+          "turn_id": "92582da0-50f7-4ba9-9a5a-fbe747da9cdf",
+          "working_turn_id": "fde672a5-3175-4e86-a60a-8b1be4abef0f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992094.715926,
+        "weight": 1
+      },
+      "parent": "41686e78-0e1b-4976-966d-48e4c71f9eb4"
+    },
+    "272adc83-cb3b-471a-ac2c-9520347f3895": {
+      "children": [
+        "087166c3-b4c2-4277-b68e-2127b9b23b85"
+      ],
+      "id": "272adc83-cb3b-471a-ac2c-9520347f3895",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "`git diff --cached --check` found an extra blank line at the end of `tests/unit/test_chunk_manifest.py`. This is a formatting issue, not a test failure.\n\nRun this to remove the trailing blank line, update the staged file, and repeat the checks:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c \"from pathlib import Path; p=Path('tests/unit/test_chunk_manifest.py'); p.write_text(p.read_text().rstrip() + '\\n')\" && git add tests/unit/test_chunk_manifest.py && git diff --cached --check && git diff --cached --stat\n```\n\nOnce that passes, we can commit and push."
+          ]
+        },
+        "create_time": 1795992208.456822,
+        "end_turn": true,
+        "id": "272adc83-cb3b-471a-ac2c-9520347f3895",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "og4ue9",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c \"from pathlib import Path; p=Path('tests/unit/test_chunk_manifest.py'); p.write_text(p.read_text().rstrip() + '\\n')\" && git add tests/unit/test_chunk_manifest.py && git diff --cached --check && git diff --cached --stat",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 587,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c \"from pathlib import Path; p=Path('tests/unit/test_chunk_manifest.py'); p.write_text(p.read_text().rstrip() + '\\n')\" && git add tests/unit/test_chunk_manifest.py && git diff --cached --check && git diff --cached --stat\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 248,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "4e2a75ec-cdca-5976-b440-c7ef05ef5751": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"0\"]),__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dilConstants[\"4\"]),(__dilConstants[\"6\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"5\"]}):__dilConstants[\"6\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"6\"].value}):__dilConstants[\"6\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"6\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"7\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "git diff --cached --check",
+              "1": " found an extra blank line at the end of ",
+              "2": "tests/unit/test_chunk_manifest.py",
+              "3": ". This is a formatting issue, not a test failure.",
+              "4": "Run this to remove the trailing blank line, update the staged file, and repeat the checks:",
+              "5": "4e2a75ec-cdca-5976-b440-c7ef05ef5751",
+              "6": null,
+              "7": "Once that passes, we can commit and push."
+            },
+            "fallbackMarkdown": "`git diff --cached --check` found an extra blank line at the end of `tests/unit/test_chunk_manifest.py`\\. This is a formatting issue, not a test failure.\n\nRun this to remove the trailing blank line, update the staged file, and repeat the checks\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c \"from pathlib import Path; p=Path('tests/unit/test_chunk_manifest.py'); p.write_text(p.read_text().rstrip() + '\\n')\" && git add tests/unit/test_chunk_manifest.py && git diff --cached --check && git diff --cached --stat\n```\n\nOnce that passes, we can commit and push.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "e2b856b4-0d48-4075-ae57-16675305c789",
+          "request_id": "6b9be45a-8be2-4a81-af84-a1a640939fef",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "96d6e825-95c3-4f82-8d64-adda11ebf58f",
+          "turn_id": "5260cf0b-62ca-4663-92ca-dbba0f85d663",
+          "view_state": {},
+          "working_turn_id": "96d6e825-95c3-4f82-8d64-adda11ebf58f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992212.217976,
+        "weight": 1
+      },
+      "parent": "e2b856b4-0d48-4075-ae57-16675305c789"
+    },
+    "2ac90bc5-815d-491b-aa00-ce2bdbf0b24e": {
+      "children": [
+        "5c85ba5a-994b-4ae9-981f-e130d3862125"
+      ],
+      "id": "2ac90bc5-815d-491b-aa00-ce2bdbf0b24e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The fixture now calls the correct hash function, but the test module doesn't import it. I'll check the existing imports and use the repository's established import path rather than introduce a duplicate hashing implementation.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && sed -n '1,45p' tests/unit/test_chunk_manifest.py\n```"
+          ]
+        },
+        "create_time": 1795991914.570524,
+        "end_turn": true,
+        "id": "2ac90bc5-815d-491b-aa00-ce2bdbf0b24e",
+        "metadata": {
+          "branching_from_conversation_id": "6b0c97bf-fdac-83e8-8ebd-a1759f91f06d",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (83)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "t0jckk",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && sed -n '1,45p' tests/unit/test_chunk_manifest.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 387,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && sed -n '1,45p' tests/unit/test_chunk_manifest.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 228,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "eda5310b-f0c2-503c-b47f-bdb6f54e8c17": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The fixture now calls the correct hash function, but the test module doesn't import it. I'll check the existing imports and use the repository's established import path rather than introduce a duplicate hashing implementation.",
+              "1": "eda5310b-f0c2-503c-b47f-bdb6f54e8c17",
+              "2": null
+            },
+            "fallbackMarkdown": "The fixture now calls the correct hash function, but the test module doesn't import it. I'll check the existing imports and use the repository's established import path rather than introduce a duplicate hashing implementation.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && sed -n '1,45p' tests/unit/test_chunk_manifest.py\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "7c345c25-9627-4dd4-af3b-5522c4225c3e",
+          "view_state": {},
+          "working_turn_id": "66dccac6-2b1d-4922-8ae0-43eab9b97bb7"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795991918.084254,
+        "weight": 1
+      },
+      "parent": "d4e15185-93d5-4905-9da4-cb7e209efe12"
+    },
+    "36b837b1-1c3d-4af7-a700-c1b2d5c41136": {
+      "children": [
+        "7fc6d18f-203e-485d-aaa8-c2391c6f27c9"
+      ],
+      "id": "36b837b1-1c3d-4af7-a700-c1b2d5c41136",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 4s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795992163.480717,
+        "end_turn": false,
+        "id": "36b837b1-1c3d-4af7-a700-c1b2d5c41136",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 4,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "3dd9124e-a68d-4841-ac7f-14d38255d999",
+          "reasoning_end_time": 1795992163.4767146,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795992159.1114955,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "62b6adc1-0129-4e38-bc69-4c39ac7488ac",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "c034d6a6-29f4-47a3-95c9-31168f2653d9",
+          "turn_id": "9bf27904-6fde-4d80-8fb5-1cd61dd642b6",
+          "working_turn_id": "c034d6a6-29f4-47a3-95c9-31168f2653d9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992163.480717,
+        "weight": 1
+      },
+      "parent": "edd05824-f8dc-4f1b-afeb-f705ff085a33"
+    },
+    "3862e9aa-324a-4c91-ae89-7b96c7247edf": {
+      "children": [
+        "19a55af9-e107-4edd-b46c-3225f29de6dc"
+      ],
+      "id": "3862e9aa-324a-4c91-ae89-7b96c7247edf",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 12s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795992147.327457,
+        "end_turn": false,
+        "id": "3862e9aa-324a-4c91-ae89-7b96c7247edf",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 12,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f47fad6a-1c23-413b-a563-a70b32916831",
+          "reasoning_end_time": 1795992143.002298,
+          "reasoning_group_id": "2a032488-e86e-4f66-b0fd-a199d9366e86",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795992130.6678908,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "1a124af0-958d-4928-a948-3dfb63a5ece1",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "6599c76f-e0a5-4c26-8930-da2224300145",
+          "turn_id": "d8086c3c-d8e2-422e-81a1-3a821a6b7779",
+          "working_turn_id": "6599c76f-e0a5-4c26-8930-da2224300145"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992147.327457,
+        "weight": 1
+      },
+      "parent": "f47fad6a-1c23-413b-a563-a70b32916831"
+    },
+    "3b670b45-0dc4-44e7-872c-4b5d7e8d7d55": {
+      "children": [
+        "86dc87bc-d86e-48ae-b4fa-6c050679a108"
+      ],
+      "id": "3b670b45-0dc4-44e7-872c-4b5d7e8d7d55",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The test module already imports from `cics.provenance`, so I'll check whether `blake3_hex` is exported there and add it to the existing import if so.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && rg -n \"blake3_hex|^from .*hash\" src/cics/provenance tests/unit\n```"
+          ]
+        },
+        "create_time": 1795991931.98342,
+        "end_turn": true,
+        "id": "3b670b45-0dc4-44e7-872c-4b5d7e8d7d55",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "pzuxct",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && rg -n \"blake3_hex|^from .*hash\" src/cics/provenance tests/unit",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 324,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && rg -n \"blake3_hex|^from .*hash\" src/cics/provenance tests/unit\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 151,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "41da5e51-3e2d-52b8-97c4-130fce079c53": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),(__dilConstants[\"6\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"5\"]}):__dilConstants[\"6\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"6\"].value}):__dilConstants[\"6\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"6\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The test module already imports from ",
+              "1": "cics.provenance",
+              "2": ", so I'll check whether ",
+              "3": "blake3_hex",
+              "4": " is exported there and add it to the existing import if so.",
+              "5": "41da5e51-3e2d-52b8-97c4-130fce079c53",
+              "6": null
+            },
+            "fallbackMarkdown": "The test module already imports from `cics.provenance`, so I'll check whether `blake3_hex` is exported there and add it to the existing import if so.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && rg -n \"blake3_hex|^from .*hash\" src/cics/provenance tests/unit\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "3c45ed07-1c4a-4353-9e98-213bde407867",
+          "request_id": "24f602c4-6822-4e16-91b2-31d1edb9c125",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "2691e2b8-a8f4-4818-853c-04bda146df86",
+          "turn_id": "20d26a97-29b5-4fd8-87a2-717725c62b08",
+          "view_state": {},
+          "working_turn_id": "2691e2b8-a8f4-4818-853c-04bda146df86"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992046.451922,
+        "weight": 1
+      },
+      "parent": "3c45ed07-1c4a-4353-9e98-213bde407867"
+    },
+    "3c45ed07-1c4a-4353-9e98-213bde407867": {
+      "children": [
+        "3b670b45-0dc4-44e7-872c-4b5d7e8d7d55"
+      ],
+      "id": "3c45ed07-1c4a-4353-9e98-213bde407867",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795991931.979127,
+        "end_turn": false,
+        "id": "3c45ed07-1c4a-4353-9e98-213bde407867",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "c0f4451e-b3ae-4f2b-ae98-e7ee6e7ef19a",
+          "reasoning_end_time": 1795991931.974706,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795991930.3602262,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "24f602c4-6822-4e16-91b2-31d1edb9c125",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "2691e2b8-a8f4-4818-853c-04bda146df86",
+          "turn_id": "20d26a97-29b5-4fd8-87a2-717725c62b08",
+          "working_turn_id": "2691e2b8-a8f4-4818-853c-04bda146df86"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795991931.979127,
+        "weight": 1
+      },
+      "parent": "5c85ba5a-994b-4ae9-981f-e130d3862125"
+    },
+    "401493f7-f55e-4a5a-abea-90a22faeaeda": {
+      "children": [
+        "e2b856b4-0d48-4075-ae57-16675305c789"
+      ],
+      "id": "401493f7-f55e-4a5a-abea-90a22faeaeda",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "tests/unit/test_chunk_manifest.py:303: new blank line at EOF."
+          ]
+        },
+        "create_time": 1795992205.337,
+        "end_turn": null,
+        "id": "401493f7-f55e-4a5a-abea-90a22faeaeda",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "6b9be45a-8be2-4a81-af84-a1a640939fef",
+          "turn_exchange_id": "96d6e825-95c3-4f82-8d64-adda11ebf58f",
+          "turn_id": "2d1d181d-7557-56ad-926f-1e41d4235f51",
+          "working_turn_id": "96d6e825-95c3-4f82-8d64-adda11ebf58f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992225.026344,
+        "weight": 1
+      },
+      "parent": "6547ffc2-7b44-40c0-8496-87493992efee"
+    },
+    "41686e78-0e1b-4976-966d-48e4c71f9eb4": {
+      "children": [
+        "1e92ea50-44f6-458c-8035-c9fc363cd22e"
+      ],
+      "id": "41686e78-0e1b-4976-966d-48e4c71f9eb4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            ".................                                                                                                                                    [100%] \\\n**17 passed** in 1.02s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795992092.696,
+        "end_turn": null,
+        "id": "41686e78-0e1b-4976-966d-48e4c71f9eb4",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "31ebf82c-2cce-4bda-957c-d0a52f40d477",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "fde672a5-3175-4e86-a60a-8b1be4abef0f",
+          "turn_id": "a7c64bed-348f-5739-9ce6-ccceb571bed9",
+          "working_turn_id": "fde672a5-3175-4e86-a60a-8b1be4abef0f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992113.720637,
+        "weight": 1
+      },
+      "parent": "05c92d77-4b11-49bb-8e28-622a43a59e86"
+    },
+    "5c85ba5a-994b-4ae9-981f-e130d3862125": {
+      "children": [
+        "3c45ed07-1c4a-4353-9e98-213bde407867"
+      ],
+      "id": "5c85ba5a-994b-4ae9-981f-e130d3862125",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\"\"\"Tests for the specialized chunk-manifest contract.\"\"\"\n\nimport json\n\nimport pytest\n\nfrom cics.corpus.chunk_manifest import (\n    ChunkManifestValidationError,\n    chunk_manifest_hash,\n    serialize_chunk_manifest_records,\n    validate_chunk_manifest,\n    validate_chunk_manifest_lineage,\n)\nfrom cics.provenance import chunk_id, chunk_manifest_id\n\n\nDOCUMENT_ID = \"doc_\" + \"a\" * 64\nMESSAGE_ID = \"msg_\" + \"b\" * 64\nSOURCE_ID = \"src_\" + \"c\" * 64\nPOLICY_HASH = \"d\" * 64\n\n\ndef message_record(content=\"hello world\"):\n    return {\n        \"schema_id\": \"cics.message_record.v1\",\n        \"schema_version\": 1,\n        \"message_id\": MESSAGE_ID,\n        \"document_id\": DOCUMENT_ID,\n        \"source_order\": 0,\n        \"role\": \"user\",\n        \"content\": content,\n        \"content_hash\": blake3_hex(content.encode(\"utf-8\")),\n        \"source_locator\": {\"locator_type\": \"test\", \"value\": \"message-1\"},\n        \"parser_id\": \"test-parser\",\n        \"parser_version\": \"1.0\",\n    }\n\n\ndef chunk_record(content=\"hello\", start=0, end=5):\n    spans = [{\n        \"message_id\": MESSAGE_ID,\n        \"start_offset\": start,\n        \"end_offset\": end,\n    }]\n    content_hash = __import__("
+          ]
+        },
+        "create_time": 1795991929.013,
+        "end_turn": null,
+        "id": "5c85ba5a-994b-4ae9-981f-e130d3862125",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "24f602c4-6822-4e16-91b2-31d1edb9c125",
+          "turn_exchange_id": "2691e2b8-a8f4-4818-853c-04bda146df86",
+          "turn_id": "a7a92287-1601-5ede-913b-acfc1c01259b",
+          "working_turn_id": "2691e2b8-a8f4-4818-853c-04bda146df86"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795991947.748137,
+        "weight": 1
+      },
+      "parent": "2ac90bc5-815d-491b-aa00-ce2bdbf0b24e"
+    },
+    "6547ffc2-7b44-40c0-8496-87493992efee": {
+      "children": [
+        "401493f7-f55e-4a5a-abea-90a22faeaeda"
+      ],
+      "id": "6547ffc2-7b44-40c0-8496-87493992efee",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "`main` is aligned with `origin/main` at `99bb9e8`; there is no remote divergence. I’ll stage only the listed CICS implementation files, then verify the staged set before committing.\n\n```bash id=\"5d2k8n\"\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git add config/examples/cics.example.toml docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md src/cics/config/loader.py src/cics/config/models.py src/cics/ingestion/chatgpt_export.py src/cics/provenance/__init__.py src/cics/provenance/identity.py src/cics/schemas.py schemas/chunk_manifest_metadata_v1.json schemas/manifest_metadata_v1.json src/cics/corpus/__init__.py src/cics/corpus/chunk_manifest.py src/cics/corpus/manifest.py src/cics/corpus/validation.py tests/unit/test_chatgpt_export.py tests/unit/test_config.py tests/unit/test_identity.py tests/unit/test_schema_registry.py tests/unit/test_schemas.py tests/unit/test_chunk_manifest.py tests/unit/test_corpus_validation.py tests/unit/test_manifest.py && git diff --cached --check && git diff --cached --stat && git status --short\n```"
+          ]
+        },
+        "create_time": 1795992184.373864,
+        "end_turn": true,
+        "id": "6547ffc2-7b44-40c0-8496-87493992efee",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "qrvjba",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git add config/examples/cics.example.toml docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md src/cics/config/loader.py src/cics/config/models.py src/cics/ingestion/chatgpt_export.py src/cics/provenance/__init__.py src/cics/provenance/identity.py src/cics/schemas.py schemas/chunk_manifest_metadata_v1.json schemas/manifest_metadata_v1.json src/cics/corpus/__init__.py src/cics/corpus/chunk_manifest.py src/cics/corpus/manifest.py src/cics/corpus/validation.py tests/unit/test_chatgpt_export.py tests/unit/test_config.py tests/unit/test_identity.py tests/unit/test_schema_registry.py tests/unit/test_schemas.py tests/unit/test_chunk_manifest.py tests/unit/test_corpus_validation.py tests/unit/test_manifest.py && git diff --cached --check && git diff --cached --stat && git status --short",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1151,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git add config/examples/cics.example.toml docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md src/cics/config/loader.py src/cics/config/models.py src/cics/ingestion/chatgpt_export.py src/cics/provenance/__init__.py src/cics/provenance/identity.py src/cics/schemas.py schemas/chunk_manifest_metadata_v1.json schemas/manifest_metadata_v1.json src/cics/corpus/__init__.py src/cics/corpus/chunk_manifest.py src/cics/corpus/manifest.py src/cics/corpus/validation.py tests/unit/test_chatgpt_export.py tests/unit/test_config.py tests/unit/test_identity.py tests/unit/test_schema_registry.py tests/unit/test_schemas.py tests/unit/test_chunk_manifest.py tests/unit/test_corpus_validation.py tests/unit/test_manifest.py && git diff --cached --check && git diff --cached --stat && git status --short\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 183,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "9e57f735-9d24-527c-ab8a-95be52ee907c": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"0\"]),__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]),(__dilConstants[\"7\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"6\"]}):__dilConstants[\"7\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"7\"].value}):__dilConstants[\"7\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"7\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "main",
+              "1": " is aligned with ",
+              "2": "origin/main",
+              "3": " at ",
+              "4": "99bb9e8",
+              "5": "; there is no remote divergence. I’ll stage only the listed CICS implementation files, then verify the staged set before committing.",
+              "6": "9e57f735-9d24-527c-ab8a-95be52ee907c",
+              "7": null
+            },
+            "fallbackMarkdown": "`main` is aligned with `origin/main` at `99bb9e8`; there is no remote divergence. I’ll stage only the listed CICS implementation files, then verify the staged set before committing.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git add config/examples/cics.example.toml docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md src/cics/config/loader.py src/cics/config/models.py src/cics/ingestion/chatgpt_export.py src/cics/provenance/__init__.py src/cics/provenance/identity.py src/cics/schemas.py schemas/chunk_manifest_metadata_v1.json schemas/manifest_metadata_v1.json src/cics/corpus/__init__.py src/cics/corpus/chunk_manifest.py src/cics/corpus/manifest.py src/cics/corpus/validation.py tests/unit/test_chatgpt_export.py tests/unit/test_config.py tests/unit/test_identity.py tests/unit/test_schema_registry.py tests/unit/test_schemas.py tests/unit/test_chunk_manifest.py tests/unit/test_corpus_validation.py tests/unit/test_manifest.py && git diff --cached --check && git diff --cached --stat && git status --short\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7dd2fe74-5879-4225-b394-7fa118fe9426",
+          "request_id": "01b47d2c-b1a2-4313-87d9-f6876e93f6ee",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "3112964b-9822-459d-a18c-da1585fc5d83",
+          "turn_id": "5d70330a-a8f2-4c6d-afc7-740c329fdf85",
+          "view_state": {},
+          "working_turn_id": "3112964b-9822-459d-a18c-da1585fc5d83"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992189.658187,
+        "weight": 1
+      },
+      "parent": "7dd2fe74-5879-4225-b394-7fa118fe9426"
+    },
+    "662ea5d7-578f-48e6-be38-5775d2146b1d": {
+      "children": [
+        "121ce59e-2221-4aea-bbcc-dc2c6bf651b1"
+      ],
+      "id": "662ea5d7-578f-48e6-be38-5775d2146b1d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "code",
+          "language": "unknown",
+          "response_format_name": null,
+          "text": "bash -lc printf '%s\\n' '--- USER ---'; whoami; printf '%s\\n' '--- /run/media/deck ---'; ls -la /run/media/deck 2>&1; printf '%s\\n' '--- MOUNTS ---'; findmnt -rn -o TARGET,SOURCE,FSTYPE | grep -E '/run/media|blAIne' || true; printf '%s\\n' '--- HOME CANDIDATES ---'; find /home/deck /run/media -maxdepth 6 -type d -name chat_intelligence_and_continuity_system 2>/dev/null | head -20"
+        },
+        "create_time": 1795992140.75055,
+        "end_turn": false,
+        "id": "662ea5d7-578f-48e6-be38-5775d2146b1d",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finish_details": {
+            "stop_tokens": [
+              200012
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "hide_inline_actions": true,
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "a9476eed-adb6-4128-80ea-c52bc0b49370",
+          "reasoning_group_id": "2a032488-e86e-4f66-b0fd-a199d9366e86",
+          "reasoning_start_time": 1795992130.6678908,
+          "reasoning_status": "is_reasoning",
+          "reasoning_title": "Inspecting Steam Deck mounts and paths",
+          "reasoning_titles": [
+            "Inspecting Steam Deck mounts and paths"
+          ],
+          "request_id": "1a124af0-958d-4928-a948-3dfb63a5ece1",
+          "resolved_model_slug": "gpt-6-mini",
+          "tool_icons": [
+            "code"
+          ],
+          "turn_exchange_id": "6599c76f-e0a5-4c26-8930-da2224300145",
+          "turn_id": "d8086c3c-d8e2-422e-81a1-3a821a6b7779",
+          "working_turn_id": "6599c76f-e0a5-4c26-8930-da2224300145"
+        },
+        "recipient": "container.exec",
+        "status": "finished_successfully",
+        "update_time": 1795992147.328597,
+        "weight": 1
+      },
+      "parent": "ed4df7d0-a60c-4fad-9b69-198ec5b4411a"
+    },
+    "676686d3-1444-4de6-b63f-58ed2541603d": {
+      "children": [
+        "ea9cab8d-30f5-46fd-9918-f889271ffe99"
+      ],
+      "id": "676686d3-1444-4de6-b63f-58ed2541603d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The staged diff now passes `git diff --cached --check`. It contains **23 files changed, with 2,841 insertions and 52 deletions**. The scope matches the CICS implementation work.\n\nNext, commit the staged changes:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git commit -m \"Add governed corpus manifests and provenance validation\"\n```\n\nPaste the commit output, and I’ll give you the push command and final verification."
+          ]
+        },
+        "create_time": 1795992227.790573,
+        "end_turn": true,
+        "id": "676686d3-1444-4de6-b63f-58ed2541603d",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "3s72ef",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git commit -m \"Add governed corpus manifests and provenance validation\"",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 398,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git commit -m \"Add governed corpus manifests and provenance validation\"\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 216,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "d4257403-3925-5869-a9ca-6da7b4eba652": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"bold\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),(__dilConstants[\"7\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"6\"]}):__dilConstants[\"7\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"7\"].value}):__dilConstants[\"7\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"7\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"8\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The staged diff now passes ",
+              "1": "git diff --cached --check",
+              "2": ". It contains ",
+              "3": "23 files changed, with 2,841 insertions and 52 deletions",
+              "4": ". The scope matches the CICS implementation work.",
+              "5": "Next, commit the staged changes:",
+              "6": "d4257403-3925-5869-a9ca-6da7b4eba652",
+              "7": null,
+              "8": "Paste the commit output, and I’ll give you the push command and final verification."
+            },
+            "fallbackMarkdown": "The staged diff now passes `git diff --cached --check`\\. It contains **23 files changed, with 2,841 insertions and 52 deletions**\\. The scope matches the CICS implementation work.\n\nNext, commit the staged changes\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git commit -m \"Add governed corpus manifests and provenance validation\"\n```\n\nPaste the commit output, and I’ll give you the push command and final verification.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "acd4f227-32c8-49b8-9314-10ab75fb3012",
+          "request_id": "27f679fd-bcd2-49e7-9dc5-3b2adf868aa4",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "c66a1036-7d5c-4acb-89cf-2dc0eb093dad",
+          "turn_id": "6320cfb8-9074-433d-b92d-4d0fe97e8e17",
+          "view_state": {},
+          "working_turn_id": "c66a1036-7d5c-4acb-89cf-2dc0eb093dad"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992231.124293,
+        "weight": 1
+      },
+      "parent": "acd4f227-32c8-49b8-9314-10ab75fb3012"
+    },
+    "6a80b1db-f936-44e9-97a4-aa076c3f40ae": {
+      "children": [
+        "ed4df7d0-a60c-4fad-9b69-198ec5b4411a"
+      ],
+      "id": "6a80b1db-f936-44e9-97a4-aa076c3f40ae",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "code",
+          "language": "unknown",
+          "response_format_name": null,
+          "text": "bash -lc cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && printf '%s\\n' '--- BRANCH ---' && git branch --show-current && printf '%s\\n' '--- REMOTES ---' && git remote -v && printf '%s\\n' '--- STATUS ---' && git status --short && printf '%s\\n' '--- DIFF STAT ---' && git diff --stat && printf '%s\\n' '--- UNTRACKED ---' && git ls-files --others --exclude-standard"
+        },
+        "create_time": 1795992135.721481,
+        "end_turn": false,
+        "id": "6a80b1db-f936-44e9-97a4-aa076c3f40ae",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finish_details": {
+            "stop_tokens": [
+              200012
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "hide_inline_actions": true,
+          "is_complete": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "46dc41e1-5bd6-49f6-b2da-8535c532a036",
+          "reasoning_group_id": "2a032488-e86e-4f66-b0fd-a199d9366e86",
+          "reasoning_start_time": 1795992130.6678908,
+          "reasoning_status": "is_reasoning",
+          "reasoning_title": "Inspecting Git status, branch, remotes, and changes",
+          "reasoning_titles": [
+            "Inspecting Git status, branch, remotes, and changes"
+          ],
+          "request_id": "1a124af0-958d-4928-a948-3dfb63a5ece1",
+          "resolved_model_slug": "gpt-6-mini",
+          "tool_icons": [
+            "code"
+          ],
+          "turn_exchange_id": "6599c76f-e0a5-4c26-8930-da2224300145",
+          "turn_id": "d8086c3c-d8e2-422e-81a1-3a821a6b7779",
+          "working_turn_id": "6599c76f-e0a5-4c26-8930-da2224300145"
+        },
+        "recipient": "container.exec",
+        "status": "finished_successfully",
+        "update_time": 1795992137.441119,
+        "weight": 1
+      },
+      "parent": "b3cc32cb-52e4-4387-b971-e02b0c61ef87"
+    },
+    "7dd2fe74-5879-4225-b394-7fa118fe9426": {
+      "children": [
+        "6547ffc2-7b44-40c0-8496-87493992efee"
+      ],
+      "id": "7dd2fe74-5879-4225-b394-7fa118fe9426",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795992184.373215,
+        "end_turn": false,
+        "id": "7dd2fe74-5879-4225-b394-7fa118fe9426",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "ec7e0202-96da-4046-9daa-ccc68e6f04f7",
+          "reasoning_end_time": 1795992183.904302,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795992182.084255,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "01b47d2c-b1a2-4313-87d9-f6876e93f6ee",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "3112964b-9822-459d-a18c-da1585fc5d83",
+          "turn_id": "5d70330a-a8f2-4c6d-afc7-740c329fdf85",
+          "working_turn_id": "3112964b-9822-459d-a18c-da1585fc5d83"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992184.373215,
+        "weight": 1
+      },
+      "parent": "e78804cc-2b6f-48c0-a5c7-b16e86e0d8a0"
+    },
+    "7fc6d18f-203e-485d-aaa8-c2391c6f27c9": {
+      "children": [
+        "e78804cc-2b6f-48c0-a5c7-b16e86e0d8a0"
+      ],
+      "id": "7fc6d18f-203e-485d-aaa8-c2391c6f27c9",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The worktree contains the CICS configuration, identity/provenance, ChatGPT export, schema, corpus-manifest, documentation, and test changes. The untracked files are part of that same implementation; no unrelated files appear in the status.\n\nI’ll include these changes together. First, verify `origin/main` is current and that the local branch has no unexpected divergence:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git fetch origin && git status -sb && git log -1 --oneline origin/main\n```"
+          ]
+        },
+        "create_time": 1795992163.486583,
+        "end_turn": true,
+        "id": "7fc6d18f-203e-485d-aaa8-c2391c6f27c9",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "488orx",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git fetch origin && git status -sb && git log -1 --oneline origin/main",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 556,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git fetch origin && git status -sb && git log -1 --oneline origin/main\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 375,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "02d85f30-a029-58e3-a9a8-8dc0ac79a5dd": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The worktree contains the CICS configuration, identity/provenance, ChatGPT export, schema, corpus-manifest, documentation, and test changes. The untracked files are part of that same implementation; no unrelated files appear in the status.",
+              "1": "I’ll include these changes together. First, verify ",
+              "2": "origin/main",
+              "3": " is current and that the local branch has no unexpected divergence:",
+              "4": "02d85f30-a029-58e3-a9a8-8dc0ac79a5dd",
+              "5": null
+            },
+            "fallbackMarkdown": "The worktree contains the CICS configuration, identity/provenance, ChatGPT export, schema, corpus-manifest, documentation, and test changes. The untracked files are part of that same implementation; no unrelated files appear in the status.\n\nI’ll include these changes together. First, verify `origin/main` is current and that the local branch has no unexpected divergence\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && git fetch origin && git status -sb && git log -1 --oneline origin/main\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "36b837b1-1c3d-4af7-a700-c1b2d5c41136",
+          "request_id": "62b6adc1-0129-4e38-bc69-4c39ac7488ac",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "c034d6a6-29f4-47a3-95c9-31168f2653d9",
+          "turn_id": "9bf27904-6fde-4d80-8fb5-1cd61dd642b6",
+          "view_state": {},
+          "working_turn_id": "c034d6a6-29f4-47a3-95c9-31168f2653d9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992183.063811,
+        "weight": 1
+      },
+      "parent": "36b837b1-1c3d-4af7-a700-c1b2d5c41136"
+    },
+    "86dc87bc-d86e-48ae-b4fa-6c050679a108": {
+      "children": [
+        "075facb4-d1d6-4310-9213-edfd8d8b8d4e"
+      ],
+      "id": "86dc87bc-d86e-48ae-b4fa-6c050679a108",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "src/cics/provenance/identity.py \\\n8:**from .hash**ing import HASH_HEX_LENGTH, **blake3_hex**, canonical_json_bytes \\\n30:    return f\"{prefix}\\_{**blake3_hex**(payload)}\" \\\n&#x20;\\\ntests/unit/test_chunk_manifest.py \\\n32:        \"content_hash\": **blake3_hex**(content.encode(\"utf-8\")), \\\n46:        \"cics.provenance.hashing\", fromlist=[\"**blake3_hex**\"] \\\n47:    ).**blake3_hex**(content.encode(\"utf-8\")) \\\n184:    from cics.provenance.hashing import **blake3_hex** \\\n186:    content_hash = **blake3_hex**(content.encode(\"utf-8\")) \\\n&#x20;\\\nsrc/cics/provenance/\\_\\_init\\_\\_.py \\\n1:**from .hashing import blake3_hex, canonical_json_bytes, hash_canonical_json, hash**\\_file \\\n20:    \"**blake3_hex**\", \\\n&#x20;\\\ntests/unit/test_chatgpt_export.py \\\n13:**from cics.provenance.hash**ing import **blake3_hex** \\\n216:    assert record[\"content_hash\"] == **blake3_hex**(b\"\") \\\n224:    assert parsed.source_record[\"content_hash\"] == **blake3_hex**(raw) \\\n&#x20;\\\nsrc/cics/provenance/hashing.py \\\n13:def **blake3_hex**(data: bytes) -> str: \\\n49:    return **blake3_hex**(canonical_json_bytes(value)) \\\n&#x20;\\\ntests/unit/test_identity.py \\\n18:**from cics.provenance.hash**ing import **blake3_hex** \\\n141:    content_hash = **blake3_hex**(b\"hello world\") \\\n142:    policy_hash = **blake3_hex**(b\"chunk policy\") \\\n185:        \"chunk_manifest_hash\": **blake3_hex**(b\"chunk manifest\"), \\\n190:        \"embedding_policy_hash\": **blake3_hex**(b\"embedding policy\"), \\\n226:        \"chunk_manifest_hash\": **blake3_hex**(b\"chunk manifest\"), \\\n231:        \"embedding_policy_hash\": **blake3_hex**(b\"embedding policy\"), \\\n245:        \"source_manifest_hash\": **blake3_hex**(b\"sources\"), \\\n247:        \"document_manifest_hash\": **blake3_hex**(b\"documents\"), \\\n249:        \"message_manifest_hash\": **blake3_hex**(b\"messages\"), \\\n252:        \"chunk_policy_hash\": **blake3_hex**(b\"chunk policy\"), \\\n268:    (\"source_manifest_hash\", **blake3_hex**(b\"changed sources\")), \\\n270:    (\"document_manifest_hash\", **blake3_hex**(b\"changed documents\")), \\\n272:    (\"message_manifest_hash\", **blake3_hex**(b\"changed messages\")), \\\n275:    (\"chunk_policy_hash\", **blake3_hex**(b\"changed chunk policy\")), \\\n317:        \"manifest_hash\": **blake3_hex**(b\"canonical manifest bytes\"), \\\n319:        \"policy_hash\": **blake3_hex**(b\"intake policy\"), \\\n333:        \"manifest_hash\": **blake3_hex**(b\"documents\"), \\\n338:        \"manifest_hash\": **blake3_hex**(b\"sources\"), \\\n344:        \"manifest_hash\": **blake3_hex**(b\"messages\"), \\\n346:        \"policy_hash\": **blake3_hex**(b\"policy\"), \\\n359:        \"manifest_hash\": **blake3_hex**(b\"messages\"), \\\n361:        \"policy_hash\": **blake3_hex**(b\"policy\"), \\\n366:        \\*\\*{\\*\\*base, \"policy_hash\": **blake3_hex**(b\"different policy\")} \\\n374:                \"manifest_hash\": **blake3_hex**(b\"documents\"), \\\n398:            manifest_hash=**blake3_hex**(b\"messages\"), \\\n400:            policy_hash=**blake3_hex**(b\"policy\"),\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795992055.675,
+        "end_turn": null,
+        "id": "86dc87bc-d86e-48ae-b4fa-6c050679a108",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "da8db63c-ab74-4eb7-9a06-00b70a5df171",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "8a4f531e-0633-4801-9640-81a004c2d95b",
+          "turn_id": "06113990-f52c-52ed-9ed6-33225d37bdba",
+          "working_turn_id": "8a4f531e-0633-4801-9640-81a004c2d95b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992072.902369,
+        "weight": 1
+      },
+      "parent": "3b670b45-0dc4-44e7-872c-4b5d7e8d7d55"
+    },
+    "acd4f227-32c8-49b8-9314-10ab75fb3012": {
+      "children": [
+        "676686d3-1444-4de6-b63f-58ed2541603d"
+      ],
+      "id": "acd4f227-32c8-49b8-9314-10ab75fb3012",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795992229.384023,
+        "end_turn": false,
+        "id": "acd4f227-32c8-49b8-9314-10ab75fb3012",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "1ebcdfe7-406d-467f-a548-39f25629299a",
+          "reasoning_end_time": 1795992229.3801212,
+          "reasoning_group_id": "63b7593b-f49f-4979-ad46-f62d80cbeb4c",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795992227.4282696,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "27f679fd-bcd2-49e7-9dc5-3b2adf868aa4",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "c66a1036-7d5c-4acb-89cf-2dc0eb093dad",
+          "turn_id": "6320cfb8-9074-433d-b92d-4d0fe97e8e17",
+          "working_turn_id": "c66a1036-7d5c-4acb-89cf-2dc0eb093dad"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992229.391448,
+        "weight": 1
+      },
+      "parent": "087166c3-b4c2-4277-b68e-2127b9b23b85"
+    },
+    "b3cc32cb-52e4-4387-b971-e02b0c61ef87": {
+      "children": [
+        "6a80b1db-f936-44e9-97a4-aa076c3f40ae"
+      ],
+      "id": "b3cc32cb-52e4-4387-b971-e02b0c61ef87",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            ".................................................................................................................................................... [ 64%] \\\n...................................................................................                                                                  [100%] \\\n**231 passed** in 5.37s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795992129.525,
+        "end_turn": null,
+        "id": "b3cc32cb-52e4-4387-b971-e02b0c61ef87",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "1a124af0-958d-4928-a948-3dfb63a5ece1",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "6599c76f-e0a5-4c26-8930-da2224300145",
+          "turn_id": "09278d82-78d4-5d7a-be52-1e63a7b9958e",
+          "working_turn_id": "6599c76f-e0a5-4c26-8930-da2224300145"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992151.925104,
+        "weight": 1
+      },
+      "parent": "1ae9d4fe-2561-4947-b2c4-0fcb8b53faf0"
+    },
+    "c8bf56ff-12d7-4245-8f00-bd13aee4f60a": {
+      "children": [
+        "05c92d77-4b11-49bb-8e28-622a43a59e86"
+      ],
+      "id": "c8bf56ff-12d7-4245-8f00-bd13aee4f60a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Added blake3_hex import."
+          ]
+        },
+        "create_time": 1795992077.874,
+        "end_turn": null,
+        "id": "c8bf56ff-12d7-4245-8f00-bd13aee4f60a",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "9e4640a7-fad2-4c37-b302-a15a32417f3e",
+          "turn_exchange_id": "d54b8df2-035a-4a05-99f0-b937727a4c99",
+          "turn_id": "4f3caf0f-93d1-5dff-b651-a18cfc346049",
+          "working_turn_id": "d54b8df2-035a-4a05-99f0-b937727a4c99"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992091.444696,
+        "weight": 1
+      },
+      "parent": "075facb4-d1d6-4310-9213-edfd8d8b8d4e"
+    },
+    "d4e15185-93d5-4905-9da4-cb7e209efe12": {
+      "children": [
+        "2ac90bc5-815d-491b-aa00-ce2bdbf0b24e"
+      ],
+      "id": "d4e15185-93d5-4905-9da4-cb7e209efe12",
+      "message": null,
+      "parent": null
+    },
+    "e2b856b4-0d48-4075-ae57-16675305c789": {
+      "children": [
+        "272adc83-cb3b-471a-ac2c-9520347f3895"
+      ],
+      "id": "e2b856b4-0d48-4075-ae57-16675305c789",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795992208.4466,
+        "end_turn": false,
+        "id": "e2b856b4-0d48-4075-ae57-16675305c789",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 2,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "fd5495e4-788c-4cbf-b499-a20080ffe0dc",
+          "reasoning_end_time": 1795992208.4424112,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795992206.200286,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "6b9be45a-8be2-4a81-af84-a1a640939fef",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "96d6e825-95c3-4f82-8d64-adda11ebf58f",
+          "turn_id": "5260cf0b-62ca-4663-92ca-dbba0f85d663",
+          "working_turn_id": "96d6e825-95c3-4f82-8d64-adda11ebf58f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992208.4466,
+        "weight": 1
+      },
+      "parent": "401493f7-f55e-4a5a-abea-90a22faeaeda"
+    },
+    "e75ffe62-85c9-416e-84e5-05dbdfaabe3b": {
+      "children": [
+        "1ae9d4fe-2561-4947-b2c4-0fcb8b53faf0"
+      ],
+      "id": "e75ffe62-85c9-416e-84e5-05dbdfaabe3b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Focused chunk-manifest tests now pass: **17 passed**. The message content-hash check is covered, and the shared fixture now generates valid hashes.\n\nRun the full unit suite and whitespace check:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python -m pytest tests/unit -q && git diff --check\n```"
+          ]
+        },
+        "create_time": 1795992094.123393,
+        "end_turn": true,
+        "id": "e75ffe62-85c9-416e-84e5-05dbdfaabe3b",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "l9o0sg",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python -m pytest tests/unit -q && git diff --check",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 371,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python -m pytest tests/unit -q && git diff --check\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 198,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "b3d05f12-9228-50cd-a423-dd3a5d9bb2f8": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Focused chunk-manifest tests now pass: ",
+              "1": "17 passed",
+              "2": ". The message content-hash check is covered, and the shared fixture now generates valid hashes.",
+              "3": "Run the full unit suite and whitespace check:",
+              "4": "b3d05f12-9228-50cd-a423-dd3a5d9bb2f8",
+              "5": null
+            },
+            "fallbackMarkdown": "Focused chunk-manifest tests now pass: **17 passed**\\. The message content-hash check is covered, and the shared fixture now generates valid hashes.\n\nRun the full unit suite and whitespace check\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && ./.venv/bin/python -m pytest tests/unit -q && git diff --check\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "1e92ea50-44f6-458c-8035-c9fc363cd22e",
+          "request_id": "31ebf82c-2cce-4bda-957c-d0a52f40d477",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "fde672a5-3175-4e86-a60a-8b1be4abef0f",
+          "turn_id": "92582da0-50f7-4ba9-9a5a-fbe747da9cdf",
+          "view_state": {},
+          "working_turn_id": "fde672a5-3175-4e86-a60a-8b1be4abef0f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992097.761677,
+        "weight": 1
+      },
+      "parent": "1e92ea50-44f6-458c-8035-c9fc363cd22e"
+    },
+    "e78804cc-2b6f-48c0-a5c7-b16e86e0d8a0": {
+      "children": [
+        "7dd2fe74-5879-4225-b394-7fa118fe9426"
+      ],
+      "id": "e78804cc-2b6f-48c0-a5c7-b16e86e0d8a0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\## main...origin/main \\\n&#x20;M config/examples/cics.example.toml \\\n&#x20;M docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md \\\n&#x20;M docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md \\\n&#x20;M src/cics/config/loader.py \\\n&#x20;M src/cics/config/models.py \\\n&#x20;M src/cics/ingestion/chatgpt_export.py \\\n&#x20;M src/cics/provenance/\\_\\_init\\_\\_.py \\\n&#x20;M src/cics/provenance/identity.py \\\n&#x20;M src/cics/schemas.py \\\n&#x20;M tests/unit/test_chatgpt_export.py \\\n&#x20;M tests/unit/test_config.py \\\n&#x20;M tests/unit/test_identity.py \\\n&#x20;M tests/unit/test_schema_registry.py \\\n&#x20;M tests/unit/test_schemas.py \\\n?? schemas/chunk_manifest_metadata_v1.json \\\n?? schemas/manifest_metadata_v1.json \\\n?? src/cics/corpus/ \\\n?? tests/unit/test_chunk_manifest.py \\\n?? tests/unit/test_corpus_validation.py \\\n?? tests/unit/test_manifest.py \\\n99bb9e8 (**HEAD** -> **main**, **origin/main**, **origin/HEAD**) Update CICS implementation status through 2026-11-28 \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795992181.029,
+        "end_turn": null,
+        "id": "e78804cc-2b6f-48c0-a5c7-b16e86e0d8a0",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "01b47d2c-b1a2-4313-87d9-f6876e93f6ee",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "3112964b-9822-459d-a18c-da1585fc5d83",
+          "turn_id": "195200fe-e8a3-5052-9bb7-3e84dc45cdc2",
+          "working_turn_id": "3112964b-9822-459d-a18c-da1585fc5d83"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992199.179966,
+        "weight": 1
+      },
+      "parent": "7fc6d18f-203e-485d-aaa8-c2391c6f27c9"
+    },
+    "ea9cab8d-30f5-46fd-9918-f889271ffe99": {
+      "children": [],
+      "id": "ea9cab8d-30f5-46fd-9918-f889271ffe99",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Paste the commit output, and I’ll give you the push command and final verification."
+          ]
+        },
+        "create_time": 1795992229.38685,
+        "end_turn": true,
+        "id": "ea9cab8d-30f5-46fd-9918-f889271ffe99",
+        "metadata": {
+          "can_save": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "is_visually_hidden_from_conversation": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "676686d3-1444-4de6-b63f-58ed2541603d",
+          "request_id": "27f679fd-bcd2-49e7-9dc5-3b2adf868aa4",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "c66a1036-7d5c-4acb-89cf-2dc0eb093dad",
+          "turn_id": "6320cfb8-9074-433d-b92d-4d0fe97e8e17",
+          "working_turn_id": "c66a1036-7d5c-4acb-89cf-2dc0eb093dad"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992230.578644,
+        "weight": 1
+      },
+      "parent": "676686d3-1444-4de6-b63f-58ed2541603d"
+    },
+    "ed4df7d0-a60c-4fad-9b69-198ec5b4411a": {
+      "children": [
+        "662ea5d7-578f-48e6-be38-5775d2146b1d"
+      ],
+      "id": "ed4df7d0-a60c-4fad-9b69-198ec5b4411a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": "container.exec",
+          "role": "tool"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "execution_output",
+          "text": "bash: line 1: cd: /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system: No such file or directory\n\n\nCommand 'bash -lc 'cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && printf '\"'\"'%s\\n'\"'\"' '\"'\"'--- BRANCH ---'\"'\"' && git branch --show-current && printf '\"'\"'%s\\n'\"'\"' '\"'\"'--- REMOTES ---'\"'\"' && git remote -v && printf '\"'\"'%s\\n'\"'\"' '\"'\"'--- STATUS ---'\"'\"' && git status --short && printf '\"'\"'%s\\n'\"'\"' '\"'\"'--- DIFF STAT ---'\"'\"' && git diff --stat && printf '\"'\"'%s\\n'\"'\"' '\"'\"'--- UNTRACKED ---'\"'\"' && git ls-files --others --exclude-standard'' failed with status 1."
+        },
+        "create_time": 1795992136.253124,
+        "end_turn": null,
+        "id": "ed4df7d0-a60c-4fad-9b69-198ec5b4411a",
+        "metadata": {
+          "aggregate_result": {
+            "final_expression_output": "bash: line 1: cd: /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system: No such file or directory\n\n\nCommand 'bash -lc 'cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && printf '\"'\"'%s\\n'\"'\"' '\"'\"'--- BRANCH ---'\"'\"' && git branch --show-current && printf '\"'\"'%s\\n'\"'\"' '\"'\"'--- REMOTES ---'\"'\"' && git remote -v && printf '\"'\"'%s\\n'\"'\"' '\"'\"'--- STATUS ---'\"'\"' && git status --short && printf '\"'\"'%s\\n'\"'\"' '\"'\"'--- DIFF STAT ---'\"'\"' && git diff --stat && printf '\"'\"'%s\\n'\"'\"' '\"'\"'--- UNTRACKED ---'\"'\"' && git ls-files --others --exclude-standard'' failed with status 1.",
+            "messages": [],
+            "status": "success"
+          },
+          "can_save": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "parent_id": "2878ed2c-07bf-412a-822c-b1dcdd617e2f",
+          "reasoning_group_id": "2a032488-e86e-4f66-b0fd-a199d9366e86",
+          "reasoning_start_time": 1795992130.6678908,
+          "reasoning_status": "is_reasoning",
+          "reasoning_title": null,
+          "reasoning_titles": null,
+          "request_id": "1a124af0-958d-4928-a948-3dfb63a5ece1",
+          "resolved_model_slug": "gpt-6-mini",
+          "tool_icons": [
+            "code"
+          ],
+          "turn_exchange_id": "6599c76f-e0a5-4c26-8930-da2224300145",
+          "turn_id": "d8086c3c-d8e2-422e-81a1-3a821a6b7779",
+          "working_turn_id": "6599c76f-e0a5-4c26-8930-da2224300145"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992136.253124,
+        "weight": 1
+      },
+      "parent": "6a80b1db-f936-44e9-97a4-aa076c3f40ae"
+    },
+    "edd05824-f8dc-4f1b-afeb-f705ff085a33": {
+      "children": [
+        "36b837b1-1c3d-4af7-a700-c1b2d5c41136"
+      ],
+      "id": "edd05824-f8dc-4f1b-afeb-f705ff085a33",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "--- BRANCH ---\nmain\n--- REMOTES ---\norigin  ssh://git@ssh.github.com:443/blainesmith33/chat_intelligence_and_continuity_system.git (fetch)\norigin  ssh://git@ssh.github.com:443/blainesmith33/chat_intelligence_and_continuity_system.git (push)\n--- STATUS ---\n M config/examples/cics.example.toml\n M docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md\n M docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md\n M src/cics/config/loader.py\n M src/cics/config/models.py\n M src/cics/ingestion/chatgpt_export.py\n M src/cics/provenance/__init__.py\n M src/cics/provenance/identity.py\n M src/cics/schemas.py\n M tests/unit/test_chatgpt_export.py\n M tests/unit/test_config.py\n M tests/unit/test_identity.py\n M tests/unit/test_schema_registry.py\n M tests/unit/test_schemas.py\n?? schemas/chunk_manifest_metadata_v1.json\n?? schemas/manifest_metadata_v1.json\n?? src/cics/corpus/\n?? tests/unit/test_chunk_manifest.py\n?? tests/unit/test_corpus_validation.py\n?? tests/unit/test_manifest.py\n--- DIFF STAT ---\n config/examples/cics.example.toml                               |   2 +\n docs/reconstruction/CICS_IDENTITY_AND_CONFIGURATION_CONTRACT.md |  17 +++++++-\n docs/reconstruction/CICS_SCHEMA_AND_MANIFEST_CONTRACT.md        |  94 +++++++++++++++++++++++++++++++--------------\n src/cics/config/loader.py                                       |  22 ++++++++++-\n src/cics/config/models.py                                       |   4 ++\n src/cics/ingestion/chatgpt_export.py                            |  47 +++++++++++++++--------\n src/cics/provenance/__init__.py                                 |   4 ++\n src/cics/provenance/identity.py                                 | 152 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++--\n src/cics/schemas.py                                             |   2 +\n tests/unit/test_chatgpt_export.py                               | 149 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n tests/unit/test_config.py                                       |  11 ++++++\n tests/unit/test_identity.py                                     | 177 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-\n tests/unit/test_schema_registry.py                              |   2 +-\n tests/unit/test_schemas.py                                      | 133 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++\n 14 files changed, 764 insertions(+), 52 deletions(-)\n--- UNTRACKED ---\nschemas/chunk_manifest_metadata_v1.json\nschemas/manifest_metadata_v1.json\nsrc/cics/corpus/__init__.py\nsrc/cics/corpus/chunk_manifest.py\nsrc/cics/corpus/manifest.py\nsrc/cics/corpus/validation.py\ntests/unit/test_chunk_manifest.py\ntests/unit/test_corpus_validation.py\ntests/unit/test_manifest.py"
+          ]
+        },
+        "create_time": 1795992158.019,
+        "end_turn": null,
+        "id": "edd05824-f8dc-4f1b-afeb-f705ff085a33",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "62b6adc1-0129-4e38-bc69-4c39ac7488ac",
+          "turn_exchange_id": "c034d6a6-29f4-47a3-95c9-31168f2653d9",
+          "turn_id": "df158e2e-f7f4-55c8-8ec1-5902a8c5d0cf",
+          "working_turn_id": "c034d6a6-29f4-47a3-95c9-31168f2653d9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992178.564472,
+        "weight": 1
+      },
+      "parent": "19a55af9-e107-4edd-b46c-3225f29de6dc"
+    },
+    "f47fad6a-1c23-413b-a563-a70b32916831": {
+      "children": [
+        "3862e9aa-324a-4c91-ae89-7b96c7247edf"
+      ],
+      "id": "f47fad6a-1c23-413b-a563-a70b32916831",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "3aff34fa-5982-4a9b-b8a6-ac5efd9dff01",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Inspected Git repository state and Steam Deck mounts"
+            }
+          ]
+        },
+        "create_time": 1795992147.326831,
+        "end_turn": false,
+        "id": "f47fad6a-1c23-413b-a563-a70b32916831",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "hide_inline_actions": true,
+          "inline_cot_expandable_content": {
+            "source_message_ids": [
+              "6a80b1db-f936-44e9-97a4-aa076c3f40ae",
+              "ed4df7d0-a60c-4fad-9b69-198ec5b4411a",
+              "662ea5d7-578f-48e6-be38-5775d2146b1d",
+              "121ce59e-2221-4aea-bbcc-dc2c6bf651b1"
+            ]
+          },
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7d685208-c8d7-46c3-9892-aef33e2f3ab4",
+          "reasoning_group_id": "2a032488-e86e-4f66-b0fd-a199d9366e86",
+          "reasoning_start_time": 1795992130.6678908,
+          "reasoning_status": "is_reasoning",
+          "request_id": "1a124af0-958d-4928-a948-3dfb63a5ece1",
+          "resolved_model_slug": "gpt-6-mini",
+          "tool_icons": [
+            "code"
+          ],
+          "tool_summary_type": "container",
+          "turn_exchange_id": "6599c76f-e0a5-4c26-8930-da2224300145",
+          "turn_id": "d8086c3c-d8e2-422e-81a1-3a821a6b7779",
+          "working_turn_id": "6599c76f-e0a5-4c26-8930-da2224300145"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795992147.326831,
+        "weight": 1
+      },
+      "parent": "121ce59e-2221-4aea-bbcc-dc2c6bf651b1"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com",
+    "https://json-schema.org/draft/2020-12/schema",
+    "t.name"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (84)",
+  "update_time": 1795992231.554333,
+  "voice": null
+}

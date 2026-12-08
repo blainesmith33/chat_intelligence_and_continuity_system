@@ -1,0 +1,1908 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "ddcf306f-47a0-472f-a1a0-991d2bfe6209",
+    "source_conversation_gizmo_id": null,
+    "source_conversation_id": "6b0b5d0e-5f30-83e8-bf71-efedc2ebdd1f",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (44)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0b5e90-96b0-83e8-853a-46c5c644293c",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1795907217.213311,
+  "current_node": "ff430d32-6906-4612-a381-2d804c7a47fc",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "13b6f5c4-c73f-43ce-991a-71bf8e4b8b56": {
+      "children": [
+        "8a844932-0df8-4b10-87b9-83544ab2b9c2"
+      ],
+      "id": "13b6f5c4-c73f-43ce-991a-71bf8e4b8b56",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "SIGNATURE: (document_id: 'str', *, relationship_type: 'str', source_native_node_id: 'str', target_native_node_id: 'str', source_locator: 'Mapping[str, Any]', edge_ordinal: 'int', native_edge_id: 'str | None' = None) -> 'str'\n\nIMPLEMENTATION:\ndef edge_id(\n    document_id: str,\n    *,\n    relationship_type: str,\n    source_native_node_id: str,\n    target_native_node_id: str,\n    source_locator: Mapping[str, Any],\n    edge_ordinal: int,\n    native_edge_id: str | None = None,\n) -> str:\n    \"\"\"Return a deterministic, document-scoped identity for a graph edge.\"\"\"\n    validate_hash_id(document_id, expected_prefix=\"doc\")\n    required = {\n        \"relationship_type\": relationship_type,\n        \"source_native_node_id\": source_native_node_id,\n        \"target_native_node_id\": target_native_node_id,\n    }\n    for name, value in required.items():\n        if not isinstance(value, str) or not value.strip():\n            raise ValueError(f\"{name} must be a non-empty string\")\n    if not isinstance(source_locator, Mapping) or not source_locator:\n        raise ValueError(\"source_locator must be a non-empty mapping\")\n    if isinstance(edge_ordinal, bool) or not isinstance(edge_ordinal, int) or edge_ordinal < 0:\n        raise ValueError(\"edge_ordinal must be a non-negative integer\")\n\n    if native_edge_id is not None:\n        if not isinstance(native_edge_id, str) or not native_edge_id.strip():\n            raise ValueError(\"native_edge_id must be a non-empty string when provided\")\n        projection = {\"native_edge_id\": native_edge_id}\n    else:\n        projection = {\n            \"relationship_type\": relationship_type,\n            \"source_native_node_id\": source_native_node_id,\n            \"target_native_node_id\": target_native_node_id,\n            \"source_locator\": dict(source_locator),\n            \"edge_ordinal\": edge_ordinal,\n        }\n\n    payload = document_id.encode(\"ascii\") + b\"\\0\" + canonical_json_bytes(projection)\n    return _hash_id(\"edge\", payload)"
+          ]
+        },
+        "create_time": 1795907309.356,
+        "end_turn": null,
+        "id": "13b6f5c4-c73f-43ce-991a-71bf8e4b8b56",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "3f71cd18-2fce-43ae-98fe-cec15b07f4dd",
+          "turn_exchange_id": "95821419-ce70-4f92-b235-69808f2da6b4",
+          "turn_id": "ae9dacbd-d0e8-5dad-b5a2-ca49c6dabd57",
+          "working_turn_id": "95821419-ce70-4f92-b235-69808f2da6b4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907332.45678,
+        "weight": 1
+      },
+      "parent": "8af1b9a4-829d-4f7a-9a83-bd912145092e"
+    },
+    "146ec251-9c51-4aca-962b-6dd6f4e2605b": {
+      "children": [
+        "4df80cce-328d-45c7-b459-05e06fb21a26"
+      ],
+      "id": "146ec251-9c51-4aca-962b-6dd6f4e2605b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The project has a `.venv`. We should use it rather than install anything globally. The earlier test results were produced in a dependency-equipped environment, so let's verify this environment directly.\n\nRun:\n\n```bash\n.venv/bin/python --version\n.venv/bin/python -c \"import jsonschema, pytest; print('jsonschema:', jsonschema.__version__); print('pytest:', pytest.__version__)\"\n```\n\nIf both imports succeed, we'll use `.venv/bin/python` and `.venv/bin/pytest` for all subsequent parser checks and tests."
+          ]
+        },
+        "create_time": 1795907219.731101,
+        "end_turn": true,
+        "id": "146ec251-9c51-4aca-962b-6dd6f4e2605b",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "najgii",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python --version\n.venv/bin/python -c \"import jsonschema, pytest; print('jsonschema:', jsonschema.__version__); print('pytest:', pytest.__version__)\"",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 382,
+              "matched_text": "```bash\n.venv/bin/python --version\n.venv/bin/python -c \"import jsonschema, pytest; print('jsonschema:', jsonschema.__version__); print('pytest:', pytest.__version__)\"\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 212,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "66508b4f-d667-5fe1-9888-a8e658d72813": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The project has a ",
+              "1": ".venv",
+              "2": ". We should use it rather than install anything globally. The earlier test results were produced in a dependency-equipped environment, so let's verify this environment directly.",
+              "3": "Run:",
+              "4": "66508b4f-d667-5fe1-9888-a8e658d72813",
+              "5": null,
+              "6": "If both imports succeed, we'll use ",
+              "7": ".venv/bin/python",
+              "8": " and ",
+              "9": ".venv/bin/pytest",
+              "10": " for all subsequent parser checks and tests."
+            },
+            "fallbackMarkdown": "The project has a `.venv`\\. We should use it rather than install anything globally. The earlier test results were produced in a dependency-equipped environment, so let's verify this environment directly.\n\nRun\\:\n\n```bash\n.venv/bin/python --version\n.venv/bin/python -c \"import jsonschema, pytest; print('jsonschema:', jsonschema.__version__); print('pytest:', pytest.__version__)\"\n```\n\nIf both imports succeed, we'll use `.venv/bin/python` and `.venv/bin/pytest` for all subsequent parser checks and tests.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "5bf48e22-207e-4ab2-890f-043310b6a468",
+          "request_id": "5777e0c0-537f-46b6-bae4-8dc78b0583b9",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "607b5094-9bab-484e-990b-da42016b8004",
+          "turn_id": "1682e6b6-d18f-4010-a749-9b626ea3c98b",
+          "view_state": {},
+          "working_turn_id": "607b5094-9bab-484e-990b-da42016b8004"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907329.798936,
+        "weight": 1
+      },
+      "parent": "a8ef0a0b-0e76-42ac-aaae-f6ace44e175f"
+    },
+    "17061cc8-637e-430b-a0c9-93a37c134279": {
+      "children": [
+        "e13cd85c-25d5-4347-beef-a81bdba7545f"
+      ],
+      "id": "17061cc8-637e-430b-a0c9-93a37c134279",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795909717.641144,
+        "end_turn": false,
+        "id": "17061cc8-637e-430b-a0c9-93a37c134279",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "3aa483b2-821d-47e2-9aec-fef6743e4978",
+          "reasoning_end_time": 1795909717.6375124,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795909715.9897282,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "83e916eb-04f9-423a-9a4a-ce5fb7490041",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "a8f0ed52-512e-4303-8325-0bb1649f71c3",
+          "turn_id": "18ca1f03-08f3-4c38-8191-52685fdf9cd1",
+          "working_turn_id": "a8f0ed52-512e-4303-8325-0bb1649f71c3"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795909717.641144,
+        "weight": 1
+      },
+      "parent": "c981095f-b1bf-4311-ab73-2f16614d1d52"
+    },
+    "189f7332-2154-43c4-9714-7b68588038bf": {
+      "children": [
+        "ff430d32-6906-4612-a381-2d804c7a47fc"
+      ],
+      "id": "189f7332-2154-43c4-9714-7b68588038bf",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795909742.99039,
+        "end_turn": false,
+        "id": "189f7332-2154-43c4-9714-7b68588038bf",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "1ba2087c-cd31-444b-a98a-6a67dbd5ff2e",
+          "reasoning_end_time": 1795909742.9873562,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795909741.6223254,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "16646d06-7c78-4fa9-b86b-d2f0373c86ba",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "cd750044-0911-40b9-88f2-879ceef83d98",
+          "turn_id": "2cd8da76-fc6b-41ab-a29c-145ebb79d9e9",
+          "working_turn_id": "cd750044-0911-40b9-88f2-879ceef83d98"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795909742.99039,
+        "weight": 1
+      },
+      "parent": "dc39096a-7c3c-4219-bb2f-dab53dd3dcbb"
+    },
+    "2b924e1a-de48-435e-b0e5-ebe275f7fdb4": {
+      "children": [
+        "b66cdafc-b6b2-4b8f-b635-dd4a14f13697"
+      ],
+      "id": "2b924e1a-de48-435e-b0e5-ebe275f7fdb4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Import chain is clean. Next, parse one representative export and run all six schema validators plus the graph validators.\n\nUse the first file in sorted order:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY\n```\n\nThis is read-only. It will expose any mismatch between the parser's assumptions and the actual identity or graph-validation APIs before we add tests."
+          ]
+        },
+        "create_time": 1795907273.70514,
+        "end_turn": true,
+        "id": "2b924e1a-de48-435e-b0e5-ebe275f7fdb4",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "2pc4m1",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 486,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 161,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "bd10698b-8877-55c8-a0ce-5a8ef6605066": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Import chain is clean. Next, parse one representative export and run all six schema validators plus the graph validators.",
+              "1": "Use the first file in sorted order:",
+              "2": "bd10698b-8877-55c8-a0ce-5a8ef6605066",
+              "3": null,
+              "4": "This is read-only. It will expose any mismatch between the parser's assumptions and the actual identity or graph-validation APIs before we add tests."
+            },
+            "fallbackMarkdown": "Import chain is clean. Next, parse one representative export and run all six schema validators plus the graph validators.\n\nUse the first file in sorted order\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY\n```\n\nThis is read-only. It will expose any mismatch between the parser's assumptions and the actual identity or graph-validation APIs before we add tests.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "03d5e08d-32d7-4aff-806a-7ebc3ae3e487",
+          "request_id": "d2d72fd8-d305-45af-9c30-499e79300d65",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "6c4645ef-62ba-4955-88a7-1c70c51a951e",
+          "turn_id": "151fd0b2-55bf-4258-abd2-baf72bb90c07",
+          "view_state": {},
+          "working_turn_id": "6c4645ef-62ba-4955-88a7-1c70c51a951e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907277.707092,
+        "weight": 1
+      },
+      "parent": "2d809e94-ff95-46f3-b7d4-f27cbda572c3"
+    },
+    "2d809e94-ff95-46f3-b7d4-f27cbda572c3": {
+      "children": [
+        "2b924e1a-de48-435e-b0e5-ebe275f7fdb4"
+      ],
+      "id": "2d809e94-ff95-46f3-b7d4-f27cbda572c3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Parser import: OK \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795907269.66,
+        "end_turn": null,
+        "id": "2d809e94-ff95-46f3-b7d4-f27cbda572c3",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "d2d72fd8-d305-45af-9c30-499e79300d65",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "6c4645ef-62ba-4955-88a7-1c70c51a951e",
+          "turn_id": "cdb0fd25-11bf-596d-8660-e09d861a16b0",
+          "working_turn_id": "6c4645ef-62ba-4955-88a7-1c70c51a951e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907292.311937,
+        "weight": 1
+      },
+      "parent": "41b95eb2-bb67-4e5d-a185-2b83e5719020"
+    },
+    "2fb56a85-0d2e-4a82-8a14-64547d3b3a4d": {
+      "children": [
+        "92844a79-e867-4259-91da-fdeef3bccb25"
+      ],
+      "id": "2fb56a85-0d2e-4a82-8a14-64547d3b3a4d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 5s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795907354.156429,
+        "end_turn": false,
+        "id": "2fb56a85-0d2e-4a82-8a14-64547d3b3a4d",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 5,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "1c973a53-b6c8-46aa-a1ef-fc9610fab3de",
+          "reasoning_end_time": 1795907354.1534772,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795907348.7607617,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "18f7e34b-59a7-42ad-9de0-0c0b0d915c9a",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "a1f7951e-ce46-4619-b548-c58c17c73dc6",
+          "turn_id": "6c816eb2-b0e8-456a-b9b9-c58559cb58ea",
+          "working_turn_id": "a1f7951e-ce46-4619-b548-c58c17c73dc6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907354.156429,
+        "weight": 1
+      },
+      "parent": "f3f9aad0-52b6-4982-a838-3c6a5f148d08"
+    },
+    "41b95eb2-bb67-4e5d-a185-2b83e5719020": {
+      "children": [
+        "2d809e94-ff95-46f3-b7d4-f27cbda572c3"
+      ],
+      "id": "41b95eb2-bb67-4e5d-a185-2b83e5719020",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Confirmed. The project virtual environment has both required packages:\n\n- Python 3.14.6\n- jsonschema 4.26.0\n- pytest 9.2.0\n\nUse the project interpreter from here onward. Run the parser import check:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom cics.ingestion.chatgpt_export import parse_export_file\nprint(\"Parser import: OK\")\nPY\n```\n\nThis checks the import chain without modifying anything."
+          ]
+        },
+        "create_time": 1795907255.878841,
+        "end_turn": true,
+        "id": "41b95eb2-bb67-4e5d-a185-2b83e5719020",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "t47y4v",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom cics.ingestion.chatgpt_export import parse_export_file\nprint(\"Parser import: OK\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 329,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom cics.ingestion.chatgpt_export import parse_export_file\nprint(\"Parser import: OK\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 202,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "2b211c6b-0ae3-582b-893e-8e93206b53b6": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"1\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"]))),__dil.jsx(\"text\",null,__dilConstants[\"4\"]),(__dilConstants[\"6\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"5\"]}):__dilConstants[\"6\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"6\"].value}):__dilConstants[\"6\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"6\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"7\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Confirmed. The project virtual environment has both required packages:",
+              "1": "Python 3.14.6",
+              "2": "jsonschema 4.26.0",
+              "3": "pytest 9.2.0",
+              "4": "Use the project interpreter from here onward. Run the parser import check:",
+              "5": "2b211c6b-0ae3-582b-893e-8e93206b53b6",
+              "6": null,
+              "7": "This checks the import chain without modifying anything."
+            },
+            "fallbackMarkdown": "Confirmed. The project virtual environment has both required packages\\:\n\n- Python 3.14.6\n- jsonschema 4.26.0\n- pytest 9.2.0\n\nUse the project interpreter from here onward. Run the parser import check\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom cics.ingestion.chatgpt_export import parse_export_file\nprint(\"Parser import: OK\")\nPY\n```\n\nThis checks the import chain without modifying anything.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "176bd22b-139a-4b73-b726-88105bb8215a",
+          "request_id": "13014b6f-31b0-4c64-95a3-c6c4ae9129e5",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "3936e457-357e-469f-a42a-13b50e7d683f",
+          "turn_id": "9695f15c-6955-458a-994a-a412d915a2d7",
+          "view_state": {},
+          "working_turn_id": "3936e457-357e-469f-a42a-13b50e7d683f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907259.707243,
+        "weight": 1
+      },
+      "parent": "4df80cce-328d-45c7-b459-05e06fb21a26"
+    },
+    "46dbaff0-cc7b-4160-963d-493a330ce4d8": {
+      "children": [
+        "f3f9aad0-52b6-4982-a838-3c6a5f148d08"
+      ],
+      "id": "46dbaff0-cc7b-4160-963d-493a330ce4d8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Now rerun the representative parse:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY\n```\n\nPaste the output or traceback."
+          ]
+        },
+        "create_time": 1795907334.255484,
+        "end_turn": true,
+        "id": "46dbaff0-cc7b-4160-963d-493a330ce4d8",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "10iydr",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 363,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 38,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "889f24b2-7a1b-5611-a4c6-13c3e59a9e24": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Now rerun the representative parse:",
+              "1": "889f24b2-7a1b-5611-a4c6-13c3e59a9e24",
+              "2": null,
+              "3": "Paste the output or traceback."
+            },
+            "fallbackMarkdown": "Now rerun the representative parse\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY\n```\n\nPaste the output or traceback.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "46fd7891-b597-4fe7-b28a-11e23b4ce275",
+          "request_id": "08b22d39-5215-4583-b24d-6f8407a86a39",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "a7d246fc-b4e8-4970-81c6-8c040466ce2b",
+          "turn_id": "a2abc2ef-bdac-47b0-ab75-13da679f583c",
+          "view_state": {},
+          "working_turn_id": "a7d246fc-b4e8-4970-81c6-8c040466ce2b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907401.710201,
+        "weight": 1
+      },
+      "parent": "eb7d81b9-24c0-4db4-bbf5-8e7e9119e714"
+    },
+    "4df80cce-328d-45c7-b459-05e06fb21a26": {
+      "children": [
+        "41b95eb2-bb67-4e5d-a185-2b83e5719020"
+      ],
+      "id": "4df80cce-328d-45c7-b459-05e06fb21a26",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Python 3.14.6 \\\n\\<string>:1: DeprecationWarning: Accessing jsonschema.\\_\\_version\\_\\_ is deprecated and will be removed in a future release. Use importlib.metadata directly to q\\\nuery for jsonschema's version. \\\njsonschema: 4.26.0 \\\npytest: 9.2.0 \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795907252.871,
+        "end_turn": null,
+        "id": "4df80cce-328d-45c7-b459-05e06fb21a26",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "13014b6f-31b0-4c64-95a3-c6c4ae9129e5",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "3936e457-357e-469f-a42a-13b50e7d683f",
+          "turn_id": "f13ba122-a604-5c29-9394-068709d43b9f",
+          "working_turn_id": "3936e457-357e-469f-a42a-13b50e7d683f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907271.823968,
+        "weight": 1
+      },
+      "parent": "146ec251-9c51-4aca-962b-6dd6f4e2605b"
+    },
+    "6a5fc6d3-ecf7-4c2a-83e7-cb880e8d6b0d": {
+      "children": [
+        "8d694339-4d75-49f4-b88e-5a98852cbd9c"
+      ],
+      "id": "6a5fc6d3-ecf7-4c2a-83e7-cb880e8d6b0d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "def _timestamp(value: Any) -> str | None:\n    if value is None:\n        return None\n    if isinstance(value, bool) or not isinstance(value, (int, float)):\n        raise ChatGPTExportError(f\"Invalid source timestamp type: {type(value).__name__}\")\n    if not math.isfinite(value):\n        raise ChatGPTExportError(\"Source timestamp must be finite.\")\n    try:\n        return (\n            datetime.fromtimestamp(value, tz=timezone.utc)\n            .isoformat(timespec=\"microseconds\")\n            .replace(\"+00:00\", \"Z\")\n        )\n    except (OverflowError, OSError, ValueError) as exc:\n        raise ChatGPTExportError(f\"Timestamp is out of range: {value!r}\") from exc\n\n\ndef _content_projection(content: dict[str, Any]) -> str:\n    content_type = content.get(\"content_type\")\n\n    if content_type in {\"text\", \"multimodal_text\"}:\n        parts = content.get(\"parts\", [])\n        if not isinstance(parts, list):\n            raise ChatGPTExportError(\n                f\"{content_type!r} content has a non-list parts field.\"\n            )\n        return \"\\n\".join(part for part in parts if isinstance(part, str))\n\n    if content_type in {\"code\", \"execution_output\"}:\n        value = content.get(\"text\", \"\")\n        if not isinstance(value, str):\n            raise ChatGPTExportError(f\"{content_type!r} text field is not a string.\")\n        return value\n\n    if content_type == \"reasoning_recap\":\n        value = content.get(\"content\", \"\")\n        if not isinstance(value, str):\n            raise ChatGPTExportError(\"reasoning_recap content field is not a string.\")\n        return value\n\n    # These structures are preserved in metadata but are not projected\n    # into retrieval text by this policy version.\n    return \"\"\n\n\ndef _ordered_node_ids(mapping: dict[str, Any], root_id: str) -> list[str]:\n    \"\"\"Return deterministic pre-order DFS, preserving native child ordering.\"\"\"\n    ordered: list[str] = []\n    visited: set[str] = set()\n    stack = [root_id]\n\n    while stack:\n        current = stack.pop()\n        if current in visited:\n            raise ChatGPTExportError(f\"Cycle or repeated node encountered: {current!r}\")\n        visited.add(current)\n        ordered.append(current)\n        children = mapping[current].get(\"children\", [])\n        stack.extend(reversed(children))\n\n    if len(visited) != len(mapping):\n        missing = sorted(set(mapping) - visited)\n        raise ChatGPTExportError(\n            f\"Mapping contains nodes unreachable from its root: {missing[:10]!r}\"\n        )\n    return ordered\n\n\ndef _validate_native_tree(mapping: dict[str, Any]) -> str:\n    roots = []\n    for native_id, node in mapping.items():"
+          ]
+        },
+        "create_time": 1795907375.165,
+        "end_turn": null,
+        "id": "6a5fc6d3-ecf7-4c2a-83e7-cb880e8d6b0d",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "08adb37e-f394-4073-9569-844f1a992e50",
+          "turn_exchange_id": "b95425c9-5cc8-4dbc-bd3e-4d6df1d603e4",
+          "turn_id": "6f1c1a70-3983-5f08-b658-e2d6093ced4e",
+          "working_turn_id": "b95425c9-5cc8-4dbc-bd3e-4d6df1d603e4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907384.490923,
+        "weight": 1
+      },
+      "parent": "92844a79-e867-4259-91da-fdeef3bccb25"
+    },
+    "7baaaeaa-2778-450e-a525-166b80c7b41a": {
+      "children": [
+        "c981095f-b1bf-4311-ab73-2f16614d1d52"
+      ],
+      "id": "7baaaeaa-2778-450e-a525-166b80c7b41a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Confirmed. `reasoning_recap` is currently projected into normalized content, contrary to the retrieval-eligibility policy. The original object is already preserved in message metadata, so we can safely exclude it from the projection without losing source information.\n\nRun this guarded patch:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntext = path.read_text(encoding=\"utf-8\")\n\nold = '''    if content_type == \"reasoning_recap\":\n        value = content.get(\"content\", \"\")\n        if not isinstance(value, str):\n            raise ChatGPTExportError(\"reasoning_recap content field is not a string.\")\n        return value\n\n'''\n\nif text.count(old) != 1:\n    raise SystemExit(\"Expected exactly one reasoning_recap projection; no changes made.\")\n\npath.write_text(text.replace(old, \"\"), encoding=\"utf-8\")\nprint(\"Reasoning recap excluded from retrieval-text projection.\")\nPY\n```\n\nThis leaves `text`, `multimodal_text`, `code`, and `execution_output` unchanged. `reasoning_recap`, `thoughts`, `model_editable_context`, and browsing-display structures now receive an empty retrieval-text projection while their original content remains preserved."
+          ]
+        },
+        "create_time": 1795907379.482605,
+        "end_turn": true,
+        "id": "7baaaeaa-2778-450e-a525-166b80c7b41a",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "nln8cd",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntext = path.read_text(encoding=\"utf-8\")\n\nold = '''    if content_type == \"reasoning_recap\":\n        value = content.get(\"content\", \"\")\n        if not isinstance(value, str):\n            raise ChatGPTExportError(\"reasoning_recap content field is not a string.\")\n        return value\n\n'''\n\nif text.count(old) != 1:\n    raise SystemExit(\"Expected exactly one reasoning_recap projection; no changes made.\")\n\npath.write_text(text.replace(old, \"\"), encoding=\"utf-8\")\nprint(\"Reasoning recap excluded from retrieval-text projection.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 940,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntext = path.read_text(encoding=\"utf-8\")\n\nold = '''    if content_type == \"reasoning_recap\":\n        value = content.get(\"content\", \"\")\n        if not isinstance(value, str):\n            raise ChatGPTExportError(\"reasoning_recap content field is not a string.\")\n        return value\n\n'''\n\nif text.count(old) != 1:\n    raise SystemExit(\"Expected exactly one reasoning_recap projection; no changes made.\")\n\npath.write_text(text.replace(old, \"\"), encoding=\"utf-8\")\nprint(\"Reasoning recap excluded from retrieval-text projection.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 295,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "6f895a22-ad27-57af-856f-578e348c4f17": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"],__dil.jsx(\"code\",null,__dilConstants[\"15\"]),__dilConstants[\"16\"],__dil.jsx(\"code\",null,__dilConstants[\"17\"]),__dilConstants[\"18\"],__dil.jsx(\"code\",null,__dilConstants[\"19\"]),__dilConstants[\"20\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Confirmed. ",
+              "1": "reasoning_recap",
+              "2": " is currently projected into normalized content, contrary to the retrieval-eligibility policy. The original object is already preserved in message metadata, so we can safely exclude it from the projection without losing source information.",
+              "3": "Run this guarded patch:",
+              "4": "6f895a22-ad27-57af-856f-578e348c4f17",
+              "5": null,
+              "6": "This leaves ",
+              "7": "text",
+              "8": ", ",
+              "9": "multimodal_text",
+              "10": ", ",
+              "11": "code",
+              "12": ", and ",
+              "13": "execution_output",
+              "14": " unchanged. ",
+              "15": "reasoning_recap",
+              "16": ", ",
+              "17": "thoughts",
+              "18": ", ",
+              "19": "model_editable_context",
+              "20": ", and browsing-display structures now receive an empty retrieval-text projection while their original content remains preserved."
+            },
+            "fallbackMarkdown": "Confirmed. `reasoning_recap` is currently projected into normalized content, contrary to the retrieval-eligibility policy. The original object is already preserved in message metadata, so we can safely exclude it from the projection without losing source information.\n\nRun this guarded patch\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntext = path.read_text(encoding=\"utf-8\")\n\nold = '''    if content_type == \"reasoning_recap\":\n        value = content.get(\"content\", \"\")\n        if not isinstance(value, str):\n            raise ChatGPTExportError(\"reasoning_recap content field is not a string.\")\n        return value\n\n'''\n\nif text.count(old) != 1:\n    raise SystemExit(\"Expected exactly one reasoning_recap projection; no changes made.\")\n\npath.write_text(text.replace(old, \"\"), encoding=\"utf-8\")\nprint(\"Reasoning recap excluded from retrieval-text projection.\")\nPY\n```\n\nThis leaves `text`, `multimodal_text`, `code`, and `execution_output` unchanged. `reasoning_recap`, `thoughts`, `model_editable_context`, and browsing-display structures now receive an empty retrieval-text projection while their original content remains preserved.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "8d694339-4d75-49f4-b88e-5a98852cbd9c",
+          "request_id": "08adb37e-f394-4073-9569-844f1a992e50",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "b95425c9-5cc8-4dbc-bd3e-4d6df1d603e4",
+          "turn_id": "08b070ed-6366-4a7e-8b42-05928c9025ad",
+          "view_state": {},
+          "working_turn_id": "b95425c9-5cc8-4dbc-bd3e-4d6df1d603e4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907384.035929,
+        "weight": 1
+      },
+      "parent": "8d694339-4d75-49f4-b88e-5a98852cbd9c"
+    },
+    "7d707ffa-212e-42d7-8ef8-764a77226051": {
+      "children": [
+        "ddcf306f-47a0-472f-a1a0-991d2bfe6209"
+      ],
+      "id": "7d707ffa-212e-42d7-8ef8-764a77226051",
+      "message": null,
+      "parent": null
+    },
+    "8a844932-0df8-4b10-87b9-83544ab2b9c2": {
+      "children": [
+        "eb7d81b9-24c0-4db4-bbf5-8e7e9119e714"
+      ],
+      "id": "8a844932-0df8-4b10-87b9-83544ab2b9c2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The identity contract is sound. The correction is straightforward: `edge_id()` uses keyword-only arguments after `document_id`.\n\nWe will change only the parser call, leaving the provenance module untouched.\n\nRun this guarded patch:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntext = path.read_text(encoding=\"utf-8\")\n\nold = '''                \"edge_id\": edge_id(\n                    document_identifier,\n                    \"parent_child\",\n                    parent_native_id,\n                    child_native_id,\n                    {\n                        \"locator_type\": \"mapping_parent_child\",\n                        \"value\": locator_value,\n                    },\n                    edge_ordinal,\n                ),'''\n\nnew = '''                \"edge_id\": edge_id(\n                    document_identifier,\n                    relationship_type=\"parent_child\",\n                    source_native_node_id=parent_native_id,\n                    target_native_node_id=child_native_id,\n                    source_locator={\n                        \"locator_type\": \"mapping_parent_child\",\n                        \"value\": locator_value,\n                    },\n                    edge_ordinal=edge_ordinal,\n                ),'''\n\nif text.count(old) != 1:\n    raise SystemExit(\"Expected exactly one original edge_id call; no changes made.\")\n\npath.write_text(text.replace(old, new), encoding=\"utf-8\")\nprint(\"Patched edge_id call.\")\nPY\n```\n\nThen rerun the representative parse:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY\n```\n\nWe will address the next actual validation failure, if any, before expanding to all 28 exports."
+          ]
+        },
+        "create_time": 1795907311.993877,
+        "end_turn": true,
+        "id": "8a844932-0df8-4b10-87b9-83544ab2b9c2",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "za64l4",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "exzgiv",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntext = path.read_text(encoding=\"utf-8\")\n\nold = '''                \"edge_id\": edge_id(\n                    document_identifier,\n                    \"parent_child\",\n                    parent_native_id,\n                    child_native_id,\n                    {\n                        \"locator_type\": \"mapping_parent_child\",\n                        \"value\": locator_value,\n                    },\n                    edge_ordinal,\n                ),'''\n\nnew = '''                \"edge_id\": edge_id(\n                    document_identifier,\n                    relationship_type=\"parent_child\",\n                    source_native_node_id=parent_native_id,\n                    target_native_node_id=child_native_id,\n                    source_locator={\n                        \"locator_type\": \"mapping_parent_child\",\n                        \"value\": locator_value,\n                    },\n                    edge_ordinal=edge_ordinal,\n                ),'''\n\nif text.count(old) != 1:\n    raise SystemExit(\"Expected exactly one original edge_id call; no changes made.\")\n\npath.write_text(text.replace(old, new), encoding=\"utf-8\")\nprint(\"Patched edge_id call.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1506,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntext = path.read_text(encoding=\"utf-8\")\n\nold = '''                \"edge_id\": edge_id(\n                    document_identifier,\n                    \"parent_child\",\n                    parent_native_id,\n                    child_native_id,\n                    {\n                        \"locator_type\": \"mapping_parent_child\",\n                        \"value\": locator_value,\n                    },\n                    edge_ordinal,\n                ),'''\n\nnew = '''                \"edge_id\": edge_id(\n                    document_identifier,\n                    relationship_type=\"parent_child\",\n                    source_native_node_id=parent_native_id,\n                    target_native_node_id=child_native_id,\n                    source_locator={\n                        \"locator_type\": \"mapping_parent_child\",\n                        \"value\": locator_value,\n                    },\n                    edge_ordinal=edge_ordinal,\n                ),'''\n\nif text.count(old) != 1:\n    raise SystemExit(\"Expected exactly one original edge_id call; no changes made.\")\n\npath.write_text(text.replace(old, new), encoding=\"utf-8\")\nprint(\"Patched edge_id call.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 235,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1872,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1547,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "b5372306-98c5-5d2d-9863-cf43fb7fc4bb": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              },
+              "b7766ecf-b40b-539a-9280-6a6a8ddbd40b": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),(__dilConstants[\"8\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"7\"]}):__dilConstants[\"8\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"8\"].value}):__dilConstants[\"8\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"8\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"9\"]),(__dilConstants[\"11\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"10\"]}):__dilConstants[\"11\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"11\"].value}):__dilConstants[\"11\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"11\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"12\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The identity contract is sound. The correction is straightforward: ",
+              "1": "edge_id()",
+              "2": " uses keyword-only arguments after ",
+              "3": "document_id",
+              "4": ".",
+              "5": "We will change only the parser call, leaving the provenance module untouched.",
+              "6": "Run this guarded patch:",
+              "7": "b7766ecf-b40b-539a-9280-6a6a8ddbd40b",
+              "8": null,
+              "9": "Then rerun the representative parse:",
+              "10": "b5372306-98c5-5d2d-9863-cf43fb7fc4bb",
+              "11": null,
+              "12": "We will address the next actual validation failure, if any, before expanding to all 28 exports."
+            },
+            "fallbackMarkdown": "The identity contract is sound. The correction is straightforward: `edge_id()` uses keyword-only arguments after `document_id`\\.\n\nWe will change only the parser call, leaving the provenance module untouched.\n\nRun this guarded patch\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntext = path.read_text(encoding=\"utf-8\")\n\nold = '''                \"edge_id\": edge_id(\n                    document_identifier,\n                    \"parent_child\",\n                    parent_native_id,\n                    child_native_id,\n                    {\n                        \"locator_type\": \"mapping_parent_child\",\n                        \"value\": locator_value,\n                    },\n                    edge_ordinal,\n                ),'''\n\nnew = '''                \"edge_id\": edge_id(\n                    document_identifier,\n                    relationship_type=\"parent_child\",\n                    source_native_node_id=parent_native_id,\n                    target_native_node_id=child_native_id,\n                    source_locator={\n                        \"locator_type\": \"mapping_parent_child\",\n                        \"value\": locator_value,\n                    },\n                    edge_ordinal=edge_ordinal,\n                ),'''\n\nif text.count(old) != 1:\n    raise SystemExit(\"Expected exactly one original edge_id call; no changes made.\")\n\npath.write_text(text.replace(old, new), encoding=\"utf-8\")\nprint(\"Patched edge_id call.\")\nPY\n```\n\nThen rerun the representative parse\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npath = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))[0]\nparsed = parse_export_file(path)\n\nprint(\"PARSE VALIDATION: PASSED\")\nfor key, value in parsed.report.items():\n    print(f\"{key}: {value}\")\nPY\n```\n\nWe will address the next actual validation failure, if any, before expanding to all 28 exports.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "6403e438-d10a-4834-9b76-59c3024bd8cd",
+          "request_id": "3f71cd18-2fce-43ae-98fe-cec15b07f4dd",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "95821419-ce70-4f92-b235-69808f2da6b4",
+          "turn_id": "06a18b68-035d-4f89-93fd-23581349bcbc",
+          "view_state": {},
+          "working_turn_id": "95821419-ce70-4f92-b235-69808f2da6b4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907317.478189,
+        "weight": 1
+      },
+      "parent": "13b6f5c4-c73f-43ce-991a-71bf8e4b8b56"
+    },
+    "8af1b9a4-829d-4f7a-9a83-bd912145092e": {
+      "children": [
+        "13b6f5c4-c73f-43ce-991a-71bf8e4b8b56"
+      ],
+      "id": "8af1b9a4-829d-4f7a-9a83-bd912145092e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The parser exposed an API mismatch in my implementation: the existing `edge_id()` accepts one argument, not the six positional arguments I supplied. The parser import succeeded, but record generation has not yet passed validation.\n\nLet's inspect the actual function signature and implementation before changing the call. Run:\n\n```bash\n.venv/bin/python - <<'PY'\nimport inspect\nfrom cics.provenance.identity import edge_id\n\nprint(\"SIGNATURE:\", inspect.signature(edge_id))\nprint(\"\\nIMPLEMENTATION:\")\nprint(inspect.getsource(edge_id))\nPY\n```\n\nI'll adapt the parser to the existing identity contract rather than changing the established provenance module."
+          ]
+        },
+        "create_time": 1795907295.329603,
+        "end_turn": true,
+        "id": "8af1b9a4-829d-4f7a-9a83-bd912145092e",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "20xkz9",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nimport inspect\nfrom cics.provenance.identity import edge_id\n\nprint(\"SIGNATURE:\", inspect.signature(edge_id))\nprint(\"\\nIMPLEMENTATION:\")\nprint(inspect.getsource(edge_id))\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 538,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nimport inspect\nfrom cics.provenance.identity import edge_id\n\nprint(\"SIGNATURE:\", inspect.signature(edge_id))\nprint(\"\\nIMPLEMENTATION:\")\nprint(inspect.getsource(edge_id))\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 328,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "64669a89-cf8f-5ed7-95d1-32a2a592d07e": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The parser exposed an API mismatch in my implementation: the existing ",
+              "1": "edge_id()",
+              "2": " accepts one argument, not the six positional arguments I supplied. The parser import succeeded, but record generation has not yet passed validation.",
+              "3": "Let's inspect the actual function signature and implementation before changing the call. Run:",
+              "4": "64669a89-cf8f-5ed7-95d1-32a2a592d07e",
+              "5": null,
+              "6": "I'll adapt the parser to the existing identity contract rather than changing the established provenance module."
+            },
+            "fallbackMarkdown": "The parser exposed an API mismatch in my implementation: the existing `edge_id()` accepts one argument, not the six positional arguments I supplied. The parser import succeeded, but record generation has not yet passed validation.\n\nLet's inspect the actual function signature and implementation before changing the call. Run\\:\n\n```bash\n.venv/bin/python - <<'PY'\nimport inspect\nfrom cics.provenance.identity import edge_id\n\nprint(\"SIGNATURE:\", inspect.signature(edge_id))\nprint(\"\\nIMPLEMENTATION:\")\nprint(inspect.getsource(edge_id))\nPY\n```\n\nI'll adapt the parser to the existing identity contract rather than changing the established provenance module.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "c289fa14-a5a4-4939-b4e0-8557bf663621",
+          "request_id": "21adda6c-260e-408d-a0af-2e6501fca819",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "6bc942a9-d14a-44e3-8055-2bfe1c2741a8",
+          "turn_id": "db507fb5-d8b5-4e34-a566-ff4a44ab6025",
+          "view_state": {},
+          "working_turn_id": "6bc942a9-d14a-44e3-8055-2bfe1c2741a8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907298.606923,
+        "weight": 1
+      },
+      "parent": "c289fa14-a5a4-4939-b4e0-8557bf663621"
+    },
+    "8d694339-4d75-49f4-b88e-5a98852cbd9c": {
+      "children": [
+        "7baaaeaa-2778-450e-a525-166b80c7b41a"
+      ],
+      "id": "8d694339-4d75-49f4-b88e-5a98852cbd9c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a few seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795907379.477423,
+        "end_turn": false,
+        "id": "8d694339-4d75-49f4-b88e-5a98852cbd9c",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 3,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "0ff371ea-842d-488e-9600-e9082436b331",
+          "reasoning_end_time": 1795907379.4743667,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795907376.3244019,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "08adb37e-f394-4073-9569-844f1a992e50",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "b95425c9-5cc8-4dbc-bd3e-4d6df1d603e4",
+          "turn_id": "08b070ed-6366-4a7e-8b42-05928c9025ad",
+          "working_turn_id": "b95425c9-5cc8-4dbc-bd3e-4d6df1d603e4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907379.477423,
+        "weight": 1
+      },
+      "parent": "6a5fc6d3-ecf7-4c2a-83e7-cb880e8d6b0d"
+    },
+    "92844a79-e867-4259-91da-fdeef3bccb25": {
+      "children": [
+        "6a5fc6d3-ecf7-4c2a-83e7-cb880e8d6b0d"
+      ],
+      "id": "92844a79-e867-4259-91da-fdeef3bccb25",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The first conversation now passes schema validation and all three graph-validation layers.\n\n<badge color=\"success\">Representative parse passed</badge>\n\nIt produced 51 mapping nodes: 50 messages, one structural node, and 50 parent-child edges. The structural node was retained rather than discarded.\n\nBefore scaling to all 28 exports, there is one policy correction: `reasoning_recap` must not enter the normalized retrieval-text projection by default. Its original content remains preserved in metadata and the raw export.\n\nLet's inspect the projection function before making that narrow correction:\n\n```bash\nsed -n '85,155p' src/cics/ingestion/chatgpt_export.py\n```"
+          ]
+        },
+        "create_time": 1795907354.160161,
+        "end_turn": true,
+        "id": "92844a79-e867-4259-91da-fdeef3bccb25",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "kkpc2d",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '85,155p' src/cics/ingestion/chatgpt_export.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 638,
+              "matched_text": "```bash\nsed -n '85,155p' src/cics/ingestion/chatgpt_export.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 573,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "cb243307-b5a4-559f-86e6-53cb459583fa": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),(__dilConstants[\"8\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"7\"]}):__dilConstants[\"8\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"8\"].value}):__dilConstants[\"8\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"8\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The first conversation now passes schema validation and all three graph-validation layers.",
+              "1": "Representative parse passed",
+              "2": "It produced 51 mapping nodes: 50 messages, one structural node, and 50 parent-child edges. The structural node was retained rather than discarded.",
+              "3": "Before scaling to all 28 exports, there is one policy correction: ",
+              "4": "reasoning_recap",
+              "5": " must not enter the normalized retrieval-text projection by default. Its original content remains preserved in metadata and the raw export.",
+              "6": "Let's inspect the projection function before making that narrow correction:",
+              "7": "cb243307-b5a4-559f-86e6-53cb459583fa",
+              "8": null
+            },
+            "fallbackMarkdown": "The first conversation now passes schema validation and all three graph-validation layers.\n\n(Representative parse passed)\n\nIt produced 51 mapping nodes: 50 messages, one structural node, and 50 parent-child edges. The structural node was retained rather than discarded.\n\nBefore scaling to all 28 exports, there is one policy correction: `reasoning_recap` must not enter the normalized retrieval-text projection by default. Its original content remains preserved in metadata and the raw export.\n\nLet's inspect the projection function before making that narrow correction\\:\n\n```bash\nsed -n '85,155p' src/cics/ingestion/chatgpt_export.py\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "2fb56a85-0d2e-4a82-8a14-64547d3b3a4d",
+          "request_id": "18f7e34b-59a7-42ad-9de0-0c0b0d915c9a",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "a1f7951e-ce46-4619-b548-c58c17c73dc6",
+          "turn_id": "6c816eb2-b0e8-456a-b9b9-c58559cb58ea",
+          "view_state": {},
+          "working_turn_id": "a1f7951e-ce46-4619-b548-c58c17c73dc6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907359.455506,
+        "weight": 1
+      },
+      "parent": "2fb56a85-0d2e-4a82-8a14-64547d3b3a4d"
+    },
+    "a8ef0a0b-0e76-42ac-aaae-f6ace44e175f": {
+      "children": [
+        "146ec251-9c51-4aca-962b-6dd6f4e2605b"
+      ],
+      "id": "a8ef0a0b-0e76-42ac-aaae-f6ace44e175f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\--- Python --- \\\n/usr/bin/python \\\nPython 3.14.6 \\\n\\--- Pytest --- \\\nwhich: no pytest in (/home/deck/.local/bin:/home/deck/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/bin:/home/deck/.local/share/flatpak/exports/bin:/var/li\\\nb/flatpak/exports/bin:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl) \\\nbash: pytest: command not found \\\n\\--- Project environments --- \\\ndrwxr-xr-x 5 deck deck 4096 Nov 28 11:58 **.venv** \\\n(**2**)(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795907217.254,
+        "end_turn": null,
+        "id": "a8ef0a0b-0e76-42ac-aaae-f6ace44e175f",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "5777e0c0-537f-46b6-bae4-8dc78b0583b9",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "607b5094-9bab-484e-990b-da42016b8004",
+          "turn_id": "3a21aa29-67da-53a0-b9b7-2137531f7798",
+          "working_turn_id": "607b5094-9bab-484e-990b-da42016b8004"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907236.544102,
+        "weight": 1
+      },
+      "parent": "ddcf306f-47a0-472f-a1a0-991d2bfe6209"
+    },
+    "b66cdafc-b6b2-4b8f-b635-dd4a14f13697": {
+      "children": [
+        "c289fa14-a5a4-4939-b4e0-8557bf663621"
+      ],
+      "id": "b66cdafc-b6b2-4b8f-b635-dd4a14f13697",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Traceback (most recent call last): \\\n&#x20; File \"\\<stdin>\", line 5, in \\<module> \\\n&#x20; File \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system/src/cics/ingestion/chatgpt_export.py\", line 543, in par\\\nse_export_file \\\n&#x20;   return parse_export_bytes( \\\n&#x20;       source_path.read_bytes(), \\\n&#x20;       observed_name=source_path.name, \\\n&#x20;       schema_root=schema_root, \\\n&#x20;   ) \\\n&#x20; File \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system/src/cics/ingestion/chatgpt_export.py\", line 438, in par\\\nse_export_bytes \\\n&#x20;   \"edge_id\": edge_i&#x64;**(** \\\n&#x20;              \\~\\~\\~\\~\\~\\~\\~**^** \\\n&#x20;       **document_identifier,** \\\n&#x20;       **^^^^^^^^^^^^^^^^^^^^** \\\n&#x20;   ...<7 lines>... \\\n&#x20;       **edge_ordinal,** \\\n&#x20;       **^^^^^^^^^^^^^** \\\n&#x20;   **)**, \\\n&#x20;   **^** \\\n**TypeError**: edge_id() takes 1 positional argument but 6 were given\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795907290.25,
+        "end_turn": null,
+        "id": "b66cdafc-b6b2-4b8f-b635-dd4a14f13697",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "21adda6c-260e-408d-a0af-2e6501fca819",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "6bc942a9-d14a-44e3-8055-2bfe1c2741a8",
+          "turn_id": "d4ed749d-8e0d-5392-a248-f791a40a1df6",
+          "working_turn_id": "6bc942a9-d14a-44e3-8055-2bfe1c2741a8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907310.719373,
+        "weight": 1
+      },
+      "parent": "2b924e1a-de48-435e-b0e5-ebe275f7fdb4"
+    },
+    "c289fa14-a5a4-4939-b4e0-8557bf663621": {
+      "children": [
+        "8af1b9a4-829d-4f7a-9a83-bd912145092e"
+      ],
+      "id": "c289fa14-a5a4-4939-b4e0-8557bf663621",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a few seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795907295.329214,
+        "end_turn": false,
+        "id": "c289fa14-a5a4-4939-b4e0-8557bf663621",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 3,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7ff7b578-1579-4074-9758-1bd8689991a0",
+          "reasoning_end_time": 1795907294.629953,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795907291.3188543,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "21adda6c-260e-408d-a0af-2e6501fca819",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "6bc942a9-d14a-44e3-8055-2bfe1c2741a8",
+          "turn_id": "db507fb5-d8b5-4e34-a566-ff4a44ab6025",
+          "working_turn_id": "6bc942a9-d14a-44e3-8055-2bfe1c2741a8"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907295.329214,
+        "weight": 1
+      },
+      "parent": "b66cdafc-b6b2-4b8f-b635-dd4a14f13697"
+    },
+    "c981095f-b1bf-4311-ab73-2f16614d1d52": {
+      "children": [
+        "17061cc8-637e-430b-a0c9-93a37c134279"
+      ],
+      "id": "c981095f-b1bf-4311-ab73-2f16614d1d52",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Reasoning recap excluded from retrieval-text projection."
+          ]
+        },
+        "create_time": 1795909713.474,
+        "end_turn": null,
+        "id": "c981095f-b1bf-4311-ab73-2f16614d1d52",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "83e916eb-04f9-423a-9a4a-ce5fb7490041",
+          "turn_exchange_id": "a8f0ed52-512e-4303-8325-0bb1649f71c3",
+          "turn_id": "8906fcaf-6682-546e-b208-c045bb26f601",
+          "working_turn_id": "a8f0ed52-512e-4303-8325-0bb1649f71c3"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795909737.706246,
+        "weight": 1
+      },
+      "parent": "7baaaeaa-2778-450e-a525-166b80c7b41a"
+    },
+    "dc39096a-7c3c-4219-bb2f-dab53dd3dcbb": {
+      "children": [
+        "189f7332-2154-43c4-9714-7b68588038bf"
+      ],
+      "id": "dc39096a-7c3c-4219-bb2f-dab53dd3dcbb",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "[01/28] PASS CICS - IMP - Execution _ Debug _ “Do the Work”_69b21333-ddec-832e-b489-1650953c426b.raw.json: 51 nodes, 50 messages, 50 edges\n[02/28] PASS CICS Coding Corpus Expansion_69bcc699-89e0-83e8-9fcc-6e6995bdeb8c.raw.json: 120 nodes, 119 messages, 119 edges\n[03/28] PASS CICS Index Continuation_69b2470e-8fdc-832e-800f-c0f8c7130db8.raw.json: 24 nodes, 23 messages, 23 edges\n[04/28] PASS CICS Phase 1 Setup_69bb51e9-ac90-832c-871a-447459aa89d6.raw.json: 187 nodes, 186 messages, 186 edges\n[05/28] PASS CICS Project Index_69b0bb5b-6c78-832c-b272-8d3e77bdc5c1.raw.json: 14 nodes, 13 messages, 13 edges\n[06/28] PASS CICS RAG Node Setup b_69b56b7d-c208-8329-97c1-e0d78425752e.raw.json: 124 nodes, 123 messages, 123 edges\n[07/28] PASS CICS RAG Node Setup_69b4a8bb-34b8-8333-9a93-201b9988fba0.raw.json: 191 nodes, 190 messages, 190 edges\n[08/28] PASS CICS RAG Node chat chunking_69b62acb-5f80-8325-b28f-a01953307b98.raw.json: 237 nodes, 236 messages, 236 edges\n[09/28] PASS Classification Pass Pipeline_69bea2dd-c888-83e8-be85-f1f819f51527.raw.json: 176 nodes, 175 messages, 175 edges\n[10/28] PASS Coding RAG Milestone_69bc8fd2-9f5c-83e8-9dd9-4713e7824673.raw.json: 371 nodes, 370 messages, 370 edges\n[11/28] PASS Collaboration Hub Design_69bb2dda-d60c-8326-93b3-aa73877771d0.raw.json: 183 nodes, 182 messages, 182 edges\n[12/28] PASS Engineering RAG Build_69bec071-1168-83e8-8f5a-e6fca34a16d1.raw.json: 146 nodes, 145 messages, 145 edges\n[13/28] PASS Engineering RAG Corpus Completion_69bf3e95-d35c-83e8-a5e9-ae3479771eea.raw.json: 188 nodes, 187 messages, 187 edges\n[14/28] PASS Engineering RAG Hand-off_69c09dec-314c-83e8-a533-a5c92725c2f3.raw.json: 23 nodes, 22 messages, 22 edges\n[15/28] PASS Engineering RAG Handoff_69bfeaff-5358-83e8-aea1-26390283e35a.raw.json: 13 nodes, 12 messages, 12 edges\n[16/28] PASS Engineering RAG Progress_69bf2afe-ee80-83e8-8785-440ebdf877e0.raw.json: 69 nodes, 68 messages, 68 edges\n[17/28] PASS Hand-Off Validation_69b58586-f6a4-8330-83ce-557f2d7b2588.raw.json: 99 nodes, 98 messages, 98 edges\n[18/28] PASS Hand-off Amendment Update_69c010c3-4b2c-83e8-a654-15441f81c9e8.raw.json: 25 nodes, 24 messages, 24 edges\n[19/28] PASS Hand-off Instructions and Scope_69c669b7-1598-83e8-aae8-e6ff223da8eb.raw.json: 16 nodes, 15 messages, 15 edges\n[20/28] PASS IMP chat verification strategy_69c5bf1e-be74-83e8-b1c1-b0fbb928dc18.raw.json: 16 nodes, 15 messages, 15 edges\n[21/28] PASS Knowledge Infrastructure Handoff_69bdfadd-ae30-83e8-ad53-3c30ac6c3ca4.raw.json: 148 nodes, 147 messages, 147 edges\n[22/28] PASS Multi-AI Collaboration Setup_69b9c72a-54f0-832d-80b8-189ecc2bdcf1.raw.json: 189 nodes, 188 messages, 188 edges\n[23/28] PASS Phase 1 Cluster Roles_69ba0236-5954-832a-9718-12f6940a81dd.raw.json: 11 nodes, 10 messages, 10 edges\n[24/28] PASS Project Analysis Request_6a6e4ad4-4b8c-83e8-8b04-da656890bf5d.raw.json: 106 nodes, 105 messages, 105 edges\n[25/28] PASS Self-Optimizing AI Pipeline_69c0afb5-60e8-83e8-a627-52be3a39ee88.raw.json: 28 nodes, 27 messages, 27 edges\n[26/28] PASS Spin Up Environment_69c84495-ae84-83e8-bef0-78900ac6af65.raw.json: 21 nodes, 20 messages, 20 edges\n[27/28] PASS System Scale Evolution_69bfeda2-d41c-83e8-bb67-bba32f922161.raw.json: 21 nodes, 20 messages, 20 edges\n[28/28] PASS System State Overview_69be0ff9-9160-83e8-8202-f673a2ecf059.raw.json: 176 nodes, 175 messages, 175 edges\n\n=== FULL CORPUS VALIDATION ===\nconversations: 28\nmapping_nodes: 2973\nmessages: 2945\nstructural_nodes: 28\nedges: 2945\nunique_document_ids: 28\nunique_source_ids: 28\nunique_message_ids: 2945\nunique_node_ids: 2973\nunique_edge_ids: 2945\nrole_counts: {'assistant': 1853, 'system': 42, 'tool': 139, 'user': 911}\ncontent_type_counts: {'code': 95, 'execution_output': 8, 'model_editable_context': 11, 'multimodal_text': 81, 'reasoning_recap': 414, 'tether_browsing_display': 17, 'text': 1871, 'thoughts': 448}\n\nFULL CORPUS PARSE: PASSED"
+          ]
+        },
+        "create_time": 1795909740.767,
+        "end_turn": null,
+        "id": "dc39096a-7c3c-4219-bb2f-dab53dd3dcbb",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "16646d06-7c78-4fa9-b86b-d2f0373c86ba",
+          "turn_exchange_id": "cd750044-0911-40b9-88f2-879ceef83d98",
+          "turn_id": "1398fb6d-916f-5bcd-94fa-b75f731c1034",
+          "working_turn_id": "cd750044-0911-40b9-88f2-879ceef83d98"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795909747.012092,
+        "weight": 1
+      },
+      "parent": "e13cd85c-25d5-4347-beef-a81bdba7545f"
+    },
+    "ddcf306f-47a0-472f-a1a0-991d2bfe6209": {
+      "children": [
+        "a8ef0a0b-0e76-42ac-aaae-f6ace44e175f"
+      ],
+      "id": "ddcf306f-47a0-472f-a1a0-991d2bfe6209",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The parser import is now reaching the dependency layer. `jsonschema` is declared in `pyproject.toml`, but it is not installed in the Python interpreter you just invoked.\n\nWe should use the project's existing test environment rather than install packages into the system Python.\n\nRun this diagnostic:\n\n```bash\nprintf '%s\\n' '--- Python ---'\nwhich python\npython --version\nprintf '%s\\n' '--- Pytest ---'\nwhich pytest\npytest --version\nprintf '%s\\n' '--- Project environments ---'\nls -ld .venv venv 2>/dev/null\n```\n\nThat will identify the interpreter/environment used for the existing passing test suite."
+          ]
+        },
+        "create_time": 1795907186.479006,
+        "end_turn": true,
+        "id": "ddcf306f-47a0-472f-a1a0-991d2bfe6209",
+        "metadata": {
+          "branching_from_conversation_id": "6b0b5d0e-5f30-83e8-bf71-efedc2ebdd1f",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (44)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "cga3ph",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "printf '%s\\n' '--- Python ---'\nwhich python\npython --version\nprintf '%s\\n' '--- Pytest ---'\nwhich pytest\npytest --version\nprintf '%s\\n' '--- Project environments ---'\nls -ld .venv venv 2>/dev/null",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 510,
+              "matched_text": "```bash\nprintf '%s\\n' '--- Python ---'\nwhich python\npython --version\nprintf '%s\\n' '--- Pytest ---'\nwhich pytest\npytest --version\nprintf '%s\\n' '--- Project environments ---'\nls -ld .venv venv 2>/dev/null\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 302,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "f7f0a124-b0be-539a-80a9-a38789fe981a": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),(__dilConstants[\"8\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"7\"]}):__dilConstants[\"8\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"8\"].value}):__dilConstants[\"8\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"8\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"9\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The parser import is now reaching the dependency layer. ",
+              "1": "jsonschema",
+              "2": " is declared in ",
+              "3": "pyproject.toml",
+              "4": ", but it is not installed in the Python interpreter you just invoked.",
+              "5": "We should use the project's existing test environment rather than install packages into the system Python.",
+              "6": "Run this diagnostic:",
+              "7": "f7f0a124-b0be-539a-80a9-a38789fe981a",
+              "8": null,
+              "9": "That will identify the interpreter/environment used for the existing passing test suite."
+            },
+            "fallbackMarkdown": "The parser import is now reaching the dependency layer. `jsonschema` is declared in `pyproject.toml`, but it is not installed in the Python interpreter you just invoked.\n\nWe should use the project's existing test environment rather than install packages into the system Python.\n\nRun this diagnostic\\:\n\n```bash\nprintf '%s\\n' '--- Python ---'\nwhich python\npython --version\nprintf '%s\\n' '--- Pytest ---'\nwhich pytest\npytest --version\nprintf '%s\\n' '--- Project environments ---'\nls -ld .venv venv 2>/dev/null\n```\n\nThat will identify the interpreter/environment used for the existing passing test suite.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "52d2316c-3792-459a-8aec-b0a26955ee0f",
+          "view_state": {},
+          "working_turn_id": "a1399f79-1fa4-4330-9315-8c750fbf6bc1"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907191.17039,
+        "weight": 1
+      },
+      "parent": "7d707ffa-212e-42d7-8ef8-764a77226051"
+    },
+    "e13cd85c-25d5-4347-beef-a81bdba7545f": {
+      "children": [
+        "dc39096a-7c3c-4219-bb2f-dab53dd3dcbb"
+      ],
+      "id": "e13cd85c-25d5-4347-beef-a81bdba7545f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Next, validate the corrected parser against the entire 28-file corpus. This remains an in-memory operation: no manifests, normalized files, chunks, embeddings, or vector data will be written.\n\nRun:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom collections import Counter\nfrom pathlib import Path\n\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npaths = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))\nif not paths:\n    raise SystemExit(\"No raw export files found.\")\n\ntotals = Counter()\nroles = Counter()\ncontent_types = Counter()\ndocument_ids = set()\nsource_ids = set()\nmessage_ids = set()\nnode_ids = set()\nedge_ids = set()\n\nfor index, path in enumerate(paths, 1):\n    parsed = parse_export_file(path)\n    report = parsed.report\n\n    totals[\"conversations\"] += 1\n    totals[\"mapping_nodes\"] += report[\"mapping_node_count\"]\n    totals[\"messages\"] += report[\"message_count\"]\n    totals[\"structural_nodes\"] += report[\"structural_node_count\"]\n    totals[\"edges\"] += report[\"edge_count\"]\n\n    roles.update(report[\"role_counts\"])\n    content_types.update(report[\"content_type_counts\"])\n\n    document_ids.add(parsed.document_record[\"document_id\"])\n    source_ids.add(parsed.source_record[\"source_id\"])\n    message_ids.update(r[\"message_id\"] for r in parsed.message_records)\n    node_ids.update(r[\"node_id\"] for r in parsed.node_records)\n    edge_ids.update(r[\"edge_id\"] for r in parsed.edge_records)\n\n    print(\n        f\"[{index:02}/{len(paths):02}] PASS \"\n        f\"{path.name}: {report['mapping_node_count']} nodes, \"\n        f\"{report['message_count']} messages, {report['edge_count']} edges\"\n    )\n\nprint(\"\\n=== FULL CORPUS VALIDATION ===\")\nfor key, value in totals.items():\n    print(f\"{key}: {value}\")\n\nprint(f\"unique_document_ids: {len(document_ids)}\")\nprint(f\"unique_source_ids: {len(source_ids)}\")\nprint(f\"unique_message_ids: {len(message_ids)}\")\nprint(f\"unique_node_ids: {len(node_ids)}\")\nprint(f\"unique_edge_ids: {len(edge_ids)}\")\nprint(f\"role_counts: {dict(sorted(roles.items()))}\")\nprint(f\"content_type_counts: {dict(sorted(content_types.items()))}\")\n\nif len(document_ids) != len(paths) or len(source_ids) != len(paths):\n    raise SystemExit(\"Duplicate document or source identity detected.\")\n\nif len(message_ids) != totals[\"messages\"]:\n    raise SystemExit(\"Duplicate message identity detected.\")\n\nif len(node_ids) != totals[\"mapping_nodes\"]:\n    raise SystemExit(\"Duplicate graph-node identity detected.\")\n\nif len(edge_ids) != totals[\"edges\"]:\n    raise SystemExit(\"Duplicate graph-edge identity detected.\")\n\nprint(\"\\nFULL CORPUS PARSE: PASSED\")\nPY\n```\n\nThis tests every export independently and checks identity uniqueness across the combined corpus."
+          ]
+        },
+        "create_time": 1795909717.648388,
+        "end_turn": true,
+        "id": "e13cd85c-25d5-4347-beef-a81bdba7545f",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "5l6nlq",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom collections import Counter\nfrom pathlib import Path\n\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npaths = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))\nif not paths:\n    raise SystemExit(\"No raw export files found.\")\n\ntotals = Counter()\nroles = Counter()\ncontent_types = Counter()\ndocument_ids = set()\nsource_ids = set()\nmessage_ids = set()\nnode_ids = set()\nedge_ids = set()\n\nfor index, path in enumerate(paths, 1):\n    parsed = parse_export_file(path)\n    report = parsed.report\n\n    totals[\"conversations\"] += 1\n    totals[\"mapping_nodes\"] += report[\"mapping_node_count\"]\n    totals[\"messages\"] += report[\"message_count\"]\n    totals[\"structural_nodes\"] += report[\"structural_node_count\"]\n    totals[\"edges\"] += report[\"edge_count\"]\n\n    roles.update(report[\"role_counts\"])\n    content_types.update(report[\"content_type_counts\"])\n\n    document_ids.add(parsed.document_record[\"document_id\"])\n    source_ids.add(parsed.source_record[\"source_id\"])\n    message_ids.update(r[\"message_id\"] for r in parsed.message_records)\n    node_ids.update(r[\"node_id\"] for r in parsed.node_records)\n    edge_ids.update(r[\"edge_id\"] for r in parsed.edge_records)\n\n    print(\n        f\"[{index:02}/{len(paths):02}] PASS \"\n        f\"{path.name}: {report['mapping_node_count']} nodes, \"\n        f\"{report['message_count']} messages, {report['edge_count']} edges\"\n    )\n\nprint(\"\\n=== FULL CORPUS VALIDATION ===\")\nfor key, value in totals.items():\n    print(f\"{key}: {value}\")\n\nprint(f\"unique_document_ids: {len(document_ids)}\")\nprint(f\"unique_source_ids: {len(source_ids)}\")\nprint(f\"unique_message_ids: {len(message_ids)}\")\nprint(f\"unique_node_ids: {len(node_ids)}\")\nprint(f\"unique_edge_ids: {len(edge_ids)}\")\nprint(f\"role_counts: {dict(sorted(roles.items()))}\")\nprint(f\"content_type_counts: {dict(sorted(content_types.items()))}\")\n\nif len(document_ids) != len(paths) or len(source_ids) != len(paths):\n    raise SystemExit(\"Duplicate document or source identity detected.\")\n\nif len(message_ids) != totals[\"messages\"]:\n    raise SystemExit(\"Duplicate message identity detected.\")\n\nif len(node_ids) != totals[\"mapping_nodes\"]:\n    raise SystemExit(\"Duplicate graph-node identity detected.\")\n\nif len(edge_ids) != totals[\"edges\"]:\n    raise SystemExit(\"Duplicate graph-edge identity detected.\")\n\nprint(\"\\nFULL CORPUS PARSE: PASSED\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2572,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom collections import Counter\nfrom pathlib import Path\n\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npaths = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))\nif not paths:\n    raise SystemExit(\"No raw export files found.\")\n\ntotals = Counter()\nroles = Counter()\ncontent_types = Counter()\ndocument_ids = set()\nsource_ids = set()\nmessage_ids = set()\nnode_ids = set()\nedge_ids = set()\n\nfor index, path in enumerate(paths, 1):\n    parsed = parse_export_file(path)\n    report = parsed.report\n\n    totals[\"conversations\"] += 1\n    totals[\"mapping_nodes\"] += report[\"mapping_node_count\"]\n    totals[\"messages\"] += report[\"message_count\"]\n    totals[\"structural_nodes\"] += report[\"structural_node_count\"]\n    totals[\"edges\"] += report[\"edge_count\"]\n\n    roles.update(report[\"role_counts\"])\n    content_types.update(report[\"content_type_counts\"])\n\n    document_ids.add(parsed.document_record[\"document_id\"])\n    source_ids.add(parsed.source_record[\"source_id\"])\n    message_ids.update(r[\"message_id\"] for r in parsed.message_records)\n    node_ids.update(r[\"node_id\"] for r in parsed.node_records)\n    edge_ids.update(r[\"edge_id\"] for r in parsed.edge_records)\n\n    print(\n        f\"[{index:02}/{len(paths):02}] PASS \"\n        f\"{path.name}: {report['mapping_node_count']} nodes, \"\n        f\"{report['message_count']} messages, {report['edge_count']} edges\"\n    )\n\nprint(\"\\n=== FULL CORPUS VALIDATION ===\")\nfor key, value in totals.items():\n    print(f\"{key}: {value}\")\n\nprint(f\"unique_document_ids: {len(document_ids)}\")\nprint(f\"unique_source_ids: {len(source_ids)}\")\nprint(f\"unique_message_ids: {len(message_ids)}\")\nprint(f\"unique_node_ids: {len(node_ids)}\")\nprint(f\"unique_edge_ids: {len(edge_ids)}\")\nprint(f\"role_counts: {dict(sorted(roles.items()))}\")\nprint(f\"content_type_counts: {dict(sorted(content_types.items()))}\")\n\nif len(document_ids) != len(paths) or len(source_ids) != len(paths):\n    raise SystemExit(\"Duplicate document or source identity detected.\")\n\nif len(message_ids) != totals[\"messages\"]:\n    raise SystemExit(\"Duplicate message identity detected.\")\n\nif len(node_ids) != totals[\"mapping_nodes\"]:\n    raise SystemExit(\"Duplicate graph-node identity detected.\")\n\nif len(edge_ids) != totals[\"edges\"]:\n    raise SystemExit(\"Duplicate graph-edge identity detected.\")\n\nprint(\"\\nFULL CORPUS PARSE: PASSED\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 200,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "53ba9c20-69ac-5ac5-8c6c-78ddb20e91d7": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Next, validate the corrected parser against the entire 28-file corpus. This remains an in-memory operation: no manifests, normalized files, chunks, embeddings, or vector data will be written.",
+              "1": "Run:",
+              "2": "53ba9c20-69ac-5ac5-8c6c-78ddb20e91d7",
+              "3": null,
+              "4": "This tests every export independently and checks identity uniqueness across the combined corpus."
+            },
+            "fallbackMarkdown": "Next, validate the corrected parser against the entire 28-file corpus. This remains an in-memory operation: no manifests, normalized files, chunks, embeddings, or vector data will be written.\n\nRun\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom collections import Counter\nfrom pathlib import Path\n\nfrom cics.ingestion.chatgpt_export import parse_export_file\n\npaths = sorted(Path(\"extracted_chats\").glob(\"*.raw.json\"))\nif not paths:\n    raise SystemExit(\"No raw export files found.\")\n\ntotals = Counter()\nroles = Counter()\ncontent_types = Counter()\ndocument_ids = set()\nsource_ids = set()\nmessage_ids = set()\nnode_ids = set()\nedge_ids = set()\n\nfor index, path in enumerate(paths, 1):\n    parsed = parse_export_file(path)\n    report = parsed.report\n\n    totals[\"conversations\"] += 1\n    totals[\"mapping_nodes\"] += report[\"mapping_node_count\"]\n    totals[\"messages\"] += report[\"message_count\"]\n    totals[\"structural_nodes\"] += report[\"structural_node_count\"]\n    totals[\"edges\"] += report[\"edge_count\"]\n\n    roles.update(report[\"role_counts\"])\n    content_types.update(report[\"content_type_counts\"])\n\n    document_ids.add(parsed.document_record[\"document_id\"])\n    source_ids.add(parsed.source_record[\"source_id\"])\n    message_ids.update(r[\"message_id\"] for r in parsed.message_records)\n    node_ids.update(r[\"node_id\"] for r in parsed.node_records)\n    edge_ids.update(r[\"edge_id\"] for r in parsed.edge_records)\n\n    print(\n        f\"[{index:02}/{len(paths):02}] PASS \"\n        f\"{path.name}: {report['mapping_node_count']} nodes, \"\n        f\"{report['message_count']} messages, {report['edge_count']} edges\"\n    )\n\nprint(\"\\n=== FULL CORPUS VALIDATION ===\")\nfor key, value in totals.items():\n    print(f\"{key}: {value}\")\n\nprint(f\"unique_document_ids: {len(document_ids)}\")\nprint(f\"unique_source_ids: {len(source_ids)}\")\nprint(f\"unique_message_ids: {len(message_ids)}\")\nprint(f\"unique_node_ids: {len(node_ids)}\")\nprint(f\"unique_edge_ids: {len(edge_ids)}\")\nprint(f\"role_counts: {dict(sorted(roles.items()))}\")\nprint(f\"content_type_counts: {dict(sorted(content_types.items()))}\")\n\nif len(document_ids) != len(paths) or len(source_ids) != len(paths):\n    raise SystemExit(\"Duplicate document or source identity detected.\")\n\nif len(message_ids) != totals[\"messages\"]:\n    raise SystemExit(\"Duplicate message identity detected.\")\n\nif len(node_ids) != totals[\"mapping_nodes\"]:\n    raise SystemExit(\"Duplicate graph-node identity detected.\")\n\nif len(edge_ids) != totals[\"edges\"]:\n    raise SystemExit(\"Duplicate graph-edge identity detected.\")\n\nprint(\"\\nFULL CORPUS PARSE: PASSED\")\nPY\n```\n\nThis tests every export independently and checks identity uniqueness across the combined corpus.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "17061cc8-637e-430b-a0c9-93a37c134279",
+          "request_id": "83e916eb-04f9-423a-9a4a-ce5fb7490041",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "a8f0ed52-512e-4303-8325-0bb1649f71c3",
+          "turn_id": "18ca1f03-08f3-4c38-8191-52685fdf9cd1",
+          "view_state": {},
+          "working_turn_id": "a8f0ed52-512e-4303-8325-0bb1649f71c3"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795909723.690891,
+        "weight": 1
+      },
+      "parent": "17061cc8-637e-430b-a0c9-93a37c134279"
+    },
+    "eb7d81b9-24c0-4db4-bbf5-8e7e9119e714": {
+      "children": [
+        "46dbaff0-cc7b-4160-963d-493a330ce4d8"
+      ],
+      "id": "eb7d81b9-24c0-4db4-bbf5-8e7e9119e714",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Patched edge_id call."
+          ]
+        },
+        "create_time": 1795907330.233,
+        "end_turn": null,
+        "id": "eb7d81b9-24c0-4db4-bbf5-8e7e9119e714",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "08b22d39-5215-4583-b24d-6f8407a86a39",
+          "turn_exchange_id": "a7d246fc-b4e8-4970-81c6-8c040466ce2b",
+          "turn_id": "cc27e655-df88-5215-9175-fbdce76a32be",
+          "working_turn_id": "a7d246fc-b4e8-4970-81c6-8c040466ce2b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907348.348848,
+        "weight": 1
+      },
+      "parent": "8a844932-0df8-4b10-87b9-83544ab2b9c2"
+    },
+    "f3f9aad0-52b6-4982-a838-3c6a5f148d08": {
+      "children": [
+        "2fb56a85-0d2e-4a82-8a14-64547d3b3a4d"
+      ],
+      "id": "f3f9aad0-52b6-4982-a838-3c6a5f148d08",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "PARSE VALIDATION: PASSED\nconversation_id: 69b21333-ddec-832e-b489-1650953c426b\ndocument_id: doc_81756bd37688886fd423b0015cccab1a27ca97be74a6904f470b6f9d662b7935\nsource_id: src_d023ddbbe890dd4a20e74dede7e3afaed250cf96ed56003d05d8644228202e9d\nmapping_node_count: 51\nmessage_count: 50\nstructural_node_count: 1\nedge_count: 50\nrole_counts: {'assistant': 31, 'user': 19}\ncontent_type_counts: {'multimodal_text': 2, 'reasoning_recap': 6, 'text': 36, 'thoughts': 6}\ncontent_projection_policy: chatgpt_export_text_v1\nparser_id: cics.chatgpt_export\nparser_version: 1.0.0"
+          ]
+        },
+        "create_time": 1795907347.69,
+        "end_turn": null,
+        "id": "f3f9aad0-52b6-4982-a838-3c6a5f148d08",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "18f7e34b-59a7-42ad-9de0-0c0b0d915c9a",
+          "turn_exchange_id": "a1f7951e-ce46-4619-b548-c58c17c73dc6",
+          "turn_id": "110db76d-ece9-52a1-beee-610d5210de46",
+          "working_turn_id": "a1f7951e-ce46-4619-b548-c58c17c73dc6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795907366.325453,
+        "weight": 1
+      },
+      "parent": "46dbaff0-cc7b-4160-963d-493a330ce4d8"
+    },
+    "ff430d32-6906-4612-a381-2d804c7a47fc": {
+      "children": [],
+      "id": "ff430d32-6906-4612-a381-2d804c7a47fc",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">Full corpus parse passed</badge>\n\nAll 28 exports passed. The aggregate results match the independently established corpus inventory:\n\n| Record type | Validated count |\n|---|---:|\n| Conversations / documents | 28 |\n| Mapping nodes | 2,973 |\n| Messages | 2,945 |\n| Structural nodes | 28 |\n| Parent-child edges | 2,945 |\n\nAll five identity populations are unique across the corpus: 28 source IDs, 28 document IDs, 2,945 message IDs, 2,973 node IDs, and 2,945 edge IDs.\n\nThe corrected projection policy also passed across all exports. This is a significant milestone: the parser now handles the complete corpus in memory, preserves structural topology, and validates every emitted record against the schemas.\n\n**Next: parser regression tests.** We should lock in the behaviors that made this pass before moving toward manifest generation. First, inspect the existing test conventions:\n\n```bash\nsed -n '1,240p' tests/unit/test_schemas.py\n```\n\nNo chunking or embedding work yet."
+          ]
+        },
+        "create_time": 1795909742.995289,
+        "end_turn": true,
+        "id": "ff430d32-6906-4612-a381-2d804c7a47fc",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "la2bl5",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,240p' tests/unit/test_schemas.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 941,
+              "matched_text": "```bash\nsed -n '1,240p' tests/unit/test_schemas.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 887,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "5956fb66-1930-5b9e-a44e-832664d3a2b0": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"2\"])),__dil.jsx(\"table-cell\",{\"header\":true,\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"3\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"5\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"7\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"9\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"10\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"11\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"12\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"13\"])))),__dil.jsx(\"text\",null,__dilConstants[\"14\"]),__dil.jsx(\"text\",null,__dilConstants[\"15\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"16\"]),__dilConstants[\"17\"]),(__dilConstants[\"19\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"18\"]}):__dilConstants[\"19\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"19\"].value}):__dilConstants[\"19\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"19\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"20\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Full corpus parse passed",
+              "1": "All 28 exports passed. The aggregate results match the independently established corpus inventory:",
+              "2": "Record type",
+              "3": "Validated count",
+              "4": "Conversations / documents",
+              "5": "28",
+              "6": "Mapping nodes",
+              "7": "2,973",
+              "8": "Messages",
+              "9": "2,945",
+              "10": "Structural nodes",
+              "11": "28",
+              "12": "Parent-child edges",
+              "13": "2,945",
+              "14": "All five identity populations are unique across the corpus: 28 source IDs, 28 document IDs, 2,945 message IDs, 2,973 node IDs, and 2,945 edge IDs.",
+              "15": "The corrected projection policy also passed across all exports. This is a significant milestone: the parser now handles the complete corpus in memory, preserves structural topology, and validates every emitted record against the schemas.",
+              "16": "Next: parser regression tests.",
+              "17": " We should lock in the behaviors that made this pass before moving toward manifest generation. First, inspect the existing test conventions:",
+              "18": "5956fb66-1930-5b9e-a44e-832664d3a2b0",
+              "19": null,
+              "20": "No chunking or embedding work yet."
+            },
+            "fallbackMarkdown": "(Full corpus parse passed)\n\nAll 28 exports passed. The aggregate results match the independently established corpus inventory\\:\n\n| Record type | Validated count |\n|--------|--------|\n| Conversations / documents | 28 |\n| Mapping nodes | 2,973 |\n| Messages | 2,945 |\n| Structural nodes | 28 |\n| Parent-child edges | 2,945 |\n\nAll five identity populations are unique across the corpus: 28 source IDs, 28 document IDs, 2,945 message IDs, 2,973 node IDs, and 2,945 edge IDs.\n\nThe corrected projection policy also passed across all exports. This is a significant milestone: the parser now handles the complete corpus in memory, preserves structural topology, and validates every emitted record against the schemas.\n\n**Next: parser regression tests.** We should lock in the behaviors that made this pass before moving toward manifest generation. First, inspect the existing test conventions\\:\n\n```bash\nsed -n '1,240p' tests/unit/test_schemas.py\n```\n\nNo chunking or embedding work yet.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "189f7332-2154-43c4-9714-7b68588038bf",
+          "request_id": "16646d06-7c78-4fa9-b86b-d2f0373c86ba",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "cd750044-0911-40b9-88f2-879ceef83d98",
+          "turn_id": "2cd8da76-fc6b-41ab-a29c-145ebb79d9e9",
+          "view_state": {},
+          "working_turn_id": "cd750044-0911-40b9-88f2-879ceef83d98"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795911324.897788,
+        "weight": 1
+      },
+      "parent": "189f7332-2154-43c4-9714-7b68588038bf"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com",
+    "path.name",
+    "t.name",
+    "https://json-schema.org/draft/2020-12/schema"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (45)",
+  "update_time": 1795968308.49207,
+  "voice": null
+}

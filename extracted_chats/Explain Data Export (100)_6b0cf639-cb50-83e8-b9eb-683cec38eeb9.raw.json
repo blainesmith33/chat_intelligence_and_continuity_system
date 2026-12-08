@@ -1,0 +1,2228 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "14130869-1e60-4330-b46d-992494998456",
+    "source_conversation_gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+    "source_conversation_id": "6b0cf315-7010-83e8-b829-5600398a96e6",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (99)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0cf639-cb50-83e8-b9eb-683cec38eeb9",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1796011578.440422,
+  "current_node": "42a73c19-2863-4d0c-b37c-84747dfaf2a2",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "013e9cc3-e21e-417c-b620-e83bdb9686a3": {
+      "children": [
+        "6b3047f8-5be0-4734-8d39-566e6ad1565a"
+      ],
+      "id": "013e9cc3-e21e-417c-b620-e83bdb9686a3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 5s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1796011956.043153,
+        "end_turn": false,
+        "id": "013e9cc3-e21e-417c-b620-e83bdb9686a3",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 5,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "5eefcc70-acc3-46ef-a742-21bde94dd47c",
+          "reasoning_end_time": 1796011956.0353065,
+          "reasoning_group_id": "3a606044-850d-4303-9211-8eac9d2689af",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1796011950.38249,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "f8d4aba7-d446-45d2-a2de-db1794c6df07",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "98f08d22-3b0b-4ede-a91e-527fc8e68aa5",
+          "turn_id": "5a7856fd-e756-4808-8919-8d4577a28953",
+          "working_turn_id": "98f08d22-3b0b-4ede-a91e-527fc8e68aa5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011956.058835,
+        "weight": 1
+      },
+      "parent": "aa43d1fd-34f6-4845-ade0-fe2524114cf2"
+    },
+    "017a7674-270a-4028-b2c8-66547035bbeb": {
+      "children": [
+        "ed9d5d6b-f267-4d85-8f72-53e0e72a49c5"
+      ],
+      "id": "017a7674-270a-4028-b2c8-66547035bbeb",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The read-only pilot parse succeeded on the selected real export.\n\n| Measure | Result |\n|---|---:|\n| Preserved message records | 236 |\n| Active-branch messages | 236 |\n| Eligible messages | 169 |\n| Excluded messages | 67 |\n| Eligible user messages | 83 |\n| Eligible assistant final messages | 86 |\n\nThe policy is excluding internal/non-user-facing material rather than treating every assistant record as retrieval content. In particular, the active branch contains 32 `thoughts` records and 32 `reasoning_recap` records; those are not being admitted by the allowlist.\n\nOne detail needs investigation before chunking: **3 messages were classified as empty or invalid projected content**, despite otherwise matching an allowlisted class. We should identify those records and their source content types before deciding whether the exclusions are expected.\n\nRun this read-only diagnostic to identify those three records without printing their conversation text:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; from cics.corpus.retrieval_policy import evaluate_message_eligibility; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); x=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=x.graph_record,node_records=x.node_records,message_records=x.message_records); rows=[(m,evaluate_message_eligibility(m)) for m in active]; print(\"EMPTY OR INVALID ALLOWLISTED RECORDS:\"); [(print({\"message_id\":m.get(\"message_id\"),\"source_order\":m.get(\"source_order\"),\"role\":m.get(\"role\"),\"channel\":(m.get(\"metadata\") or {}).get(\"channel\"),\"recipient\":(m.get(\"metadata\") or {}).get(\"recipient\"),\"content_type\":((m.get(\"metadata\") or {}).get(\"source_content\") or {}).get(\"content_type\"),\"content_length\":len(m.get(\"content\")) if isinstance(m.get(\"content\"),str) else None,\"reason\":d.reason})) for m,d in rows if d.reason==\"empty_or_invalid_projected_content\"]'\n```\n\nOnce we know why those records are empty, we can decide whether the projection behavior is correct. No chunking has run."
+          ]
+        },
+        "create_time": 1796011818.971908,
+        "end_turn": true,
+        "id": "017a7674-270a-4028-b2c8-66547035bbeb",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "apg3bq",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; from cics.corpus.retrieval_policy import evaluate_message_eligibility; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); x=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=x.graph_record,node_records=x.node_records,message_records=x.message_records); rows=[(m,evaluate_message_eligibility(m)) for m in active]; print(\"EMPTY OR INVALID ALLOWLISTED RECORDS:\"); [(print({\"message_id\":m.get(\"message_id\"),\"source_order\":m.get(\"source_order\"),\"role\":m.get(\"role\"),\"channel\":(m.get(\"metadata\") or {}).get(\"channel\"),\"recipient\":(m.get(\"metadata\") or {}).get(\"recipient\"),\"content_type\":((m.get(\"metadata\") or {}).get(\"source_content\") or {}).get(\"content_type\"),\"content_length\":len(m.get(\"content\")) if isinstance(m.get(\"content\"),str) else None,\"reason\":d.reason})) for m,d in rows if d.reason==\"empty_or_invalid_projected_content\"]'",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2134,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; from cics.corpus.retrieval_policy import evaluate_message_eligibility; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); x=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=x.graph_record,node_records=x.node_records,message_records=x.message_records); rows=[(m,evaluate_message_eligibility(m)) for m in active]; print(\"EMPTY OR INVALID ALLOWLISTED RECORDS:\"); [(print({\"message_id\":m.get(\"message_id\"),\"source_order\":m.get(\"source_order\"),\"role\":m.get(\"role\"),\"channel\":(m.get(\"metadata\") or {}).get(\"channel\"),\"recipient\":(m.get(\"metadata\") or {}).get(\"recipient\"),\"content_type\":((m.get(\"metadata\") or {}).get(\"source_content\") or {}).get(\"content_type\"),\"content_length\":len(m.get(\"content\")) if isinstance(m.get(\"content\"),str) else None,\"reason\":d.reason})) for m,d in rows if d.reason==\"empty_or_invalid_projected_content\"]'\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 968,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "2596bba4-3411-5425-83e1-1ec73d4c465a": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"1\"])),__dil.jsx(\"table-cell\",{\"header\":true,\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"2\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"4\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"5\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"6\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"8\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"9\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"10\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"11\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"12\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"13\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"14\"])))),__dil.jsx(\"text\",null,__dilConstants[\"15\"],__dil.jsx(\"code\",null,__dilConstants[\"16\"]),__dilConstants[\"17\"],__dil.jsx(\"code\",null,__dilConstants[\"18\"]),__dilConstants[\"19\"]),__dil.jsx(\"text\",null,__dilConstants[\"20\"],__dil.jsx(\"bold\",null,__dilConstants[\"21\"]),__dilConstants[\"22\"]),__dil.jsx(\"text\",null,__dilConstants[\"23\"]),(__dilConstants[\"25\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"24\"]}):__dilConstants[\"25\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"25\"].value}):__dilConstants[\"25\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"25\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"26\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The read-only pilot parse succeeded on the selected real export.",
+              "1": "Measure",
+              "2": "Result",
+              "3": "Preserved message records",
+              "4": "236",
+              "5": "Active-branch messages",
+              "6": "236",
+              "7": "Eligible messages",
+              "8": "169",
+              "9": "Excluded messages",
+              "10": "67",
+              "11": "Eligible user messages",
+              "12": "83",
+              "13": "Eligible assistant final messages",
+              "14": "86",
+              "15": "The policy is excluding internal/non-user-facing material rather than treating every assistant record as retrieval content. In particular, the active branch contains 32 ",
+              "16": "thoughts",
+              "17": " records and 32 ",
+              "18": "reasoning_recap",
+              "19": " records; those are not being admitted by the allowlist.",
+              "20": "One detail needs investigation before chunking: ",
+              "21": "3 messages were classified as empty or invalid projected content",
+              "22": ", despite otherwise matching an allowlisted class. We should identify those records and their source content types before deciding whether the exclusions are expected.",
+              "23": "Run this read-only diagnostic to identify those three records without printing their conversation text:",
+              "24": "2596bba4-3411-5425-83e1-1ec73d4c465a",
+              "25": null,
+              "26": "Once we know why those records are empty, we can decide whether the projection behavior is correct. No chunking has run."
+            },
+            "fallbackMarkdown": "The read-only pilot parse succeeded on the selected real export.\n\n| Measure | Result |\n|--------|--------|\n| Preserved message records | 236 |\n| Active-branch messages | 236 |\n| Eligible messages | 169 |\n| Excluded messages | 67 |\n| Eligible user messages | 83 |\n| Eligible assistant final messages | 86 |\n\nThe policy is excluding internal/non-user-facing material rather than treating every assistant record as retrieval content. In particular, the active branch contains 32 `thoughts` records and 32 `reasoning_recap` records; those are not being admitted by the allowlist.\n\nOne detail needs investigation before chunking: **3 messages were classified as empty or invalid projected content**, despite otherwise matching an allowlisted class. We should identify those records and their source content types before deciding whether the exclusions are expected.\n\nRun this read-only diagnostic to identify those three records without printing their conversation text\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; from cics.corpus.retrieval_policy import evaluate_message_eligibility; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); x=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=x.graph_record,node_records=x.node_records,message_records=x.message_records); rows=[(m,evaluate_message_eligibility(m)) for m in active]; print(\"EMPTY OR INVALID ALLOWLISTED RECORDS:\"); [(print({\"message_id\":m.get(\"message_id\"),\"source_order\":m.get(\"source_order\"),\"role\":m.get(\"role\"),\"channel\":(m.get(\"metadata\") or {}).get(\"channel\"),\"recipient\":(m.get(\"metadata\") or {}).get(\"recipient\"),\"content_type\":((m.get(\"metadata\") or {}).get(\"source_content\") or {}).get(\"content_type\"),\"content_length\":len(m.get(\"content\")) if isinstance(m.get(\"content\"),str) else None,\"reason\":d.reason})) for m,d in rows if d.reason==\"empty_or_invalid_projected_content\"]'\n```\n\nOnce we know why those records are empty, we can decide whether the projection behavior is correct. No chunking has run.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "2c813868-fa33-4a41-b486-c81b79961268",
+          "request_id": "36354f7b-257d-4587-81fc-19c67840b7bd",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "abbf01dd-47f4-4abe-8145-7409465f2c22",
+          "turn_id": "148a3e46-c206-4389-8675-f207ed458fb5",
+          "view_state": {},
+          "working_turn_id": "abbf01dd-47f4-4abe-8145-7409465f2c22"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011828.139741,
+        "weight": 1
+      },
+      "parent": "2c813868-fa33-4a41-b486-c81b79961268"
+    },
+    "0ffa19fb-a342-40d2-b39b-dbd36b4e627f": {
+      "children": [
+        "5c633eb3-1cf9-4c82-af01-1b764cab4faf"
+      ],
+      "id": "0ffa19fb-a342-40d2-b39b-dbd36b4e627f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            ".................................................................................................................................................... [ 50%] \\\n..................................................................................................................................................   [100%] \\\n**294 passed** in 6.59s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1796011706.349,
+        "end_turn": null,
+        "id": "0ffa19fb-a342-40d2-b39b-dbd36b4e627f",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "e675b69d-d6a9-497d-a0bf-0f6934aa428b",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "e9041802-5ac8-4821-a3ae-40ac8f769335",
+          "turn_id": "3c5844f0-e2fe-5b3e-b730-78478d5c0920",
+          "working_turn_id": "e9041802-5ac8-4821-a3ae-40ac8f769335"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011730.072829,
+        "weight": 1
+      },
+      "parent": "3d8b4b28-d9d6-405a-a938-96071fceab7a"
+    },
+    "1161e9fa-e9f8-40cd-86ae-8ae91782cea6": {
+      "children": [
+        "7cd80df8-9ad3-404d-a6aa-4a9f5918105e"
+      ],
+      "id": "1161e9fa-e9f8-40cd-86ae-8ae91782cea6",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 17s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1796011725.151143,
+        "end_turn": false,
+        "id": "1161e9fa-e9f8-40cd-86ae-8ae91782cea6",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 17,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "80be0091-394f-4518-a62d-8050efcf04f2",
+          "reasoning_end_time": 1796011725.1434035,
+          "reasoning_group_id": "fc27bb64-d94b-4c5e-8516-efe99b5b1f22",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1796011707.652461,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "e675b69d-d6a9-497d-a0bf-0f6934aa428b",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "e9041802-5ac8-4821-a3ae-40ac8f769335",
+          "turn_id": "80643ee6-09de-40c5-852b-89ff85c23951",
+          "working_turn_id": "e9041802-5ac8-4821-a3ae-40ac8f769335"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011725.161249,
+        "weight": 1
+      },
+      "parent": "5c633eb3-1cf9-4c82-af01-1b764cab4faf"
+    },
+    "140c6c34-b978-4639-9fdd-115b0ed129c9": {
+      "children": [
+        "f9001c13-b055-405c-99b4-200b1a9d1948"
+      ],
+      "id": "140c6c34-b978-4639-9fdd-115b0ed129c9",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "....................................................F............................................................................................... [ 50%] \\\n..................................................................................................................................................   [100%] \\\n\\========================================================================= FAILURES ========================================================================= \\\n**\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_ test_chunker_output_passes_manifest_and_lineage_validation \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_** \\\n&#x20;\\\n&#x20;   def test_chunker_output_passes_manifest_and_lineage_validation(): \\\n&#x20;       first_id = \"msg\\_\" + \"e\" \\* 64 \\\n&#x20;       second_id = \"msg\\_\" + \"f\" \\* 64 \\\n&#x20;    \\\n&#x20;       messages = [ \\\n&#x20;           { \\\n&#x20;               \\*\\*message_record(\"Question\"), \\\n&#x20;               \"message_id\": first_id, \\\n&#x20;           }, \\\n&#x20;           { \\\n&#x20;               \\*\\*message_record(\"Answer\"), \\\n&#x20;               \"message_id\": second_id, \\\n&#x20;               \"source_order\": 1, \\\n&#x20;               \"role\": \"assistant\", \\\n&#x20;               \"metadata\": {\"end_turn\": True}, \\\n&#x20;           }, \\\n&#x20;       ] \\\n&#x20;    \\\n&#x20;       nodes = [ \\\n&#x20;           { \\\n&#x20;               \"node_id\": \"node-1\", \\\n&#x20;               \"document_id\": DOCUMENT_ID, \\\n&#x20;               \"parent_node_id\": None, \\\n&#x20;               \"message_id\": first_id, \\\n&#x20;           }, \\\n&#x20;           { \\\n&#x20;               \"node_id\": \"node-2\", \\\n&#x20;               \"document_id\": DOCUMENT_ID, \\\n&#x20;               \"parent_node_id\": \"node-1\", \\\n&#x20;               \"message_id\": second_id, \\\n&#x20;           }, \\\n&#x20;       ] \\\n&#x20;    \\\n&#x20;       chunks = build_chunk_records( \\\n&#x20;           document_record={ \\\n&#x20;               \"document_id\": DOCUMENT_ID, \\\n&#x20;               \"source_id\": SOURCE_ID, \\\n&#x20;           }, \\\n&#x20;           graph_record={ \\\n&#x20;               \"document_id\": DOCUMENT_ID, \\\n&#x20;               \"current_node_id\": \"node-2\", \\\n&#x20;           }, \\\n&#x20;           node_records=nodes, \\\n&#x20;           message_records=messages, \\\n&#x20;           chunker_id=\"cics.chat_chunker\", \\\n&#x20;           chunker_version=\"1\", \\\n&#x20;           max_chunk_codepoints=1000, \\\n&#x20;           max_overlap_codepoints=0, \\\n&#x20;           chunk_policy_hash=POLICY_HASH, \\\n&#x20;       ) \\\n&#x20;    \\\n\\>       assert len(chunks) == 1 \\\n**E       assert 0 == 1** \\\n**E        +  where 0 = len(())** \\\n&#x20;\\\n**tests/unit/test_chunk_manifest.py**:478: AssertionError \\\n**================================================================= short test summary info ==================================================================** \\\nFAILED tests/unit/test_chunk_manifest.py::**test_chunker_output_passes_manifest_and_lineage_validation** - assert 0 == 1 \\\n**1 failed**, 293 passed in 6.58s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1796011631.334,
+        "end_turn": null,
+        "id": "140c6c34-b978-4639-9fdd-115b0ed129c9",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "ab3138fe-7714-4c4c-bf7c-2d18abfa371e",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "e6026bf7-a7dd-415e-bbca-654baf602c63",
+          "turn_id": "820f2a23-d8f6-53d4-af8a-467966d862a6",
+          "working_turn_id": "e6026bf7-a7dd-415e-bbca-654baf602c63"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011651.916537,
+        "weight": 1
+      },
+      "parent": "624e5684-c0d0-45ff-abd4-38f1fb7f65f0"
+    },
+    "14130869-1e60-4330-b46d-992494998456": {
+      "children": [
+        "e7dc4666-0cf1-4f9b-af11-a688d12589d3"
+      ],
+      "id": "14130869-1e60-4330-b46d-992494998456",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The existing chunk tests use simplified records that predate retrieval eligibility. Their fixtures need realistic parser metadata; otherwise, every message will be excluded by the new fail-closed policy.\n\nI’ll update `chunk_fixture()` to supply default parser-shaped metadata for ordinary user and assistant messages, while allowing individual tests to override channel, recipient, and content type. Then I’ll add a test that verifies excluded assistant messages do not enter chunk content or source spans.\n\nRun this single command:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chunking.py\"); s=p.read_text(); old=\"\"\"        record = {\n            \"message_id\": message_identifier,\n            \"document_id\": DOCUMENT_ID,\n            \"role\": item[\"role\"],\n            \"content\": item[\"content\"],\n            \"metadata\": item.get(\"metadata\", {}),\n            \"source_order\": index,\n        }\n\"\"\"; new=\"\"\"        metadata = dict(item.get(\"metadata\", {}))\n        metadata.setdefault(\"channel\", None if item[\"role\"] == \"user\" else \"final\")\n        metadata.setdefault(\"recipient\", \"all\")\n        source_content = dict(metadata.get(\"source_content\", {}))\n        source_content.setdefault(\"content_type\", item.get(\"content_type\", \"text\"))\n        metadata[\"source_content\"] = source_content\n        record = {\n            \"message_id\": message_identifier,\n            \"document_id\": DOCUMENT_ID,\n            \"role\": item[\"role\"],\n            \"content\": item[\"content\"],\n            \"metadata\": metadata,\n            \"source_order\": index,\n        }\n\"\"\"; assert s.count(old)==1, \"Expected one chunk_fixture record block\"; s=s.replace(old,new,1); marker=\"\\ndef test_build_chunk_records_preserves_complete_turns():\\n\"; test=\"\"\"\\ndef test_build_chunk_records_applies_retrieval_eligibility_allowlist():\n    chunks = make_chunks([\n        {\"role\": \"user\", \"content\": \"Keep user question\"},\n        {\"role\": \"assistant\", \"content\": \"Keep final answer\", \"metadata\": {\"end_turn\": True}},\n        {\"role\": \"assistant\", \"content\": \"Exclude analysis\", \"metadata\": {\"channel\": None}},\n        {\"role\": \"assistant\", \"content\": \"Exclude commentary\", \"metadata\": {\"channel\": \"commentary\"}},\n        {\"role\": \"assistant\", \"content\": \"Exclude tool call\", \"metadata\": {\"recipient\": \"web.run\"}},\n        {\"role\": \"tool\", \"content\": \"Exclude tool output\"},\n        {\"role\": \"system\", \"content\": \"Exclude system message\"},\n    ])\n\n    assert len(chunks) == 1\n    assert chunks[0][\"content\"] == \"Keep user question\\\\nKeep final answer\"\n    assert [span[\"message_id\"] for span in chunks[0][\"source_spans\"]] == [\"m-0\", \"m-1\"]\n\n\"\"\"; assert s.count(marker)==1, \"Expected one chunk test insertion point\"; p.write_text(s.replace(marker,test+marker,1))' && .venv/bin/pytest -q tests/unit/test_chunking.py\n```\n\nThis test exercises the actual chunk builder, not just the eligibility function."
+          ]
+        },
+        "create_time": 1796011313.096253,
+        "end_turn": true,
+        "id": "14130869-1e60-4330-b46d-992494998456",
+        "metadata": {
+          "branching_from_conversation_id": "6b0cf315-7010-83e8-b829-5600398a96e6",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (99)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "ly1o9w",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chunking.py\"); s=p.read_text(); old=\"\"\"        record = {\n            \"message_id\": message_identifier,\n            \"document_id\": DOCUMENT_ID,\n            \"role\": item[\"role\"],\n            \"content\": item[\"content\"],\n            \"metadata\": item.get(\"metadata\", {}),\n            \"source_order\": index,\n        }\n\"\"\"; new=\"\"\"        metadata = dict(item.get(\"metadata\", {}))\n        metadata.setdefault(\"channel\", None if item[\"role\"] == \"user\" else \"final\")\n        metadata.setdefault(\"recipient\", \"all\")\n        source_content = dict(metadata.get(\"source_content\", {}))\n        source_content.setdefault(\"content_type\", item.get(\"content_type\", \"text\"))\n        metadata[\"source_content\"] = source_content\n        record = {\n            \"message_id\": message_identifier,\n            \"document_id\": DOCUMENT_ID,\n            \"role\": item[\"role\"],\n            \"content\": item[\"content\"],\n            \"metadata\": metadata,\n            \"source_order\": index,\n        }\n\"\"\"; assert s.count(old)==1, \"Expected one chunk_fixture record block\"; s=s.replace(old,new,1); marker=\"\\ndef test_build_chunk_records_preserves_complete_turns():\\n\"; test=\"\"\"\\ndef test_build_chunk_records_applies_retrieval_eligibility_allowlist():\n    chunks = make_chunks([\n        {\"role\": \"user\", \"content\": \"Keep user question\"},\n        {\"role\": \"assistant\", \"content\": \"Keep final answer\", \"metadata\": {\"end_turn\": True}},\n        {\"role\": \"assistant\", \"content\": \"Exclude analysis\", \"metadata\": {\"channel\": None}},\n        {\"role\": \"assistant\", \"content\": \"Exclude commentary\", \"metadata\": {\"channel\": \"commentary\"}},\n        {\"role\": \"assistant\", \"content\": \"Exclude tool call\", \"metadata\": {\"recipient\": \"web.run\"}},\n        {\"role\": \"tool\", \"content\": \"Exclude tool output\"},\n        {\"role\": \"system\", \"content\": \"Exclude system message\"},\n    ])\n\n    assert len(chunks) == 1\n    assert chunks[0][\"content\"] == \"Keep user question\\\\nKeep final answer\"\n    assert [span[\"message_id\"] for span in chunks[0][\"source_spans\"]] == [\"m-0\", \"m-1\"]\n\n\"\"\"; assert s.count(marker)==1, \"Expected one chunk test insertion point\"; p.write_text(s.replace(marker,test+marker,1))' && .venv/bin/pytest -q tests/unit/test_chunking.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2899,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chunking.py\"); s=p.read_text(); old=\"\"\"        record = {\n            \"message_id\": message_identifier,\n            \"document_id\": DOCUMENT_ID,\n            \"role\": item[\"role\"],\n            \"content\": item[\"content\"],\n            \"metadata\": item.get(\"metadata\", {}),\n            \"source_order\": index,\n        }\n\"\"\"; new=\"\"\"        metadata = dict(item.get(\"metadata\", {}))\n        metadata.setdefault(\"channel\", None if item[\"role\"] == \"user\" else \"final\")\n        metadata.setdefault(\"recipient\", \"all\")\n        source_content = dict(metadata.get(\"source_content\", {}))\n        source_content.setdefault(\"content_type\", item.get(\"content_type\", \"text\"))\n        metadata[\"source_content\"] = source_content\n        record = {\n            \"message_id\": message_identifier,\n            \"document_id\": DOCUMENT_ID,\n            \"role\": item[\"role\"],\n            \"content\": item[\"content\"],\n            \"metadata\": metadata,\n            \"source_order\": index,\n        }\n\"\"\"; assert s.count(old)==1, \"Expected one chunk_fixture record block\"; s=s.replace(old,new,1); marker=\"\\ndef test_build_chunk_records_preserves_complete_turns():\\n\"; test=\"\"\"\\ndef test_build_chunk_records_applies_retrieval_eligibility_allowlist():\n    chunks = make_chunks([\n        {\"role\": \"user\", \"content\": \"Keep user question\"},\n        {\"role\": \"assistant\", \"content\": \"Keep final answer\", \"metadata\": {\"end_turn\": True}},\n        {\"role\": \"assistant\", \"content\": \"Exclude analysis\", \"metadata\": {\"channel\": None}},\n        {\"role\": \"assistant\", \"content\": \"Exclude commentary\", \"metadata\": {\"channel\": \"commentary\"}},\n        {\"role\": \"assistant\", \"content\": \"Exclude tool call\", \"metadata\": {\"recipient\": \"web.run\"}},\n        {\"role\": \"tool\", \"content\": \"Exclude tool output\"},\n        {\"role\": \"system\", \"content\": \"Exclude system message\"},\n    ])\n\n    assert len(chunks) == 1\n    assert chunks[0][\"content\"] == \"Keep user question\\\\nKeep final answer\"\n    assert [span[\"message_id\"] for span in chunks[0][\"source_spans\"]] == [\"m-0\", \"m-1\"]\n\n\"\"\"; assert s.count(marker)==1, \"Expected one chunk test insertion point\"; p.write_text(s.replace(marker,test+marker,1))' && .venv/bin/pytest -q tests/unit/test_chunking.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 535,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "b086aba4-6df6-5c4a-8ed9-311e0b1af196": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dilConstants[\"4\"]),(__dilConstants[\"6\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"5\"]}):__dilConstants[\"6\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"6\"].value}):__dilConstants[\"6\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"6\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"7\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The existing chunk tests use simplified records that predate retrieval eligibility. Their fixtures need realistic parser metadata; otherwise, every message will be excluded by the new fail-closed policy.",
+              "1": "I’ll update ",
+              "2": "chunk_fixture()",
+              "3": " to supply default parser-shaped metadata for ordinary user and assistant messages, while allowing individual tests to override channel, recipient, and content type. Then I’ll add a test that verifies excluded assistant messages do not enter chunk content or source spans.",
+              "4": "Run this single command:",
+              "5": "b086aba4-6df6-5c4a-8ed9-311e0b1af196",
+              "6": null,
+              "7": "This test exercises the actual chunk builder, not just the eligibility function."
+            },
+            "fallbackMarkdown": "The existing chunk tests use simplified records that predate retrieval eligibility. Their fixtures need realistic parser metadata; otherwise, every message will be excluded by the new fail-closed policy.\n\nI’ll update `chunk_fixture()` to supply default parser-shaped metadata for ordinary user and assistant messages, while allowing individual tests to override channel, recipient, and content type. Then I’ll add a test that verifies excluded assistant messages do not enter chunk content or source spans.\n\nRun this single command\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chunking.py\"); s=p.read_text(); old=\"\"\"        record = {\n            \"message_id\": message_identifier,\n            \"document_id\": DOCUMENT_ID,\n            \"role\": item[\"role\"],\n            \"content\": item[\"content\"],\n            \"metadata\": item.get(\"metadata\", {}),\n            \"source_order\": index,\n        }\n\"\"\"; new=\"\"\"        metadata = dict(item.get(\"metadata\", {}))\n        metadata.setdefault(\"channel\", None if item[\"role\"] == \"user\" else \"final\")\n        metadata.setdefault(\"recipient\", \"all\")\n        source_content = dict(metadata.get(\"source_content\", {}))\n        source_content.setdefault(\"content_type\", item.get(\"content_type\", \"text\"))\n        metadata[\"source_content\"] = source_content\n        record = {\n            \"message_id\": message_identifier,\n            \"document_id\": DOCUMENT_ID,\n            \"role\": item[\"role\"],\n            \"content\": item[\"content\"],\n            \"metadata\": metadata,\n            \"source_order\": index,\n        }\n\"\"\"; assert s.count(old)==1, \"Expected one chunk_fixture record block\"; s=s.replace(old,new,1); marker=\"\\ndef test_build_chunk_records_preserves_complete_turns():\\n\"; test=\"\"\"\\ndef test_build_chunk_records_applies_retrieval_eligibility_allowlist():\n    chunks = make_chunks([\n        {\"role\": \"user\", \"content\": \"Keep user question\"},\n        {\"role\": \"assistant\", \"content\": \"Keep final answer\", \"metadata\": {\"end_turn\": True}},\n        {\"role\": \"assistant\", \"content\": \"Exclude analysis\", \"metadata\": {\"channel\": None}},\n        {\"role\": \"assistant\", \"content\": \"Exclude commentary\", \"metadata\": {\"channel\": \"commentary\"}},\n        {\"role\": \"assistant\", \"content\": \"Exclude tool call\", \"metadata\": {\"recipient\": \"web.run\"}},\n        {\"role\": \"tool\", \"content\": \"Exclude tool output\"},\n        {\"role\": \"system\", \"content\": \"Exclude system message\"},\n    ])\n\n    assert len(chunks) == 1\n    assert chunks[0][\"content\"] == \"Keep user question\\\\nKeep final answer\"\n    assert [span[\"message_id\"] for span in chunks[0][\"source_spans\"]] == [\"m-0\", \"m-1\"]\n\n\"\"\"; assert s.count(marker)==1, \"Expected one chunk test insertion point\"; p.write_text(s.replace(marker,test+marker,1))' && .venv/bin/pytest -q tests/unit/test_chunking.py\n```\n\nThis test exercises the actual chunk builder, not just the eligibility function.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_id": "2dca2c6e-af8d-4a00-987c-9c356f5bf877",
+          "view_state": {},
+          "working_turn_id": "70e2a2fd-077e-47d1-83f6-a481cc366921"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011567.113137,
+        "weight": 1
+      },
+      "parent": "6f3ecf35-7cc7-418e-abe4-2c1e208e8fc6"
+    },
+    "17fff503-51ea-41cb-8918-0855124b04b5": {
+      "children": [
+        "4fc3f44c-f558-4d9a-8c52-a119c20f336f"
+      ],
+      "id": "17fff503-51ea-41cb-8918-0855124b04b5",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 4s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1796011844.412285,
+        "end_turn": false,
+        "id": "17fff503-51ea-41cb-8918-0855124b04b5",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 4,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "9e35e0b9-b6ff-4bd2-8317-54a41d6039ec",
+          "reasoning_end_time": 1796011844.408014,
+          "reasoning_group_id": "39961574-6a54-4931-a4a4-a327edbb873e",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1796011840.0011842,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "b44404d0-e7a1-4e89-9c11-6c0781f29535",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "a70ac774-8a2a-4a25-956f-182e0e1b38cb",
+          "turn_id": "84414370-a989-4bdb-8923-28a424fd4110",
+          "working_turn_id": "a70ac774-8a2a-4a25-956f-182e0e1b38cb"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011844.423198,
+        "weight": 1
+      },
+      "parent": "ed9d5d6b-f267-4d85-8f72-53e0e72a49c5"
+    },
+    "1cdb40e3-5bc5-42a1-bf05-51f8fbc5ae7f": {
+      "children": [
+        "624e5684-c0d0-45ff-abd4-38f1fb7f65f0"
+      ],
+      "id": "1cdb40e3-5bc5-42a1-bf05-51f8fbc5ae7f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1796011606.485392,
+        "end_turn": false,
+        "id": "1cdb40e3-5bc5-42a1-bf05-51f8fbc5ae7f",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "2163b41a-0e52-4c3a-be90-8ac55bb0885d",
+          "reasoning_end_time": 1796011606.4755797,
+          "reasoning_group_id": "aac8fd95-62fa-4d0e-84a2-9210e7ed80a3",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1796011605.4631374,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "aabd0ad5-c5b5-4ecf-b872-e7b95d8c5322",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "5112c881-c7eb-4189-94cc-546a29bed8b3",
+          "turn_id": "e4147d67-c4f2-46fa-b6e0-a36f0e0cfe5a",
+          "working_turn_id": "5112c881-c7eb-4189-94cc-546a29bed8b3"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011606.496071,
+        "weight": 1
+      },
+      "parent": "4a1ab111-d912-4eb2-9e01-7bbf0f8cf09f"
+    },
+    "225b2483-164a-4694-a302-65e3b2a27ff8": {
+      "children": [
+        "451114ce-815e-4e98-8857-23922bd1becf"
+      ],
+      "id": "225b2483-164a-4694-a302-65e3b2a27ff8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "CHUNK MANIFEST API \\\n&#x20;\\\nAny (\\*args, \\*\\*kwargs)  \\\n&#x20;Special type indicating an unconstrained type. \\\n&#x20;\\\n\\- Any is assignable to every type. \\\n\\- Any assumed to have all methods and attributes. \\\n\\- All values are assignable to Any. \\\n&#x20;\\\nNote that all the above statements are true from the point of view of \\\nstatic type checkers. At runtime, Any cannot be used with instance \\\nchecks. \\\n&#x20;\\\nChunkManifestValidationError (errors: 'list[str] | tuple[str, ...]') -> 'None'  \\\n&#x20;Raised when a chunk manifest or its lineage is invalid. \\\n&#x20;\\\nMapping ()  \\\n&#x20;A Mapping is a generic container for associating key/value \\\npairs. \\\n&#x20;\\\nThis class provides concrete generic implementations of all \\\nmethods except for \\_\\_getitem\\_\\_, \\_\\_iter\\_\\_, and \\_\\_len\\_\\_. \\\n&#x20;\\\nPath (\\*args, \\*\\*kwargs)  \\\n&#x20;PurePath subclass that can make system calls. \\\n&#x20;\\\nPath represents a filesystem path but unlike PurePath, also offers \\\nmethods to do system calls on path objects. Depending on your system, \\\ninstantiating a Path will return either a PosixPath or a WindowsPath \\\nobject. You can also instantiate a PosixPath or WindowsPath directly, \\\nbut cannot instantiate a WindowsPath on a POSIX system or vice versa. \\\n&#x20;\\\nSequence ()  \\\n&#x20;All the operations on a read-only sequence. \\\n&#x20;\\\nConcrete subclasses must override \\_\\_new\\_\\_ or \\_\\_init\\_\\_, \\\n\\_\\_getitem\\_\\_, and \\_\\_len\\_\\_. \\\n&#x20;\\\nblake3_hex (data: 'bytes') -> 'str'  \\\n&#x20;None \\\n&#x20;\\\nbuild_chunk_manifest_metadata (manifest_bytes: 'bytes', \\*, source_manifest_id: 'str', source_manifest_hash: 'str', document_manifest_id: 'str', document_man\\\nifest_hash: 'str', message_manifest_id: 'str', message_manifest_hash: 'str', chunker_id: 'str', chunker_version: 'str', chunk_policy_hash: 'str', created_at\\\n\\_utc: 'str', schema_root: 'str | Path | None' = None) -> 'dict[str, Any]'  \\\n&#x20;Build and validate metadata for canonical chunk-manifest bytes. \\\n&#x20;\\\nchunk_id (\\*, document_id: 'str', source_spans: 'Sequence[Mapping[str, Any]]', content_hash: 'str', chunker_id: 'str', chunker_version: 'str', chunk_policy_h\\\nash: 'str') -> 'str'  \\\n&#x20;None \\\n&#x20;\\\nchunk_manifest_hash (manifest_bytes: 'bytes') -> 'str'  \\\n&#x20;Return the BLAKE3 digest of the exact canonical JSONL bytes. \\\n&#x20;\\\nchunk_manifest_id (\\*, source_manifest_id: 'str', source_manifest_hash: 'str', document_manifest_id: 'str', document_manifest_hash: 'str', message_manifest_i\\\nd: 'str', message_manifest_hash: 'str', chunker_id: 'str', chunker_version: 'str', chunk_policy_hash: 'str', record_schema_id: 'str', manifest_schema_id: 's\\\ntr' = 'cics.chunks_manifest.v1', manifest_version: 'str' = '1') -> 'str'  \\\n&#x20;Return a deterministic identity for a chunk manifest build. \\\n&#x20;\\\nOutput manifest bytes/count and creation time are intentionally excluded \\\nso the identity represents its upstream inputs and processing contract. \\\nTraceback (most recent call last): \\\n&#x20; File \"\\<string>\", line 1, in \\<module> \\\n&#x20;   import inspect; import cics.corpus.chunk_manifest as m; import cics.corpus.chunking as c; print(\"CHUNK MANIFEST API\"); [(print(\"\\n\"+n, inspect.signature\\\n**(getattr(m,n))**, \"\\n\", inspect.getdoc(getattr(m,n)))) for n in dir(m) if callable(getattr(m,n)) and not n.startswith(\"\\_\")]; print(\"\\nCHUNKING API\"); [(print(\\\n\"\\n\"+n, inspect.signature(getattr(c,n)), \"\\n\", inspect.getdoc(getattr(c,n)))) for n in dir(c) if callable(getattr(c,n)) and not n.startswith(\"\\_\")] \\\n&#x20;                                                                                                                                          \\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\\n**^^^^^^^^^^^^^^** \\\n&#x20; File \"/usr/lib/python3.14/inspect.py\", line 3323, in signature \\\n&#x20;   return Signature.from_callabl&#x65;**(obj, follow_wrapped=follow_wrapped,** \\\n&#x20;          \\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~\\~**^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^** \\\n&#x20;                                  **globals=globals, locals=locals, eval_str=eval_str,** \\\n&#x20;                                  **^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^** \\\n&#x20;                                  **annotation_format=annotation_format)** \\\n&#x20;                                  **^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^** \\\n&#x20; File \"/usr/lib/python3.14/inspect.py\", line 3038, in from_callable \\\n&#x20;   return \\_signature_from_callable(obj, sigcls=cls, \\\n&#x20;                                   follow_wrapper_chains=follow_wrapped, \\\n&#x20;                                   globals=globals, locals=locals, eval_str=eval_str, \\\n&#x20;                                   annotation_format=annotation_format) \\\n&#x20; File \"/usr/lib/python3.14/inspect.py\", line 2596, in \\_signature_from_callable \\\n&#x20;   raise ValueError( \\\n&#x20;       'no signature found for builtin type {!r}'.format(obj)) \\\n**ValueError**: no signature found for builtin type \\<class 'datetime.datetime'>\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1796011977.09,
+        "end_turn": null,
+        "id": "225b2483-164a-4694-a302-65e3b2a27ff8",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "e2393739-a745-4009-bd9b-a02f88995e10",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "ae324915-6dca-4fa0-b82f-f0e6bc01333f",
+          "turn_id": "89663870-cc9e-5774-84fb-b91f651ee263",
+          "working_turn_id": "ae324915-6dca-4fa0-b82f-f0e6bc01333f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011984.720493,
+        "weight": 1
+      },
+      "parent": "6b3047f8-5be0-4734-8d39-566e6ad1565a"
+    },
+    "28348b2d-7247-4a87-bd49-eeea7afd523a": {
+      "children": [
+        "aea98bb7-b295-4cb4-9356-60ad172994eb"
+      ],
+      "id": "28348b2d-7247-4a87-bd49-eeea7afd523a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The full suite found one integration-fixture regression: **293 passed, 1 failed**. The manifest/lineage test still constructs messages with the old minimal metadata shape, so the new eligibility policy correctly excludes them. This is a test-fixture mismatch, not evidence that manifest validation itself is broken.\n\nWe should update that fixture to represent the same parser metadata used by the real ingestion pipeline, then rerun the focused test.First, inspect the fixture helper and the failing test:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && grep -n -A35 -B12 'def message_record\\|def test_chunker_output_passes_manifest_and_lineage_validation' tests/unit/test_chunk_manifest.py\n```\n\nI'll use that output to make the smallest targeted correction without changing production code."
+          ]
+        },
+        "create_time": 1796011632.520727,
+        "end_turn": true,
+        "id": "28348b2d-7247-4a87-bd49-eeea7afd523a",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "q2ux36",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && grep -n -A35 -B12 'def message_record\\|def test_chunker_output_passes_manifest_and_lineage_validation' tests/unit/test_chunk_manifest.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 756,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && grep -n -A35 -B12 'def message_record\\|def test_chunker_output_passes_manifest_and_lineage_validation' tests/unit/test_chunk_manifest.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 509,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "99cbe8f4-fcfa-5703-b9bd-d10442eba1af": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The full suite found one integration-fixture regression: ",
+              "1": "293 passed, 1 failed",
+              "2": ". The manifest/lineage test still constructs messages with the old minimal metadata shape, so the new eligibility policy correctly excludes them. This is a test-fixture mismatch, not evidence that manifest validation itself is broken.",
+              "3": "We should update that fixture to represent the same parser metadata used by the real ingestion pipeline, then rerun the focused test.First, inspect the fixture helper and the failing test:",
+              "4": "99cbe8f4-fcfa-5703-b9bd-d10442eba1af",
+              "5": null,
+              "6": "I'll use that output to make the smallest targeted correction without changing production code."
+            },
+            "fallbackMarkdown": "The full suite found one integration-fixture regression: **293 passed, 1 failed**\\. The manifest/lineage test still constructs messages with the old minimal metadata shape, so the new eligibility policy correctly excludes them. This is a test-fixture mismatch, not evidence that manifest validation itself is broken.\n\nWe should update that fixture to represent the same parser metadata used by the real ingestion pipeline, then rerun the focused test.First, inspect the fixture helper and the failing test\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && grep -n -A35 -B12 'def message_record\\|def test_chunker_output_passes_manifest_and_lineage_validation' tests/unit/test_chunk_manifest.py\n```\n\nI'll use that output to make the smallest targeted correction without changing production code.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f9001c13-b055-405c-99b4-200b1a9d1948",
+          "request_id": "ab3138fe-7714-4c4c-bf7c-2d18abfa371e",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "e6026bf7-a7dd-415e-bbca-654baf602c63",
+          "turn_id": "a0f27423-ef2f-4271-8d84-6e70cc858527",
+          "view_state": {},
+          "working_turn_id": "e6026bf7-a7dd-415e-bbca-654baf602c63"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011637.64545,
+        "weight": 1
+      },
+      "parent": "f9001c13-b055-405c-99b4-200b1a9d1948"
+    },
+    "2906493a-71c4-4f4c-a0cf-b74112e3c25b": {
+      "children": [
+        "fe3da26a-cf27-432b-ac6c-be81f18f7f97"
+      ],
+      "id": "2906493a-71c4-4f4c-a0cf-b74112e3c25b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The shared `message_record()` helper is used by manifest-validation tests, so I’ll leave it unchanged. Only the two records in the failing chunk-builder integration test need parser-shaped eligibility metadata.\n\nRun this targeted fixture correction and test:\n\n```bash id=\"r8p4vm\"\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chunk_manifest.py\"); s=p.read_text(); old=\"\"\"            **message_record(\"Question\"),\n            \"message_id\": first_id,\n\"\"\"; new=\"\"\"            **message_record(\"Question\"),\n            \"message_id\": first_id,\n            \"metadata\": {\n                \"channel\": None,\n                \"recipient\": \"all\",\n                \"source_content\": {\"content_type\": \"text\"},\n            },\n\"\"\"; assert s.count(old)==1; s=s.replace(old,new,1); old2=\"\"\"            \"role\": \"assistant\",\n            \"metadata\": {\"end_turn\": True},\n\"\"\"; new2=\"\"\"            \"role\": \"assistant\",\n            \"metadata\": {\n                \"end_turn\": True,\n                \"channel\": \"final\",\n                \"recipient\": \"all\",\n                \"source_content\": {\"content_type\": \"text\"},\n            },\n\"\"\"; assert s.count(old2)==1; p.write_text(s.replace(old2,new2,1))' && .venv/bin/pytest -q tests/unit/test_chunk_manifest.py::test_chunker_output_passes_manifest_and_lineage_validation\n```"
+          ]
+        },
+        "create_time": 1796011666.816751,
+        "end_turn": true,
+        "id": "2906493a-71c4-4f4c-a0cf-b74112e3c25b",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "gjaqe6",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chunk_manifest.py\"); s=p.read_text(); old=\"\"\"            **message_record(\"Question\"),\n            \"message_id\": first_id,\n\"\"\"; new=\"\"\"            **message_record(\"Question\"),\n            \"message_id\": first_id,\n            \"metadata\": {\n                \"channel\": None,\n                \"recipient\": \"all\",\n                \"source_content\": {\"content_type\": \"text\"},\n            },\n\"\"\"; assert s.count(old)==1; s=s.replace(old,new,1); old2=\"\"\"            \"role\": \"assistant\",\n            \"metadata\": {\"end_turn\": True},\n\"\"\"; new2=\"\"\"            \"role\": \"assistant\",\n            \"metadata\": {\n                \"end_turn\": True,\n                \"channel\": \"final\",\n                \"recipient\": \"all\",\n                \"source_content\": {\"content_type\": \"text\"},\n            },\n\"\"\"; assert s.count(old2)==1; p.write_text(s.replace(old2,new2,1))' && .venv/bin/pytest -q tests/unit/test_chunk_manifest.py::test_chunker_output_passes_manifest_and_lineage_validation",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1391,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chunk_manifest.py\"); s=p.read_text(); old=\"\"\"            **message_record(\"Question\"),\n            \"message_id\": first_id,\n\"\"\"; new=\"\"\"            **message_record(\"Question\"),\n            \"message_id\": first_id,\n            \"metadata\": {\n                \"channel\": None,\n                \"recipient\": \"all\",\n                \"source_content\": {\"content_type\": \"text\"},\n            },\n\"\"\"; assert s.count(old)==1; s=s.replace(old,new,1); old2=\"\"\"            \"role\": \"assistant\",\n            \"metadata\": {\"end_turn\": True},\n\"\"\"; new2=\"\"\"            \"role\": \"assistant\",\n            \"metadata\": {\n                \"end_turn\": True,\n                \"channel\": \"final\",\n                \"recipient\": \"all\",\n                \"source_content\": {\"content_type\": \"text\"},\n            },\n\"\"\"; assert s.count(old2)==1; p.write_text(s.replace(old2,new2,1))' && .venv/bin/pytest -q tests/unit/test_chunk_manifest.py::test_chunker_output_passes_manifest_and_lineage_validation\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 261,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "1786cad9-7452-5c13-aaa0-9a367dd8db8b": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The shared ",
+              "1": "message_record()",
+              "2": " helper is used by manifest-validation tests, so I’ll leave it unchanged. Only the two records in the failing chunk-builder integration test need parser-shaped eligibility metadata.",
+              "3": "Run this targeted fixture correction and test:",
+              "4": "1786cad9-7452-5c13-aaa0-9a367dd8db8b",
+              "5": null
+            },
+            "fallbackMarkdown": "The shared `message_record()` helper is used by manifest-validation tests, so I’ll leave it unchanged. Only the two records in the failing chunk-builder integration test need parser-shaped eligibility metadata.\n\nRun this targeted fixture correction and test\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_chunk_manifest.py\"); s=p.read_text(); old=\"\"\"            **message_record(\"Question\"),\n            \"message_id\": first_id,\n\"\"\"; new=\"\"\"            **message_record(\"Question\"),\n            \"message_id\": first_id,\n            \"metadata\": {\n                \"channel\": None,\n                \"recipient\": \"all\",\n                \"source_content\": {\"content_type\": \"text\"},\n            },\n\"\"\"; assert s.count(old)==1; s=s.replace(old,new,1); old2=\"\"\"            \"role\": \"assistant\",\n            \"metadata\": {\"end_turn\": True},\n\"\"\"; new2=\"\"\"            \"role\": \"assistant\",\n            \"metadata\": {\n                \"end_turn\": True,\n                \"channel\": \"final\",\n                \"recipient\": \"all\",\n                \"source_content\": {\"content_type\": \"text\"},\n            },\n\"\"\"; assert s.count(old2)==1; p.write_text(s.replace(old2,new2,1))' && .venv/bin/pytest -q tests/unit/test_chunk_manifest.py::test_chunker_output_passes_manifest_and_lineage_validation\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "782936ee-8ca7-4d16-bdbf-dd2d219acab8",
+          "request_id": "8941fccc-e5ea-4cdc-ac7d-671cc12a1917",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "b1bd6167-6dca-4471-b39c-564375a7e490",
+          "turn_id": "734bacd5-0ef2-4827-99a8-7be60cc6b33d",
+          "view_state": {},
+          "working_turn_id": "b1bd6167-6dca-4471-b39c-564375a7e490"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011673.19502,
+        "weight": 1
+      },
+      "parent": "782936ee-8ca7-4d16-bdbf-dd2d219acab8"
+    },
+    "2c813868-fa33-4a41-b486-c81b79961268": {
+      "children": [
+        "017a7674-270a-4028-b2c8-66547035bbeb"
+      ],
+      "id": "2c813868-fa33-4a41-b486-c81b79961268",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 4s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1796011828.106473,
+        "end_turn": false,
+        "id": "2c813868-fa33-4a41-b486-c81b79961268",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 4,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "eda70e84-efb0-4b03-9b68-ed3ed333d14c",
+          "reasoning_end_time": 1796011823.100994,
+          "reasoning_group_id": "e91d1af0-c2dc-4d0b-845e-5fdba0903609",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1796011818.3416028,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "36354f7b-257d-4587-81fc-19c67840b7bd",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "abbf01dd-47f4-4abe-8145-7409465f2c22",
+          "turn_id": "148a3e46-c206-4389-8675-f207ed458fb5",
+          "working_turn_id": "abbf01dd-47f4-4abe-8145-7409465f2c22"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011828.107303,
+        "weight": 1
+      },
+      "parent": "6d839e39-5aed-4548-87d3-2056fde96dcc"
+    },
+    "3d8b4b28-d9d6-405a-a938-96071fceab7a": {
+      "children": [
+        "0ffa19fb-a342-40d2-b39b-dbd36b4e627f"
+      ],
+      "id": "3d8b4b28-d9d6-405a-a938-96071fceab7a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The targeted manifest/lineage integration test now passes: **1 passed**. The correction was limited to the fixture; production manifest and lineage validation code remains unchanged.\n\nNow rerun the full suite to verify the complete change set:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/pytest -q\n```\n\nNo chunking pilot, generated artifacts, or commit yet."
+          ]
+        },
+        "create_time": 1796011685.025,
+        "end_turn": true,
+        "id": "3d8b4b28-d9d6-405a-a938-96071fceab7a",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "j66z27",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/pytest -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 377,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/pytest -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 247,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "eec2f7ff-bcc7-5ce3-9897-f03eb320a229": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The targeted manifest/lineage integration test now passes: ",
+              "1": "1 passed",
+              "2": ". The correction was limited to the fixture; production manifest and lineage validation code remains unchanged.",
+              "3": "Now rerun the full suite to verify the complete change set:",
+              "4": "eec2f7ff-bcc7-5ce3-9897-f03eb320a229",
+              "5": null,
+              "6": "No chunking pilot, generated artifacts, or commit yet."
+            },
+            "fallbackMarkdown": "The targeted manifest/lineage integration test now passes: **1 passed**\\. The correction was limited to the fixture; production manifest and lineage validation code remains unchanged.\n\nNow rerun the full suite to verify the complete change set\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/pytest -q\n```\n\nNo chunking pilot, generated artifacts, or commit yet.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "efe21d86-c36d-4584-8fe2-637de4b8be34",
+          "request_id": "070c2b1b-701b-4dde-a8e8-88d9a76cabe9",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "38fdab29-5d58-4ada-aac4-0913e9dcd994",
+          "turn_id": "f550b9eb-18e6-48ae-92db-a8c717a77077",
+          "view_state": {},
+          "working_turn_id": "38fdab29-5d58-4ada-aac4-0913e9dcd994"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011688.541412,
+        "weight": 1
+      },
+      "parent": "efe21d86-c36d-4584-8fe2-637de4b8be34"
+    },
+    "42a73c19-2863-4d0c-b37c-84747dfaf2a2": {
+      "children": [],
+      "id": "42a73c19-2863-4d0c-b37c-84747dfaf2a2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The inspection stopped because it attempted to inspect an imported built-in type (`datetime`), not because the manifest module failed. We have only a partial API listing, so we should complete it rather than infer the missing functions.\n\nRun this corrected read-only command. It inspects functions defined in the two modules and skips imported classes and built-ins.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'import inspect; import cics.corpus.chunk_manifest as m; import cics.corpus.chunking as c; [(print(\"\\n\"+mod.__name__),[(print(\"\\n\"+n,inspect.signature(obj),\"\\n\",inspect.getdoc(obj))) for n,obj in vars(mod).items() if inspect.isfunction(obj) and obj.__module__==mod.__name__)]) for mod in (m,c)]'\n```\n\nThis should give us the complete builder and validator signatures needed to plan the pilot safely."
+          ]
+        },
+        "create_time": 1796011980.476239,
+        "end_turn": true,
+        "id": "42a73c19-2863-4d0c-b37c-84747dfaf2a2",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "nzm8f2",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'import inspect; import cics.corpus.chunk_manifest as m; import cics.corpus.chunking as c; [(print(\"\\n\"+mod.__name__),[(print(\"\\n\"+n,inspect.signature(obj),\"\\n\",inspect.getdoc(obj))) for n,obj in vars(mod).items() if inspect.isfunction(obj) and obj.__module__==mod.__name__)]) for mod in (m,c)]'",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 795,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'import inspect; import cics.corpus.chunk_manifest as m; import cics.corpus.chunking as c; [(print(\"\\n\"+mod.__name__),[(print(\"\\n\"+n,inspect.signature(obj),\"\\n\",inspect.getdoc(obj))) for n,obj in vars(mod).items() if inspect.isfunction(obj) and obj.__module__==mod.__name__)]) for mod in (m,c)]'\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 369,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "7ddd1afc-0c99-5f3d-a2c0-4fcbccd76d92": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The inspection stopped because it attempted to inspect an imported built-in type (",
+              "1": "datetime",
+              "2": "), not because the manifest module failed. We have only a partial API listing, so we should complete it rather than infer the missing functions.",
+              "3": "Run this corrected read-only command. It inspects functions defined in the two modules and skips imported classes and built-ins.",
+              "4": "7ddd1afc-0c99-5f3d-a2c0-4fcbccd76d92",
+              "5": null,
+              "6": "This should give us the complete builder and validator signatures needed to plan the pilot safely."
+            },
+            "fallbackMarkdown": "The inspection stopped because it attempted to inspect an imported built-in type (`datetime`\\), not because the manifest module failed. We have only a partial API listing, so we should complete it rather than infer the missing functions.\n\nRun this corrected read-only command. It inspects functions defined in the two modules and skips imported classes and built-ins.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'import inspect; import cics.corpus.chunk_manifest as m; import cics.corpus.chunking as c; [(print(\"\\n\"+mod.__name__),[(print(\"\\n\"+n,inspect.signature(obj),\"\\n\",inspect.getdoc(obj))) for n,obj in vars(mod).items() if inspect.isfunction(obj) and obj.__module__==mod.__name__)]) for mod in (m,c)]'\n```\n\nThis should give us the complete builder and validator signatures needed to plan the pilot safely.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "451114ce-815e-4e98-8857-23922bd1becf",
+          "request_id": "e2393739-a745-4009-bd9b-a02f88995e10",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "ae324915-6dca-4fa0-b82f-f0e6bc01333f",
+          "turn_id": "82e17d10-83f2-4e4b-9bd1-d528eabcd208",
+          "view_state": {},
+          "working_turn_id": "ae324915-6dca-4fa0-b82f-f0e6bc01333f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011990.806684,
+        "weight": 1
+      },
+      "parent": "451114ce-815e-4e98-8857-23922bd1becf"
+    },
+    "451114ce-815e-4e98-8857-23922bd1becf": {
+      "children": [
+        "42a73c19-2863-4d0c-b37c-84747dfaf2a2"
+      ],
+      "id": "451114ce-815e-4e98-8857-23922bd1becf",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1796011980.471881,
+        "end_turn": false,
+        "id": "451114ce-815e-4e98-8857-23922bd1becf",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "2aaaf781-3c98-4961-aacd-0b508f4de8b3",
+          "reasoning_end_time": 1796011980.4684339,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1796011978.774457,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "e2393739-a745-4009-bd9b-a02f88995e10",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "ae324915-6dca-4fa0-b82f-f0e6bc01333f",
+          "turn_id": "82e17d10-83f2-4e4b-9bd1-d528eabcd208",
+          "working_turn_id": "ae324915-6dca-4fa0-b82f-f0e6bc01333f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011980.471881,
+        "weight": 1
+      },
+      "parent": "225b2483-164a-4694-a302-65e3b2a27ff8"
+    },
+    "4a1ab111-d912-4eb2-9e01-7bbf0f8cf09f": {
+      "children": [
+        "1cdb40e3-5bc5-42a1-bf05-51f8fbc5ae7f"
+      ],
+      "id": "4a1ab111-d912-4eb2-9e01-7bbf0f8cf09f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "..................                                                                                                                                   [100%] \\\n**18 passed** in 0.12s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1796011604.131,
+        "end_turn": null,
+        "id": "4a1ab111-d912-4eb2-9e01-7bbf0f8cf09f",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "aabd0ad5-c5b5-4ecf-b872-e7b95d8c5322",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "5112c881-c7eb-4189-94cc-546a29bed8b3",
+          "turn_id": "b6df2c6e-9094-5b23-a59d-176127f9f3ad",
+          "working_turn_id": "5112c881-c7eb-4189-94cc-546a29bed8b3"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011625.746235,
+        "weight": 1
+      },
+      "parent": "fb0e7c4d-45a7-41b2-ba97-1412d9e5d293"
+    },
+    "4fc3f44c-f558-4d9a-8c52-a119c20f336f": {
+      "children": [
+        "aa43d1fd-34f6-4845-ade0-fe2524114cf2"
+      ],
+      "id": "4fc3f44c-f558-4d9a-8c52-a119c20f336f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Those three exclusions are all user-authored `multimodal_text` records with empty text projections. The parser preserves their original source payload in `metadata.source_content`, but the current `chatgpt_export_text_v1` projection does not produce retrieval text for them.\n\nThat is an important distinction: the messages are preserved, but they contain no usable text for this chunker. They should remain excluded from text retrieval rather than generating empty chunks or silently converting non-text payloads into text. We should retain their message IDs and source order in the pilot audit record so the exclusion is traceable.\n\nBefore finalizing that policy decision, inspect the preserved payload structure for those three records. This will tell us whether they are image/audio-only inputs, structured multimodal payloads, or messages whose text projection may be incomplete.\n\nRun this metadata-only diagnostic:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; ids={\"msg_2dfdafc0a98431a2ec80a18b5dc384ab693ca7648917daa95ec323c06a3952d6\",\"msg_ad47a4b83da42cd543d68851f3cdd48c0bfb97976c0f53ffd1656d99d6983c95\",\"msg_013b6e66b71b44b7e11cf9bf32a39acd568543ce670f20410e7f76b93d4a1d79\"}; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); x=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=x.graph_record,node_records=x.node_records,message_records=x.message_records); [(lambda c,m: print({\"message_id\":m[\"message_id\"],\"source_content_keys\":sorted(c.keys()) if isinstance(c,dict) else type(c).__name__,\"parts_types\":[type(v).__name__ for v in c.get(\"parts\",[])] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None,\"parts_dict_keys\":[sorted(v.keys()) for v in c.get(\"parts\",[]) if isinstance(v,dict)] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None,\"parts_string_lengths\":[len(v) for v in c.get(\"parts\",[]) if isinstance(v,str)] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None}))(m.get(\"metadata\",{}).get(\"source_content\"),m) for m in active if m.get(\"message_id\") in ids]'\n```\n\nThis does not print the payload or generate chunks."
+          ]
+        },
+        "create_time": 1796011840.512134,
+        "end_turn": true,
+        "id": "4fc3f44c-f558-4d9a-8c52-a119c20f336f",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "xbiotc",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; ids={\"msg_2dfdafc0a98431a2ec80a18b5dc384ab693ca7648917daa95ec323c06a3952d6\",\"msg_ad47a4b83da42cd543d68851f3cdd48c0bfb97976c0f53ffd1656d99d6983c95\",\"msg_013b6e66b71b44b7e11cf9bf32a39acd568543ce670f20410e7f76b93d4a1d79\"}; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); x=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=x.graph_record,node_records=x.node_records,message_records=x.message_records); [(lambda c,m: print({\"message_id\":m[\"message_id\"],\"source_content_keys\":sorted(c.keys()) if isinstance(c,dict) else type(c).__name__,\"parts_types\":[type(v).__name__ for v in c.get(\"parts\",[])] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None,\"parts_dict_keys\":[sorted(v.keys()) for v in c.get(\"parts\",[]) if isinstance(v,dict)] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None,\"parts_string_lengths\":[len(v) for v in c.get(\"parts\",[]) if isinstance(v,str)] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None}))(m.get(\"metadata\",{}).get(\"source_content\"),m) for m in active if m.get(\"message_id\") in ids]'",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2318,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; ids={\"msg_2dfdafc0a98431a2ec80a18b5dc384ab693ca7648917daa95ec323c06a3952d6\",\"msg_ad47a4b83da42cd543d68851f3cdd48c0bfb97976c0f53ffd1656d99d6983c95\",\"msg_013b6e66b71b44b7e11cf9bf32a39acd568543ce670f20410e7f76b93d4a1d79\"}; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); x=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=x.graph_record,node_records=x.node_records,message_records=x.message_records); [(lambda c,m: print({\"message_id\":m[\"message_id\"],\"source_content_keys\":sorted(c.keys()) if isinstance(c,dict) else type(c).__name__,\"parts_types\":[type(v).__name__ for v in c.get(\"parts\",[])] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None,\"parts_dict_keys\":[sorted(v.keys()) for v in c.get(\"parts\",[]) if isinstance(v,dict)] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None,\"parts_string_lengths\":[len(v) for v in c.get(\"parts\",[]) if isinstance(v,str)] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None}))(m.get(\"metadata\",{}).get(\"source_content\"),m) for m in active if m.get(\"message_id\") in ids]'\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 922,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "ea58d566-6a4f-57c3-91c6-5f4cf8f0c225": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),__dil.jsx(\"text\",null,__dilConstants[\"8\"]),__dil.jsx(\"text\",null,__dilConstants[\"9\"]),(__dilConstants[\"11\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"10\"]}):__dilConstants[\"11\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"11\"].value}):__dilConstants[\"11\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"11\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"12\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Those three exclusions are all user-authored ",
+              "1": "multimodal_text",
+              "2": " records with empty text projections. The parser preserves their original source payload in ",
+              "3": "metadata.source_content",
+              "4": ", but the current ",
+              "5": "chatgpt_export_text_v1",
+              "6": " projection does not produce retrieval text for them.",
+              "7": "That is an important distinction: the messages are preserved, but they contain no usable text for this chunker. They should remain excluded from text retrieval rather than generating empty chunks or silently converting non-text payloads into text. We should retain their message IDs and source order in the pilot audit record so the exclusion is traceable.",
+              "8": "Before finalizing that policy decision, inspect the preserved payload structure for those three records. This will tell us whether they are image/audio-only inputs, structured multimodal payloads, or messages whose text projection may be incomplete.",
+              "9": "Run this metadata-only diagnostic:",
+              "10": "ea58d566-6a4f-57c3-91c6-5f4cf8f0c225",
+              "11": null,
+              "12": "This does not print the payload or generate chunks."
+            },
+            "fallbackMarkdown": "Those three exclusions are all user-authored `multimodal_text` records with empty text projections. The parser preserves their original source payload in `metadata.source_content`, but the current `chatgpt_export_text_v1` projection does not produce retrieval text for them.\n\nThat is an important distinction: the messages are preserved, but they contain no usable text for this chunker. They should remain excluded from text retrieval rather than generating empty chunks or silently converting non-text payloads into text. We should retain their message IDs and source order in the pilot audit record so the exclusion is traceable.\n\nBefore finalizing that policy decision, inspect the preserved payload structure for those three records. This will tell us whether they are image/audio-only inputs, structured multimodal payloads, or messages whose text projection may be incomplete.\n\nRun this metadata-only diagnostic\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; ids={\"msg_2dfdafc0a98431a2ec80a18b5dc384ab693ca7648917daa95ec323c06a3952d6\",\"msg_ad47a4b83da42cd543d68851f3cdd48c0bfb97976c0f53ffd1656d99d6983c95\",\"msg_013b6e66b71b44b7e11cf9bf32a39acd568543ce670f20410e7f76b93d4a1d79\"}; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); x=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=x.graph_record,node_records=x.node_records,message_records=x.message_records); [(lambda c,m: print({\"message_id\":m[\"message_id\"],\"source_content_keys\":sorted(c.keys()) if isinstance(c,dict) else type(c).__name__,\"parts_types\":[type(v).__name__ for v in c.get(\"parts\",[])] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None,\"parts_dict_keys\":[sorted(v.keys()) for v in c.get(\"parts\",[]) if isinstance(v,dict)] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None,\"parts_string_lengths\":[len(v) for v in c.get(\"parts\",[]) if isinstance(v,str)] if isinstance(c,dict) and isinstance(c.get(\"parts\"),list) else None}))(m.get(\"metadata\",{}).get(\"source_content\"),m) for m in active if m.get(\"message_id\") in ids]'\n```\n\nThis does not print the payload or generate chunks.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "17fff503-51ea-41cb-8918-0855124b04b5",
+          "request_id": "b44404d0-e7a1-4e89-9c11-6c0781f29535",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "a70ac774-8a2a-4a25-956f-182e0e1b38cb",
+          "turn_id": "84414370-a989-4bdb-8923-28a424fd4110",
+          "view_state": {},
+          "working_turn_id": "a70ac774-8a2a-4a25-956f-182e0e1b38cb"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011937.508431,
+        "weight": 1
+      },
+      "parent": "17fff503-51ea-41cb-8918-0855124b04b5"
+    },
+    "5c633eb3-1cf9-4c82-af01-1b764cab4faf": {
+      "children": [
+        "1161e9fa-e9f8-40cd-86ae-8ae91782cea6"
+      ],
+      "id": "5c633eb3-1cf9-4c82-af01-1b764cab4faf",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "a834c8fa-de72-450b-bd00-d5528b9b33cf",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "I’m preparing a repository check for the specified export. I’ll parse its graph, identify the active branch, evaluate message eligibility, and report counts by role, channel, recipient, content type, and decision.",
+              "finished": true,
+              "summary": "Checking message eligibility"
+            },
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Checked message eligibility"
+            }
+          ]
+        },
+        "create_time": 1796011722.38664,
+        "end_turn": false,
+        "id": "5c633eb3-1cf9-4c82-af01-1b764cab4faf",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "a834c8fa-de72-450b-bd00-d5528b9b33cf",
+          "reasoning_group_id": "fc27bb64-d94b-4c5e-8516-efe99b5b1f22",
+          "reasoning_start_time": 1796011707.652461,
+          "reasoning_status": "is_reasoning",
+          "request_id": "e675b69d-d6a9-497d-a0bf-0f6934aa428b",
+          "resolved_model_slug": "gpt-6-mini",
+          "summary_type": "raw_cot",
+          "tool_icons": [],
+          "turn_exchange_id": "e9041802-5ac8-4821-a3ae-40ac8f769335",
+          "turn_id": "80643ee6-09de-40c5-852b-89ff85c23951",
+          "working_turn_id": "e9041802-5ac8-4821-a3ae-40ac8f769335"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011722.911966,
+        "weight": 1
+      },
+      "parent": "0ffa19fb-a342-40d2-b39b-dbd36b4e627f"
+    },
+    "624e5684-c0d0-45ff-abd4-38f1fb7f65f0": {
+      "children": [
+        "140c6c34-b978-4639-9fdd-115b0ed129c9"
+      ],
+      "id": "624e5684-c0d0-45ff-abd4-38f1fb7f65f0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The direct retrieval-policy tests pass: **18 passed**. The allowlist, fail-closed behavior, empty-content handling, and versioned policy projection now have focused coverage. Combined with the 29 chunk-builder tests and 26 config tests, the implementation is ready for a full regression run.Run the full unit suite:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/pytest -q\n```\n\nNo chunking run or commit is being performed."
+          ]
+        },
+        "create_time": 1796011605.671087,
+        "end_turn": true,
+        "id": "624e5684-c0d0-45ff-abd4-38f1fb7f65f0",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "hzpsju",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/pytest -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 449,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/pytest -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 319,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "0aad453c-ee04-5bfc-bdcb-b4588b78809b": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),(__dilConstants[\"4\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"3\"]}):__dilConstants[\"4\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"4\"].value}):__dilConstants[\"4\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"4\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"5\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The direct retrieval-policy tests pass: ",
+              "1": "18 passed",
+              "2": ". The allowlist, fail-closed behavior, empty-content handling, and versioned policy projection now have focused coverage. Combined with the 29 chunk-builder tests and 26 config tests, the implementation is ready for a full regression run.Run the full unit suite:",
+              "3": "0aad453c-ee04-5bfc-bdcb-b4588b78809b",
+              "4": null,
+              "5": "No chunking run or commit is being performed."
+            },
+            "fallbackMarkdown": "The direct retrieval-policy tests pass: **18 passed**\\. The allowlist, fail-closed behavior, empty-content handling, and versioned policy projection now have focused coverage. Combined with the 29 chunk-builder tests and 26 config tests, the implementation is ready for a full regression run.Run the full unit suite\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/pytest -q\n```\n\nNo chunking run or commit is being performed.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "1cdb40e3-5bc5-42a1-bf05-51f8fbc5ae7f",
+          "request_id": "aabd0ad5-c5b5-4ecf-b872-e7b95d8c5322",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "5112c881-c7eb-4189-94cc-546a29bed8b3",
+          "turn_id": "e4147d67-c4f2-46fa-b6e0-a36f0e0cfe5a",
+          "view_state": {},
+          "working_turn_id": "5112c881-c7eb-4189-94cc-546a29bed8b3"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011612.089496,
+        "weight": 1
+      },
+      "parent": "1cdb40e3-5bc5-42a1-bf05-51f8fbc5ae7f"
+    },
+    "6b3047f8-5be0-4734-8d39-566e6ad1565a": {
+      "children": [
+        "225b2483-164a-4694-a302-65e3b2a27ff8"
+      ],
+      "id": "6b3047f8-5be0-4734-8d39-566e6ad1565a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The three excluded messages are confirmed as **image-bearing multimodal messages with no textual projection**:\n\n- Each contains one dictionary part with an `asset_pointer`, dimensions, byte size, `fovea`, and metadata.\n- Each also contains an empty string part.\n- The parser preserves the source payload, but the current text projection has no text to retrieve.\n\nThat is the correct outcome for this text-only retrieval policy. We should not create empty chunks, and we should not change the parser merely to make image payloads appear as text. The image assets remain part of the preserved source record; image-aware retrieval can be designed separately.\n\nThe pilot eligibility result therefore stands: **169 eligible messages and 67 excluded messages** in this conversation's active branch.\n\nNext we need to verify the actual manifest and lineage APIs before invoking the chunker. This avoids writing a pilot that produces chunk records but cannot pass the repository's own validation path.\n\nRun this **read-only inspection**. It prints the relevant function signatures and docstrings; it does not generate or modify anything.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'import inspect; import cics.corpus.chunk_manifest as m; import cics.corpus.chunking as c; print(\"CHUNK MANIFEST API\"); [(print(\"\\n\"+n, inspect.signature(getattr(m,n)), \"\\n\", inspect.getdoc(getattr(m,n)))) for n in dir(m) if callable(getattr(m,n)) and not n.startswith(\"_\")]; print(\"\\nCHUNKING API\"); [(print(\"\\n\"+n, inspect.signature(getattr(c,n)), \"\\n\", inspect.getdoc(getattr(c,n)))) for n in dir(c) if callable(getattr(c,n)) and not n.startswith(\"_\")]'\n```\n\nOnce we know the supported construction and validation path, I'll define the exact pilot output location and rerun checks. **No chunking run or file writes yet.**"
+          ]
+        },
+        "create_time": 1796011950.548555,
+        "end_turn": true,
+        "id": "6b3047f8-5be0-4734-8d39-566e6ad1565a",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "w49dbe",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'import inspect; import cics.corpus.chunk_manifest as m; import cics.corpus.chunking as c; print(\"CHUNK MANIFEST API\"); [(print(\"\\n\"+n, inspect.signature(getattr(m,n)), \"\\n\", inspect.getdoc(getattr(m,n)))) for n in dir(m) if callable(getattr(m,n)) and not n.startswith(\"_\")]; print(\"\\nCHUNKING API\"); [(print(\"\\n\"+n, inspect.signature(getattr(c,n)), \"\\n\", inspect.getdoc(getattr(c,n)))) for n in dir(c) if callable(getattr(c,n)) and not n.startswith(\"_\")]'",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1719,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'import inspect; import cics.corpus.chunk_manifest as m; import cics.corpus.chunking as c; print(\"CHUNK MANIFEST API\"); [(print(\"\\n\"+n, inspect.signature(getattr(m,n)), \"\\n\", inspect.getdoc(getattr(m,n)))) for n in dir(m) if callable(getattr(m,n)) and not n.startswith(\"_\")]; print(\"\\nCHUNKING API\"); [(print(\"\\n\"+n, inspect.signature(getattr(c,n)), \"\\n\", inspect.getdoc(getattr(c,n)))) for n in dir(c) if callable(getattr(c,n)) and not n.startswith(\"_\")]'\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1132,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "ab66ee04-8aee-5e78-b1b0-06ce9ec0558b": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"9\"]))),__dil.jsx(\"text\",null,__dilConstants[\"10\"]),__dil.jsx(\"text\",null,__dilConstants[\"11\"],__dil.jsx(\"bold\",null,__dilConstants[\"12\"]),__dilConstants[\"13\"]),__dil.jsx(\"text\",null,__dilConstants[\"14\"]),__dil.jsx(\"text\",null,__dilConstants[\"15\"],__dil.jsx(\"bold\",null,__dilConstants[\"16\"]),__dilConstants[\"17\"]),(__dilConstants[\"19\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"18\"]}):__dilConstants[\"19\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"19\"].value}):__dilConstants[\"19\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"19\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"20\"],__dil.jsx(\"bold\",null,__dilConstants[\"21\"])));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The three excluded messages are confirmed as ",
+              "1": "image-bearing multimodal messages with no textual projection",
+              "2": ":",
+              "3": "Each contains one dictionary part with an ",
+              "4": "asset_pointer",
+              "5": ", dimensions, byte size, ",
+              "6": "fovea",
+              "7": ", and metadata.",
+              "8": "Each also contains an empty string part.",
+              "9": "The parser preserves the source payload, but the current text projection has no text to retrieve.",
+              "10": "That is the correct outcome for this text-only retrieval policy. We should not create empty chunks, and we should not change the parser merely to make image payloads appear as text. The image assets remain part of the preserved source record; image-aware retrieval can be designed separately.",
+              "11": "The pilot eligibility result therefore stands: ",
+              "12": "169 eligible messages and 67 excluded messages",
+              "13": " in this conversation's active branch.",
+              "14": "Next we need to verify the actual manifest and lineage APIs before invoking the chunker. This avoids writing a pilot that produces chunk records but cannot pass the repository's own validation path.",
+              "15": "Run this ",
+              "16": "read-only inspection",
+              "17": ". It prints the relevant function signatures and docstrings; it does not generate or modify anything.",
+              "18": "ab66ee04-8aee-5e78-b1b0-06ce9ec0558b",
+              "19": null,
+              "20": "Once we know the supported construction and validation path, I'll define the exact pilot output location and rerun checks. ",
+              "21": "No chunking run or file writes yet."
+            },
+            "fallbackMarkdown": "The three excluded messages are confirmed as **image-bearing multimodal messages with no textual projection**\\:\n\n- Each contains one dictionary part with an `asset_pointer`, dimensions, byte size, `fovea`, and metadata.\n- Each also contains an empty string part.\n- The parser preserves the source payload, but the current text projection has no text to retrieve.\n\nThat is the correct outcome for this text-only retrieval policy. We should not create empty chunks, and we should not change the parser merely to make image payloads appear as text. The image assets remain part of the preserved source record; image-aware retrieval can be designed separately.\n\nThe pilot eligibility result therefore stands: **169 eligible messages and 67 excluded messages** in this conversation's active branch.\n\nNext we need to verify the actual manifest and lineage APIs before invoking the chunker. This avoids writing a pilot that produces chunk records but cannot pass the repository's own validation path.\n\nRun this **read-only inspection**\\. It prints the relevant function signatures and docstrings; it does not generate or modify anything.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'import inspect; import cics.corpus.chunk_manifest as m; import cics.corpus.chunking as c; print(\"CHUNK MANIFEST API\"); [(print(\"\\n\"+n, inspect.signature(getattr(m,n)), \"\\n\", inspect.getdoc(getattr(m,n)))) for n in dir(m) if callable(getattr(m,n)) and not n.startswith(\"_\")]; print(\"\\nCHUNKING API\"); [(print(\"\\n\"+n, inspect.signature(getattr(c,n)), \"\\n\", inspect.getdoc(getattr(c,n)))) for n in dir(c) if callable(getattr(c,n)) and not n.startswith(\"_\")]'\n```\n\nOnce we know the supported construction and validation path, I'll define the exact pilot output location and rerun checks. **No chunking run or file writes yet.**",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "013e9cc3-e21e-417c-b620-e83bdb9686a3",
+          "request_id": "f8d4aba7-d446-45d2-a2de-db1794c6df07",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "98f08d22-3b0b-4ede-a91e-527fc8e68aa5",
+          "turn_id": "5a7856fd-e756-4808-8919-8d4577a28953",
+          "view_state": {},
+          "working_turn_id": "98f08d22-3b0b-4ede-a91e-527fc8e68aa5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011962.842075,
+        "weight": 1
+      },
+      "parent": "013e9cc3-e21e-417c-b620-e83bdb9686a3"
+    },
+    "6d839e39-5aed-4548-87d3-2056fde96dcc": {
+      "children": [
+        "2c813868-fa33-4a41-b486-c81b79961268"
+      ],
+      "id": "6d839e39-5aed-4548-87d3-2056fde96dcc",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "SOURCE: extracted_chats/CICS RAG Node chat chunking_69b62acb-5f80-8325-b28f-a01953307b98.raw.json\nPRESERVED MESSAGE RECORDS: 236\nACTIVE BRANCH MESSAGES: 236\nACTIVE BRANCH ROLES: {'user': 86, 'assistant': 150}\nACTIVE BRANCH CONTENT TYPES: {'text': 164, 'thoughts': 32, 'reasoning_recap': 32, 'multimodal_text': 8}\nELIGIBILITY: {'eligible_user_text': 83, 'eligible_assistant_final_text': 86, 'message_class_not_allowlisted': 64, 'empty_or_invalid_projected_content': 3}\nELIGIBLE: 169\nEXCLUDED: 67"
+          ]
+        },
+        "create_time": 1796011817.114,
+        "end_turn": null,
+        "id": "6d839e39-5aed-4548-87d3-2056fde96dcc",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "36354f7b-257d-4587-81fc-19c67840b7bd",
+          "turn_exchange_id": "abbf01dd-47f4-4abe-8145-7409465f2c22",
+          "turn_id": "a5f941d0-5444-5f3e-9d2f-9c92e48904ff",
+          "working_turn_id": "abbf01dd-47f4-4abe-8145-7409465f2c22"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011832.285525,
+        "weight": 1
+      },
+      "parent": "7cd80df8-9ad3-404d-a6aa-4a9f5918105e"
+    },
+    "6f3ecf35-7cc7-418e-abe4-2c1e208e8fc6": {
+      "children": [
+        "14130869-1e60-4330-b46d-992494998456"
+      ],
+      "id": "6f3ecf35-7cc7-418e-abe4-2c1e208e8fc6",
+      "message": null,
+      "parent": null
+    },
+    "782936ee-8ca7-4d16-bdbf-dd2d219acab8": {
+      "children": [
+        "2906493a-71c4-4f4c-a0cf-b74112e3c25b"
+      ],
+      "id": "782936ee-8ca7-4d16-bdbf-dd2d219acab8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 4s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1796011666.743114,
+        "end_turn": false,
+        "id": "782936ee-8ca7-4d16-bdbf-dd2d219acab8",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 4,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f5d7cd8c-b3d0-4124-8f27-d4571e4aa538",
+          "reasoning_end_time": 1796011666.5307524,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1796011662.3518403,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "8941fccc-e5ea-4cdc-ac7d-671cc12a1917",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "b1bd6167-6dca-4471-b39c-564375a7e490",
+          "turn_id": "734bacd5-0ef2-4827-99a8-7be60cc6b33d",
+          "working_turn_id": "b1bd6167-6dca-4471-b39c-564375a7e490"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011666.743114,
+        "weight": 1
+      },
+      "parent": "aea98bb7-b295-4cb4-9356-60ad172994eb"
+    },
+    "7cd80df8-9ad3-404d-a6aa-4a9f5918105e": {
+      "children": [
+        "6d839e39-5aed-4548-87d3-2056fde96dcc"
+      ],
+      "id": "7cd80df8-9ad3-404d-a6aa-4a9f5918105e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">294 passed</badge>\n\nThe full unit suite is green: **294 passed in 6.59s**.\n\nThe retrieval-eligibility policy is now integrated into chunk building and included in the chunking policy projection/hash. The tests cover allowlisted and excluded message classes, fail-closed behavior, chunk content and lineage, and manifest compatibility.\n\nNo chunks have been generated, no embeddings or vector-store operations have run, and nothing has been committed.\n\nWith all **294 tests passing**, the next milestone is a read-only pilot against a real archived conversation.\n\nI propose using the existing `CICS RAG Node chat chunking` export. The report will parse the original JSON, trace the active conversation branch, and count preserved versus retrieval-eligible messages and exclusion reasons. It will not call the chunk builder or write output files. This verifies that the new policy works against real parser output rather than only synthetic test fixtures.Run this one command:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from collections import Counter; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; from cics.corpus.retrieval_policy import evaluate_message_eligibility; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); parsed=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=parsed.graph_record,node_records=parsed.node_records,message_records=parsed.message_records); decisions=[evaluate_message_eligibility(m) for m in active]; print(\"SOURCE:\",p); print(\"PRESERVED MESSAGE RECORDS:\",len(parsed.message_records)); print(\"ACTIVE BRANCH MESSAGES:\",len(active)); print(\"ACTIVE BRANCH ROLES:\",dict(Counter(str(m.get(\"role\")) for m in active))); print(\"ACTIVE BRANCH CONTENT TYPES:\",dict(Counter(str((m.get(\"metadata\") or {}).get(\"source_content\",{}).get(\"content_type\")) for m in active))); print(\"ELIGIBILITY:\",dict(Counter(d.reason for d in decisions))); print(\"ELIGIBLE:\",sum(d.eligible for d in decisions)); print(\"EXCLUDED:\",sum(not d.eligible for d in decisions))'\n```\n\nPaste the complete output."
+          ]
+        },
+        "create_time": 1796011708.391059,
+        "end_turn": true,
+        "id": "7cd80df8-9ad3-404d-a6aa-4a9f5918105e",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "fttdth",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from collections import Counter; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; from cics.corpus.retrieval_policy import evaluate_message_eligibility; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); parsed=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=parsed.graph_record,node_records=parsed.node_records,message_records=parsed.message_records); decisions=[evaluate_message_eligibility(m) for m in active]; print(\"SOURCE:\",p); print(\"PRESERVED MESSAGE RECORDS:\",len(parsed.message_records)); print(\"ACTIVE BRANCH MESSAGES:\",len(active)); print(\"ACTIVE BRANCH ROLES:\",dict(Counter(str(m.get(\"role\")) for m in active))); print(\"ACTIVE BRANCH CONTENT TYPES:\",dict(Counter(str((m.get(\"metadata\") or {}).get(\"source_content\",{}).get(\"content_type\")) for m in active))); print(\"ELIGIBILITY:\",dict(Counter(d.reason for d in decisions))); print(\"ELIGIBLE:\",sum(d.eligible for d in decisions)); print(\"EXCLUDED:\",sum(not d.eligible for d in decisions))'",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2210,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from collections import Counter; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; from cics.corpus.retrieval_policy import evaluate_message_eligibility; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); parsed=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=parsed.graph_record,node_records=parsed.node_records,message_records=parsed.message_records); decisions=[evaluate_message_eligibility(m) for m in active]; print(\"SOURCE:\",p); print(\"PRESERVED MESSAGE RECORDS:\",len(parsed.message_records)); print(\"ACTIVE BRANCH MESSAGES:\",len(active)); print(\"ACTIVE BRANCH ROLES:\",dict(Counter(str(m.get(\"role\")) for m in active))); print(\"ACTIVE BRANCH CONTENT TYPES:\",dict(Counter(str((m.get(\"metadata\") or {}).get(\"source_content\",{}).get(\"content_type\")) for m in active))); print(\"ELIGIBILITY:\",dict(Counter(d.reason for d in decisions))); print(\"ELIGIBLE:\",sum(d.eligible for d in decisions)); print(\"EXCLUDED:\",sum(not d.eligible for d in decisions))'\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 971,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "c0a46b8a-e0c1-5627-8072-3e2962fa1609": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"bold\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"bold\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]),__dil.jsx(\"text\",null,__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"]),(__dilConstants[\"13\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"12\"]}):__dilConstants[\"13\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"13\"].value}):__dilConstants[\"13\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"13\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"14\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "294 passed",
+              "1": "The full unit suite is green: ",
+              "2": "294 passed in 6.59s",
+              "3": ".",
+              "4": "The retrieval-eligibility policy is now integrated into chunk building and included in the chunking policy projection/hash. The tests cover allowlisted and excluded message classes, fail-closed behavior, chunk content and lineage, and manifest compatibility.",
+              "5": "No chunks have been generated, no embeddings or vector-store operations have run, and nothing has been committed.",
+              "6": "With all ",
+              "7": "294 tests passing",
+              "8": ", the next milestone is a read-only pilot against a real archived conversation.",
+              "9": "I propose using the existing ",
+              "10": "CICS RAG Node chat chunking",
+              "11": " export. The report will parse the original JSON, trace the active conversation branch, and count preserved versus retrieval-eligible messages and exclusion reasons. It will not call the chunk builder or write output files. This verifies that the new policy works against real parser output rather than only synthetic test fixtures.Run this one command:",
+              "12": "c0a46b8a-e0c1-5627-8072-3e2962fa1609",
+              "13": null,
+              "14": "Paste the complete output."
+            },
+            "fallbackMarkdown": "(294 passed)\n\nThe full unit suite is green: **294 passed in 6.59s**\\.\n\nThe retrieval-eligibility policy is now integrated into chunk building and included in the chunking policy projection/hash. The tests cover allowlisted and excluded message classes, fail-closed behavior, chunk content and lineage, and manifest compatibility.\n\nNo chunks have been generated, no embeddings or vector-store operations have run, and nothing has been committed.\n\nWith all **294 tests passing**, the next milestone is a read-only pilot against a real archived conversation.\n\nI propose using the existing `CICS RAG Node chat chunking` export. The report will parse the original JSON, trace the active conversation branch, and count preserved versus retrieval-eligible messages and exclusion reasons. It will not call the chunk builder or write output files. This verifies that the new policy works against real parser output rather than only synthetic test fixtures.Run this one command\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python -c 'from pathlib import Path; from collections import Counter; from cics.ingestion.chatgpt_export import parse_export_bytes; from cics.corpus.chunking import active_branch_messages; from cics.corpus.retrieval_policy import evaluate_message_eligibility; p=next(Path(\"extracted_chats\").glob(\"*CICS RAG Node chat chunking*.raw.json\")); parsed=parse_export_bytes(p.read_bytes()); active=active_branch_messages(graph_record=parsed.graph_record,node_records=parsed.node_records,message_records=parsed.message_records); decisions=[evaluate_message_eligibility(m) for m in active]; print(\"SOURCE:\",p); print(\"PRESERVED MESSAGE RECORDS:\",len(parsed.message_records)); print(\"ACTIVE BRANCH MESSAGES:\",len(active)); print(\"ACTIVE BRANCH ROLES:\",dict(Counter(str(m.get(\"role\")) for m in active))); print(\"ACTIVE BRANCH CONTENT TYPES:\",dict(Counter(str((m.get(\"metadata\") or {}).get(\"source_content\",{}).get(\"content_type\")) for m in active))); print(\"ELIGIBILITY:\",dict(Counter(d.reason for d in decisions))); print(\"ELIGIBLE:\",sum(d.eligible for d in decisions)); print(\"EXCLUDED:\",sum(not d.eligible for d in decisions))'\n```\n\nPaste the complete output.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "1161e9fa-e9f8-40cd-86ae-8ae91782cea6",
+          "request_id": "e675b69d-d6a9-497d-a0bf-0f6934aa428b",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "e9041802-5ac8-4821-a3ae-40ac8f769335",
+          "turn_id": "80643ee6-09de-40c5-852b-89ff85c23951",
+          "view_state": {},
+          "working_turn_id": "e9041802-5ac8-4821-a3ae-40ac8f769335"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011806.400718,
+        "weight": 1
+      },
+      "parent": "1161e9fa-e9f8-40cd-86ae-8ae91782cea6"
+    },
+    "aa43d1fd-34f6-4845-ade0-fe2524114cf2": {
+      "children": [
+        "013e9cc3-e21e-417c-b620-e83bdb9686a3"
+      ],
+      "id": "aa43d1fd-34f6-4845-ade0-fe2524114cf2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "{'message_id': 'msg_2dfdafc0a98431a2ec80a18b5dc384ab693ca7648917daa95ec323c06a3952d6', 'source_content_keys': ['content_type', 'parts'], 'parts_types': ['di\\\nct', 'str'], 'parts_dict_keys': [['asset_pointer', 'content_type', 'fovea', 'height', 'metadata', 'size_bytes', 'width']], 'parts_string_lengths': [0]} \\\n{'message_id': 'msg_ad47a4b83da42cd543d68851f3cdd48c0bfb97976c0f53ffd1656d99d6983c95', 'source_content_keys': ['content_type', 'parts'], 'parts_types': ['di\\\nct', 'str'], 'parts_dict_keys': [['asset_pointer', 'content_type', 'fovea', 'height', 'metadata', 'size_bytes', 'width']], 'parts_string_lengths': [0]} \\\n{'message_id': 'msg_013b6e66b71b44b7e11cf9bf32a39acd568543ce670f20410e7f76b93d4a1d79', 'source_content_keys': ['content_type', 'parts'], 'parts_types': ['di\\\nct', 'str'], 'parts_dict_keys': [['asset_pointer', 'content_type', 'fovea', 'height', 'metadata', 'size_bytes', 'width']], 'parts_string_lengths': [0]} \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1796011948.927,
+        "end_turn": null,
+        "id": "aa43d1fd-34f6-4845-ade0-fe2524114cf2",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "f8d4aba7-d446-45d2-a2de-db1794c6df07",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "98f08d22-3b0b-4ede-a91e-527fc8e68aa5",
+          "turn_id": "65972fea-79c8-50ba-80fc-eddb54a642ba",
+          "working_turn_id": "98f08d22-3b0b-4ede-a91e-527fc8e68aa5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011966.979235,
+        "weight": 1
+      },
+      "parent": "4fc3f44c-f558-4d9a-8c52-a119c20f336f"
+    },
+    "aea98bb7-b295-4cb4-9356-60ad172994eb": {
+      "children": [
+        "782936ee-8ca7-4d16-bdbf-dd2d219acab8"
+      ],
+      "id": "aea98bb7-b295-4cb4-9356-60ad172994eb",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "13-    validate_chunk_manifest, \\\n14-    validate_chunk_manifest_lineage, \\\n15-) \\\n16-from cics.provenance import blake3_hex, chunk_id, chunk_manifest_id \\\n17- \\\n18- \\\n19-DOCUMENT_ID = \"doc\\_\" + \"a\" \\* 64 \\\n20-MESSAGE_ID = \"msg\\_\" + \"b\" \\* 64 \\\n21-SOURCE_ID = \"src\\_\" + \"c\" \\* 64 \\\n22-POLICY_HASH = \"d\" \\* 64 \\\n23- \\\n24- \\\n25:**def message_record**(content=\"hello world\"): \\\n26-    return { \\\n27-        \"schema_id\": \"cics.message_record.v1\", \\\n28-        \"schema_version\": 1, \\\n29-        \"message_id\": MESSAGE_ID, \\\n30-        \"document_id\": DOCUMENT_ID, \\\n31-        \"source_order\": 0, \\\n32-        \"role\": \"user\", \\\n33-        \"content\": content, \\\n34-        \"content_hash\": blake3_hex(content.encode(\"utf-8\")), \\\n35-        \"source_locator\": {\"locator_type\": \"test\", \"value\": \"message-1\"}, \\\n36-        \"parser_id\": \"test-parser\", \\\n37-        \"parser_version\": \"1.0\", \\\n38-    } \\\n39- \\\n40- \\\n41-def chunk_record(content=\"hello\", start=0, end=5, ordinal=0): \\\n42-    spans = [{ \\\n43-        \"message_id\": MESSAGE_ID, \\\n44-        \"start_offset\": start, \\\n45-        \"end_offset\": end, \\\n46-    }] \\\n47-    content_hash = \\_\\_import\\_\\_( \\\n48-        \"cics.provenance.hashing\", fromlist=[\"blake3_hex\"] \\\n49-    ).blake3_hex(content.encode(\"utf-8\")) \\\n50-    fields = { \\\n51-        \"document_id\": DOCUMENT_ID, \\\n52-        \"source_spans\": spans, \\\n53-        \"content_hash\": content_hash, \\\n54-        \"chunker_id\": \"cics.chat_chunker\", \\\n55-        \"chunker_version\": \"1\", \\\n56-        \"chunk_policy_hash\": POLICY_HASH, \\\n57-    } \\\n58-    return { \\\n59-        \"schema_id\": \"cics.chunk_record.v1\", \\\n60-        \"schema_version\": 1, \\\n\\-- \\\n415-    spans = [ \\\n416-        {\"message_id\": MESSAGE_ID, \"start_offset\": 6, \"end_offset\": 11}, \\\n417-        {\"message_id\": MESSAGE_ID, \"start_offset\": 0, \"end_offset\": 5}, \\\n418-    ] \\\n419-    record = chunk_record_from_spans(spans, \"world\\nhello\") \\\n420-    data = serialize_chunk_manifest_records([record]) \\\n421- \\\n422-    with pytest.raises(ChunkManifestValidationError, match=\"out of source order\"): \\\n423-        validate_chunk_manifest_lineage( \\\n424-            metadata_for(data), data, [message_record(\"hello world\")] \\\n425-        ) \\\n426- \\\n427:**def test_chunker_output_passes_manifest_and_lineage_validation**(): \\\n428-    first_id = \"msg\\_\" + \"e\" \\* 64 \\\n429-    second_id = \"msg\\_\" + \"f\" \\* 64 \\\n430- \\\n431-    messages = [ \\\n432-        { \\\n433-            \\*\\*message_record(\"Question\"), \\\n434-            \"message_id\": first_id, \\\n435-        }, \\\n436-        { \\\n437-            \\*\\*message_record(\"Answer\"), \\\n438-            \"message_id\": second_id, \\\n439-            \"source_order\": 1, \\\n440-            \"role\": \"assistant\", \\\n441-            \"metadata\": {\"end_turn\": True}, \\\n442-        }, \\\n443-    ] \\\n444- \\\n445-    nodes = [ \\\n446-        { \\\n447-            \"node_id\": \"node-1\", \\\n448-            \"document_id\": DOCUMENT_ID, \\\n449-            \"parent_node_id\": None, \\\n450-            \"message_id\": first_id, \\\n451-        }, \\\n452-        { \\\n453-            \"node_id\": \"node-2\", \\\n454-            \"document_id\": DOCUMENT_ID, \\\n455-            \"parent_node_id\": \"node-1\", \\\n456-            \"message_id\": second_id, \\\n457-        }, \\\n458-    ] \\\n459- \\\n460-    chunks = build_chunk_records( \\\n461-        document_record={ \\\n462-            \"document_id\": DOCUMENT_ID,\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1796011654.695,
+        "end_turn": null,
+        "id": "aea98bb7-b295-4cb4-9356-60ad172994eb",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "8941fccc-e5ea-4cdc-ac7d-671cc12a1917",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "b1bd6167-6dca-4471-b39c-564375a7e490",
+          "turn_id": "1ddddd34-3e20-5bfb-adec-4728376e49cd",
+          "working_turn_id": "b1bd6167-6dca-4471-b39c-564375a7e490"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011684.592601,
+        "weight": 1
+      },
+      "parent": "28348b2d-7247-4a87-bd49-eeea7afd523a"
+    },
+    "d268f1c7-a4b3-48e3-88d2-0b62f7444ae8": {
+      "children": [
+        "fb0e7c4d-45a7-41b2-ba97-1412d9e5d293"
+      ],
+      "id": "d268f1c7-a4b3-48e3-88d2-0b62f7444ae8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1796011581.698432,
+        "end_turn": false,
+        "id": "d268f1c7-a4b3-48e3-88d2-0b62f7444ae8",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 2,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "1937379b-d150-4deb-a38e-b07dca3870ec",
+          "reasoning_end_time": 1796011581.6910386,
+          "reasoning_group_id": "4a1be3fb-f3ac-414a-80e1-0975ff9d9795",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1796011579.312033,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "e6417d34-3ded-46c5-92e6-ab46c8c63f26",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "bba257bb-4e54-4827-8f64-680211deabac",
+          "turn_id": "d1a666b2-27a8-4df1-bf50-5fb2bc57dd7b",
+          "working_turn_id": "bba257bb-4e54-4827-8f64-680211deabac"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011581.711302,
+        "weight": 1
+      },
+      "parent": "e7dc4666-0cf1-4f9b-af11-a688d12589d3"
+    },
+    "e7dc4666-0cf1-4f9b-af11-a688d12589d3": {
+      "children": [
+        "d268f1c7-a4b3-48e3-88d2-0b62f7444ae8"
+      ],
+      "id": "e7dc4666-0cf1-4f9b-af11-a688d12589d3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            ".............................                                                                                                                        [100%] \\\n**29 passed** in 0.14s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1796011578.116,
+        "end_turn": null,
+        "id": "e7dc4666-0cf1-4f9b-af11-a688d12589d3",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "e6417d34-3ded-46c5-92e6-ab46c8c63f26",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "bba257bb-4e54-4827-8f64-680211deabac",
+          "turn_id": "c6f4aac8-e782-582b-9cae-9d4cf316219b",
+          "working_turn_id": "bba257bb-4e54-4827-8f64-680211deabac"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011599.493829,
+        "weight": 1
+      },
+      "parent": "14130869-1e60-4330-b46d-992494998456"
+    },
+    "ed9d5d6b-f267-4d85-8f72-53e0e72a49c5": {
+      "children": [
+        "17fff503-51ea-41cb-8918-0855124b04b5"
+      ],
+      "id": "ed9d5d6b-f267-4d85-8f72-53e0e72a49c5",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "EMPTY OR INVALID ALLOWLISTED RECORDS:\n{'message_id': 'msg_2dfdafc0a98431a2ec80a18b5dc384ab693ca7648917daa95ec323c06a3952d6', 'source_order': 26, 'role': 'user', 'channel': None, 'recipient': 'all', 'content_type': 'multimodal_text', 'content_length': 0, 'reason': 'empty_or_invalid_projected_content'}\n{'message_id': 'msg_ad47a4b83da42cd543d68851f3cdd48c0bfb97976c0f53ffd1656d99d6983c95', 'source_order': 154, 'role': 'user', 'channel': None, 'recipient': 'all', 'content_type': 'multimodal_text', 'content_length': 0, 'reason': 'empty_or_invalid_projected_content'}\n{'message_id': 'msg_013b6e66b71b44b7e11cf9bf32a39acd568543ce670f20410e7f76b93d4a1d79', 'source_order': 166, 'role': 'user', 'channel': None, 'recipient': 'all', 'content_type': 'multimodal_text', 'content_length': 0, 'reason': 'empty_or_invalid_projected_content'}"
+          ]
+        },
+        "create_time": 1796011839.329,
+        "end_turn": null,
+        "id": "ed9d5d6b-f267-4d85-8f72-53e0e72a49c5",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "b44404d0-e7a1-4e89-9c11-6c0781f29535",
+          "turn_exchange_id": "a70ac774-8a2a-4a25-956f-182e0e1b38cb",
+          "turn_id": "f35b9826-73c0-59f4-8662-047c91d72963",
+          "working_turn_id": "a70ac774-8a2a-4a25-956f-182e0e1b38cb"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011860.584817,
+        "weight": 1
+      },
+      "parent": "017a7674-270a-4028-b2c8-66547035bbeb"
+    },
+    "efe21d86-c36d-4584-8fe2-637de4b8be34": {
+      "children": [
+        "3d8b4b28-d9d6-405a-a938-96071fceab7a"
+      ],
+      "id": "efe21d86-c36d-4584-8fe2-637de4b8be34",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1796011685.41962,
+        "end_turn": false,
+        "id": "efe21d86-c36d-4584-8fe2-637de4b8be34",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f217bfda-bb63-4f7d-8fa7-6bf39b8c0600",
+          "reasoning_end_time": 1796011685.182879,
+          "reasoning_group_id": "54b5a121-1a92-4fda-882a-547180de1820",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1796011684.164223,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "070c2b1b-701b-4dde-a8e8-88d9a76cabe9",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "38fdab29-5d58-4ada-aac4-0913e9dcd994",
+          "turn_id": "f550b9eb-18e6-48ae-92db-a8c717a77077",
+          "working_turn_id": "38fdab29-5d58-4ada-aac4-0913e9dcd994"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011685.421505,
+        "weight": 1
+      },
+      "parent": "fe3da26a-cf27-432b-ac6c-be81f18f7f97"
+    },
+    "f9001c13-b055-405c-99b4-200b1a9d1948": {
+      "children": [
+        "28348b2d-7247-4a87-bd49-eeea7afd523a"
+      ],
+      "id": "f9001c13-b055-405c-99b4-200b1a9d1948",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1796011634.278977,
+        "end_turn": false,
+        "id": "f9001c13-b055-405c-99b4-200b1a9d1948",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 2,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "a87f7702-e687-4f58-9c59-7a547db3bcb0",
+          "reasoning_end_time": 1796011634.2728024,
+          "reasoning_group_id": "dfbea101-a566-48d6-886b-b87714d31bf6",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1796011632.2455513,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "ab3138fe-7714-4c4c-bf7c-2d18abfa371e",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "e6026bf7-a7dd-415e-bbca-654baf602c63",
+          "turn_id": "a0f27423-ef2f-4271-8d84-6e70cc858527",
+          "working_turn_id": "e6026bf7-a7dd-415e-bbca-654baf602c63"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011634.288367,
+        "weight": 1
+      },
+      "parent": "140c6c34-b978-4639-9fdd-115b0ed129c9"
+    },
+    "fb0e7c4d-45a7-41b2-ba97-1412d9e5d293": {
+      "children": [
+        "4a1ab111-d912-4eb2-9e01-7bbf0f8cf09f"
+      ],
+      "id": "fb0e7c4d-45a7-41b2-ba97-1412d9e5d293",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The chunk-builder tests now pass: **29 passed**. The new integration test confirms that only allowlisted user text and assistant final text reach chunk content and source spans; analysis, commentary, tool calls, tool output, and system messages are excluded.\n\nThe next gap is direct unit coverage of the retrieval policy itself, including multimodal user text, empty content, and unknown message classes.Add `tests/unit/test_retrieval_policy.py` and run it:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_retrieval_policy.py\"); p.write_text(\"\"\"import pytest\n\nfrom cics.corpus.retrieval_policy import (\n    build_retrieval_policy_projection,\n    evaluate_message_eligibility,\n)\n\n\ndef record(role=\"user\", channel=None, recipient=\"all\", content_type=\"text\", content=\"Example\"):\n    return {\n        \"role\": role,\n        \"content\": content,\n        \"metadata\": {\n            \"channel\": channel,\n            \"recipient\": recipient,\n            \"source_content\": {\"content_type\": content_type},\n        },\n    }\n\n\n@pytest.mark.parametrize(\n    (\"message\", \"expected_reason\"),\n    [\n        (record(), \"eligible_user_text\"),\n        (record(content_type=\"multimodal_text\"), \"eligible_user_text\"),\n        (record(role=\"assistant\", channel=\"final\"), \"eligible_assistant_final_text\"),\n    ],\n)\ndef test_allowlisted_message_classes_are_eligible(message, expected_reason):\n    decision = evaluate_message_eligibility(message)\n    assert decision.eligible is True\n    assert decision.reason == expected_reason\n\n\n@pytest.mark.parametrize(\n    \"message\",\n    [\n        record(role=\"assistant\", channel=None, content_type=\"thoughts\"),\n        record(role=\"assistant\", channel=\"analysis\", content_type=\"text\"),\n        record(role=\"assistant\", channel=\"commentary\", content_type=\"text\"),\n        record(role=\"assistant\", channel=\"final\", recipient=\"web.run\"),\n        record(role=\"assistant\", channel=\"final\", content_type=\"code\"),\n        record(role=\"tool\", content_type=\"text\"),\n        record(role=\"system\", content_type=\"text\"),\n        record(role=\"user\", channel=\"commentary\"),\n        record(role=\"user\", recipient=\"web.run\"),\n        record(role=\"user\", content_type=\"code\"),\n        record(role=\"user\", content=\"   \"),\n        record(role=\"assistant\", channel=\"final\", content=\"\"),\n        record(role=\"assistant\", channel=\"final\", content=None),\n    ],\n)\ndef test_non_allowlisted_or_empty_messages_fail_closed(message):\n    decision = evaluate_message_eligibility(message)\n    assert decision.eligible is False\n\n\ndef test_missing_or_malformed_metadata_fails_closed():\n    assert not evaluate_message_eligibility({\"role\": \"user\", \"content\": \"Text\"}).eligible\n    assert not evaluate_message_eligibility({\n        \"role\": \"user\", \"content\": \"Text\", \"metadata\": None\n    }).eligible\n\n\ndef test_policy_projection_declares_versioned_allowlist():\n    projection = build_retrieval_policy_projection()\n    assert projection[\"policy_schema_id\"] == \"cics.retrieval_eligibility_policy.v1\"\n    assert projection[\"policy_schema_version\"] == 1\n    assert projection[\"default_decision\"] == \"exclude\"\n    assert projection[\"empty_projected_content\"] == \"exclude\"\n    assert projection[\"eligible_message_classes\"] == [\n        {\n            \"role\": \"user\",\n            \"channel\": None,\n            \"recipient\": \"all\",\n            \"content_types\": [\"text\", \"multimodal_text\"],\n        },\n        {\n            \"role\": \"assistant\",\n            \"channel\": \"final\",\n            \"recipient\": \"all\",\n            \"content_types\": [\"text\"],\n        },\n    ]\n\"\"\"); print(f\"Wrote {p}\")' && .venv/bin/pytest -q tests/unit/test_retrieval_policy.py\n```\n\nAfter this passes, we’ll run the full unit suite to check for regressions across CICS."
+          ]
+        },
+        "create_time": 1796011580.578191,
+        "end_turn": true,
+        "id": "fb0e7c4d-45a7-41b2-ba97-1412d9e5d293",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "8zmyqi",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_retrieval_policy.py\"); p.write_text(\"\"\"import pytest\n\nfrom cics.corpus.retrieval_policy import (\n    build_retrieval_policy_projection,\n    evaluate_message_eligibility,\n)\n\n\ndef record(role=\"user\", channel=None, recipient=\"all\", content_type=\"text\", content=\"Example\"):\n    return {\n        \"role\": role,\n        \"content\": content,\n        \"metadata\": {\n            \"channel\": channel,\n            \"recipient\": recipient,\n            \"source_content\": {\"content_type\": content_type},\n        },\n    }\n\n\n@pytest.mark.parametrize(\n    (\"message\", \"expected_reason\"),\n    [\n        (record(), \"eligible_user_text\"),\n        (record(content_type=\"multimodal_text\"), \"eligible_user_text\"),\n        (record(role=\"assistant\", channel=\"final\"), \"eligible_assistant_final_text\"),\n    ],\n)\ndef test_allowlisted_message_classes_are_eligible(message, expected_reason):\n    decision = evaluate_message_eligibility(message)\n    assert decision.eligible is True\n    assert decision.reason == expected_reason\n\n\n@pytest.mark.parametrize(\n    \"message\",\n    [\n        record(role=\"assistant\", channel=None, content_type=\"thoughts\"),\n        record(role=\"assistant\", channel=\"analysis\", content_type=\"text\"),\n        record(role=\"assistant\", channel=\"commentary\", content_type=\"text\"),\n        record(role=\"assistant\", channel=\"final\", recipient=\"web.run\"),\n        record(role=\"assistant\", channel=\"final\", content_type=\"code\"),\n        record(role=\"tool\", content_type=\"text\"),\n        record(role=\"system\", content_type=\"text\"),\n        record(role=\"user\", channel=\"commentary\"),\n        record(role=\"user\", recipient=\"web.run\"),\n        record(role=\"user\", content_type=\"code\"),\n        record(role=\"user\", content=\"   \"),\n        record(role=\"assistant\", channel=\"final\", content=\"\"),\n        record(role=\"assistant\", channel=\"final\", content=None),\n    ],\n)\ndef test_non_allowlisted_or_empty_messages_fail_closed(message):\n    decision = evaluate_message_eligibility(message)\n    assert decision.eligible is False\n\n\ndef test_missing_or_malformed_metadata_fails_closed():\n    assert not evaluate_message_eligibility({\"role\": \"user\", \"content\": \"Text\"}).eligible\n    assert not evaluate_message_eligibility({\n        \"role\": \"user\", \"content\": \"Text\", \"metadata\": None\n    }).eligible\n\n\ndef test_policy_projection_declares_versioned_allowlist():\n    projection = build_retrieval_policy_projection()\n    assert projection[\"policy_schema_id\"] == \"cics.retrieval_eligibility_policy.v1\"\n    assert projection[\"policy_schema_version\"] == 1\n    assert projection[\"default_decision\"] == \"exclude\"\n    assert projection[\"empty_projected_content\"] == \"exclude\"\n    assert projection[\"eligible_message_classes\"] == [\n        {\n            \"role\": \"user\",\n            \"channel\": None,\n            \"recipient\": \"all\",\n            \"content_types\": [\"text\", \"multimodal_text\"],\n        },\n        {\n            \"role\": \"assistant\",\n            \"channel\": \"final\",\n            \"recipient\": \"all\",\n            \"content_types\": [\"text\"],\n        },\n    ]\n\"\"\"); print(f\"Wrote {p}\")' && .venv/bin/pytest -q tests/unit/test_retrieval_policy.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 0,
+              "matched_text": "",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 0,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "4f80afe6-5aa3-5eb0-b922-8fbd6064bf75": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]),(__dilConstants[\"7\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"6\"]}):__dilConstants[\"7\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"7\"].value}):__dilConstants[\"7\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"7\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"8\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The chunk-builder tests now pass: ",
+              "1": "29 passed",
+              "2": ". The new integration test confirms that only allowlisted user text and assistant final text reach chunk content and source spans; analysis, commentary, tool calls, tool output, and system messages are excluded.",
+              "3": "The next gap is direct unit coverage of the retrieval policy itself, including multimodal user text, empty content, and unknown message classes.Add ",
+              "4": "tests/unit/test_retrieval_policy.py",
+              "5": " and run it:",
+              "6": "4f80afe6-5aa3-5eb0-b922-8fbd6064bf75",
+              "7": null,
+              "8": "After this passes, we’ll run the full unit suite to check for regressions across CICS."
+            },
+            "fallbackMarkdown": "The chunk-builder tests now pass: **29 passed**\\. The new integration test confirms that only allowlisted user text and assistant final text reach chunk content and source spans; analysis, commentary, tool calls, tool output, and system messages are excluded.\n\nThe next gap is direct unit coverage of the retrieval policy itself, including multimodal user text, empty content, and unknown message classes.Add `tests/unit/test_retrieval_policy.py` and run it\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && python -c 'from pathlib import Path; p=Path(\"tests/unit/test_retrieval_policy.py\"); p.write_text(\"\"\"import pytest\n\nfrom cics.corpus.retrieval_policy import (\n    build_retrieval_policy_projection,\n    evaluate_message_eligibility,\n)\n\ndef record(role=\"user\", channel=None, recipient=\"all\", content_type=\"text\", content=\"Example\"):\n    return {\n        \"role\": role,\n        \"content\": content,\n        \"metadata\": {\n            \"channel\": channel,\n            \"recipient\": recipient,\n            \"source_content\": {\"content_type\": content_type},\n        },\n    }\n\n@pytest.mark.parametrize(\n    (\"message\", \"expected_reason\"),\n    [\n        (record(), \"eligible_user_text\"),\n        (record(content_type=\"multimodal_text\"), \"eligible_user_text\"),\n        (record(role=\"assistant\", channel=\"final\"), \"eligible_assistant_final_text\"),\n    ],\n)\ndef test_allowlisted_message_classes_are_eligible(message, expected_reason):\n    decision = evaluate_message_eligibility(message)\n    assert decision.eligible is True\n    assert decision.reason == expected_reason\n\n@pytest.mark.parametrize(\n    \"message\",\n    [\n        record(role=\"assistant\", channel=None, content_type=\"thoughts\"),\n        record(role=\"assistant\", channel=\"analysis\", content_type=\"text\"),\n        record(role=\"assistant\", channel=\"commentary\", content_type=\"text\"),\n        record(role=\"assistant\", channel=\"final\", recipient=\"web.run\"),\n        record(role=\"assistant\", channel=\"final\", content_type=\"code\"),\n        record(role=\"tool\", content_type=\"text\"),\n        record(role=\"system\", content_type=\"text\"),\n        record(role=\"user\", channel=\"commentary\"),\n        record(role=\"user\", recipient=\"web.run\"),\n        record(role=\"user\", content_type=\"code\"),\n        record(role=\"user\", content=\"   \"),\n        record(role=\"assistant\", channel=\"final\", content=\"\"),\n        record(role=\"assistant\", channel=\"final\", content=None),\n    ],\n)\ndef test_non_allowlisted_or_empty_messages_fail_closed(message):\n    decision = evaluate_message_eligibility(message)\n    assert decision.eligible is False\n\ndef test_missing_or_malformed_metadata_fails_closed():\n    assert not evaluate_message_eligibility({\"role\": \"user\", \"content\": \"Text\"}).eligible\n    assert not evaluate_message_eligibility({\n        \"role\": \"user\", \"content\": \"Text\", \"metadata\": None\n    }).eligible\n\ndef test_policy_projection_declares_versioned_allowlist():\n    projection = build_retrieval_policy_projection()\n    assert projection[\"policy_schema_id\"] == \"cics.retrieval_eligibility_policy.v1\"\n    assert projection[\"policy_schema_version\"] == 1\n    assert projection[\"default_decision\"] == \"exclude\"\n    assert projection[\"empty_projected_content\"] == \"exclude\"\n    assert projection[\"eligible_message_classes\"] == [\n        {\n            \"role\": \"user\",\n            \"channel\": None,\n            \"recipient\": \"all\",\n            \"content_types\": [\"text\", \"multimodal_text\"],\n        },\n        {\n            \"role\": \"assistant\",\n            \"channel\": \"final\",\n            \"recipient\": \"all\",\n            \"content_types\": [\"text\"],\n        },\n    ]\n\"\"\"); print(f\"Wrote {p}\")' && .venv/bin/pytest -q tests/unit/test_retrieval_policy.py\n```\n\nAfter this passes, we’ll run the full unit suite to check for regressions across CICS.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "d268f1c7-a4b3-48e3-88d2-0b62f7444ae8",
+          "request_id": "e6417d34-3ded-46c5-92e6-ab46c8c63f26",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "bba257bb-4e54-4827-8f64-680211deabac",
+          "turn_id": "d1a666b2-27a8-4df1-bf50-5fb2bc57dd7b",
+          "view_state": {},
+          "working_turn_id": "bba257bb-4e54-4827-8f64-680211deabac"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011590.394582,
+        "weight": 1
+      },
+      "parent": "d268f1c7-a4b3-48e3-88d2-0b62f7444ae8"
+    },
+    "fe3da26a-cf27-432b-ac6c-be81f18f7f97": {
+      "children": [
+        "efe21d86-c36d-4584-8fe2-637de4b8be34"
+      ],
+      "id": "fe3da26a-cf27-432b-ac6c-be81f18f7f97",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\"message_id\": first_id, \\\n\"\"\"; new=\"\"\"            \\*\\*message_record(\"Question\"), \\\n&#x20;           \"message_id\": first_id, \\\n&#x20;           \"metadata\": { \\\n&#x20;               \"channel\": None, \\\n&#x20;               \"recipient\": \"all\", \\\n&#x20;               \"source_content\": {\"content_type\": \"text\"}, \\\n&#x20;           }, \\\n\"\"\"; assert s.count(old)==1; s=s.replace(old,new,1); old2=\"\"\"            \"role\": \"assistant\", \\\n&#x20;           \"metadata\": {\"end_turn\": True}, \\\n\"\"\"; new2=\"\"\"            \"role\": \"assistant\", \\\n&#x20;           \"metadata\": { \\\n&#x20;               \"end_turn\": True, \\\n&#x20;               \"channel\": \"final\", \\\n&#x20;               \"recipient\": \"all\", \\\n&#x20;               \"source_content\": {\"content_type\": \"text\"}, \\\n&#x20;           }, \\\n\"\"\"; assert s.count(old2)==1; p.write_text(s.replace(old2,new2,1))' && .venv/bin/pytest -q tests/unit/test_chunk_manifest.py::test_chunker_output_passes_man\\\nifest_and_lineage_validation \\\n.                                                                                                                                                    [100%] \\\n**1 passed** in 0.20s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1796011683.248,
+        "end_turn": null,
+        "id": "fe3da26a-cf27-432b-ac6c-be81f18f7f97",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "070c2b1b-701b-4dde-a8e8-88d9a76cabe9",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "38fdab29-5d58-4ada-aac4-0913e9dcd994",
+          "turn_id": "5c5ecbd6-a035-5101-978e-5325836580a9",
+          "working_turn_id": "38fdab29-5d58-4ada-aac4-0913e9dcd994"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1796011706.186314,
+        "weight": 1
+      },
+      "parent": "2906493a-71c4-4f4c-a0cf-b74112e3c25b"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com",
+    "t.name"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (100)",
+  "update_time": 1796011990.848609,
+  "voice": null
+}

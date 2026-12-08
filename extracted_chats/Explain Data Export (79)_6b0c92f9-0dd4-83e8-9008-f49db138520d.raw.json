@@ -1,0 +1,2015 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "f23e49a8-925a-4072-a64e-daa42fb79de8",
+    "source_conversation_gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+    "source_conversation_id": "6b0c912e-0c3c-83e8-8b06-0713c5b8e026",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (78)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0c92f9-0dd4-83e8-9008-f49db138520d",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1795986169.611912,
+  "current_node": "947dff0d-7a1d-4adf-94dd-aec6806908d0",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "088cad9b-49b5-45b3-8d7e-9c022b1ce745": {
+      "children": [
+        "95342adf-38db-4b63-885e-c8c5864e17e8"
+      ],
+      "id": "088cad9b-49b5-45b3-8d7e-9c022b1ce745",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The `chunk_id()` signature is now confirmed. Its identity projection binds the document, ordered source spans, content hash, chunker identity, and policy hash.\n\nThere is one validation gap to account for: `chunk_id()` checks that its inputs are nonempty, but does not independently validate span structure or hash format. The specialized validator must perform those checks before recomputing and comparing each chunk ID.\n\nWe now have the required contracts to implement the module. Before adding it, I need the current corpus package exports so the new API can be exposed consistently.\n\nRun:\n\n```bash\ncat src/cics/corpus/__init__.py\n```\n"
+          ]
+        },
+        "create_time": 1795986331.584617,
+        "end_turn": true,
+        "id": "088cad9b-49b5-45b3-8d7e-9c022b1ce745",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "zfmdbt",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cat src/cics/corpus/__init__.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 638,
+              "matched_text": "```bash\ncat src/cics/corpus/__init__.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 595,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "b698545e-8e52-5187-81e3-e8477c4ba1ec": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The ",
+              "1": "chunk_id()",
+              "2": " signature is now confirmed. Its identity projection binds the document, ordered source spans, content hash, chunker identity, and policy hash.",
+              "3": "There is one validation gap to account for: ",
+              "4": "chunk_id()",
+              "5": " checks that its inputs are nonempty, but does not independently validate span structure or hash format. The specialized validator must perform those checks before recomputing and comparing each chunk ID.",
+              "6": "We now have the required contracts to implement the module. Before adding it, I need the current corpus package exports so the new API can be exposed consistently.",
+              "7": "Run:",
+              "8": "b698545e-8e52-5187-81e3-e8477c4ba1ec",
+              "9": null
+            },
+            "fallbackMarkdown": "The `chunk_id()` signature is now confirmed. Its identity projection binds the document, ordered source spans, content hash, chunker identity, and policy hash.\n\nThere is one validation gap to account for: `chunk_id()` checks that its inputs are nonempty, but does not independently validate span structure or hash format. The specialized validator must perform those checks before recomputing and comparing each chunk ID.\n\nWe now have the required contracts to implement the module. Before adding it, I need the current corpus package exports so the new API can be exposed consistently.\n\nRun\\:\n\n```bash\ncat src/cics/corpus/__init__.py\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "bd038332-54d2-4624-bdd5-61f9b87b0f24",
+          "request_id": "cf70f933-bac7-43d2-b561-13fbf2c4dbe5",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "e5038439-40fc-41ce-98ac-99c5dd29793a",
+          "turn_id": "1499d70d-f676-4885-b9c5-da011317c192",
+          "view_state": {},
+          "working_turn_id": "e5038439-40fc-41ce-98ac-99c5dd29793a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986369.571841,
+        "weight": 1
+      },
+      "parent": "bd038332-54d2-4624-bdd5-61f9b87b0f24"
+    },
+    "0b7ca4b5-c7ac-42ea-8cc1-dacbfb0ae359": {
+      "children": [
+        "1f2eb54b-15cd-413b-adf3-67b80154cffd"
+      ],
+      "id": "0b7ca4b5-c7ac-42ea-8cc1-dacbfb0ae359",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The package uses explicit imports and `__all__`, so the specialized functions can be added without disturbing the generic API.\n\nWe have completed the contract inspection. The implementation can now proceed.\n\nI recommend keeping the specialized functionality in `src/cics/corpus/chunk_manifest.py`, exporting its functions from `corpus/__init__.py`, and adding `tests/unit/test_chunk_manifest.py`.\n\nOne important boundary: `validate_chunk_manifest()` will validate the manifest itself; `validate_chunk_manifest_lineage()` will additionally require normalized message records to prove source-span references and bounds. This avoids a false claim of complete lineage validation when only the sidecar and JSONL are available.\n\n**Next, create the module and tests.** I can provide the guarded file-creation command, one operation at a time, preserving all existing changes."
+          ]
+        },
+        "create_time": 1795986347.270816,
+        "end_turn": true,
+        "id": "0b7ca4b5-c7ac-42ea-8cc1-dacbfb0ae359",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"]),__dil.jsx(\"text\",null,__dilConstants[\"11\"],__dil.jsx(\"code\",null,__dilConstants[\"12\"]),__dilConstants[\"13\"],__dil.jsx(\"code\",null,__dilConstants[\"14\"]),__dilConstants[\"15\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"16\"]),__dilConstants[\"17\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The package uses explicit imports and ",
+              "1": "__all__",
+              "2": ", so the specialized functions can be added without disturbing the generic API.",
+              "3": "We have completed the contract inspection. The implementation can now proceed.",
+              "4": "I recommend keeping the specialized functionality in ",
+              "5": "src/cics/corpus/chunk_manifest.py",
+              "6": ", exporting its functions from ",
+              "7": "corpus/__init__.py",
+              "8": ", and adding ",
+              "9": "tests/unit/test_chunk_manifest.py",
+              "10": ".",
+              "11": "One important boundary: ",
+              "12": "validate_chunk_manifest()",
+              "13": " will validate the manifest itself; ",
+              "14": "validate_chunk_manifest_lineage()",
+              "15": " will additionally require normalized message records to prove source-span references and bounds. This avoids a false claim of complete lineage validation when only the sidecar and JSONL are available.",
+              "16": "Next, create the module and tests.",
+              "17": " I can provide the guarded file-creation command, one operation at a time, preserving all existing changes."
+            },
+            "fallbackMarkdown": "The package uses explicit imports and `__all__`, so the specialized functions can be added without disturbing the generic API.\n\nWe have completed the contract inspection. The implementation can now proceed.\n\nI recommend keeping the specialized functionality in `src/cics/corpus/chunk_manifest.py`, exporting its functions from `corpus/__init__.py`, and adding `tests/unit/test_chunk_manifest.py`\\.\n\nOne important boundary: `validate_chunk_manifest()` will validate the manifest itself; `validate_chunk_manifest_lineage()` will additionally require normalized message records to prove source-span references and bounds. This avoids a false claim of complete lineage validation when only the sidecar and JSONL are available.\n\n**Next, create the module and tests.** I can provide the guarded file-creation command, one operation at a time, preserving all existing changes.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "97c077fe-30de-4a49-be1a-b8715af711f3",
+          "request_id": "89834743-4b37-40e1-9869-37db8a5fbe15",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "0a06cc54-1367-441a-a3f9-c1ddafc179f5",
+          "turn_id": "406768e9-de2f-47d2-a1b9-60eb99b70ee1",
+          "view_state": {},
+          "working_turn_id": "0a06cc54-1367-441a-a3f9-c1ddafc179f5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986349.661918,
+        "weight": 1
+      },
+      "parent": "95342adf-38db-4b63-885e-c8c5864e17e8"
+    },
+    "1f2eb54b-15cd-413b-adf3-67b80154cffd": {
+      "children": [
+        "d67f9266-156b-41ba-b2a2-0cbcdab6e6f3"
+      ],
+      "id": "1f2eb54b-15cd-413b-adf3-67b80154cffd",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "do it"
+          ]
+        },
+        "create_time": 1795986447.518,
+        "end_turn": null,
+        "id": "1f2eb54b-15cd-413b-adf3-67b80154cffd",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "7dea8372-c160-47ff-b0e2-e31c57eab9eb",
+          "turn_exchange_id": "87ac8e75-1442-4683-8d58-89a8121397bf",
+          "turn_id": "7b95f674-f3ec-5a5c-860f-86dd8faffa50",
+          "working_turn_id": "87ac8e75-1442-4683-8d58-89a8121397bf"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986453.493681,
+        "weight": 1
+      },
+      "parent": "0b7ca4b5-c7ac-42ea-8cc1-dacbfb0ae359"
+    },
+    "1f63824c-b309-4abf-ab69-4cae940132c7": {
+      "children": [
+        "b80468af-a29c-43f3-bc10-33a216aae657"
+      ],
+      "id": "1f63824c-b309-4abf-ab69-4cae940132c7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The existing tests establish the conventions we should preserve: deterministic serialization, exact-byte hashing, strict rejection of noncanonical JSONL, and identity validation.\n\nThe specialized chunk-manifest tests should extend those conventions without changing `test_manifest.py` or the six intake families.\n\nOne implementation detail still needs confirmation before I write the module: the exact `chunk_id()` signature and its source-span input format.\n\nRun:\n\n```bash\nsed -n '1,165p' src/cics/provenance/identity.py\n```\n\nThen I can implement the chunk-manifest serializer and validator against the actual identity API rather than assume its argument structure."
+          ]
+        },
+        "create_time": 1795986309.397517,
+        "end_turn": true,
+        "id": "1f63824c-b309-4abf-ab69-4cae940132c7",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "ffialz",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,165p' src/cics/provenance/identity.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 526,
+              "matched_text": "```bash\nsed -n '1,165p' src/cics/provenance/identity.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 467,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "3429f542-0c63-5215-a874-5c29f87c99c4": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The existing tests establish the conventions we should preserve: deterministic serialization, exact-byte hashing, strict rejection of noncanonical JSONL, and identity validation.",
+              "1": "The specialized chunk-manifest tests should extend those conventions without changing ",
+              "2": "test_manifest.py",
+              "3": " or the six intake families.",
+              "4": "One implementation detail still needs confirmation before I write the module: the exact ",
+              "5": "chunk_id()",
+              "6": " signature and its source-span input format.",
+              "7": "Run:",
+              "8": "3429f542-0c63-5215-a874-5c29f87c99c4",
+              "9": null,
+              "10": "Then I can implement the chunk-manifest serializer and validator against the actual identity API rather than assume its argument structure."
+            },
+            "fallbackMarkdown": "The existing tests establish the conventions we should preserve: deterministic serialization, exact-byte hashing, strict rejection of noncanonical JSONL, and identity validation.\n\nThe specialized chunk-manifest tests should extend those conventions without changing `test_manifest.py` or the six intake families.\n\nOne implementation detail still needs confirmation before I write the module: the exact `chunk_id()` signature and its source-span input format.\n\nRun\\:\n\n```bash\nsed -n '1,165p' src/cics/provenance/identity.py\n```\n\nThen I can implement the chunk-manifest serializer and validator against the actual identity API rather than assume its argument structure.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "2a638ad1-b4f0-42ba-843e-68127ffc404e",
+          "request_id": "a219e88e-7a64-41da-98fc-99b4e9693d79",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "d907c30e-9983-495e-be8d-5ce060f73457",
+          "turn_id": "7866855a-4f7e-4fee-871c-64750b2138e7",
+          "view_state": {},
+          "working_turn_id": "d907c30e-9983-495e-be8d-5ce060f73457"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986315.680385,
+        "weight": 1
+      },
+      "parent": "2a638ad1-b4f0-42ba-843e-68127ffc404e"
+    },
+    "2a638ad1-b4f0-42ba-843e-68127ffc404e": {
+      "children": [
+        "1f63824c-b309-4abf-ab69-4cae940132c7"
+      ],
+      "id": "2a638ad1-b4f0-42ba-843e-68127ffc404e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795986309.397153,
+        "end_turn": false,
+        "id": "2a638ad1-b4f0-42ba-843e-68127ffc404e",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 2,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "ad2ddc7d-978a-4599-8db3-032dcc1e4dff",
+          "reasoning_end_time": 1795986308.8266938,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795986306.3221135,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "a219e88e-7a64-41da-98fc-99b4e9693d79",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "d907c30e-9983-495e-be8d-5ce060f73457",
+          "turn_id": "7866855a-4f7e-4fee-871c-64750b2138e7",
+          "working_turn_id": "d907c30e-9983-495e-be8d-5ce060f73457"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986309.397153,
+        "weight": 1
+      },
+      "parent": "698260c3-4c2b-4994-87d6-5c612f0acf0c"
+    },
+    "496dc76c-31cc-413c-af25-867a331757be": {
+      "children": [
+        "6992747e-693f-4593-b1f0-a0837cb669ff"
+      ],
+      "id": "496dc76c-31cc-413c-af25-867a331757be",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The generic manifest implementation confirms that chunk manifests need a separate validation path. There are several important behaviors worth preserving:\n\n1. Canonical JSONL uses schema property order, recursively sorted free-form object keys, compact JSON, UTF-8, and one trailing LF per record.\n2. Record order and array order are preserved by serialization.\n3. Validation reserializes parsed records and compares exact bytes.\n4. Hashing uses the exact serialized bytes.\n5. Intake lineage validation is tied to `EXPECTED_INPUT_FAMILIES` and the generic `manifest_id()` projection. We should not extend that mechanism to chunks.\n\nFor the chunk manifest, we need an independent serializer and validator using `chunk_manifest_id()` and the dedicated metadata schema.\n\n**Next, inspect the chunk-record schema.** Run:\n\n```bash id=\"c7f1mk\"\ncat schemas/chunk_record_v1.json\n```\n\nThat schema determines the canonical record property order and the fields the specialized serializer must validate."
+          ]
+        },
+        "create_time": 1795986209.355021,
+        "end_turn": true,
+        "id": "496dc76c-31cc-413c-af25-867a331757be",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "mqonbs",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cat schemas/chunk_record_v1.json",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 863,
+              "matched_text": "```bash\ncat schemas/chunk_record_v1.json\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 819,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "1ae957a1-0ed5-5559-86b5-bcdc7b1f2591": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"1\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"]))),__dil.jsx(\"text\",null,__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"]),(__dilConstants[\"16\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"15\"]}):__dilConstants[\"16\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"16\"].value}):__dilConstants[\"16\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"16\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"17\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The generic manifest implementation confirms that chunk manifests need a separate validation path. There are several important behaviors worth preserving:",
+              "1": "Canonical JSONL uses schema property order, recursively sorted free-form object keys, compact JSON, UTF-8, and one trailing LF per record.",
+              "2": "Record order and array order are preserved by serialization.",
+              "3": "Validation reserializes parsed records and compares exact bytes.",
+              "4": "Hashing uses the exact serialized bytes.",
+              "5": "Intake lineage validation is tied to ",
+              "6": "EXPECTED_INPUT_FAMILIES",
+              "7": " and the generic ",
+              "8": "manifest_id()",
+              "9": " projection. We should not extend that mechanism to chunks.",
+              "10": "For the chunk manifest, we need an independent serializer and validator using ",
+              "11": "chunk_manifest_id()",
+              "12": " and the dedicated metadata schema.",
+              "13": "Next, inspect the chunk-record schema.",
+              "14": " Run:",
+              "15": "1ae957a1-0ed5-5559-86b5-bcdc7b1f2591",
+              "16": null,
+              "17": "That schema determines the canonical record property order and the fields the specialized serializer must validate."
+            },
+            "fallbackMarkdown": "The generic manifest implementation confirms that chunk manifests need a separate validation path. There are several important behaviors worth preserving\\:\n\n1. Canonical JSONL uses schema property order, recursively sorted free-form object keys, compact JSON, UTF-8, and one trailing LF per record.\n2. Record order and array order are preserved by serialization.\n3. Validation reserializes parsed records and compares exact bytes.\n4. Hashing uses the exact serialized bytes.\n5. Intake lineage validation is tied to `EXPECTED_INPUT_FAMILIES` and the generic `manifest_id()` projection. We should not extend that mechanism to chunks.\n\nFor the chunk manifest, we need an independent serializer and validator using `chunk_manifest_id()` and the dedicated metadata schema.\n\n**Next, inspect the chunk-record schema.** Run\\:\n\n```bash\ncat schemas/chunk_record_v1.json\n```\n\nThat schema determines the canonical record property order and the fields the specialized serializer must validate.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "2f267b44-b426-4367-8e43-7991f064d737",
+          "request_id": "dc30f12b-a9ca-4362-9762-073fbf5ee91c",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "21e18072-0bdd-4d2c-9321-0662270cd96a",
+          "turn_id": "c8c8b99d-7aa5-4c3a-bdb8-8376b162dc8a",
+          "view_state": {},
+          "working_turn_id": "21e18072-0bdd-4d2c-9321-0662270cd96a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986216.278549,
+        "weight": 1
+      },
+      "parent": "bdeb297b-5645-42e9-9236-f955c7cb2204"
+    },
+    "4eeb7362-7ccf-4c05-afb8-713b4fae6e97": {
+      "children": [
+        "b03a969f-839b-43ba-8483-e7d6f659ad00"
+      ],
+      "id": "4eeb7362-7ccf-4c05-afb8-713b4fae6e97",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The message schema gives us the source-span reference contract.\n\nA chunk span can be validated against a message using:\n\n- `message_id` — exact canonical message reference.\n- `document_id` — must match the chunk's document.\n- `content` — canonical string being indexed.\n- `content_hash` — independently verifiable message integrity.\n- `role` — supports enforcing the user/assistant-only chunking policy.\n- `source_order` — supports checking that spans follow conversation order.\n\nOffsets should be interpreted as **end-exclusive Unicode codepoint indices** into the decoded Python `content` string, not UTF-8 byte offsets.\n\n### Proposed implementation boundary\n\nWe now have enough schema information to define the specialized manifest layer:\n\n1. `serialize_chunk_manifest_records()` — validate records, enforce canonical ordering, and serialize using the chunk-record schema.\n2. `validate_chunk_manifest()` — validate the sidecar, canonical JSONL, record count, exact-byte hash, specialized manifest identity, chunk IDs, content hashes, and policy consistency.\n3. A separate lineage check — accept normalized message records and verify span references, bounds, document ownership, and role eligibility.\n\nThis keeps generic intake validation unchanged and avoids pretending that sidecar-only validation can prove source-span correctness.\n\n**Before writing implementation code, inspect the current schema tests and provenance exports together.** Run:\n\n```bash id=\"m3k8qa\"\nsed -n '1,80p' src/cics/provenance/__init__.py && sed -n '1,120p' src/cics/schemas.py\n```\n\nI want to confirm the public API conventions and schema-loading behavior before adding the new module."
+          ]
+        },
+        "create_time": 1795986248.833322,
+        "end_turn": true,
+        "id": "4eeb7362-7ccf-4c05-afb8-713b4fae6e97",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "sfcbnc",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,80p' src/cics/provenance/__init__.py && sed -n '1,120p' src/cics/schemas.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1550,
+              "matched_text": "```bash\nsed -n '1,80p' src/cics/provenance/__init__.py && sed -n '1,120p' src/cics/schemas.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1453,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "1737b4a8-9291-568d-86e8-c6885a2af3d5": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"12\"]),__dilConstants[\"13\"]))),__dil.jsx(\"text\",null,__dilConstants[\"14\"],__dil.jsx(\"bold\",null,__dilConstants[\"15\"]),__dilConstants[\"16\"],__dil.jsx(\"code\",null,__dilConstants[\"17\"]),__dilConstants[\"18\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"19\"]),__dil.jsx(\"text\",null,__dilConstants[\"20\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"21\"]),__dilConstants[\"22\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"23\"]),__dilConstants[\"24\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"25\"]))),__dil.jsx(\"text\",null,__dilConstants[\"26\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"27\"]),__dilConstants[\"28\"]),(__dilConstants[\"30\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"29\"]}):__dilConstants[\"30\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"30\"].value}):__dilConstants[\"30\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"30\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"31\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The message schema gives us the source-span reference contract.",
+              "1": "A chunk span can be validated against a message using:",
+              "2": "message_id",
+              "3": " — exact canonical message reference.",
+              "4": "document_id",
+              "5": " — must match the chunk's document.",
+              "6": "content",
+              "7": " — canonical string being indexed.",
+              "8": "content_hash",
+              "9": " — independently verifiable message integrity.",
+              "10": "role",
+              "11": " — supports enforcing the user/assistant-only chunking policy.",
+              "12": "source_order",
+              "13": " — supports checking that spans follow conversation order.",
+              "14": "Offsets should be interpreted as ",
+              "15": "end-exclusive Unicode codepoint indices",
+              "16": " into the decoded Python ",
+              "17": "content",
+              "18": " string, not UTF-8 byte offsets.",
+              "19": "Proposed implementation boundary",
+              "20": "We now have enough schema information to define the specialized manifest layer:",
+              "21": "serialize_chunk_manifest_records()",
+              "22": " — validate records, enforce canonical ordering, and serialize using the chunk-record schema.",
+              "23": "validate_chunk_manifest()",
+              "24": " — validate the sidecar, canonical JSONL, record count, exact-byte hash, specialized manifest identity, chunk IDs, content hashes, and policy consistency.",
+              "25": "A separate lineage check — accept normalized message records and verify span references, bounds, document ownership, and role eligibility.",
+              "26": "This keeps generic intake validation unchanged and avoids pretending that sidecar-only validation can prove source-span correctness.",
+              "27": "Before writing implementation code, inspect the current schema tests and provenance exports together.",
+              "28": " Run:",
+              "29": "1737b4a8-9291-568d-86e8-c6885a2af3d5",
+              "30": null,
+              "31": "I want to confirm the public API conventions and schema-loading behavior before adding the new module."
+            },
+            "fallbackMarkdown": "The message schema gives us the source-span reference contract.\n\nA chunk span can be validated against a message using\\:\n\n- `message_id` — exact canonical message reference.\n- `document_id` — must match the chunk's document.\n- `content` — canonical string being indexed.\n- `content_hash` — independently verifiable message integrity.\n- `role` — supports enforcing the user/assistant-only chunking policy.\n- `source_order` — supports checking that spans follow conversation order.\n\nOffsets should be interpreted as **end-exclusive Unicode codepoint indices** into the decoded Python `content` string, not UTF-8 byte offsets.\n\n### Proposed implementation boundary\n\nWe now have enough schema information to define the specialized manifest layer\\:\n\n1. `serialize_chunk_manifest_records()` — validate records, enforce canonical ordering, and serialize using the chunk-record schema.\n2. `validate_chunk_manifest()` — validate the sidecar, canonical JSONL, record count, exact-byte hash, specialized manifest identity, chunk IDs, content hashes, and policy consistency.\n3. A separate lineage check — accept normalized message records and verify span references, bounds, document ownership, and role eligibility.\n\nThis keeps generic intake validation unchanged and avoids pretending that sidecar-only validation can prove source-span correctness.\n\n**Before writing implementation code, inspect the current schema tests and provenance exports together.** Run\\:\n\n```bash\nsed -n '1,80p' src/cics/provenance/__init__.py && sed -n '1,120p' src/cics/schemas.py\n```\n\nI want to confirm the public API conventions and schema-loading behavior before adding the new module.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "b8aa2657-c899-41eb-950c-d1c60272b146",
+          "request_id": "7261e8f4-16a6-4617-b321-1c7d37bdf97f",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "7213d5fe-be8d-4a9f-b6f2-490f596b5a8b",
+          "turn_id": "f7ed860a-dd3a-4767-bb6f-9857b21fa8e6",
+          "view_state": {},
+          "working_turn_id": "7213d5fe-be8d-4a9f-b6f2-490f596b5a8b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986253.547696,
+        "weight": 1
+      },
+      "parent": "df9b8a83-c32e-41cd-8306-408a79d8f493"
+    },
+    "698260c3-4c2b-4994-87d6-5c612f0acf0c": {
+      "children": [
+        "2a638ad1-b4f0-42ba-843e-68127ffc404e"
+      ],
+      "id": "698260c3-4c2b-4994-87d6-5c612f0acf0c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "import json\n\nimport pytest\n\nfrom cics.corpus.manifest import (\n    ManifestValidationError,\n    manifest_hash,\n    serialize_manifest_records,\n    validate_manifest,\n)\nfrom cics.provenance import manifest_id\n\n\ndef source_record():\n    return {\n        \"schema_id\": \"cics.source_record.v1\",\n        \"schema_version\": 1,\n        \"source_id\": \"src_\" + \"a\" * 64,\n        \"source_format\": \"chatgpt_export\",\n        \"content_hash\": \"b\" * 64,\n        \"byte_length\": 12,\n    }\n\n\ndef metadata_for(data):\n    digest = manifest_hash(data)\n    fields = {\n        \"manifest_schema_id\": \"cics.sources_manifest.v1\",\n        \"manifest_version\": \"1\",\n        \"record_schema_id\": \"cics.source_record.v1\",\n        \"manifest_hash\": digest,\n        \"input_manifest_refs\": [],\n        \"policy_hash\": \"c\" * 64,\n    }\n    return {\n        \"manifest_id\": manifest_id(**fields),\n        \"manifest_schema_id\": fields[\"manifest_schema_id\"],\n        \"manifest_version\": \"1\",\n        \"record_schema_id\": fields[\"record_schema_id\"],\n        \"record_count\": 1,\n        \"manifest_hash\": digest,\n        \"created_at_utc\": \"2026-11-29T12:00:00Z\",\n        \"producer_id\": \"cics\",\n        \"producer_version\": \"1.0.0\",\n        \"input_manifest_refs\": [],\n        \"policy_hash\": fields[\"policy_hash\"],\n    }\n\n\ndef test_jsonl_serialization_uses_schema_order_and_one_newline():\n    data = serialize_manifest_records([source_record()], \"sources\")\n    assert data.startswith(b'{\"schema_id\":\"cics.source_record.v1\"')\n    assert data.endswith(b\"\\n\")\n    assert not data.endswith(b\"\\n\\n\")\n    assert data.count(b\"\\n\") == 1\n\n\ndef test_jsonl_serialization_preserves_unicode_and_record_order():\n    first = source_record()\n    first[\"observed_name\"] = \"café\"\n    second = source_record()\n    second[\"source_id\"] = \"src_\" + \"d\" * 64\n    data = serialize_manifest_records([first, second], \"sources\")\n    assert \"café\".encode() in data\n    assert data.index(first[\"source_id\"].encode()) < data.index(\n        second[\"source_id\"].encode()\n    )\n    assert data.count(b\"\\n\") == 2\n\n\ndef test_jsonl_serialization_is_deterministic_for_nested_object_keys():\n    record = source_record()\n    record[\"registration_notes\"] = \"note\"\n    first = serialize_manifest_records([record], \"sources\")\n    second = serialize_manifest_records([dict(reversed(list(record.items())))], \"sources\")\n    assert first == second\n\n\ndef test_jsonl_serializer_rejects_invalid_record():\n    record = source_record()\n    record[\"unknown\"] = \"not allowed\"\n    with pytest.raises(ManifestValidationError):\n        serialize_manifest_records([record], \"sources\")\n\n\ndef test_empty_manifest_is_empty_bytes():\n    assert serialize_manifest_records([], \"sources\") == b\"\"\n\n\ndef test_manifest_hash_uses_exact_bytes():\n    assert manifest_hash(b'{\"a\":1}\\n') != manifest_hash(b'{ \"a\": 1 }\\n')\n\n\ndef test_validate_manifest_accepts_matching_sidecar_and_bytes():\n    data = serialize_manifest_records([source_record()], \"sources\")\n    validate_manifest(metadata_for(data), data, \"sources\")\n\n\n@pytest.mark.parametrize(\"separator\", [b\"\\\\r\\\\n\", b\"\\\\xe2\\\\x80\\\\xa8\"])\ndef test_validate_manifest_rejects_non_lf_record_separators(separator):\n    data = serialize_manifest_records([source_record()], \"sources\")\n    metadata = metadata_for(data)\n    malformed = data[:-1] + separator\n    metadata[\"manifest_hash\"] = manifest_hash(malformed)\n    metadata[\"manifest_id\"] = manifest_id(\n        manifest_schema_id=metadata[\"manifest_schema_id\"],\n        manifest_version=metadata[\"manifest_version\"],\n        record_schema_id=metadata[\"record_schema_id\"],\n        manifest_hash=metadata[\"manifest_hash\"],\n        input_manifest_refs=[],\n        policy_hash=metadata[\"policy_hash\"],\n    )\n    with pytest.raises(ManifestValidationError, match=\"LF\"):\n        validate_manifest(metadata, malformed, \"sources\")\n\n\n@pytest.mark.parametrize(\"mutation\", [\"hash\", \"count\", \"id\", \"noncanonical\"])\ndef test_validate_manifest_rejects_integrity_mismatch(mutation):\n    data = serialize_manifest_records([source_record()], \"sources\")\n    metadata = metadata_for(data)\n    if mutation == \"hash\":\n        metadata[\"manifest_hash\"] = \"d\" * 64\n    elif mutation == \"count\":\n        metadata[\"record_count\"] = 2\n    elif mutation == \"id\":\n        metadata[\"manifest_id\"] = \"mft_\" + \"e\" * 64\n    else:\n        data = data.replace(b',', b', ')\n    with pytest.raises(ManifestValidationError):\n        validate_manifest(metadata, data, \"sources\")\n\n\ndef _chunk_manifest_identity_arguments() -> dict[str, str]:\n    return {\n        \"source_manifest_id\": \"mft_\" + \"a\" * 64,\n        \"source_manifest_hash\": blake3_hex(b\"sources\"),\n        \"document_manifest_id\": \"mft_\" + \"b\" * 64,\n        \"document_manifest_hash\": blake3_hex(b\"documents\"),\n        \"message_manifest_id\": \"mft_\" + \"c\" * 64,\n        \"message_manifest_hash\": blake3_hex(b\"messages\"),\n        \"chunker_id\": \"cics.chat_chunker\",\n        \"chunker_version\": \"1\",\n        \"chunk_policy_hash\": blake3_hex(b\"chunk policy\"),\n        \"record_schema_id\": \"cics.chunk_record.v1\",\n    }\n\n\ndef test_chunk_manifest_identity_is_deterministic_and_namespaced() -> None:\n    arguments = _chunk_manifest_identity_arguments()\n    first = chunk_manifest_id(**arguments)\n\n    assert first == chunk_manifest_id(**arguments)\n    assert re.fullmatch(r\"mft_[a-f0-9]{64}\", first)\n    assert validate_hash_id(first, expected_prefix=\"mft\") == first\n\n\n@pytest.mark.parametrize(\"field,replacement\", [\n    (\"source_manifest_id\", \"mft_\" + \"d\" * 64),\n    (\"source_manifest_hash\", blake3_hex(b\"changed sources\")),\n    (\"document_manifest_id\", \"mft_\" + \"d\" * 64),\n    (\"document_manifest_hash\", blake3_hex(b\"changed documents\")),\n    (\"message_manifest_id\", \"mft_\" + \"d\" * 64),\n    (\"message_manifest_hash\", blake3_hex(b\"changed messages\")),\n    (\"chunker_id\", \"cics.other_chunker\"),\n    (\"chunker_version\", \"2\"),\n    (\"chunk_policy_hash\", blake3_hex(b\"changed chunk policy\")),\n    (\"record_schema_id\", \"cics.other_chunk_record.v1\"),\n    (\"manifest_schema_id\", \"cics.other_chunks_manifest.v1\"),\n    (\"manifest_version\", \"2\"),\n])\ndef test_chunk_manifest_identity_changes_with_each_contract_input(\n    field: str, replacement: str\n) -> None:\n    arguments = _chunk_manifest_identity_arguments()\n    assert chunk_manifest_id(**{**arguments, field: replacement}) != chunk_manifest_id(**arguments)\n\n\n@pytest.mark.parametrize(\"field,replacement\", [\n    (\"source_manifest_id\", \"bad\"),\n    (\"document_manifest_id\", \"src_\" + \"a\" * 64),\n    (\"message_manifest_id\", \"mft_\" + \"A\" * 64),\n    (\"source_manifest_hash\", \"bad\"),\n    (\"document_manifest_hash\", \"A\" * 64),\n    (\"message_manifest_hash\", \"g\" * 64),\n    (\"chunk_policy_hash\", \"0\" * 63),\n])\ndef test_chunk_manifest_identity_rejects_malformed_ids_and_hashes(\n    field: str, replacement: str\n) -> None:\n    with pytest.raises(ValueError):\n        chunk_manifest_id(**{**_chunk_manifest_identity_arguments(), field: replacement})\n\n\n@pytest.mark.parametrize(\"field\", [\n    \"chunker_id\", \"chunker_version\", \"record_schema_id\",\n    \"manifest_schema_id\", \"manifest_version\",\n])\ndef test_chunk_manifest_identity_rejects_empty_contract_fields(field: str) -> None:\n    with pytest.raises(ValueError):\n        chunk_manifest_id(**{**_chunk_manifest_identity_arguments(), field: \" \"})\n\n\ndef test_manifest_identity_is_deterministic_and_namespaced() -> None:\n    arguments = {\n        \"manifest_schema_id\": \"cics.sources_manifest\",\n        \"manifest_version\": \"1\",\n        \"record_schema_id\": \"source_record_v1\",\n        \"manifest_hash\": blake3_hex(b\"canonical manifest bytes\"),\n        \"input_manifest_refs\": [],\n        \"policy_hash\": blake3_hex(b\"intake policy\"),\n    }"
+          ]
+        },
+        "create_time": 1795986303.844,
+        "end_turn": null,
+        "id": "698260c3-4c2b-4994-87d6-5c612f0acf0c",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "a219e88e-7a64-41da-98fc-99b4e9693d79",
+          "turn_exchange_id": "d907c30e-9983-495e-be8d-5ce060f73457",
+          "turn_id": "81cc72db-3106-57ed-ba63-a55f6f28d68a",
+          "working_turn_id": "d907c30e-9983-495e-be8d-5ce060f73457"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986323.823048,
+        "weight": 1
+      },
+      "parent": "6bf0b7aa-5d72-4340-b54e-fbd5ca63da8d"
+    },
+    "6992747e-693f-4593-b1f0-a0837cb669ff": {
+      "children": [
+        "b95dab11-d707-4f0b-ac8c-2fe62e1a08ca"
+      ],
+      "id": "6992747e-693f-4593-b1f0-a0837cb669ff",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"title\": \"CICS Chunk Record v1\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"schema_id\": {\"const\": \"cics.chunk_record.v1\"},\n    \"schema_version\": {\"const\": 1},\n    \"chunk_id\": {\"type\": \"string\", \"pattern\": \"^chk_[a-f0-9]{64}$\"},\n    \"document_id\": {\"type\": \"string\", \"pattern\": \"^doc_[a-f0-9]{64}$\"},\n    \"chunk_ordinal\": {\"type\": \"integer\", \"minimum\": 0},\n    \"source_spans\": {\n      \"type\": \"array\",\n      \"minItems\": 1,\n      \"items\": {\n        \"type\": \"object\",\n        \"required\": [\"message_id\", \"start_offset\", \"end_offset\"],\n        \"properties\": {\n          \"message_id\": {\"type\": \"string\", \"pattern\": \"^msg_[a-f0-9]{64}$\"},\n          \"start_offset\": {\"type\": \"integer\", \"minimum\": 0},\n          \"end_offset\": {\"type\": \"integer\", \"minimum\": 0}\n        },\n        \"additionalProperties\": false\n      }\n    },\n    \"content\": {\"type\": \"string\"},\n    \"content_hash\": {\"type\": \"string\", \"pattern\": \"^[a-f0-9]{64}$\"},\n    \"chunker_id\": {\"type\": \"string\", \"minLength\": 1},\n    \"chunker_version\": {\"type\": \"string\", \"minLength\": 1},\n    \"chunk_policy_hash\": {\"type\": \"string\", \"pattern\": \"^[a-f0-9]{64}$\"},\n    \"source_id\": {\"type\": \"string\", \"pattern\": \"^src_[a-f0-9]{64}$\"},\n    \"language\": {\"type\": \"string\", \"minLength\": 1},\n    \"section\": {\"type\": \"string\", \"minLength\": 1},\n    \"entity_refs\": {\"type\": \"array\", \"items\": {\"type\": \"string\", \"pattern\": \"^ent_[a-z0-9][a-z0-9._-]*$\"}, \"uniqueItems\": true},\n    \"token_count\": {\"type\": \"integer\", \"minimum\": 0},\n    \"character_count\": {\"type\": \"integer\", \"minimum\": 0},\n    \"metadata\": {\"type\": \"object\", \"additionalProperties\": true}\n  },\n  \"required\": [\"schema_id\", \"schema_version\", \"chunk_id\", \"document_id\", \"chunk_ordinal\", \"source_spans\", \"content\", \"content_hash\", \"chunker_id\", \"chunker_version\", \"chunk_policy_hash\"],\n  \"additionalProperties\": false\n}"
+          ]
+        },
+        "create_time": 1795986228.544,
+        "end_turn": null,
+        "id": "6992747e-693f-4593-b1f0-a0837cb669ff",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "6864be63-494d-4448-b554-e852d2a89e88",
+          "turn_exchange_id": "531dbecd-b2a7-4163-83fd-e0dcad2f0899",
+          "turn_id": "c2117ea8-33f0-5fbe-95ea-ca1edaa8d93d",
+          "working_turn_id": "531dbecd-b2a7-4163-83fd-e0dcad2f0899"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986249.786998,
+        "weight": 1
+      },
+      "parent": "496dc76c-31cc-413c-af25-867a331757be"
+    },
+    "6bf0b7aa-5d72-4340-b54e-fbd5ca63da8d": {
+      "children": [
+        "698260c3-4c2b-4994-87d6-5c612f0acf0c"
+      ],
+      "id": "6bf0b7aa-5d72-4340-b54e-fbd5ca63da8d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The helper confirms an important distinction: `canonical_json_bytes()` sorts every object key alphabetically, whereas manifest records use schema-defined property order. We should not use it directly for chunk JSONL records.\n\nWe can reuse it for identity projections, but the chunk-record serializer should follow `manifest.py`'s `_ordered_value()` approach.\n\n### Implementation plan\n\nCreate a separate `src/cics/corpus/chunk_manifest.py` with:\n\n- `serialize_chunk_manifest_records()`\n- `chunk_manifest_hash()`\n- `validate_chunk_manifest()`\n- `validate_chunk_manifest_lineage()` for message-backed span checks.\n\nThe validator will verify the specialized identity projection, exact-byte hash, record count, canonical ordering, chunk IDs, content hashes, and chunker/policy consistency. Lineage validation will separately verify message references and Unicode codepoint offsets.\n\nNo existing intake functions will be modified.\n\n**One final inspection before implementation:** let's check the current corpus test conventions and existing chunk identity tests so the new tests fit the repository rather than duplicating or conflicting with them.\n\n```bash\nsed -n '1,130p' tests/unit/test_manifest.py && sed -n '240,320p' tests/unit/test_identity.py\n```"
+          ]
+        },
+        "create_time": 1795986284.839654,
+        "end_turn": true,
+        "id": "6bf0b7aa-5d72-4340-b54e-fbd5ca63da8d",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "60znr2",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,130p' tests/unit/test_manifest.py && sed -n '240,320p' tests/unit/test_identity.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1249,
+              "matched_text": "```bash\nsed -n '1,130p' tests/unit/test_manifest.py && sed -n '240,320p' tests/unit/test_identity.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1145,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "80de0c22-c7ec-5a1c-950f-87db5457d6ef": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"8\"]),__dil.jsx(\"text\",null,__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"12\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"13\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"14\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"15\"]),__dilConstants[\"16\"]))),__dil.jsx(\"text\",null,__dilConstants[\"17\"]),__dil.jsx(\"text\",null,__dilConstants[\"18\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"19\"]),__dilConstants[\"20\"]),(__dilConstants[\"22\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"21\"]}):__dilConstants[\"22\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"22\"].value}):__dilConstants[\"22\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"22\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The helper confirms an important distinction: ",
+              "1": "canonical_json_bytes()",
+              "2": " sorts every object key alphabetically, whereas manifest records use schema-defined property order. We should not use it directly for chunk JSONL records.",
+              "3": "We can reuse it for identity projections, but the chunk-record serializer should follow ",
+              "4": "manifest.py",
+              "5": "'s ",
+              "6": "_ordered_value()",
+              "7": " approach.",
+              "8": "Implementation plan",
+              "9": "Create a separate ",
+              "10": "src/cics/corpus/chunk_manifest.py",
+              "11": " with:",
+              "12": "serialize_chunk_manifest_records()",
+              "13": "chunk_manifest_hash()",
+              "14": "validate_chunk_manifest()",
+              "15": "validate_chunk_manifest_lineage()",
+              "16": " for message-backed span checks.",
+              "17": "The validator will verify the specialized identity projection, exact-byte hash, record count, canonical ordering, chunk IDs, content hashes, and chunker/policy consistency. Lineage validation will separately verify message references and Unicode codepoint offsets.",
+              "18": "No existing intake functions will be modified.",
+              "19": "One final inspection before implementation:",
+              "20": " let's check the current corpus test conventions and existing chunk identity tests so the new tests fit the repository rather than duplicating or conflicting with them.",
+              "21": "80de0c22-c7ec-5a1c-950f-87db5457d6ef",
+              "22": null
+            },
+            "fallbackMarkdown": "The helper confirms an important distinction: `canonical_json_bytes()` sorts every object key alphabetically, whereas manifest records use schema-defined property order. We should not use it directly for chunk JSONL records.\n\nWe can reuse it for identity projections, but the chunk-record serializer should follow `manifest.py`'s `_ordered_value()` approach.\n\n### Implementation plan\n\nCreate a separate `src/cics/corpus/chunk_manifest.py` with\\:\n\n- `serialize_chunk_manifest_records()`\n- `chunk_manifest_hash()`\n- `validate_chunk_manifest()`\n- `validate_chunk_manifest_lineage()` for message-backed span checks.\n\nThe validator will verify the specialized identity projection, exact-byte hash, record count, canonical ordering, chunk IDs, content hashes, and chunker/policy consistency. Lineage validation will separately verify message references and Unicode codepoint offsets.\n\nNo existing intake functions will be modified.\n\n**One final inspection before implementation\\:** let's check the current corpus test conventions and existing chunk identity tests so the new tests fit the repository rather than duplicating or conflicting with them.\n\n```bash\nsed -n '1,130p' tests/unit/test_manifest.py && sed -n '240,320p' tests/unit/test_identity.py\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "e26d5397-926e-4be5-9ef3-2996cd326553",
+          "request_id": "6b729758-6055-472a-98d5-56a1757610e5",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "f94659a9-2f9e-49d6-b3b9-e9c2379d8071",
+          "turn_id": "7aad4719-ae27-4ba0-924e-ce01775f8bf8",
+          "view_state": {},
+          "working_turn_id": "f94659a9-2f9e-49d6-b3b9-e9c2379d8071"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986288.919529,
+        "weight": 1
+      },
+      "parent": "ac367d76-55a8-4a66-94dc-6adad412e1fb"
+    },
+    "71c7f1be-b536-4e09-b080-826587a8fa82": {
+      "children": [
+        "f58711cd-e840-40b4-8e58-ad9a48ecd774"
+      ],
+      "id": "71c7f1be-b536-4e09-b080-826587a8fa82",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "That path does not exist. I shouldn't have assumed the chunking module had already been created.\n\nLet's locate the actual corpus implementation before choosing where the specialized manifest belongs. Run:\n\n```bash id=\"v9p2lk\"\nfind src/cics/corpus -maxdepth 2 -type f -print | sort\n```\n\nThis will establish the current module layout without changing anything."
+          ]
+        },
+        "create_time": 1795986171.412565,
+        "end_turn": true,
+        "id": "71c7f1be-b536-4e09-b080-826587a8fa82",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "7h9ylr",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "find src/cics/corpus -maxdepth 2 -type f -print | sort",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 273,
+              "matched_text": "```bash\nfind src/cics/corpus -maxdepth 2 -type f -print | sort\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 207,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "2bd5ff54-a294-57c1-b721-8baecf6cad5b": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "That path does not exist. I shouldn't have assumed the chunking module had already been created.",
+              "1": "Let's locate the actual corpus implementation before choosing where the specialized manifest belongs. Run:",
+              "2": "2bd5ff54-a294-57c1-b721-8baecf6cad5b",
+              "3": null,
+              "4": "This will establish the current module layout without changing anything."
+            },
+            "fallbackMarkdown": "That path does not exist. I shouldn't have assumed the chunking module had already been created.\n\nLet's locate the actual corpus implementation before choosing where the specialized manifest belongs. Run\\:\n\n```bash\nfind src/cics/corpus -maxdepth 2 -type f -print | sort\n```\n\nThis will establish the current module layout without changing anything.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "6f1f0e3a-0dfb-4f53-8170-282283b9751c",
+          "request_id": "7c2c83cc-7a5f-4544-b80b-27ce5cb4e69e",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "af1d0e55-5901-4c5f-a5f9-96126a10a208",
+          "turn_id": "351ecd92-3d35-4251-b230-5d62e1b10d56",
+          "view_state": {},
+          "working_turn_id": "af1d0e55-5901-4c5f-a5f9-96126a10a208"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986175.882792,
+        "weight": 1
+      },
+      "parent": "a5d958d4-bd7f-4616-89a9-5e83fb460b11"
+    },
+    "78e28453-f77d-40e7-9155-5790a3bc11ef": {
+      "children": [
+        "df9b8a83-c32e-41cd-8306-408a79d8f493"
+      ],
+      "id": "78e28453-f77d-40e7-9155-5790a3bc11ef",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The chunk-record schema establishes the canonical JSONL property order and the required fields. It also reveals several integrity checks that JSON Schema alone cannot enforce.\n\n### Findings\n\n- `schema_id` and `schema_version` are required and fixed by the schema.\n- `source_spans` must be nonempty, with message IDs and nonnegative offsets.\n- The schema does **not** enforce `end_offset > start_offset`.\n- It does not verify that offsets fall within the referenced message's content.\n- It does not recompute `content_hash` from `content`.\n- It does not verify that `chunk_id` matches the record's document, spans, content hash, and chunker policy.\n- It does not enforce manifest ordering or contiguous ordinals.\n\nThose belong in specialized validation.\n\nOne important distinction: source-span bounds require access to the referenced canonical message records. A validator that receives only chunk JSONL and sidecar metadata cannot fully verify that lineage.\n\n**Next, inspect the message-record schema**, because it defines the content against which those offsets must be checked:\n\n```bash\ncat schemas/message_record_v1.json\n```"
+          ]
+        },
+        "create_time": 1795986231.930778,
+        "end_turn": true,
+        "id": "78e28453-f77d-40e7-9155-5790a3bc11ef",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "pg3pp9",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cat schemas/message_record_v1.json",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1130,
+              "matched_text": "```bash\ncat schemas/message_record_v1.json\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1084,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "93bdc123-ec21-5460-8e70-fcd884d278e6": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"1\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"],__dil.jsx(\"bold\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"13\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"14\"],__dil.jsx(\"code\",null,__dilConstants[\"15\"]),__dilConstants[\"16\"],__dil.jsx(\"code\",null,__dilConstants[\"17\"]),__dilConstants[\"18\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"19\"],__dil.jsx(\"code\",null,__dilConstants[\"20\"]),__dilConstants[\"21\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"22\"]))),__dil.jsx(\"text\",null,__dilConstants[\"23\"]),__dil.jsx(\"text\",null,__dilConstants[\"24\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"25\"]),__dilConstants[\"26\"]),(__dilConstants[\"28\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"27\"]}):__dilConstants[\"28\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"28\"].value}):__dilConstants[\"28\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"28\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The chunk-record schema establishes the canonical JSONL property order and the required fields. It also reveals several integrity checks that JSON Schema alone cannot enforce.",
+              "1": "Findings",
+              "2": "schema_id",
+              "3": " and ",
+              "4": "schema_version",
+              "5": " are required and fixed by the schema.",
+              "6": "source_spans",
+              "7": " must be nonempty, with message IDs and nonnegative offsets.",
+              "8": "The schema does ",
+              "9": "not",
+              "10": " enforce ",
+              "11": "end_offset > start_offset",
+              "12": ".",
+              "13": "It does not verify that offsets fall within the referenced message's content.",
+              "14": "It does not recompute ",
+              "15": "content_hash",
+              "16": " from ",
+              "17": "content",
+              "18": ".",
+              "19": "It does not verify that ",
+              "20": "chunk_id",
+              "21": " matches the record's document, spans, content hash, and chunker policy.",
+              "22": "It does not enforce manifest ordering or contiguous ordinals.",
+              "23": "Those belong in specialized validation.",
+              "24": "One important distinction: source-span bounds require access to the referenced canonical message records. A validator that receives only chunk JSONL and sidecar metadata cannot fully verify that lineage.",
+              "25": "Next, inspect the message-record schema",
+              "26": ", because it defines the content against which those offsets must be checked:",
+              "27": "93bdc123-ec21-5460-8e70-fcd884d278e6",
+              "28": null
+            },
+            "fallbackMarkdown": "The chunk-record schema establishes the canonical JSONL property order and the required fields. It also reveals several integrity checks that JSON Schema alone cannot enforce.\n\n### Findings\n\n- `schema_id` and `schema_version` are required and fixed by the schema.\n- `source_spans` must be nonempty, with message IDs and nonnegative offsets.\n- The schema does **not** enforce `end_offset > start_offset`\\.\n- It does not verify that offsets fall within the referenced message's content.\n- It does not recompute `content_hash` from `content`\\.\n- It does not verify that `chunk_id` matches the record's document, spans, content hash, and chunker policy.\n- It does not enforce manifest ordering or contiguous ordinals.\n\nThose belong in specialized validation.\n\nOne important distinction: source-span bounds require access to the referenced canonical message records. A validator that receives only chunk JSONL and sidecar metadata cannot fully verify that lineage.\n\n**Next, inspect the message-record schema**, because it defines the content against which those offsets must be checked\\:\n\n```bash\ncat schemas/message_record_v1.json\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "b95dab11-d707-4f0b-ac8c-2fe62e1a08ca",
+          "request_id": "6864be63-494d-4448-b554-e852d2a89e88",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "531dbecd-b2a7-4163-83fd-e0dcad2f0899",
+          "turn_id": "7d941470-0824-42a0-a814-f283dd2b50b9",
+          "view_state": {},
+          "working_turn_id": "531dbecd-b2a7-4163-83fd-e0dcad2f0899"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986238.984753,
+        "weight": 1
+      },
+      "parent": "b95dab11-d707-4f0b-ac8c-2fe62e1a08ca"
+    },
+    "7f61b077-7d5d-401f-9c9a-c3c49ae0e238": {
+      "children": [
+        "f23e49a8-925a-4072-a64e-daa42fb79de8"
+      ],
+      "id": "7f61b077-7d5d-401f-9c9a-c3c49ae0e238",
+      "message": null,
+      "parent": null
+    },
+    "947dff0d-7a1d-4adf-94dd-aec6806908d0": {
+      "children": [],
+      "id": "947dff0d-7a1d-4adf-94dd-aec6806908d0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "First, confirm the exact validation and schema-loader interfaces so the new module uses the existing infrastructure without changing it.\n\nRun this from the CICS repository root:\n\n```bash\nsed -n '1,240p' src/cics/corpus/validation.py && printf '\\n--- SCHEMA API ---\\n' && sed -n '1,220p' src/cics/schemas.py\n```"
+          ]
+        },
+        "create_time": 1795986450.138934,
+        "end_turn": true,
+        "id": "947dff0d-7a1d-4adf-94dd-aec6806908d0",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "fehm01",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,240p' src/cics/corpus/validation.py && printf '\\n--- SCHEMA API ---\\n' && sed -n '1,220p' src/cics/schemas.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 311,
+              "matched_text": "```bash\nsed -n '1,240p' src/cics/corpus/validation.py && printf '\\n--- SCHEMA API ---\\n' && sed -n '1,220p' src/cics/schemas.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 180,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "bee2e646-bdbb-5ab7-9239-3c7e6ea76908": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "First, confirm the exact validation and schema-loader interfaces so the new module uses the existing infrastructure without changing it.",
+              "1": "Run this from the CICS repository root:",
+              "2": "bee2e646-bdbb-5ab7-9239-3c7e6ea76908",
+              "3": null
+            },
+            "fallbackMarkdown": "First, confirm the exact validation and schema-loader interfaces so the new module uses the existing infrastructure without changing it.\n\nRun this from the CICS repository root\\:\n\n```bash\nsed -n '1,240p' src/cics/corpus/validation.py && printf '\\n--- SCHEMA API ---\\n' && sed -n '1,220p' src/cics/schemas.py\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "d67f9266-156b-41ba-b2a2-0cbcdab6e6f3",
+          "request_id": "7dea8372-c160-47ff-b0e2-e31c57eab9eb",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "87ac8e75-1442-4683-8d58-89a8121397bf",
+          "turn_id": "2c2008e0-738c-4745-935f-a349a4acf049",
+          "view_state": {},
+          "working_turn_id": "87ac8e75-1442-4683-8d58-89a8121397bf"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986458.852901,
+        "weight": 1
+      },
+      "parent": "d67f9266-156b-41ba-b2a2-0cbcdab6e6f3"
+    },
+    "95342adf-38db-4b63-885e-c8c5864e17e8": {
+      "children": [
+        "0b7ca4b5-c7ac-42ea-8cc1-dacbfb0ae359"
+      ],
+      "id": "95342adf-38db-4b63-885e-c8c5864e17e8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\"\"\"Canonical corpus and manifest operations.\"\"\"\n\nfrom .manifest import (\n    MANIFEST_FAMILIES,\n    ManifestValidationError,\n    manifest_hash,\n    serialize_manifest_records,\n    validate_manifest,\n)\n\n__all__ = [\n    \"MANIFEST_FAMILIES\",\n    \"ManifestValidationError\",\n    \"manifest_hash\",\n    \"serialize_manifest_records\",\n    \"validate_manifest\",\n    \"CorpusValidationError\",\n    \"validate_corpus\",\n]\n\nfrom .validation import CorpusValidationError, validate_corpus"
+          ]
+        },
+        "create_time": 1795986346.24,
+        "end_turn": null,
+        "id": "95342adf-38db-4b63-885e-c8c5864e17e8",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "89834743-4b37-40e1-9869-37db8a5fbe15",
+          "turn_exchange_id": "0a06cc54-1367-441a-a3f9-c1ddafc179f5",
+          "turn_id": "5767140c-2e18-54ad-85e9-cbd17b7adf9e",
+          "working_turn_id": "0a06cc54-1367-441a-a3f9-c1ddafc179f5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986364.56263,
+        "weight": 1
+      },
+      "parent": "088cad9b-49b5-45b3-8d7e-9c022b1ce745"
+    },
+    "a5d958d4-bd7f-4616-89a9-5e83fb460b11": {
+      "children": [
+        "71c7f1be-b536-4e09-b080-826587a8fa82"
+      ],
+      "id": "a5d958d4-bd7f-4616-89a9-5e83fb460b11",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "sed: can't read src/cics/corpus/chat_chunking.py: No such file or directory"
+          ]
+        },
+        "create_time": 1795986170.113,
+        "end_turn": null,
+        "id": "a5d958d4-bd7f-4616-89a9-5e83fb460b11",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "7c2c83cc-7a5f-4544-b80b-27ce5cb4e69e",
+          "turn_exchange_id": "af1d0e55-5901-4c5f-a5f9-96126a10a208",
+          "turn_id": "17c60503-057c-5ea6-b30a-13dbb8298b49",
+          "working_turn_id": "af1d0e55-5901-4c5f-a5f9-96126a10a208"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986196.955018,
+        "weight": 1
+      },
+      "parent": "f23e49a8-925a-4072-a64e-daa42fb79de8"
+    },
+    "ac367d76-55a8-4a66-94dc-6adad412e1fb": {
+      "children": [
+        "6bf0b7aa-5d72-4340-b54e-fbd5ca63da8d"
+      ],
+      "id": "ac367d76-55a8-4a66-94dc-6adad412e1fb",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "from __future__ import annotations\n\nimport json\nfrom pathlib import Path\nfrom typing import Any\n\nimport blake3\n\n\nHASH_HEX_LENGTH = 64\n\n\ndef blake3_hex(data: bytes) -> str:\n    return blake3.blake3(data).hexdigest()\n\n\ndef hash_file(path: str | Path, *, chunk_size: int = 1024 * 1024) -> str:\n    resolved = Path(path).expanduser().resolve()\n    if not resolved.is_file():\n        raise ValueError(f\"Not a file: {resolved}\")\n\n    digest = blake3.blake3()\n    with resolved.open(\"rb\") as handle:\n        for chunk in iter(lambda: handle.read(chunk_size), b\"\"):\n            digest.update(chunk)\n    return digest.hexdigest()\n\n\ndef canonical_json_bytes(value: Any) -> bytes:\n    \"\"\"Serialize a policy/identity projection deterministically.\n\n    Record manifests use their schema-defined field order. This helper is for\n    hash projections whose contract declares object-key order insignificant.\n    \"\"\"\n\n    return (\n        json.dumps(\n            value,\n            ensure_ascii=False,\n            sort_keys=True,\n            separators=(\",\", \":\"),\n            allow_nan=False,\n        )\n        + \"\\n\"\n    ).encode(\"utf-8\")\n\n\ndef hash_canonical_json(value: Any) -> str:\n    return blake3_hex(canonical_json_bytes(value))"
+          ]
+        },
+        "create_time": 1795986283.449,
+        "end_turn": null,
+        "id": "ac367d76-55a8-4a66-94dc-6adad412e1fb",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "6b729758-6055-472a-98d5-56a1757610e5",
+          "turn_exchange_id": "f94659a9-2f9e-49d6-b3b9-e9c2379d8071",
+          "turn_id": "9e8ef2dc-5ba0-5998-922d-6da576f0eb00",
+          "working_turn_id": "f94659a9-2f9e-49d6-b3b9-e9c2379d8071"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986306.734701,
+        "weight": 1
+      },
+      "parent": "f71d19d0-2135-4061-bdd1-27f3cb0d5b10"
+    },
+    "b03a969f-839b-43ba-8483-e7d6f659ad00": {
+      "children": [
+        "f71d19d0-2135-4061-bdd1-27f3cb0d5b10"
+      ],
+      "id": "b03a969f-839b-43ba-8483-e7d6f659ad00",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "from .hashing import blake3_hex, canonical_json_bytes, hash_canonical_json, hash_file\nfrom .identity import (\n    chunk_id,\n    chunk_manifest_id,\n    document_id_from_fingerprint,\n    document_id_from_native,\n    edge_id,\n    embedding_build_id,\n    message_id,\n    manifest_id,\n    new_artifact_id,\n    node_id,\n    source_id,\n    validate_artifact_id,\n    validate_entity_id,\n    validate_hash_id,\n)\n\n__all__ = [\n    \"blake3_hex\",\n    \"canonical_json_bytes\",\n    \"chunk_id\",\n    \"chunk_manifest_id\",\n    \"document_id_from_fingerprint\",\n    \"document_id_from_native\",\n    \"edge_id\",\n    \"embedding_build_id\",\n    \"hash_canonical_json\",\n    \"hash_file\",\n    \"message_id\",\n    \"manifest_id\",\n    \"new_artifact_id\",\n    \"node_id\",\n    \"source_id\",\n    \"validate_artifact_id\",\n    \"validate_entity_id\",\n    \"validate_hash_id\",\n]\n\"\"\"Shared loading and validation for canonical CICS JSON schemas.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom pathlib import Path\nfrom typing import Any, Iterable\n\nfrom jsonschema import Draft202012Validator, FormatChecker\n\n\nSCHEMA_FILES = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n    \"chunk\": \"chunk_record_v1.json\",\n    \"embedding_manifest\": \"embedding_manifest_record_v1.json\",\n    \"vector_payload\": \"vector_payload_v1.json\",\n    \"artifact_metadata\": \"artifact_metadata_v1.json\",\n    \"artifact_event\": \"artifact_event_v1.json\",\n    \"entity\": \"entity_v1.json\",\n    \"manifest_metadata\": \"manifest_metadata_v1.json\",\n    \"chunk_manifest_metadata\": \"chunk_manifest_metadata_v1.json\",\n}\n\n\nclass SchemaValidationError(ValueError):\n    \"\"\"Raised when a record does not satisfy its canonical JSON schema.\"\"\"\n\n\ndef default_schema_root() -> Path:\n    \"\"\"Return the repository's canonical schemas directory.\"\"\"\n    return Path(__file__).resolve().parents[2] / \"schemas\"\n\n\ndef load_validators(\n    schema_root: str | Path | None = None,\n    *,\n    names: Iterable[str] | None = None,\n) -> dict[str, Draft202012Validator]:\n    \"\"\"Load and compile selected canonical schemas.\n\n    An explicit schema root supports isolated tests and controlled schema\n    directories. If names is omitted, all registered schemas are loaded.\n    \"\"\"\n    root = Path(schema_root) if schema_root is not None else default_schema_root()\n    selected = tuple(SCHEMA_FILES if names is None else names)\n    unknown = sorted(set(selected) - SCHEMA_FILES.keys())\n    if unknown:\n        raise KeyError(f\"Unknown CICS schema names: {unknown}\")\n\n    validators: dict[str, Draft202012Validator] = {}\n    for name in selected:\n        schema_path = root / SCHEMA_FILES[name]\n        schema = json.loads(schema_path.read_text(encoding=\"utf-8\"))\n        Draft202012Validator.check_schema(schema)\n        validators[name] = Draft202012Validator(\n            schema,\n            format_checker=FormatChecker(),\n        )\n    return validators\n\n\ndef validate_record(\n    validator: Draft202012Validator,\n    record: dict[str, Any],\n    label: str = \"record\",\n) -> None:\n    \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n    errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n    if errors:\n        details = \"; \".join(\n            f\"{label}{list(error.path)}: {error.message}\" for error in errors\n        )\n        raise SchemaValidationError(details)"
+          ]
+        },
+        "create_time": 1795986266.857,
+        "end_turn": null,
+        "id": "b03a969f-839b-43ba-8483-e7d6f659ad00",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "9d4f3333-a244-4c3f-8868-b9d9ca35160a",
+          "turn_exchange_id": "3ce4cfaa-3ace-421f-8c5f-26c25ae857c4",
+          "turn_id": "f0797954-5227-5ec0-908d-6754f3d1ca5d",
+          "working_turn_id": "3ce4cfaa-3ace-421f-8c5f-26c25ae857c4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986285.95298,
+        "weight": 1
+      },
+      "parent": "4eeb7362-7ccf-4c05-afb8-713b4fae6e97"
+    },
+    "b80468af-a29c-43f3-bc10-33a216aae657": {
+      "children": [
+        "bd038332-54d2-4624-bdd5-61f9b87b0f24"
+      ],
+      "id": "b80468af-a29c-43f3-bc10-33a216aae657",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "from __future__ import annotations\n\nimport re\nimport uuid\nfrom collections.abc import Mapping, Sequence\nfrom typing import Any\n\nfrom .hashing import HASH_HEX_LENGTH, blake3_hex, canonical_json_bytes\n\n\n_HASH_ID_PREFIXES = {\"src\", \"doc\", \"node\", \"edge\", \"msg\", \"chk\", \"emb\", \"mft\"}\n_HASH_ID_RE = re.compile(r\"^(src|doc|node|edge|msg|chk|emb|mft)_[a-f0-9]{64}$\")\n_ARTIFACT_ID_RE = re.compile(r\"^art_[a-f0-9]{32}$\")\n_ENTITY_ID_RE = re.compile(r\"^ent_[a-z0-9][a-z0-9._-]*$\")\n\n_RAW_HASH_RE = re.compile(rf\"^[a-f0-9]{{{HASH_HEX_LENGTH}}}$\")\n\n\ndef _validate_raw_hash(value: str, *, field: str) -> None:\n    if not isinstance(value, str) or not _RAW_HASH_RE.fullmatch(value):\n        raise ValueError(\n            f\"{field} must be a {HASH_HEX_LENGTH}-character lowercase hex hash\"\n        )\n\n\n\ndef _hash_id(prefix: str, payload: bytes) -> str:\n    if prefix not in _HASH_ID_PREFIXES:\n        raise ValueError(f\"Unsupported hash ID prefix: {prefix}\")\n    return f\"{prefix}_{blake3_hex(payload)}\"\n\n\ndef source_id(source_format: str, exact_source_bytes: bytes) -> str:\n    if not source_format.strip():\n        raise ValueError(\"source_format must be non-empty\")\n    return _hash_id(\"src\", source_format.encode(\"utf-8\") + b\"\\0\" + exact_source_bytes)\n\n\ndef document_id_from_native(\n    source_format: str,\n    native_object_type: str,\n    native_document_id: str,\n) -> str:\n    parts = (source_format, native_object_type, native_document_id)\n    if any(not part.strip() for part in parts):\n        raise ValueError(\"Native document identity fields must be non-empty\")\n    payload = b\"\\0\".join(part.encode(\"utf-8\") for part in parts)\n    return _hash_id(\"doc\", payload)\n\n\ndef document_id_from_fingerprint(\n    source_format: str,\n    canonicalization_version: str,\n    canonical_document: Mapping[str, Any] | Sequence[Any],\n) -> str:\n    if not source_format.strip() or not canonicalization_version.strip():\n        raise ValueError(\"source_format and canonicalization_version must be non-empty\")\n    payload = (\n        source_format.encode(\"utf-8\")\n        + b\"\\0\"\n        + canonicalization_version.encode(\"utf-8\")\n        + b\"\\0\"\n        + canonical_json_bytes(canonical_document)\n    )\n    return _hash_id(\"doc\", payload)\n\ndef node_id(document_id: str, native_node_id: str) -> str:\n    \"\"\"Return a deterministic identity for a graph node within a document.\"\"\"\n    validate_hash_id(document_id, expected_prefix=\"doc\")\n\n    if not isinstance(native_node_id, str) or not native_node_id.strip():\n        raise ValueError(\"native_node_id must be a non-empty string\")\n\n    payload = (\n        document_id.encode(\"ascii\")\n        + b\"\\0\"\n        + native_node_id.encode(\"utf-8\")\n    )\n    return _hash_id(\"node\", payload)\n\n\n\ndef edge_id(\n    document_id: str,\n    *,\n    relationship_type: str,\n    source_native_node_id: str,\n    target_native_node_id: str,\n    source_locator: Mapping[str, Any],\n    edge_ordinal: int,\n    native_edge_id: str | None = None,\n) -> str:\n    \"\"\"Return a deterministic, document-scoped identity for a graph edge.\"\"\"\n    validate_hash_id(document_id, expected_prefix=\"doc\")\n    required = {\n        \"relationship_type\": relationship_type,\n        \"source_native_node_id\": source_native_node_id,\n        \"target_native_node_id\": target_native_node_id,\n    }\n    for name, value in required.items():\n        if not isinstance(value, str) or not value.strip():\n            raise ValueError(f\"{name} must be a non-empty string\")\n    if not isinstance(source_locator, Mapping) or not source_locator:\n        raise ValueError(\"source_locator must be a non-empty mapping\")\n    if isinstance(edge_ordinal, bool) or not isinstance(edge_ordinal, int) or edge_ordinal < 0:\n        raise ValueError(\"edge_ordinal must be a non-negative integer\")\n\n    if native_edge_id is not None:\n        if not isinstance(native_edge_id, str) or not native_edge_id.strip():\n            raise ValueError(\"native_edge_id must be a non-empty string when provided\")\n        projection = {\"native_edge_id\": native_edge_id}\n    else:\n        projection = {\n            \"relationship_type\": relationship_type,\n            \"source_native_node_id\": source_native_node_id,\n            \"target_native_node_id\": target_native_node_id,\n            \"source_locator\": dict(source_locator),\n        }\n\n    payload = document_id.encode(\"ascii\") + b\"\\0\" + canonical_json_bytes(projection)\n    return _hash_id(\"edge\", payload)\n\n\ndef message_id(document_id: str, native_or_deterministic_locator: str) -> str:\n    validate_hash_id(document_id, expected_prefix=\"doc\")\n    if not native_or_deterministic_locator.strip():\n        raise ValueError(\"message locator must be non-empty\")\n    payload = document_id.encode(\"ascii\") + b\"\\0\" + native_or_deterministic_locator.encode(\"utf-8\")\n    return _hash_id(\"msg\", payload)\n\n\ndef chunk_id(\n    *,\n    document_id: str,\n    source_spans: Sequence[Mapping[str, Any]],\n    content_hash: str,\n    chunker_id: str,\n    chunker_version: str,\n    chunk_policy_hash: str,\n) -> str:\n    validate_hash_id(document_id, expected_prefix=\"doc\")\n    if not source_spans:\n        raise ValueError(\"source_spans must be non-empty\")\n    for value, name in (\n        (content_hash, \"content_hash\"),\n        (chunker_id, \"chunker_id\"),\n        (chunker_version, \"chunker_version\"),\n        (chunk_policy_hash, \"chunk_policy_hash\"),\n    ):\n        if not value.strip():\n            raise ValueError(f\"{name} must be non-empty\")\n\n    projection = {\n        \"document_id\": document_id,\n        \"source_spans\": list(source_spans),\n        \"content_hash\": content_hash,\n        \"chunker_id\": chunker_id,\n        \"chunker_version\": chunker_version,\n        \"chunk_policy_hash\": chunk_policy_hash,\n    }\n    return _hash_id(\"chk\", canonical_json_bytes(projection))\n\n\ndef embedding_build_id(\n    *,"
+          ]
+        },
+        "create_time": 1795986327.334,
+        "end_turn": null,
+        "id": "b80468af-a29c-43f3-bc10-33a216aae657",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "cf70f933-bac7-43d2-b561-13fbf2c4dbe5",
+          "turn_exchange_id": "e5038439-40fc-41ce-98ac-99c5dd29793a",
+          "turn_id": "185041ed-37a9-5183-946f-36ba7d809b74",
+          "working_turn_id": "e5038439-40fc-41ce-98ac-99c5dd29793a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986350.176514,
+        "weight": 1
+      },
+      "parent": "1f63824c-b309-4abf-ab69-4cae940132c7"
+    },
+    "b95dab11-d707-4f0b-ac8c-2fe62e1a08ca": {
+      "children": [
+        "78e28453-f77d-40e7-9155-5790a3bc11ef"
+      ],
+      "id": "b95dab11-d707-4f0b-ac8c-2fe62e1a08ca",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795986231.927411,
+        "end_turn": false,
+        "id": "b95dab11-d707-4f0b-ac8c-2fe62e1a08ca",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 2,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "a9ea025c-4c4f-4044-8c78-856756a8ca30",
+          "reasoning_end_time": 1795986231.9245532,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795986229.7382817,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "6864be63-494d-4448-b554-e852d2a89e88",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "531dbecd-b2a7-4163-83fd-e0dcad2f0899",
+          "turn_id": "7d941470-0824-42a0-a814-f283dd2b50b9",
+          "working_turn_id": "531dbecd-b2a7-4163-83fd-e0dcad2f0899"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986231.927411,
+        "weight": 1
+      },
+      "parent": "6992747e-693f-4593-b1f0-a0837cb669ff"
+    },
+    "bd038332-54d2-4624-bdd5-61f9b87b0f24": {
+      "children": [
+        "088cad9b-49b5-45b3-8d7e-9c022b1ce745"
+      ],
+      "id": "bd038332-54d2-4624-bdd5-61f9b87b0f24",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a few seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795986331.503692,
+        "end_turn": false,
+        "id": "bd038332-54d2-4624-bdd5-61f9b87b0f24",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 3,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "9463558d-1805-4dce-903d-50b9c6673add",
+          "reasoning_end_time": 1795986331.4474957,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795986328.269245,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "cf70f933-bac7-43d2-b561-13fbf2c4dbe5",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "e5038439-40fc-41ce-98ac-99c5dd29793a",
+          "turn_id": "1499d70d-f676-4885-b9c5-da011317c192",
+          "working_turn_id": "e5038439-40fc-41ce-98ac-99c5dd29793a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986331.503692,
+        "weight": 1
+      },
+      "parent": "b80468af-a29c-43f3-bc10-33a216aae657"
+    },
+    "bdeb297b-5645-42e9-9236-f955c7cb2204": {
+      "children": [
+        "496dc76c-31cc-413c-af25-867a331757be"
+      ],
+      "id": "bdeb297b-5645-42e9-9236-f955c7cb2204",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\"\"\"Canonical intake-manifest serialization and integrity validation.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom collections.abc import Iterable, Mapping\nfrom pathlib import Path\nfrom typing import Any\n\nfrom cics.provenance import blake3_hex, manifest_id\nfrom cics.schemas import (\n    SchemaValidationError,\n    default_schema_root,\n    load_validators,\n    validate_record,\n)\n\nMANIFEST_FAMILIES = {\n    \"sources\": (\"source\", \"cics.sources_manifest.v1\"),\n    \"documents\": (\"document\", \"cics.documents_manifest.v1\"),\n    \"messages\": (\"message\", \"cics.messages_manifest.v1\"),\n    \"conversation_graphs\": (\n        \"conversation_graph\", \"cics.conversation_graphs_manifest.v1\"\n    ),\n    \"graph_nodes\": (\"graph_node\", \"cics.graph_nodes_manifest.v1\"),\n    \"graph_edges\": (\"graph_edge\", \"cics.graph_edges_manifest.v1\"),\n}\n\nEXPECTED_INPUT_FAMILIES = {\n    \"sources\": (),\n    \"documents\": (\"sources\",),\n    \"messages\": (\"documents\",),\n    \"conversation_graphs\": (\"documents\",),\n    \"graph_nodes\": (\"conversation_graphs\", \"documents\"),\n    \"graph_edges\": (\"conversation_graphs\", \"documents\", \"graph_nodes\"),\n}\n\n\nclass ManifestValidationError(ValueError):\n    \"\"\"Raised when manifest bytes or metadata violate the manifest contract.\"\"\"\n\n\ndef _resolve_schema(schema: dict[str, Any], root: dict[str, Any]) -> dict[str, Any]:\n    ref = schema.get(\"$ref\")\n    if ref is None:\n        return schema\n    if not ref.startswith(\"#/\"):\n        raise ManifestValidationError(f\"Unsupported schema reference: {ref}\")\n    resolved: Any = root\n    for part in ref[2:].split(\"/\"):\n        resolved = resolved[part.replace(\"~1\", \"/\").replace(\"~0\", \"~\")]\n    return resolved\n\n\ndef _ordered_value(\n    value: Any,\n    schema: Any,\n    root: dict[str, Any],\n) -> Any:\n    if not isinstance(schema, dict):\n        if isinstance(value, Mapping):\n            return {\n                key: _ordered_value(value[key], {}, root)\n                for key in sorted(value)\n            }\n        if isinstance(value, (list, tuple)):\n            return [_ordered_value(item, {}, root) for item in value]\n        return value\n\n    schema = _resolve_schema(schema, root)\n    if isinstance(value, Mapping):\n        properties = schema.get(\"properties\", {})\n        ordered: dict[str, Any] = {}\n        for key in properties:\n            if key in value:\n                ordered[key] = _ordered_value(value[key], properties[key], root)\n        for key in sorted(set(value) - set(properties)):\n            ordered[key] = _ordered_value(\n                value[key], schema.get(\"additionalProperties\", {}), root\n            )\n        return ordered\n    if isinstance(value, (list, tuple)):\n        item_schema = schema.get(\"items\", {})\n        return [_ordered_value(item, item_schema, root) for item in value]\n    return value\n\n\ndef serialize_manifest_records(\n    records: Iterable[Mapping[str, Any]],\n    family: str,\n    *,\n    schema_root: str | Path | None = None,\n) -> bytes:\n    \"\"\"Serialize validated records to canonical UTF-8 JSONL bytes.\n\n    Record order and array order are preserved. Object keys follow schema\n    property order; free-form object keys are sorted recursively.\n    \"\"\"\n    if family not in MANIFEST_FAMILIES:\n        raise ValueError(f\"Unknown intake manifest family: {family}\")\n\n    schema_name, _ = MANIFEST_FAMILIES[family]\n    root_path = Path(schema_root) if schema_root is not None else default_schema_root()\n    schema_path = root_path / {\n        \"source\": \"source_record_v1.json\",\n        \"document\": \"document_record_v1.json\",\n        \"message\": \"message_record_v1.json\",\n        \"conversation_graph\": \"conversation_graph_record_v1.json\",\n        \"graph_node\": \"graph_node_record_v1.json\",\n        \"graph_edge\": \"graph_edge_record_v1.json\",\n    }[schema_name]\n    schema = json.loads(schema_path.read_text(encoding=\"utf-8\"))\n    validators = load_validators(root_path, names=(schema_name,))\n    lines: list[str] = []\n\n    for index, record in enumerate(records):\n        if not isinstance(record, Mapping):\n            raise ManifestValidationError(\n                f\"{family} record {index} must be an object\"\n            )\n        materialized = dict(record)\n        try:\n            validate_record(validators[schema_name], materialized, f\"{family}[{index}]\")\n            ordered = _ordered_value(materialized, schema, schema)\n            lines.append(json.dumps(\n                ordered,\n                ensure_ascii=False,\n                separators=(\",\", \":\"),\n                allow_nan=False,\n            ))\n        except (SchemaValidationError, TypeError, ValueError) as exc:\n            raise ManifestValidationError(\n                f\"Invalid {family} record at index {index}: {exc}\"\n            ) from exc\n\n    if not lines:\n        return b\"\"\n    return (\"\\n\".join(lines) + \"\\n\").encode(\"utf-8\")\n\n\ndef manifest_hash(manifest_bytes: bytes) -> str:\n    \"\"\"Return the BLAKE3 hash of exact manifest bytes.\"\"\"\n    if not isinstance(manifest_bytes, bytes):\n        raise TypeError(\"manifest_bytes must be bytes\")\n    return blake3_hex(manifest_bytes)\n\n\ndef validate_manifest(\n    metadata: Mapping[str, Any],\n    manifest_bytes: bytes,\n    family: str,\n    *,\n    schema_root: str | Path | None = None,\n) -> None:\n    \"\"\"Validate sidecar metadata against canonical JSONL bytes and lineage.\"\"\"\n    if family not in MANIFEST_FAMILIES:\n        raise ManifestValidationError(f\"Unknown intake manifest family: {family}\")\n    if not isinstance(metadata, Mapping):\n        raise ManifestValidationError(\"Manifest metadata must be an object\")\n    if not isinstance(manifest_bytes, bytes):\n        raise ManifestValidationError(\"Manifest content must be bytes\")\n\n    schema_name, expected_manifest_schema_id = MANIFEST_FAMILIES[family]\n    expected_record_schema_id = {\n        \"source\": \"cics.source_record.v1\",\n        \"document\": \"cics.document_record.v1\",\n        \"message\": \"cics.message_record.v1\",\n        \"conversation_graph\": \"cics.conversation_graph_record.v1\",\n        \"graph_node\": \"cics.graph_node_record.v1\",\n        \"graph_edge\": \"cics.graph_edge_record.v1\",\n    }[schema_name]\n\n    root = Path(schema_root) if schema_root is not None else default_schema_root()\n    validators = load_validators(root, names=(\"manifest_metadata\", schema_name))\n    try:\n        validate_record(\n            validators[\"manifest_metadata\"], dict(metadata), \"manifest_metadata\"\n        )\n    except SchemaValidationError as exc:\n        raise ManifestValidationError(str(exc)) from exc\n\n    if metadata[\"manifest_schema_id\"] != expected_manifest_schema_id:\n        raise ManifestValidationError(\"manifest_schema_id does not match family\")\n    if metadata[\"record_schema_id\"] != expected_record_schema_id:\n        raise ManifestValidationError(\"record_schema_id does not match family\")\n\n    if manifest_bytes and (\n        not manifest_bytes.endswith(b\"\\n\")\n        or manifest_bytes.endswith(b\"\\n\\n\")\n        or manifest_bytes.startswith(b\"\\xef\\xbb\\xbf\")\n    ):\n        raise ManifestValidationError(\n            \"JSONL must be UTF-8 without BOM and end in exactly one LF per record\"\n        )\n\n    try:\n        text = manifest_bytes.decode(\"utf-8\")\n        if \"\\r\" in text or any(\n            char in text for char in (\"\\v\", \"\\f\", \"\\x1c\", \"\\x1d\", \"\\x1e\", \"\\x85\", \"\\u2028\", \"\\u2029\")\n        ):\n            raise ManifestValidationError(\"JSONL records must be delimited only by LF\")\n        records = [json.loads(line) for line in text[:-1].split(\"\\n\")] if text else []\n    except (UnicodeDecodeError, json.JSONDecodeError) as exc:\n        raise ManifestValidationError(f\"Invalid UTF-8 JSONL: {exc}\") from exc\n\n    canonical = serialize_manifest_records(records, family, schema_root=root)\n    if canonical != manifest_bytes:\n        raise ManifestValidationError(\"Manifest bytes are not canonical JSONL\")\n\n    if metadata[\"record_count\"] != len(records):\n        raise ManifestValidationError(\"record_count does not match JSONL records\")\n\n    actual_hash = manifest_hash(manifest_bytes)\n    if metadata[\"manifest_hash\"] != actual_hash:\n        raise ManifestValidationError(\"manifest_hash does not match exact JSONL bytes\")\n\n    refs = metadata[\"input_manifest_refs\"]\n    expected_order = sorted(\n        refs,\n        key=lambda ref: (\n            ref[\"manifest_family\"], ref[\"manifest_id\"], ref[\"manifest_hash\"]\n        ),\n    )\n    if refs != expected_order:\n        raise ManifestValidationError(\"input_manifest_refs are not canonically ordered\")\n    if len({\n        (ref[\"manifest_family\"], ref[\"manifest_id\"], ref[\"manifest_hash\"])\n        for ref in refs\n    }) != len(refs):\n        raise ManifestValidationError(\"input_manifest_refs contain duplicates\")\n    actual_families = [ref[\"manifest_family\"] for ref in refs]\n    if len(actual_families) != len(set(actual_families)):\n        raise ManifestValidationError(\n            \"input_manifest_refs must contain one reference per upstream family\"\n        )\n    actual_input_families = tuple(sorted(actual_families))\n    expected_input_families = tuple(sorted(EXPECTED_INPUT_FAMILIES[family]))\n    if actual_input_families != expected_input_families:\n        raise ManifestValidationError(\n            f\"{family} manifest requires upstream families \"\n            f\"{list(expected_input_families)}, got {list(actual_input_families)}\"\n        )\n\n    expected_id = manifest_id(\n        manifest_schema_id=metadata[\"manifest_schema_id\"],\n        manifest_version=str(metadata[\"manifest_version\"]),\n        record_schema_id=metadata[\"record_schema_id\"],\n        manifest_hash=metadata[\"manifest_hash\"],\n        input_manifest_refs=refs,\n        policy_hash=metadata[\"policy_hash\"],\n    )\n    if metadata[\"manifest_id\"] != expected_id:\n        raise ManifestValidationError(\"manifest_id does not match identity projection\")"
+          ]
+        },
+        "create_time": 1795986207.715,
+        "end_turn": null,
+        "id": "bdeb297b-5645-42e9-9236-f955c7cb2204",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "dc30f12b-a9ca-4362-9762-073fbf5ee91c",
+          "turn_exchange_id": "21e18072-0bdd-4d2c-9321-0662270cd96a",
+          "turn_id": "3a731a04-eb1d-5b68-92f0-787aada7ba69",
+          "working_turn_id": "21e18072-0bdd-4d2c-9321-0662270cd96a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986223.552898,
+        "weight": 1
+      },
+      "parent": "df1e817b-ff7a-4ed3-b0bb-11d0c3f10a5b"
+    },
+    "d67f9266-156b-41ba-b2a2-0cbcdab6e6f3": {
+      "children": [
+        "947dff0d-7a1d-4adf-94dd-aec6806908d0"
+      ],
+      "id": "d67f9266-156b-41ba-b2a2-0cbcdab6e6f3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795986450.129639,
+        "end_turn": false,
+        "id": "d67f9266-156b-41ba-b2a2-0cbcdab6e6f3",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "3d747e96-48d8-4c09-becb-d6f5d39192ec",
+          "reasoning_end_time": 1795986450.1102166,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795986448.7752457,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "7dea8372-c160-47ff-b0e2-e31c57eab9eb",
+          "resolved_model_slug": "gpt-6",
+          "turn_exchange_id": "87ac8e75-1442-4683-8d58-89a8121397bf",
+          "turn_id": "2c2008e0-738c-4745-935f-a349a4acf049",
+          "working_turn_id": "87ac8e75-1442-4683-8d58-89a8121397bf"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986450.129639,
+        "weight": 1
+      },
+      "parent": "1f2eb54b-15cd-413b-adf3-67b80154cffd"
+    },
+    "df1e817b-ff7a-4ed3-b0bb-11d0c3f10a5b": {
+      "children": [
+        "bdeb297b-5645-42e9-9236-f955c7cb2204"
+      ],
+      "id": "df1e817b-ff7a-4ed3-b0bb-11d0c3f10a5b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Confirmed: `src/cics/corpus/` currently contains only the generic manifest and corpus validation modules. There is no chunking implementation yet.\n\nThat means the next work is implementation, not integration into an existing chunker. Before creating files, I want to check the existing chunk-record schema and the current corpus validation conventions so the new code follows the repository's established patterns.\n\nRun:\n\n```bash id=\"r2j6kd\"\nsed -n '1,280p' src/cics/corpus/manifest.py\n```\n\nWe'll preserve the six existing intake families and add chunk-manifest handling as a separate, specialized path."
+          ]
+        },
+        "create_time": 1795986188.264093,
+        "end_turn": true,
+        "id": "df1e817b-ff7a-4ed3-b0bb-11d0c3f10a5b",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "65fjrf",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,280p' src/cics/corpus/manifest.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 478,
+              "matched_text": "```bash\nsed -n '1,280p' src/cics/corpus/manifest.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 423,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "741e6aec-39b7-5d3c-a7c6-b714b9227376": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dilConstants[\"4\"]),(__dilConstants[\"6\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"5\"]}):__dilConstants[\"6\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"6\"].value}):__dilConstants[\"6\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"6\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"7\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Confirmed: ",
+              "1": "src/cics/corpus/",
+              "2": " currently contains only the generic manifest and corpus validation modules. There is no chunking implementation yet.",
+              "3": "That means the next work is implementation, not integration into an existing chunker. Before creating files, I want to check the existing chunk-record schema and the current corpus validation conventions so the new code follows the repository's established patterns.",
+              "4": "Run:",
+              "5": "741e6aec-39b7-5d3c-a7c6-b714b9227376",
+              "6": null,
+              "7": "We'll preserve the six existing intake families and add chunk-manifest handling as a separate, specialized path."
+            },
+            "fallbackMarkdown": "Confirmed: `src/cics/corpus/` currently contains only the generic manifest and corpus validation modules. There is no chunking implementation yet.\n\nThat means the next work is implementation, not integration into an existing chunker. Before creating files, I want to check the existing chunk-record schema and the current corpus validation conventions so the new code follows the repository's established patterns.\n\nRun\\:\n\n```bash\nsed -n '1,280p' src/cics/corpus/manifest.py\n```\n\nWe'll preserve the six existing intake families and add chunk-manifest handling as a separate, specialized path.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "41178875-6443-4f82-8961-1f228da4e183",
+          "request_id": "9bac9f8d-35bf-4ee2-9b1b-6aa177411dc5",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "04919c0a-24b8-434f-895c-7b63a8b86ebc",
+          "turn_id": "645f9890-5fa0-474e-8f32-7423b2029001",
+          "view_state": {},
+          "working_turn_id": "04919c0a-24b8-434f-895c-7b63a8b86ebc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986192.341564,
+        "weight": 1
+      },
+      "parent": "f58711cd-e840-40b4-8e58-ad9a48ecd774"
+    },
+    "df9b8a83-c32e-41cd-8306-408a79d8f493": {
+      "children": [
+        "4eeb7362-7ccf-4c05-afb8-713b4fae6e97"
+      ],
+      "id": "df9b8a83-c32e-41cd-8306-408a79d8f493",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "{\n  \"$schema\": \"https://json-schema.org/draft/2020-12/schema\",\n  \"title\": \"CICS Message Record v1\",\n  \"type\": \"object\",\n  \"properties\": {\n    \"schema_id\": {\"const\": \"cics.message_record.v1\"},\n    \"schema_version\": {\"const\": 1},\n    \"message_id\": {\"type\": \"string\", \"pattern\": \"^msg_[a-f0-9]{64}$\"},\n    \"document_id\": {\"type\": \"string\", \"pattern\": \"^doc_[a-f0-9]{64}$\"},\n    \"source_order\": {\"type\": \"integer\", \"minimum\": 0},\n    \"role\": {\"type\": \"string\", \"minLength\": 1},\n    \"content\": {\"type\": \"string\"},\n    \"content_hash\": {\"type\": \"string\", \"pattern\": \"^[a-f0-9]{64}$\"},\n    \"source_locator\": {\n      \"type\": \"object\",\n      \"required\": [\"locator_type\", \"value\"],\n      \"properties\": {\n        \"locator_type\": {\"type\": \"string\", \"minLength\": 1},\n        \"value\": {\"type\": \"string\", \"minLength\": 1}\n      },\n      \"additionalProperties\": false\n    },\n    \"parser_id\": {\"type\": \"string\", \"minLength\": 1},\n    \"parser_version\": {\"type\": \"string\", \"minLength\": 1},\n    \"native_message_id\": {\"type\": \"string\", \"minLength\": 1},\n    \"created_at\": {\"type\": \"string\", \"format\": \"date-time\"},\n    \"author_name\": {\"type\": \"string\"},\n    \"content_type\": {\"type\": \"string\", \"minLength\": 1},\n    \"parent_message_id\": {\"type\": [\"string\", \"null\"], \"pattern\": \"^msg_[a-f0-9]{64}$\"},\n    \"branch_id\": {\"type\": [\"string\", \"null\"]},\n    \"metadata\": {\"type\": \"object\", \"additionalProperties\": true}\n  },\n  \"required\": [\"schema_id\", \"schema_version\", \"message_id\", \"document_id\", \"source_order\", \"role\", \"content\", \"content_hash\", \"source_locator\", \"parser_id\", \"parser_version\"],\n  \"additionalProperties\": false\n}"
+          ]
+        },
+        "create_time": 1795986248.043,
+        "end_turn": null,
+        "id": "df9b8a83-c32e-41cd-8306-408a79d8f493",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "7261e8f4-16a6-4617-b321-1c7d37bdf97f",
+          "turn_exchange_id": "7213d5fe-be8d-4a9f-b6f2-490f596b5a8b",
+          "turn_id": "efb1e6e8-0fad-5c27-8143-905e80465d5f",
+          "working_turn_id": "7213d5fe-be8d-4a9f-b6f2-490f596b5a8b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986271.782456,
+        "weight": 1
+      },
+      "parent": "78e28453-f77d-40e7-9155-5790a3bc11ef"
+    },
+    "f23e49a8-925a-4072-a64e-daa42fb79de8": {
+      "children": [
+        "a5d958d4-bd7f-4616-89a9-5e83fb460b11"
+      ],
+      "id": "f23e49a8-925a-4072-a64e-daa42fb79de8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The search confirms the distinction:\n\n- `chunk_manifest_id()` exists and has dedicated identity tests.\n- The chunk metadata schema is registered and tested.\n- `manifest.py` implements serialization and validation for the six existing intake manifest families.\n- There is **no specialized chunk-manifest serializer or validator** exposed in the results.\n- `src/cics/corpus/__init__.py` exports only the generic manifest functions.\n\nSo Section 11 currently describes a contract more complete than the implementation. The generic serializer cannot be assumed to enforce the chunk-specific contract.\n\n**Next, inspect the current chunking module before deciding where to implement the missing functionality.** Run:\n\n```bash\nsed -n '1,260p' src/cics/corpus/chat_chunking.py\n```\n\nI’ll use that to determine whether the chunker already has a natural place for the specialized manifest functions, or whether a separate module is warranted. No changes to the generic intake manifest path."
+          ]
+        },
+        "create_time": 1795986144.362977,
+        "end_turn": true,
+        "id": "f23e49a8-925a-4072-a64e-daa42fb79de8",
+        "metadata": {
+          "branching_from_conversation_id": "6b0c912e-0c3c-83e8-8b06-0713c5b8e026",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (78)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "047r9q",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,260p' src/cics/corpus/chat_chunking.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 773,
+              "matched_text": "```bash\nsed -n '1,260p' src/cics/corpus/chat_chunking.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 713,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "37e49415-6ebc-5bab-b317-37fec349fa13": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"bold\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"]))),__dil.jsx(\"text\",null,__dilConstants[\"11\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"12\"]),__dilConstants[\"13\"]),(__dilConstants[\"15\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"14\"]}):__dilConstants[\"15\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"15\"].value}):__dilConstants[\"15\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"15\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"16\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The search confirms the distinction:",
+              "1": "chunk_manifest_id()",
+              "2": " exists and has dedicated identity tests.",
+              "3": "The chunk metadata schema is registered and tested.",
+              "4": "manifest.py",
+              "5": " implements serialization and validation for the six existing intake manifest families.",
+              "6": "There is ",
+              "7": "no specialized chunk-manifest serializer or validator",
+              "8": " exposed in the results.",
+              "9": "src/cics/corpus/__init__.py",
+              "10": " exports only the generic manifest functions.",
+              "11": "So Section 11 currently describes a contract more complete than the implementation. The generic serializer cannot be assumed to enforce the chunk-specific contract.",
+              "12": "Next, inspect the current chunking module before deciding where to implement the missing functionality.",
+              "13": " Run:",
+              "14": "37e49415-6ebc-5bab-b317-37fec349fa13",
+              "15": null,
+              "16": "I’ll use that to determine whether the chunker already has a natural place for the specialized manifest functions, or whether a separate module is warranted. No changes to the generic intake manifest path."
+            },
+            "fallbackMarkdown": "The search confirms the distinction\\:\n\n- `chunk_manifest_id()` exists and has dedicated identity tests.\n- The chunk metadata schema is registered and tested.\n- `manifest.py` implements serialization and validation for the six existing intake manifest families.\n- There is **no specialized chunk-manifest serializer or validator** exposed in the results.\n- `src/cics/corpus/__init__.py` exports only the generic manifest functions.\n\nSo Section 11 currently describes a contract more complete than the implementation. The generic serializer cannot be assumed to enforce the chunk-specific contract.\n\n**Next, inspect the current chunking module before deciding where to implement the missing functionality.** Run\\:\n\n```bash\nsed -n '1,260p' src/cics/corpus/chat_chunking.py\n```\n\nI’ll use that to determine whether the chunker already has a natural place for the specialized manifest functions, or whether a separate module is warranted. No changes to the generic intake manifest path.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_id": "a566627d-3a89-4ac1-8304-01a0f0261893",
+          "view_state": {},
+          "working_turn_id": "db0cb175-dd0e-42f5-867f-cd02b98f898e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986155.367191,
+        "weight": 1
+      },
+      "parent": "7f61b077-7d5d-401f-9c9a-c3c49ae0e238"
+    },
+    "f58711cd-e840-40b4-8e58-ad9a48ecd774": {
+      "children": [
+        "df1e817b-ff7a-4ed3-b0bb-11d0c3f10a5b"
+      ],
+      "id": "f58711cd-e840-40b4-8e58-ad9a48ecd774",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "src/cics/corpus/__init__.py\nsrc/cics/corpus/manifest.py\nsrc/cics/corpus/__pycache__/__init__.cpython-314.pyc\nsrc/cics/corpus/__pycache__/manifest.cpython-314.pyc\nsrc/cics/corpus/__pycache__/validation.cpython-314.pyc\nsrc/cics/corpus/validation.py"
+          ]
+        },
+        "create_time": 1795986187.245,
+        "end_turn": null,
+        "id": "f58711cd-e840-40b4-8e58-ad9a48ecd774",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "9bac9f8d-35bf-4ee2-9b1b-6aa177411dc5",
+          "turn_exchange_id": "04919c0a-24b8-434f-895c-7b63a8b86ebc",
+          "turn_id": "41d6676a-47bf-520d-bab7-56b48d37b80c",
+          "working_turn_id": "04919c0a-24b8-434f-895c-7b63a8b86ebc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986208.726539,
+        "weight": 1
+      },
+      "parent": "71c7f1be-b536-4e09-b080-826587a8fa82"
+    },
+    "f71d19d0-2135-4061-bdd1-27f3cb0d5b10": {
+      "children": [
+        "ac367d76-55a8-4a66-94dc-6adad412e1fb"
+      ],
+      "id": "f71d19d0-2135-4061-bdd1-27f3cb0d5b10",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Confirmed:\n\n- `chunk_manifest_id` is already part of the public provenance API.\n- The chunk-record and chunk-manifest-metadata schemas are both registered.\n- `load_validators()` supports loading both schemas independently.\n- Schema validation uses Draft 2020-12 with format checking.\n- No changes to schema registration or provenance exports are needed for the specialized manifest module.\n\nOne implementation detail: the serializer should use `canonical_json_bytes()` from `cics.provenance`, if its behavior matches the existing manifest serializer. That avoids introducing a second JSON canonicalization convention.\n\n**Next, inspect the canonical JSON helper.** Run:\n\n```bash id=\"d8k4nq\"\ncat src/cics/provenance/hashing.py\n```\n\nAfter that, we can implement the specialized manifest module against the actual repository conventions, with focused tests."
+          ]
+        },
+        "create_time": 1795986267.751585,
+        "end_turn": true,
+        "id": "f71d19d0-2135-4061-bdd1-27f3cb0d5b10",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "znj1gj",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cat src/cics/provenance/hashing.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 718,
+              "matched_text": "```bash\ncat src/cics/provenance/hashing.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 672,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "4aea909b-6d27-5b29-9a9c-e657d03c4e01": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"]))),__dil.jsx(\"text\",null,__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"]),(__dilConstants[\"16\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"15\"]}):__dilConstants[\"16\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"16\"].value}):__dilConstants[\"16\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"16\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"17\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Confirmed:",
+              "1": "chunk_manifest_id",
+              "2": " is already part of the public provenance API.",
+              "3": "The chunk-record and chunk-manifest-metadata schemas are both registered.",
+              "4": "load_validators()",
+              "5": " supports loading both schemas independently.",
+              "6": "Schema validation uses Draft 2020-12 with format checking.",
+              "7": "No changes to schema registration or provenance exports are needed for the specialized manifest module.",
+              "8": "One implementation detail: the serializer should use ",
+              "9": "canonical_json_bytes()",
+              "10": " from ",
+              "11": "cics.provenance",
+              "12": ", if its behavior matches the existing manifest serializer. That avoids introducing a second JSON canonicalization convention.",
+              "13": "Next, inspect the canonical JSON helper.",
+              "14": " Run:",
+              "15": "4aea909b-6d27-5b29-9a9c-e657d03c4e01",
+              "16": null,
+              "17": "After that, we can implement the specialized manifest module against the actual repository conventions, with focused tests."
+            },
+            "fallbackMarkdown": "Confirmed\\:\n\n- `chunk_manifest_id` is already part of the public provenance API.\n- The chunk-record and chunk-manifest-metadata schemas are both registered.\n- `load_validators()` supports loading both schemas independently.\n- Schema validation uses Draft 2020-12 with format checking.\n- No changes to schema registration or provenance exports are needed for the specialized manifest module.\n\nOne implementation detail: the serializer should use `canonical_json_bytes()` from `cics.provenance`, if its behavior matches the existing manifest serializer. That avoids introducing a second JSON canonicalization convention.\n\n**Next, inspect the canonical JSON helper.** Run\\:\n\n```bash\ncat src/cics/provenance/hashing.py\n```\n\nAfter that, we can implement the specialized manifest module against the actual repository conventions, with focused tests.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6",
+          "model_switcher_deny": [],
+          "parent_id": "fdb661d9-5199-4493-a5c0-a548990b17f7",
+          "request_id": "9d4f3333-a244-4c3f-8868-b9d9ca35160a",
+          "resolved_model_slug": "gpt-6",
+          "search_result_groups": [],
+          "turn_exchange_id": "3ce4cfaa-3ace-421f-8c5f-26c25ae857c4",
+          "turn_id": "625d5acb-5341-4fb6-80fe-fded0c843245",
+          "view_state": {},
+          "working_turn_id": "3ce4cfaa-3ace-421f-8c5f-26c25ae857c4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795986271.152405,
+        "weight": 1
+      },
+      "parent": "b03a969f-839b-43ba-8483-e7d6f659ad00"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://json-schema.org/draft/2020-12/schema",
+    "https://www.openai.com",
+    "t.name"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (79)",
+  "update_time": 1795986458.891329,
+  "voice": null
+}

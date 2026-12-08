@@ -1,0 +1,2242 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "b970e02e-9bdf-423f-9ce1-146f22466826",
+    "source_conversation_gizmo_id": null,
+    "source_conversation_id": "6b0bb68e-e604-83e8-87b0-da18553a14eb",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (48)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0bb7a8-4198-83e8-b748-d775006a892a",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1795930024.873121,
+  "current_node": "88210575-72d7-403b-a17c-a1f75f88f08a",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "048b2a95-67e6-4ba1-82b0-cc37f6b136cd": {
+      "children": [
+        "f16bc0c3-7153-420e-bf44-442a52a84519"
+      ],
+      "id": "048b2a95-67e6-4ba1-82b0-cc37f6b136cd",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "(**1**)(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ find src/cics -maxdepth 2 -type f -not -path '\\*/\\_\\_pycache\\_\\_/\\*' -printf '%P\\n' | sort \\\nconfig/\\_\\_init\\_\\_.py \\\nconfig/loader.py \\\nconfig/models.py \\\ngraph/validation.py \\\ningestion/chatgpt_export.py \\\ningestion/\\_\\_init\\_\\_.py \\\n\\_\\_init\\_\\_.py \\\nprovenance/hashing.py \\\nprovenance/identity.py \\\nprovenance/\\_\\_init\\_\\_.py \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795930119.869,
+        "end_turn": null,
+        "id": "048b2a95-67e6-4ba1-82b0-cc37f6b136cd",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "2fd87330-b132-4abc-b250-3a95b4b95066",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "711eda5a-9ba3-4769-8496-7e792c9f3005",
+          "turn_id": "d765f3bd-f6ce-5c11-ab7f-c2ce3b41db5a",
+          "working_turn_id": "711eda5a-9ba3-4769-8496-7e792c9f3005"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930145.461758,
+        "weight": 1
+      },
+      "parent": "fc6d0161-3637-4d09-8bb1-6e697932b133"
+    },
+    "1a634a22-1c31-4805-ae4f-b4c0714e204a": {
+      "children": [
+        "ebe2a78e-528e-49b9-ac26-c90b0f232c36"
+      ],
+      "id": "1a634a22-1c31-4805-ae4f-b4c0714e204a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 20s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795930178.882482,
+        "end_turn": false,
+        "id": "1a634a22-1c31-4805-ae4f-b4c0714e204a",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 20,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7b24adea-1353-4b2d-a92b-3caef834dfc4",
+          "reasoning_end_time": 1795930178.878472,
+          "reasoning_group_id": "ec3a6f0c-b6e6-4a89-a39d-7ce4d73f2396",
+          "reasoning_recap_type": "collapse",
+          "reasoning_start_time": 1795930158.7094467,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "381370fe-ae50-4dd1-b85f-70fb9afc3564",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "835dccf0-a94a-4e00-9334-a8e19120a52f",
+          "turn_id": "1eca6da5-22c1-4160-aeca-039e0b6afc2a",
+          "working_turn_id": "835dccf0-a94a-4e00-9334-a8e19120a52f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930178.882482,
+        "weight": 1
+      },
+      "parent": "82dd3412-24c9-461c-9be8-ef3618f93024"
+    },
+    "1c2b4e24-1787-4b0f-b284-29d2249f9d9d": {
+      "children": [
+        "67569983-ffb7-460f-9e54-4ae9f9340c4c"
+      ],
+      "id": "1c2b4e24-1787-4b0f-b284-29d2249f9d9d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The shared schema registry is in place, and the parser now uses it while retaining its existing error boundary and custom schema-root support.\n\n**Next: run the focused parser and schema tests.**\n\n```bash\n.venv/bin/python -m pytest -q tests/unit/test_chatgpt_export.py tests/unit/test_schemas.py\n```\n\nPaste the complete output."
+          ]
+        },
+        "create_time": 1795930222.819785,
+        "end_turn": true,
+        "id": "1c2b4e24-1787-4b0f-b284-29d2249f9d9d",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "cfm2j4",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest -q tests/unit/test_chatgpt_export.py tests/unit/test_schemas.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 298,
+              "matched_text": "```bash\n.venv/bin/python -m pytest -q tests/unit/test_chatgpt_export.py tests/unit/test_schemas.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 196,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "49375cf1-d40b-5e27-8790-3a4034090889": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"1\"])),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The shared schema registry is in place, and the parser now uses it while retaining its existing error boundary and custom schema-root support.",
+              "1": "Next: run the focused parser and schema tests.",
+              "2": "49375cf1-d40b-5e27-8790-3a4034090889",
+              "3": null,
+              "4": "Paste the complete output."
+            },
+            "fallbackMarkdown": "The shared schema registry is in place, and the parser now uses it while retaining its existing error boundary and custom schema-root support.\n\n**Next: run the focused parser and schema tests.**\n\n```bash\n.venv/bin/python -m pytest -q tests/unit/test_chatgpt_export.py tests/unit/test_schemas.py\n```\n\nPaste the complete output.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "c28c0050-d339-40aa-8663-1dc7a364db47",
+          "request_id": "24cf38bf-d1ad-4960-b0c6-a09aef14dd42",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "7741aab4-d9b1-43db-9b7a-6215bbf48d35",
+          "turn_id": "fc50f5f1-823d-458d-b438-8ca3bb781833",
+          "view_state": {},
+          "working_turn_id": "7741aab4-d9b1-43db-9b7a-6215bbf48d35"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930226.500598,
+        "weight": 1
+      },
+      "parent": "c28c0050-d339-40aa-8663-1dc7a364db47"
+    },
+    "1ef1cba0-243e-4e8a-8372-5a2ff68c0bc5": {
+      "children": [
+        "84a3fc6f-a808-48fb-a51a-3c4272d9b96f"
+      ],
+      "id": "1ef1cba0-243e-4e8a-8372-5a2ff68c0bc5",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ grep -RInE '\\_schema_validators|\\_validate_record|schema_root' tests \\\n(**1**)(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795930103.619,
+        "end_turn": null,
+        "id": "1ef1cba0-243e-4e8a-8372-5a2ff68c0bc5",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "e3785528-60f2-4ca4-a01c-8465dd4052af",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "677b6c36-dbb7-43b1-a4f3-82d10e39e632",
+          "turn_id": "3e0a9168-c457-5c08-8ff6-6c67b2889a51",
+          "working_turn_id": "677b6c36-dbb7-43b1-a4f3-82d10e39e632"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930119.34933,
+        "weight": 1
+      },
+      "parent": "47db36ba-3b2d-4ab9-ae9d-446f08140895"
+    },
+    "29c8427a-6bb0-4f9f-92a4-87659a7f9095": {
+      "children": [
+        "dc122075-c70c-4d2f-90c3-dfdfa58ae0e7"
+      ],
+      "id": "29c8427a-6bb0-4f9f-92a4-87659a7f9095",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The focused tests pass: **34 passed**. The parser migration has not broken the existing ChatGPT export or canonical schema tests.\n\nNext, run the full unit suite to catch import or integration regressions elsewhere in CICS.```bash id=\"u9y8b2\"\n.venv/bin/python -m pytest -q\n```\n\nPaste the result. After that, I’ll add direct tests for the new shared registry itself, including all-12 loading, custom schema roots, unknown schema names, and format validation."
+          ]
+        },
+        "create_time": 1795930242.593699,
+        "end_turn": true,
+        "id": "29c8427a-6bb0-4f9f-92a4-87659a7f9095",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "hqz7w8",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "\nPaste the result. After that, I’ll add direct tests for the new shared registry itself, including all-12 loading, custom schema roots, unknown schema names, and format validation.",
+                "widget_type": "code_block"
+              },
+              "end_idx": 466,
+              "matched_text": "```\n\nPaste the result. After that, I’ll add direct tests for the new shared registry itself, including all-12 loading, custom schema roots, unknown schema names, and format validation.\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 278,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "c172d526-15d6-51dc-a0af-b05f51ef45db": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dilConstants[\"4\"],__dilConstants[\"5\"],__dilConstants[\"6\"]),(__dilConstants[\"8\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"7\"]}):__dilConstants[\"8\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"8\"].value}):__dilConstants[\"8\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"8\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The focused tests pass: ",
+              "1": "34 passed",
+              "2": ". The parser migration has not broken the existing ChatGPT export or canonical schema tests.",
+              "3": "Next, run the full unit suite to catch import or integration regressions elsewhere in CICS.",
+              "4": "```bash id=\"u9y8b2\"",
+              "5": "\n",
+              "6": ".venv/bin/python -m pytest -q",
+              "7": "c172d526-15d6-51dc-a0af-b05f51ef45db",
+              "8": null
+            },
+            "fallbackMarkdown": "The focused tests pass: **34 passed**\\. The parser migration has not broken the existing ChatGPT export or canonical schema tests.\n\nNext, run the full unit suite to catch import or integration regressions elsewhere in CICS.\\`\\`\\`bash id=\"u9y8b2\"\n\\.venv/bin/python -m pytest -q\n\n```\n\nPaste the result. After that, I’ll add direct tests for the new shared registry itself, including all-12 loading, custom schema roots, unknown schema names, and format validation.\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "2a925f36-5f4a-48e8-93af-846c983dd1e7",
+          "request_id": "8534f285-cfe1-4a86-bd9a-15d5eaa1673f",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "7d743d07-8ac8-4f94-a04c-92f3f1689f3d",
+          "turn_id": "00c8f242-587a-4e10-a431-4ebc7f32c7ef",
+          "view_state": {},
+          "working_turn_id": "7d743d07-8ac8-4f94-a04c-92f3f1689f3d"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930248.176408,
+        "weight": 1
+      },
+      "parent": "2a925f36-5f4a-48e8-93af-846c983dd1e7"
+    },
+    "2a925f36-5f4a-48e8-93af-846c983dd1e7": {
+      "children": [
+        "29c8427a-6bb0-4f9f-92a4-87659a7f9095"
+      ],
+      "id": "2a925f36-5f4a-48e8-93af-846c983dd1e7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 5s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795930243.642409,
+        "end_turn": false,
+        "id": "2a925f36-5f4a-48e8-93af-846c983dd1e7",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 5,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "a86a7ea1-f9ad-47ed-b4f3-4fe6ced98618",
+          "reasoning_end_time": 1795930243.6259315,
+          "reasoning_group_id": "fb266a9b-89bf-4c3f-a4d8-1a7715409e84",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795930238.366602,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "8534f285-cfe1-4a86-bd9a-15d5eaa1673f",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "7d743d07-8ac8-4f94-a04c-92f3f1689f3d",
+          "turn_id": "00c8f242-587a-4e10-a431-4ebc7f32c7ef",
+          "working_turn_id": "7d743d07-8ac8-4f94-a04c-92f3f1689f3d"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930243.655101,
+        "weight": 1
+      },
+      "parent": "67569983-ffb7-460f-9e54-4ae9f9340c4c"
+    },
+    "3c31c4b7-6a0e-4453-805f-cdd9cdead662": {
+      "children": [
+        "d12c40b4-a7e3-4098-a88b-d0c4c84eeac7"
+      ],
+      "id": "3c31c4b7-6a0e-4453-805f-cdd9cdead662",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ git status --short \\\n&#x20;M src/cics/config/models.py \\\n&#x20;M tests/unit/test_config.py \\\n?? src/cics/ingestion/ \\\n?? tests/unit/test_chatgpt_export.py \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795930137.815,
+        "end_turn": null,
+        "id": "3c31c4b7-6a0e-4453-805f-cdd9cdead662",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "ef20068c-de5c-4ac6-8126-1118befd5524",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "991a771f-c3a1-4744-b580-7f6642309cf4",
+          "turn_id": "60bd1a8d-bfaf-591f-ad91-0e6a1e8564e3",
+          "working_turn_id": "991a771f-c3a1-4744-b580-7f6642309cf4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930161.700404,
+        "weight": 1
+      },
+      "parent": "cab13252-6b17-4f08-b1e6-b13e17f9e967"
+    },
+    "3c355b29-e943-4cd0-949e-5812584cda9e": {
+      "children": [
+        "b970e02e-9bdf-423f-9ce1-146f22466826"
+      ],
+      "id": "3c355b29-e943-4cd0-949e-5812584cda9e",
+      "message": null,
+      "parent": null
+    },
+    "47db36ba-3b2d-4ab9-ae9d-446f08140895": {
+      "children": [
+        "1ef1cba0-243e-4e8a-8372-5a2ff68c0bc5"
+      ],
+      "id": "47db36ba-3b2d-4ab9-ae9d-446f08140895",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The call sites establish a clean migration boundary:\n\n- `schema_root` is already injectable, so tests can continue using temporary or alternate schema directories.\n- The parser validates six record families individually.\n- Graph integrity checks execute separately after schema validation.\n- `parse_export_file()` delegates to `parse_export_bytes()`, so the public parsing interface can remain unchanged.\n\nBefore editing, check whether tests depend directly on the private `_schema_validators()` helper.\n\nRun:\n\n```bash\ngrep -RInE '_schema_validators|_validate_record|schema_root' tests\n```\n\nPaste the output. We should preserve any existing test contracts while moving the loader."
+          ]
+        },
+        "create_time": 1795930088.674078,
+        "end_turn": true,
+        "id": "47db36ba-3b2d-4ab9-ae9d-446f08140895",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "00p542",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "grep -RInE '_schema_validators|_validate_record|schema_root' tests",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 591,
+              "matched_text": "```bash\ngrep -RInE '_schema_validators|_validate_record|schema_root' tests\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 513,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "a1ff50e0-98e8-5038-aab2-2140fa32ee11": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]))),__dil.jsx(\"text\",null,__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"]),__dil.jsx(\"text\",null,__dilConstants[\"12\"]),(__dilConstants[\"14\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"13\"]}):__dilConstants[\"14\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"14\"].value}):__dilConstants[\"14\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"14\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"15\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The call sites establish a clean migration boundary:",
+              "1": "schema_root",
+              "2": " is already injectable, so tests can continue using temporary or alternate schema directories.",
+              "3": "The parser validates six record families individually.",
+              "4": "Graph integrity checks execute separately after schema validation.",
+              "5": "parse_export_file()",
+              "6": " delegates to ",
+              "7": "parse_export_bytes()",
+              "8": ", so the public parsing interface can remain unchanged.",
+              "9": "Before editing, check whether tests depend directly on the private ",
+              "10": "_schema_validators()",
+              "11": " helper.",
+              "12": "Run:",
+              "13": "a1ff50e0-98e8-5038-aab2-2140fa32ee11",
+              "14": null,
+              "15": "Paste the output. We should preserve any existing test contracts while moving the loader."
+            },
+            "fallbackMarkdown": "The call sites establish a clean migration boundary\\:\n\n- `schema_root` is already injectable, so tests can continue using temporary or alternate schema directories.\n- The parser validates six record families individually.\n- Graph integrity checks execute separately after schema validation.\n- `parse_export_file()` delegates to `parse_export_bytes()`, so the public parsing interface can remain unchanged.\n\nBefore editing, check whether tests depend directly on the private `_schema_validators()` helper.\n\nRun\\:\n\n```bash\ngrep -RInE '_schema_validators|_validate_record|schema_root' tests\n```\n\nPaste the output. We should preserve any existing test contracts while moving the loader.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "71833c96-11cd-4a2c-b534-13a8fc26335f",
+          "request_id": "bd8c2a94-4055-427e-ac1b-0070570b20dc",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "ca13fc57-a84f-411a-9cda-9d1d012406be",
+          "turn_id": "3a203b18-1dfd-4ef3-849b-7de48dad1abb",
+          "view_state": {},
+          "working_turn_id": "ca13fc57-a84f-411a-9cda-9d1d012406be"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930093.606654,
+        "weight": 1
+      },
+      "parent": "71833c96-11cd-4a2c-b534-13a8fc26335f"
+    },
+    "5ad7de88-2eb3-480b-a1cb-3dac2add5f25": {
+      "children": [
+        "a97e97d2-1355-4e11-ad56-ef75cec528ca"
+      ],
+      "id": "5ad7de88-2eb3-480b-a1cb-3dac2add5f25",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The parser confirms the duplication point: it currently owns a private `_schema_validators()` loader that reads six schemas, checks their Draft 2020-12 validity, and creates validators with `FormatChecker`.\n\nThat is the logic to centralize. We should preserve the parser's current validation behavior and error reporting while moving schema discovery/loading into a shared `cics.schemas` module. The shared layer should support all 12 canonical schemas, not just the six used by this parser.\n\nI also see that the parser imports graph validators directly, so this change should not absorb graph integrity logic into the schema registry. JSON Schema validation and cross-record graph validation remain separate responsibilities.\n\n**Next command — inspect the parser's schema-loading call sites and remaining validation flow:**\n\n```bash\ngrep -n -A12 -B8 -E '_schema_validators|_validate_record|schema_root|validators\\[' src/cics/ingestion/chatgpt_export.py\n```\n\nThis will let us preserve the existing parser interface and avoid changing unrelated parsing behavior."
+          ]
+        },
+        "create_time": 1795930060.918467,
+        "end_turn": true,
+        "id": "5ad7de88-2eb3-480b-a1cb-3dac2add5f25",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "qwz78c",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "grep -n -A12 -B8 -E '_schema_validators|_validate_record|schema_root|validators\\[' src/cics/ingestion/chatgpt_export.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 959,
+              "matched_text": "```bash\ngrep -n -A12 -B8 -E '_schema_validators|_validate_record|schema_root|validators\\[' src/cics/ingestion/chatgpt_export.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 828,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "36111907-02d0-515a-a177-b05109fad64b": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]),__dil.jsx(\"text\",null,__dilConstants[\"8\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"9\"])),(__dilConstants[\"11\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"10\"]}):__dilConstants[\"11\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"11\"].value}):__dilConstants[\"11\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"11\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"12\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The parser confirms the duplication point: it currently owns a private ",
+              "1": "_schema_validators()",
+              "2": " loader that reads six schemas, checks their Draft 2020-12 validity, and creates validators with ",
+              "3": "FormatChecker",
+              "4": ".",
+              "5": "That is the logic to centralize. We should preserve the parser's current validation behavior and error reporting while moving schema discovery/loading into a shared ",
+              "6": "cics.schemas",
+              "7": " module. The shared layer should support all 12 canonical schemas, not just the six used by this parser.",
+              "8": "I also see that the parser imports graph validators directly, so this change should not absorb graph integrity logic into the schema registry. JSON Schema validation and cross-record graph validation remain separate responsibilities.",
+              "9": "Next command — inspect the parser's schema-loading call sites and remaining validation flow:",
+              "10": "36111907-02d0-515a-a177-b05109fad64b",
+              "11": null,
+              "12": "This will let us preserve the existing parser interface and avoid changing unrelated parsing behavior."
+            },
+            "fallbackMarkdown": "The parser confirms the duplication point: it currently owns a private `_schema_validators()` loader that reads six schemas, checks their Draft 2020-12 validity, and creates validators with `FormatChecker`\\.\n\nThat is the logic to centralize. We should preserve the parser's current validation behavior and error reporting while moving schema discovery/loading into a shared `cics.schemas` module. The shared layer should support all 12 canonical schemas, not just the six used by this parser.\n\nI also see that the parser imports graph validators directly, so this change should not absorb graph integrity logic into the schema registry. JSON Schema validation and cross-record graph validation remain separate responsibilities.\n\n**Next command — inspect the parser's schema-loading call sites and remaining validation flow\\:**\n\n```bash\ngrep -n -A12 -B8 -E '_schema_validators|_validate_record|schema_root|validators\\[' src/cics/ingestion/chatgpt_export.py\n```\n\nThis will let us preserve the existing parser interface and avoid changing unrelated parsing behavior.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "90a385bb-b7d0-4d38-bbc5-04e9dac94c72",
+          "request_id": "43f98bbe-74ce-4489-94a5-0b67cea9889c",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "4f00d759-2aa3-4163-96eb-3557e890001a",
+          "turn_id": "2318103e-7423-4277-9921-e16b0f33af64",
+          "view_state": {},
+          "working_turn_id": "4f00d759-2aa3-4163-96eb-3557e890001a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930069.208522,
+        "weight": 1
+      },
+      "parent": "90a385bb-b7d0-4d38-bbc5-04e9dac94c72"
+    },
+    "67569983-ffb7-460f-9e54-4ae9f9340c4c": {
+      "children": [
+        "2a925f36-5f4a-48e8-93af-846c983dd1e7"
+      ],
+      "id": "67569983-ffb7-460f-9e54-4ae9f9340c4c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ .venv/bin/python -m pytest -q tests/unit/test_chatgpt_export.py tests/unit/test_schemas.py \\\n..................................                                                                                                                   [100%] \\\n**34 passed** in 1.22s \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795930237.302,
+        "end_turn": null,
+        "id": "67569983-ffb7-460f-9e54-4ae9f9340c4c",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "8534f285-cfe1-4a86-bd9a-15d5eaa1673f",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "7d743d07-8ac8-4f94-a04c-92f3f1689f3d",
+          "turn_id": "3b4f451b-c0ee-5ade-89a7-ac2a07e99bb9",
+          "working_turn_id": "7d743d07-8ac8-4f94-a04c-92f3f1689f3d"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930261.007996,
+        "weight": 1
+      },
+      "parent": "1c2b4e24-1787-4b0f-b284-29d2249f9d9d"
+    },
+    "691ddc8f-2665-4285-a0be-a999e79324ef": {
+      "children": [
+        "9a0ae00b-f2c2-4b59-a71b-7a311d4a9eba"
+      ],
+      "id": "691ddc8f-2665-4285-a0be-a999e79324ef",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The worktree contains only the expected configuration changes and the new ingestion parser/tests. I’ll leave those changes intact.\n\nOne final targeted inspection is needed before the edit: the parser’s imports and `SCHEMA_FILES` declaration, so the migration can be applied with exact, guarded replacements.\n\n```bash\nsed -n '1,85p' src/cics/ingestion/chatgpt_export.py\n```"
+          ]
+        },
+        "create_time": 1795930142.336701,
+        "end_turn": true,
+        "id": "691ddc8f-2665-4285-a0be-a999e79324ef",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "esmlu0",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,85p' src/cics/ingestion/chatgpt_export.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 372,
+              "matched_text": "```bash\nsed -n '1,85p' src/cics/ingestion/chatgpt_export.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 309,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "76dfafab-7533-59a9-8bba-7e0e980b0bcf": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The worktree contains only the expected configuration changes and the new ingestion parser/tests. I’ll leave those changes intact.",
+              "1": "One final targeted inspection is needed before the edit: the parser’s imports and ",
+              "2": "SCHEMA_FILES",
+              "3": " declaration, so the migration can be applied with exact, guarded replacements.",
+              "4": "76dfafab-7533-59a9-8bba-7e0e980b0bcf",
+              "5": null
+            },
+            "fallbackMarkdown": "The worktree contains only the expected configuration changes and the new ingestion parser/tests. I’ll leave those changes intact.\n\nOne final targeted inspection is needed before the edit: the parser’s imports and `SCHEMA_FILES` declaration, so the migration can be applied with exact, guarded replacements.\n\n```bash\nsed -n '1,85p' src/cics/ingestion/chatgpt_export.py\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "d12c40b4-a7e3-4098-a88b-d0c4c84eeac7",
+          "request_id": "ef20068c-de5c-4ac6-8126-1118befd5524",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "991a771f-c3a1-4744-b580-7f6642309cf4",
+          "turn_id": "17d68c5d-004f-49e6-936d-abbc98fb2a4e",
+          "view_state": {},
+          "working_turn_id": "991a771f-c3a1-4744-b580-7f6642309cf4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930146.824184,
+        "weight": 1
+      },
+      "parent": "d12c40b4-a7e3-4098-a88b-d0c4c84eeac7"
+    },
+    "71833c96-11cd-4a2c-b534-13a8fc26335f": {
+      "children": [
+        "47db36ba-3b2d-4ab9-ae9d-446f08140895"
+      ],
+      "id": "71833c96-11cd-4a2c-b534-13a8fc26335f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795930088.670201,
+        "end_turn": false,
+        "id": "71833c96-11cd-4a2c-b534-13a8fc26335f",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "a32db805-7f6a-4eb9-b318-42b6960ed3be",
+          "reasoning_end_time": 1795930088.6674972,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795930087.4956155,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "bd8c2a94-4055-427e-ac1b-0070570b20dc",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "ca13fc57-a84f-411a-9cda-9d1d012406be",
+          "turn_id": "3a203b18-1dfd-4ef3-849b-7de48dad1abb",
+          "working_turn_id": "ca13fc57-a84f-411a-9cda-9d1d012406be"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930088.670201,
+        "weight": 1
+      },
+      "parent": "a97e97d2-1355-4e11-ad56-ef75cec528ca"
+    },
+    "82dd3412-24c9-461c-9be8-ef3618f93024": {
+      "children": [
+        "1a634a22-1c31-4805-ae4f-b4c0714e204a"
+      ],
+      "id": "82dd3412-24c9-461c-9be8-ef3618f93024",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "ab0338b3-1af6-461e-ac33-13ca4d52de58",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795930171.828441,
+        "end_turn": false,
+        "id": "82dd3412-24c9-461c-9be8-ef3618f93024",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "cc0cae7c-6266-437c-ae20-8a7c54a97e74",
+          "reasoning_group_id": "ec3a6f0c-b6e6-4a89-a39d-7ce4d73f2396",
+          "reasoning_start_time": 1795930158.7094467,
+          "reasoning_status": "is_reasoning",
+          "request_id": "381370fe-ae50-4dd1-b85f-70fb9afc3564",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "835dccf0-a94a-4e00-9334-a8e19120a52f",
+          "turn_id": "1eca6da5-22c1-4160-aeca-039e0b6afc2a",
+          "working_turn_id": "835dccf0-a94a-4e00-9334-a8e19120a52f"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795930178.888949,
+        "weight": 1
+      },
+      "parent": "d29db859-f170-4353-aaa8-2fc6832e361f"
+    },
+    "84a3fc6f-a808-48fb-a51a-3c4272d9b96f": {
+      "children": [
+        "fc6d0161-3637-4d09-8bb1-6e697932b133"
+      ],
+      "id": "84a3fc6f-a808-48fb-a51a-3c4272d9b96f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795930107.654068,
+        "end_turn": false,
+        "id": "84a3fc6f-a808-48fb-a51a-3c4272d9b96f",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 2,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "3e4be963-7099-4e7b-9f22-61743cb0daf5",
+          "reasoning_end_time": 1795930107.1483436,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795930104.2304347,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "e3785528-60f2-4ca4-a01c-8465dd4052af",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "677b6c36-dbb7-43b1-a4f3-82d10e39e632",
+          "turn_id": "58a4ea23-dcab-4b44-91fe-d5ebbb76b44b",
+          "working_turn_id": "677b6c36-dbb7-43b1-a4f3-82d10e39e632"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930107.654068,
+        "weight": 1
+      },
+      "parent": "1ef1cba0-243e-4e8a-8372-5a2ff68c0bc5"
+    },
+    "86165300-0466-4bcc-a3c6-c9df1fefb64b": {
+      "children": [
+        "90a385bb-b7d0-4d38-bbc5-04e9dac94c72"
+      ],
+      "id": "86165300-0466-4bcc-a3c6-c9df1fefb64b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\"\"\"Deterministic parser for native ChatGPT conversation export JSON.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport math\nfrom collections import Counter\nfrom dataclasses import dataclass\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom typing import Any\n\nfrom jsonschema import Draft202012Validator, FormatChecker\n\nfrom cics.graph.validation import (\n    validate_conversation_graph,\n    validate_graph_edges,\n    validate_mapping_tree_projection,\n)\nfrom cics.provenance.hashing import blake3_hex\nfrom cics.provenance.identity import (\n    document_id_from_native,\n    edge_id,\n    message_id,\n    node_id,\n    source_id,\n)\n\n\nSOURCE_FORMAT = \"chatgpt_export_json\"\nPARSER_ID = \"cics.chatgpt_export\"\nPARSER_VERSION = \"1.0.0\"\nCONTENT_PROJECTION_POLICY = \"chatgpt_export_text_v1\"\n\nSCHEMA_FILES = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n}\n\n\nclass ChatGPTExportError(ValueError):\n    \"\"\"Raised when a ChatGPT export cannot be represented without data loss.\"\"\"\n\n\n@dataclass(frozen=True)\nclass ParsedConversation:\n    source_record: dict[str, Any]\n    document_record: dict[str, Any]\n    graph_record: dict[str, Any]\n    message_records: tuple[dict[str, Any], ...]\n    node_records: tuple[dict[str, Any], ...]\n    edge_records: tuple[dict[str, Any], ...]\n    report: dict[str, Any]\n\n\ndef _schema_validators(schema_root: Path) -> dict[str, Draft202012Validator]:\n    validators = {}\n    for name, filename in SCHEMA_FILES.items():\n        schema = json.loads((schema_root / filename).read_text(encoding=\"utf-8\"))\n        Draft202012Validator.check_schema(schema)\n        validators[name] = Draft202012Validator(\n            schema,\n            format_checker=FormatChecker(),\n        )\n    return validators\n\n\ndef _validate_record(\n    validator: Draft202012Validator,\n    record: dict[str, Any],\n    label: str,\n) -> None:\n    errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n    if errors:\n        details = \"; \".join(\n            f\"{label}{list(error.path)}: {error.message}\" for error in errors\n        )\n        raise ChatGPTExportError(details)\n\n\ndef _timestamp(value: Any) -> str | None:\n    if value is None:\n        return None\n    if isinstance(value, bool) or not isinstance(value, (int, float)):\n        raise ChatGPTExportError(f\"Invalid source timestamp type: {type(value).__name__}\")\n    if not math.isfinite(value):\n        raise ChatGPTExportError(\"Source timestamp must be finite.\")\n    try:\n        return (\n            datetime.fromtimestamp(value, tz=timezone.utc)\n            .isoformat(timespec=\"microseconds\")\n            .replace(\"+00:00\", \"Z\")\n        )\n    except (OverflowError, OSError, ValueError) as exc:\n        raise ChatGPTExportError(f\"Timestamp is out of range: {value!r}\") from exc\n\n\ndef _content_projection(content: dict[str, Any]) -> str:\n    content_type = content.get(\"content_type\")\n\n    if content_type in {\"text\", \"multimodal_text\"}:\n        parts = content.get(\"parts\", [])\n        if not isinstance(parts, list):\n            raise ChatGPTExportError(\n                f\"{content_type!r} content has a non-list parts field.\"\n            )\n        return \"\\n\".join(part for part in parts if isinstance(part, str))\n\n    if content_type in {\"code\", \"execution_output\"}:\n        value = content.get(\"text\", \"\")\n        if not isinstance(value, str):\n            raise ChatGPTExportError(f\"{content_type!r} text field is not a string.\")\n        return value\n\n    # These structures are preserved in metadata but are not projected\n    # into retrieval text by this policy version.\n    return \"\"\n\n\ndef _ordered_node_ids(mapping: dict[str, Any], root_id: str) -> list[str]:\n    \"\"\"Return deterministic pre-order DFS, preserving native child ordering.\"\"\"\n    ordered: list[str] = []\n    visited: set[str] = set()\n    stack = [root_id]\n\n    while stack:\n        current = stack.pop()\n        if current in visited:\n            raise ChatGPTExportError(f\"Cycle or repeated node encountered: {current!r}\")\n        visited.add(current)\n        ordered.append(current)\n        children = mapping[current].get(\"children\", [])\n        stack.extend(reversed(children))\n\n    if len(visited) != len(mapping):\n        missing = sorted(set(mapping) - visited)\n        raise ChatGPTExportError(\n            f\"Mapping contains nodes unreachable from its root: {missing[:10]!r}\"\n        )\n    return ordered\n\n\ndef _validate_native_tree(mapping: dict[str, Any]) -> str:\n    roots = []\n    for native_id, node in mapping.items():\n        if not isinstance(native_id, str) or not native_id:\n            raise ChatGPTExportError(\"Mapping contains an empty or non-string node ID.\")\n        if not isinstance(node, dict):\n            raise ChatGPTExportError(f\"Mapping node {native_id!r} is not an object.\")\n\n        parent = node.get(\"parent\")\n        children = node.get(\"children\", [])\n        if parent in (None, \"\"):\n            roots.append(native_id)\n        elif not isinstance(parent, str) or parent not in mapping:\n            raise ChatGPTExportError(\n                f\"Node {native_id!r} has an unresolved native parent {parent!r}.\"\n            )\n        if not isinstance(children, list):\n            raise ChatGPTExportError(\n                f\"Node {native_id!r} has a non-list children field.\"\n            )\n        if any(not isinstance(child, str) or not child for child in children):\n            raise ChatGPTExportError(\n                f\"Node {native_id!r} contains an invalid child reference.\"\n            )\n        if len(children) != len(set(children)):\n            raise ChatGPTExportError(\n                f\"Node {native_id!r} contains duplicate child references.\"\n            )\n\n        for child in children:\n            if child not in mapping:\n                raise ChatGPTExportError(\n                    f\"Node {native_id!r} has an unresolved child {child!r}.\"\n                )\n            if mapping[child].get(\"parent\") != native_id:\n                raise ChatGPTExportError(\n                    f\"Parent/child relationship is not reciprocal: \"\n                    f\"{native_id!r} -> {child!r}.\"\n                )\n\n        if parent not in (None, \"\"):\n            if native_id not in mapping[parent].get(\"children\", []):\n                raise ChatGPTExportError(\n                    f\"Child/parent relationship is not reciprocal: \"\n                    f\"{parent!r} -> {native_id!r}.\"\n                )\n\n    if len(roots) != 1:\n        raise ChatGPTExportError(\n            f\"Expected exactly one mapping root; found {len(roots)}.\"\n        )\n    return roots[0]\n\n\ndef parse_export_bytes(\n    raw_bytes: bytes,\n    *,\n    observed_name: str | None = None,\n    schema_root: Path | None = None,\n) -> ParsedConversation:\n    \"\"\"Parse one exact raw export payload into validated CICS records.\"\"\"\n    if not isinstance(raw_bytes, bytes) or not raw_bytes:\n        raise ChatGPTExportError(\"Input must be non-empty raw bytes.\")\n\n    try:\n        data = json.loads(raw_bytes.decode(\"utf-8\"))\n    except (UnicodeDecodeError, json.JSONDecodeError) as exc:\n        raise ChatGPTExportError(\"Input is not valid UTF-8 JSON.\") from exc\n\n    if not isinstance(data, dict):\n        raise ChatGPTExportError(\"Conversation export root must be a JSON object.\")\n\n    conversation_id = data.get(\"conversation_id\")\n    if not isinstance(conversation_id, str) or not conversation_id:\n        raise ChatGPTExportError(\"Export is missing a valid conversation_id.\")\n\n    mapping = data.get(\"mapping\")\n    if not isinstance(mapping, dict) or not mapping:\n        raise ChatGPTExportError(\"Export is missing a non-empty mapping object.\")\n\n    root_native_id = _validate_native_tree(mapping)\n    ordered_native_ids = _ordered_node_ids(mapping, root_native_id)\n\n    current_native_id = data.get(\"current_node\")\n    if current_native_id in (None, \"\"):\n        current_native_id = None\n    elif current_native_id not in mapping:\n        raise ChatGPTExportError(\n            f\"Current node {current_native_id!r} is absent from mapping.\"\n        )\n\n    exact_hash = blake3_hex(raw_bytes)\n    source_identifier = source_id(SOURCE_FORMAT, raw_bytes)\n    document_identifier = document_id_from_native(\n        \"chatgpt_export\",\n        \"conversation\",\n        conversation_id,\n    )\n\n    source_record = {\n        \"schema_id\": \"cics.source_record.v1\",\n        \"schema_version\": 1,\n        \"source_id\": source_identifier,\n        \"source_format\": SOURCE_FORMAT,\n        \"content_hash\": exact_hash,\n        \"byte_length\": len(raw_bytes),\n        \"media_type\": \"application/json\",\n    }\n    if observed_name:\n        source_record[\"observed_name\"] = Path(observed_name).name\n\n    document_record = {\n        \"schema_id\": \"cics.document_record.v1\",\n        \"schema_version\": 1,\n        \"document_id\": document_identifier,\n        \"source_id\": source_identifier,\n        \"document_type\": \"chatgpt_conversation\",\n        \"parser_id\": PARSER_ID,\n        \"parser_version\": PARSER_VERSION,\n        \"source_locator\": {\n            \"locator_type\": \"conversation\",\n            \"value\": conversation_id,\n        },\n        \"native_document_id\": conversation_id,\n        \"title\": data.get(\"title\", \"\"),\n        \"content_hash\": exact_hash,\n        \"metadata\": {\n            \"content_projection_policy\": CONTENT_PROJECTION_POLICY,\n        },\n    }\n\n    node_ids = {\n        native_id: node_id(document_identifier, native_id)\n        for native_id in mapping\n    }\n\n    message_ids: dict[str, str] = {}\n    for native_id, node in mapping.items():\n        message = node.get(\"message\")\n        if isinstance(message, dict):\n            native_message_id = message.get(\"id\")\n            locator = (\n                native_message_id\n                if isinstance(native_message_id, str) and native_message_id\n                else native_id\n            )\n            message_ids[native_id] = message_id(document_identifier, locator)\n\n    message_records = []\n    message_by_native_node: dict[str, dict[str, Any]] = {}\n    role_counts: Counter[str] = Counter()\n    content_type_counts: Counter[str] = Counter()\n\n    message_order = 0"
+          ]
+        },
+        "create_time": 1795930054.637,
+        "end_turn": null,
+        "id": "86165300-0466-4bcc-a3c6-c9df1fefb64b",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "43f98bbe-74ce-4489-94a5-0b67cea9889c",
+          "turn_exchange_id": "4f00d759-2aa3-4163-96eb-3557e890001a",
+          "turn_id": "267593ed-f1fb-5bd5-b5a9-45d65bc6f15b",
+          "working_turn_id": "4f00d759-2aa3-4163-96eb-3557e890001a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930080.395186,
+        "weight": 1
+      },
+      "parent": "d69a239b-e6d7-4790-9fc7-152977f01abe"
+    },
+    "88210575-72d7-403b-a17c-a1f75f88f08a": {
+      "children": [],
+      "id": "88210575-72d7-403b-a17c-a1f75f88f08a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The focused tests pass: **34 passed**. The parser migration has not broken the existing ChatGPT export or canonical schema tests.\n\nNext, run the full unit suite:\n\n```bash\n.venv/bin/python -m pytest -q\n```\n\nPaste the complete output. After that, I’ll add direct tests for the shared registry: all 12 schemas, custom schema roots, unknown schema names, and format validation."
+          ]
+        },
+        "create_time": 1795930274.715862,
+        "end_turn": true,
+        "id": "88210575-72d7-403b-a17c-a1f75f88f08a",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "z9msog",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 206,
+              "matched_text": "```bash\n.venv/bin/python -m pytest -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 165,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "5e315707-59d0-5c93-a801-5ea14862feff": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The focused tests pass: ",
+              "1": "34 passed",
+              "2": ". The parser migration has not broken the existing ChatGPT export or canonical schema tests.",
+              "3": "Next, run the full unit suite:",
+              "4": "5e315707-59d0-5c93-a801-5ea14862feff",
+              "5": null,
+              "6": "Paste the complete output. After that, I’ll add direct tests for the shared registry: all 12 schemas, custom schema roots, unknown schema names, and format validation."
+            },
+            "fallbackMarkdown": "The focused tests pass: **34 passed**\\. The parser migration has not broken the existing ChatGPT export or canonical schema tests.\n\nNext, run the full unit suite\\:\n\n```bash\n.venv/bin/python -m pytest -q\n```\n\nPaste the complete output. After that, I’ll add direct tests for the shared registry: all 12 schemas, custom schema roots, unknown schema names, and format validation.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "2e92ae77-9386-4212-8b3b-0874a4399b6b",
+          "request_id": "8f0ab4d9-b7a0-48f8-924c-ede30d403a25",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "67b2a7a3-dedb-4e50-9c4e-744e266cf8f2",
+          "turn_id": "c019d55f-a388-4f23-ad1b-10ea4f48349b",
+          "view_state": {},
+          "working_turn_id": "67b2a7a3-dedb-4e50-9c4e-744e266cf8f2"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930279.24869,
+        "weight": 1
+      },
+      "parent": "dc122075-c70c-4d2f-90c3-dfdfa58ae0e7"
+    },
+    "90a385bb-b7d0-4d38-bbc5-04e9dac94c72": {
+      "children": [
+        "5ad7de88-2eb3-480b-a1cb-3dac2add5f25"
+      ],
+      "id": "90a385bb-b7d0-4d38-bbc5-04e9dac94c72",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 8s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795930065.601372,
+        "end_turn": false,
+        "id": "90a385bb-b7d0-4d38-bbc5-04e9dac94c72",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 8,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "be97200c-b825-4f16-98c4-64480f1f9762",
+          "reasoning_end_time": 1795930065.5951982,
+          "reasoning_group_id": "358ade8b-b867-4814-b54c-51e21716ada9",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795930057.2294405,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "43f98bbe-74ce-4489-94a5-0b67cea9889c",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "4f00d759-2aa3-4163-96eb-3557e890001a",
+          "turn_id": "2318103e-7423-4277-9921-e16b0f33af64",
+          "working_turn_id": "4f00d759-2aa3-4163-96eb-3557e890001a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930065.614843,
+        "weight": 1
+      },
+      "parent": "86165300-0466-4bcc-a3c6-c9df1fefb64b"
+    },
+    "9a0ae00b-f2c2-4b59-a71b-7a311d4a9eba": {
+      "children": [
+        "d29db859-f170-4353-aaa8-2fc6832e361f"
+      ],
+      "id": "9a0ae00b-f2c2-4b59-a71b-7a311d4a9eba",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\"\"\"Deterministic parser for native ChatGPT conversation export JSON.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport math\nfrom collections import Counter\nfrom dataclasses import dataclass\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom typing import Any\n\nfrom jsonschema import Draft202012Validator, FormatChecker\n\nfrom cics.graph.validation import (\n    validate_conversation_graph,\n    validate_graph_edges,\n    validate_mapping_tree_projection,\n)\nfrom cics.provenance.hashing import blake3_hex\nfrom cics.provenance.identity import (\n    document_id_from_native,\n    edge_id,\n    message_id,\n    node_id,\n    source_id,\n)\n\n\nSOURCE_FORMAT = \"chatgpt_export_json\"\nPARSER_ID = \"cics.chatgpt_export\"\nPARSER_VERSION = \"1.0.0\"\nCONTENT_PROJECTION_POLICY = \"chatgpt_export_text_v1\"\n\nSCHEMA_FILES = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n}\n\n\nclass ChatGPTExportError(ValueError):\n    \"\"\"Raised when a ChatGPT export cannot be represented without data loss.\"\"\"\n\n\n@dataclass(frozen=True)\nclass ParsedConversation:\n    source_record: dict[str, Any]\n    document_record: dict[str, Any]\n    graph_record: dict[str, Any]\n    message_records: tuple[dict[str, Any], ...]\n    node_records: tuple[dict[str, Any], ...]\n    edge_records: tuple[dict[str, Any], ...]\n    report: dict[str, Any]\n\n\ndef _schema_validators(schema_root: Path) -> dict[str, Draft202012Validator]:\n    validators = {}\n    for name, filename in SCHEMA_FILES.items():\n        schema = json.loads((schema_root / filename).read_text(encoding=\"utf-8\"))\n        Draft202012Validator.check_schema(schema)\n        validators[name] = Draft202012Validator(\n            schema,\n            format_checker=FormatChecker(),\n        )\n    return validators\n\n\ndef _validate_record(\n    validator: Draft202012Validator,\n    record: dict[str, Any],\n    label: str,\n) -> None:\n    errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n    if errors:\n        details = \"; \".join(\n            f\"{label}{list(error.path)}: {error.message}\" for error in errors\n        )\n        raise ChatGPTExportError(details)\n\n\ndef _timestamp(value: Any) -> str | None:"
+          ]
+        },
+        "create_time": 1795930157.991,
+        "end_turn": null,
+        "id": "9a0ae00b-f2c2-4b59-a71b-7a311d4a9eba",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "381370fe-ae50-4dd1-b85f-70fb9afc3564",
+          "turn_exchange_id": "835dccf0-a94a-4e00-9334-a8e19120a52f",
+          "turn_id": "360f56e0-0365-51bf-bc98-e866dfff8017",
+          "working_turn_id": "835dccf0-a94a-4e00-9334-a8e19120a52f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930199.982424,
+        "weight": 1
+      },
+      "parent": "691ddc8f-2665-4285-a0be-a999e79324ef"
+    },
+    "a4590947-366f-445d-8eca-cf1cb8dc22d4": {
+      "children": [
+        "d69a239b-e6d7-4790-9fc7-152977f01abe"
+      ],
+      "id": "a4590947-366f-445d-8eca-cf1cb8dc22d4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 6s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795930035.235608,
+        "end_turn": false,
+        "id": "a4590947-366f-445d-8eca-cf1cb8dc22d4",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 6,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "0176271d-9b92-4517-a613-9233c7ccae6d",
+          "reasoning_end_time": 1795930035.2268448,
+          "reasoning_group_id": "f2ad6ab5-2104-4883-8e09-afae0283c14d",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795930028.4179173,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "47a9f948-0b5f-4b49-a35e-8694945333d5",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "ffb94c6f-50c7-41a6-918f-b4416a060a5f",
+          "turn_id": "de0a441f-6b5f-45d6-8ab6-8a45a8da7a4c",
+          "working_turn_id": "ffb94c6f-50c7-41a6-918f-b4416a060a5f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930035.246939,
+        "weight": 1
+      },
+      "parent": "c0166bc3-1aef-4f3f-95e8-a95c8aa2334d"
+    },
+    "a97e97d2-1355-4e11-ad56-ef75cec528ca": {
+      "children": [
+        "71833c96-11cd-4a2c-b534-13a8fc26335f"
+      ],
+      "id": "a97e97d2-1355-4e11-ad56-ef75cec528ca",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "52-    document_record: dict[str, Any] \\\n53-    graph_record: dict[str, Any] \\\n54-    message_records: tuple[dict[str, Any], ...] \\\n55-    node_records: tuple[dict[str, Any], ...] \\\n56-    edge_records: tuple[dict[str, Any], ...] \\\n57-    report: dict[str, Any] \\\n58- \\\n59- \\\n60:def **\\_schema_validators**(**schema_root**: Path) -> dict[str, Draft202012Validator]\\: \\\n61-    validators = {} \\\n62-    for name, filename in SCHEMA_FILES.items(): \\\n63:        schema = json.loads((**schema_root** / filename).read_text(encoding=\"utf-8\")) \\\n64-        Draft202012Validator.check_schema(schema) \\\n65:        **validators[**&#x6E;ame] = Draft202012Validator( \\\n66-            schema, \\\n67-            format_checker=FormatChecker(), \\\n68-        ) \\\n69-    return validators \\\n70- \\\n71- \\\n72:def **\\_validate_record**( \\\n73-    validator: Draft202012Validator, \\\n74-    record: dict[str, Any], \\\n75-    label: str, \\\n76-) -> None: \\\n77-    errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path)) \\\n78-    if errors: \\\n79-        details = \"; \".join( \\\n80-            f\"{label}{list(error.path)}: {error.message}\" for error in errors \\\n81-        ) \\\n82-        raise ChatGPTExportError(details) \\\n83- \\\n84- \\\n\\-- \\\n197-        ) \\\n198-    return roots[0] \\\n199- \\\n200- \\\n201-def parse_export_bytes( \\\n202-    raw_bytes: bytes, \\\n203-    \\*, \\\n204-    observed_name: str | None = None, \\\n205:    **schema_root**: Path | None = None, \\\n206-) -> ParsedConversation: \\\n207-    \"\"\"Parse one exact raw export payload into validated CICS records.\"\"\" \\\n208-    if not isinstance(raw_bytes, bytes) or not raw_bytes: \\\n209-        raise ChatGPTExportError(\"Input must be non-empty raw bytes.\") \\\n210- \\\n211-    try: \\\n212-        data = json.loads(raw_bytes.decode(\"utf-8\")) \\\n213-    except (UnicodeDecodeError, json.JSONDecodeError) as exc: \\\n214-        raise ChatGPTExportError(\"Input is not valid UTF-8 JSON.\") from exc \\\n215- \\\n216-    if not isinstance(data, dict): \\\n217-        raise ChatGPTExportError(\"Conversation export root must be a JSON object.\") \\\n\\-- \\\n482-        \"parser_id\": PARSER_ID, \\\n483-        \"parser_version\": PARSER_VERSION, \\\n484-        \"metadata\": { \\\n485-            \"root_node_id\": node_ids[root_native_id], \\\n486-            \"source_current_node\": data.get(\"current_node\"), \\\n487-        }, \\\n488-    } \\\n489- \\\n490:    **schema_root** = **schema_root** or Path(\\_\\_file\\_\\_).resolve().parents[3] / \"schemas\" \\\n491:    validators = **\\_schema_validators**(Path(**schema_root**)) \\\n492- \\\n493:    **\\_validate_record**(**validators[**\"source\"], source_record, \"source\") \\\n494:    **\\_validate_record**(**validators[**\"document\"], document_record, \"document\") \\\n495:    **\\_validate_record**(**validators[**\"conversation_graph\"], graph_record, \"graph\") \\\n496- \\\n497-    for index, record in enumerate(message_records): \\\n498:        **\\_validate_record**(**validators[**\"message\"], record, f\"message[{index}]\") \\\n499-    for index, record in enumerate(node_records): \\\n500:        **\\_validate_record**(**validators[**\"graph_node\"], record, f\"node[{index}]\") \\\n501-    for index, record in enumerate(edge_records): \\\n502:        **\\_validate_record**(**validators[**\"graph_edge\"], record, f\"edge[{index}]\") \\\n503- \\\n504-    validate_conversation_graph(graph_record, node_records, message_records) \\\n505-    validate_mapping_tree_projection(graph_record, node_records, message_records) \\\n506-    validate_graph_edges(graph_record, node_records, message_records, edge_records) \\\n507- \\\n508-    report = { \\\n509-        \"conversation_id\": conversation_id, \\\n510-        \"document_id\": document_identifier, \\\n511-        \"source_id\": source_identifier, \\\n512-        \"mapping_node_count\": len(node_records), \\\n513-        \"message_count\": len(message_records), \\\n514-        \"structural_node_count\": len(node_records) - len(message_records), \\\n\\-- \\\n529-        edge_records=tuple(edge_records), \\\n530-        report=report, \\\n531-    ) \\\n532- \\\n533- \\\n534-def parse_export_file( \\\n535-    path: str | Path, \\\n536-    \\*, \\\n537:    **schema_root**: Path | None = None, \\\n538-) -> ParsedConversation: \\\n539-    \"\"\"Parse one export file without changing it.\"\"\" \\\n540-    source_path = Path(path) \\\n541-    return parse_export_bytes( \\\n542-        source_path.read_bytes(), \\\n543-        observed_name=source_path.name, \\\n544:        **schema_root**=**schema_root**, \\\n545-    )\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795930086.187,
+        "end_turn": null,
+        "id": "a97e97d2-1355-4e11-ad56-ef75cec528ca",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "bd8c2a94-4055-427e-ac1b-0070570b20dc",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "ca13fc57-a84f-411a-9cda-9d1d012406be",
+          "turn_id": "5491eae1-9f18-54b6-8cc1-388781dbee21",
+          "working_turn_id": "ca13fc57-a84f-411a-9cda-9d1d012406be"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930105.938642,
+        "weight": 1
+      },
+      "parent": "5ad7de88-2eb3-480b-a1cb-3dac2add5f25"
+    },
+    "b970e02e-9bdf-423f-9ce1-146f22466826": {
+      "children": [
+        "c0166bc3-1aef-4f3f-95e8-a95c8aa2334d"
+      ],
+      "id": "b970e02e-9bdf-423f-9ce1-146f22466826",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The canonical identity layer already supports R1's artifact identity requirements.\n\n- `new_artifact_id()` generates UUID-based `art_` identifiers.\n- `validate_artifact_id()` enforces the artifact ID format.\n- This matches the `artifact_metadata_v1` and `artifact_event_v1` schemas.\n- No new artifact identity mechanism is needed.\n\nOne important distinction: artifact IDs are intentionally UUID-based rather than content-addressed. The content hash identifies the current governed content; the artifact ID identifies the persistent artifact across revisions.\n\n## Consolidation assessment\n\nThe donor review establishes that CICS should preserve selected behavior, not promote either donor system wholesale.\n\n| Foundation | Current position | Remaining work |\n|---|---|---|\n| Provenance identity and hashing | Implemented | Reuse |\n| Canonical record schemas | Implemented | Expand tests |\n| ChatGPT export parser | Implemented and tested | Graph-edge emission |\n| Graph validation | Partial | General edge integrity |\n| Configuration projections | Implemented locally | Retain and test |\n| Schema registry | Not established | Implement |\n| Manifest serialization and metadata | Not established | Implement |\n| Cross-manifest validation | Not established | Implement |\n| R3 corpus controls | Donor assessed | Integrate as policy |\n| R1 artifact lifecycle | Donor assessed | Implement canonical service |\n\nThe parser has already passed the real-corpus structural check, and the full test suite previously passed 113 tests. Those are useful milestones, but they do not satisfy the manifest and referential-integrity acceptance gates.\n\n## Recommended implementation sequence\n\n1. **Shared schema infrastructure:** centralize Draft 2020-12 schema loading, validation, and format checking.\n2. **Canonical manifests:** implement schema-ordered JSONL serialization, deterministic record ordering, BLAKE3 byte hashes, and companion metadata.\n3. **Corpus controls:** integrate R3's useful policy behavior without its path-derived identity or hard-coded paths.\n4. **Referential integrity:** validate source/document/message/graph relationships, including unresolved and ambiguous edge evidence.\n5. **Artifact lifecycle:** implement R1's state machine through canonical metadata and append-only events.\n6. **Acceptance testing:** test deterministic rebuilds, relocation portability, manifest hashes, event sequencing, and cross-manifest integrity.\n\nChunking, embeddings, and Qdrant remain out of scope until these gates pass.\n\n## Proposed next action\n\nI recommend starting with the shared schema infrastructure. It is the lowest-level missing dependency and will support both manifest validation and the artifact lifecycle.\n\nNo implementation has been performed as part of this review.\n\n**Do you authorize beginning that implementation, with the existing CICS consolidation constraints and one command at a time?**"
+          ]
+        },
+        "create_time": 1795929994.514459,
+        "end_turn": true,
+        "id": "b970e02e-9bdf-423f-9ce1-146f22466826",
+        "metadata": {
+          "branching_from_conversation_id": "6b0bb68e-e604-83e8-87b0-da18553a14eb",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (48)",
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"12\"]))),__dil.jsx(\"text\",null,__dilConstants[\"13\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"14\"]),__dil.jsx(\"text\",null,__dilConstants[\"15\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"16\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"17\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"18\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"19\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"20\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"21\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"22\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"23\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"24\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"25\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"26\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"27\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"28\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"29\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"30\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"31\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"32\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"33\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"34\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"35\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"36\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"37\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"38\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"39\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"40\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"41\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"42\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"43\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"44\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"45\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"46\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"47\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"48\"])))),__dil.jsx(\"text\",null,__dilConstants[\"49\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"50\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"51\"]),__dilConstants[\"52\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"53\"]),__dilConstants[\"54\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"55\"]),__dilConstants[\"56\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"57\"]),__dilConstants[\"58\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"59\"]),__dilConstants[\"60\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"61\"]),__dilConstants[\"62\"]))),__dil.jsx(\"text\",null,__dilConstants[\"63\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"64\"]),__dil.jsx(\"text\",null,__dilConstants[\"65\"]),__dil.jsx(\"text\",null,__dilConstants[\"66\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"67\"])));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The canonical identity layer already supports R1's artifact identity requirements.",
+              "1": "new_artifact_id()",
+              "2": " generates UUID-based ",
+              "3": "art_",
+              "4": " identifiers.",
+              "5": "validate_artifact_id()",
+              "6": " enforces the artifact ID format.",
+              "7": "This matches the ",
+              "8": "artifact_metadata_v1",
+              "9": " and ",
+              "10": "artifact_event_v1",
+              "11": " schemas.",
+              "12": "No new artifact identity mechanism is needed.",
+              "13": "One important distinction: artifact IDs are intentionally UUID-based rather than content-addressed. The content hash identifies the current governed content; the artifact ID identifies the persistent artifact across revisions.",
+              "14": "Consolidation assessment",
+              "15": "The donor review establishes that CICS should preserve selected behavior, not promote either donor system wholesale.",
+              "16": "Foundation",
+              "17": "Current position",
+              "18": "Remaining work",
+              "19": "Provenance identity and hashing",
+              "20": "Implemented",
+              "21": "Reuse",
+              "22": "Canonical record schemas",
+              "23": "Implemented",
+              "24": "Expand tests",
+              "25": "ChatGPT export parser",
+              "26": "Implemented and tested",
+              "27": "Graph-edge emission",
+              "28": "Graph validation",
+              "29": "Partial",
+              "30": "General edge integrity",
+              "31": "Configuration projections",
+              "32": "Implemented locally",
+              "33": "Retain and test",
+              "34": "Schema registry",
+              "35": "Not established",
+              "36": "Implement",
+              "37": "Manifest serialization and metadata",
+              "38": "Not established",
+              "39": "Implement",
+              "40": "Cross-manifest validation",
+              "41": "Not established",
+              "42": "Implement",
+              "43": "R3 corpus controls",
+              "44": "Donor assessed",
+              "45": "Integrate as policy",
+              "46": "R1 artifact lifecycle",
+              "47": "Donor assessed",
+              "48": "Implement canonical service",
+              "49": "The parser has already passed the real-corpus structural check, and the full test suite previously passed 113 tests. Those are useful milestones, but they do not satisfy the manifest and referential-integrity acceptance gates.",
+              "50": "Recommended implementation sequence",
+              "51": "Shared schema infrastructure:",
+              "52": " centralize Draft 2020-12 schema loading, validation, and format checking.",
+              "53": "Canonical manifests:",
+              "54": " implement schema-ordered JSONL serialization, deterministic record ordering, BLAKE3 byte hashes, and companion metadata.",
+              "55": "Corpus controls:",
+              "56": " integrate R3's useful policy behavior without its path-derived identity or hard-coded paths.",
+              "57": "Referential integrity:",
+              "58": " validate source/document/message/graph relationships, including unresolved and ambiguous edge evidence.",
+              "59": "Artifact lifecycle:",
+              "60": " implement R1's state machine through canonical metadata and append-only events.",
+              "61": "Acceptance testing:",
+              "62": " test deterministic rebuilds, relocation portability, manifest hashes, event sequencing, and cross-manifest integrity.",
+              "63": "Chunking, embeddings, and Qdrant remain out of scope until these gates pass.",
+              "64": "Proposed next action",
+              "65": "I recommend starting with the shared schema infrastructure. It is the lowest-level missing dependency and will support both manifest validation and the artifact lifecycle.",
+              "66": "No implementation has been performed as part of this review.",
+              "67": "Do you authorize beginning that implementation, with the existing CICS consolidation constraints and one command at a time?"
+            },
+            "fallbackMarkdown": "The canonical identity layer already supports R1's artifact identity requirements.\n\n- `new_artifact_id()` generates UUID-based `art_` identifiers.\n- `validate_artifact_id()` enforces the artifact ID format.\n- This matches the `artifact_metadata_v1` and `artifact_event_v1` schemas.\n- No new artifact identity mechanism is needed.\n\nOne important distinction: artifact IDs are intentionally UUID-based rather than content-addressed. The content hash identifies the current governed content; the artifact ID identifies the persistent artifact across revisions.\n\n## Consolidation assessment\n\nThe donor review establishes that CICS should preserve selected behavior, not promote either donor system wholesale.\n\n| Foundation | Current position | Remaining work |\n|--------|--------|--------|\n| Provenance identity and hashing | Implemented | Reuse |\n| Canonical record schemas | Implemented | Expand tests |\n| ChatGPT export parser | Implemented and tested | Graph-edge emission |\n| Graph validation | Partial | General edge integrity |\n| Configuration projections | Implemented locally | Retain and test |\n| Schema registry | Not established | Implement |\n| Manifest serialization and metadata | Not established | Implement |\n| Cross-manifest validation | Not established | Implement |\n| R3 corpus controls | Donor assessed | Integrate as policy |\n| R1 artifact lifecycle | Donor assessed | Implement canonical service |\n\nThe parser has already passed the real-corpus structural check, and the full test suite previously passed 113 tests. Those are useful milestones, but they do not satisfy the manifest and referential-integrity acceptance gates.\n\n## Recommended implementation sequence\n\n1. **Shared schema infrastructure\\:** centralize Draft 2020-12 schema loading, validation, and format checking.\n2. **Canonical manifests\\:** implement schema-ordered JSONL serialization, deterministic record ordering, BLAKE3 byte hashes, and companion metadata.\n3. **Corpus controls\\:** integrate R3's useful policy behavior without its path-derived identity or hard-coded paths.\n4. **Referential integrity\\:** validate source/document/message/graph relationships, including unresolved and ambiguous edge evidence.\n5. **Artifact lifecycle\\:** implement R1's state machine through canonical metadata and append-only events.\n6. **Acceptance testing\\:** test deterministic rebuilds, relocation portability, manifest hashes, event sequencing, and cross-manifest integrity.\n\nChunking, embeddings, and Qdrant remain out of scope until these gates pass.\n\n## Proposed next action\n\nI recommend starting with the shared schema infrastructure. It is the lowest-level missing dependency and will support both manifest validation and the artifact lifecycle.\n\nNo implementation has been performed as part of this review.\n\n**Do you authorize beginning that implementation, with the existing CICS consolidation constraints and one command at a time?**",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "67a4d672-85af-4ef5-bc05-24b112415bb1",
+          "view_state": {},
+          "working_turn_id": "4176e6a0-3019-4bd1-bda1-e906bc3340c0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930021.725918,
+        "weight": 1
+      },
+      "parent": "3c355b29-e943-4cd0-949e-5812584cda9e"
+    },
+    "c0166bc3-1aef-4f3f-95e8-a95c8aa2334d": {
+      "children": [
+        "a4590947-366f-445d-8eca-cf1cb8dc22d4"
+      ],
+      "id": "c0166bc3-1aef-4f3f-95e8-a95c8aa2334d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "**Do you authorize beginning that implementation, with the existing CICS consolidation constraints and one command at a time?**\n\nyes"
+          ]
+        },
+        "create_time": 1795930027.006,
+        "end_turn": null,
+        "id": "c0166bc3-1aef-4f3f-95e8-a95c8aa2334d",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "47a9f948-0b5f-4b49-a35e-8694945333d5",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "ffb94c6f-50c7-41a6-918f-b4416a060a5f",
+          "turn_id": "dfcf933b-bef4-5ac4-8005-cf0095acf279",
+          "working_turn_id": "ffb94c6f-50c7-41a6-918f-b4416a060a5f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930046.942756,
+        "weight": 1
+      },
+      "parent": "b970e02e-9bdf-423f-9ce1-146f22466826"
+    },
+    "c28c0050-d339-40aa-8663-1dc7a364db47": {
+      "children": [
+        "1c2b4e24-1787-4b0f-b284-29d2249f9d9d"
+      ],
+      "id": "c28c0050-d339-40aa-8663-1dc7a364db47",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 4s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795930222.812884,
+        "end_turn": false,
+        "id": "c28c0050-d339-40aa-8663-1dc7a364db47",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 4,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7fc31e1a-56c7-48f8-bc63-bf231a0e2a6c",
+          "reasoning_end_time": 1795930222.8075016,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795930218.127525,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "24cf38bf-d1ad-4960-b0c6-a09aef14dd42",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "7741aab4-d9b1-43db-9b7a-6215bbf48d35",
+          "turn_id": "fc50f5f1-823d-458d-b438-8ca3bb781833",
+          "working_turn_id": "7741aab4-d9b1-43db-9b7a-6215bbf48d35"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930222.812884,
+        "weight": 1
+      },
+      "parent": "c9a2ac9a-2b7f-45b2-a0e6-36fad85b40be"
+    },
+    "c9a2ac9a-2b7f-45b2-a0e6-36fad85b40be": {
+      "children": [
+        "c28c0050-d339-40aa-8663-1dc7a364db47"
+      ],
+      "id": "c9a2ac9a-2b7f-45b2-a0e6-36fad85b40be",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Created src/cics/schemas.py \\\nUpdated src/cics/ingestion/chatgpt_export.py \\\nRegistered schemas: 12 \\\n(**deck@ExosSteamDeck chat_intelligence_and_continuity_system**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795930216.907,
+        "end_turn": null,
+        "id": "c9a2ac9a-2b7f-45b2-a0e6-36fad85b40be",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "24cf38bf-d1ad-4960-b0c6-a09aef14dd42",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "7741aab4-d9b1-43db-9b7a-6215bbf48d35",
+          "turn_id": "6b40f2f9-6317-5839-8171-b56f318d6a43",
+          "working_turn_id": "7741aab4-d9b1-43db-9b7a-6215bbf48d35"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930238.213659,
+        "weight": 1
+      },
+      "parent": "ebe2a78e-528e-49b9-ac26-c90b0f232c36"
+    },
+    "cab13252-6b17-4f08-b1e6-b13e17f9e967": {
+      "children": [
+        "3c31c4b7-6a0e-4453-805f-cdd9cdead662"
+      ],
+      "id": "cab13252-6b17-4f08-b1e6-b13e17f9e967",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The package has no existing schema module. I recommend adding `src/cics/schemas.py` rather than a nested package: this is a small shared service, and it keeps the current package structure simple.\n\nThe registry will:\n- Discover the repository's canonical `schemas/` directory by default.\n- Accept an explicit schema root, preserving parser testability.\n- Validate schema definitions with `Draft202012Validator.check_schema()`.\n- Cache compiled validators per schema root and filename.\n- Use `FormatChecker()` consistently.\n- Expose named lookup and record-validation functions.\n- Keep graph and cross-manifest integrity checks outside this module.\n\nWe should first check the current working tree so the edit does not overwrite or conflict with other in-progress changes.\n\nRun this read-only command:\n\n```bash\ngit status --short\n```\n\nPaste the output. Then I’ll provide one guarded edit command to add the shared registry and migrate the parser without changing its public API."
+          ]
+        },
+        "create_time": 1795930121.437913,
+        "end_turn": true,
+        "id": "cab13252-6b17-4f08-b1e6-b13e17f9e967",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "1l6zy8",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git status --short",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 835,
+              "matched_text": "```bash\ngit status --short\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 805,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "f950a12c-68b0-59f3-b35a-dcf201b05932": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"11\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"15\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"16\"]))),__dil.jsx(\"text\",null,__dilConstants[\"17\"]),__dil.jsx(\"text\",null,__dilConstants[\"18\"]),(__dilConstants[\"20\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"19\"]}):__dilConstants[\"20\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"20\"].value}):__dilConstants[\"20\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"20\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"21\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The package has no existing schema module. I recommend adding ",
+              "1": "src/cics/schemas.py",
+              "2": " rather than a nested package: this is a small shared service, and it keeps the current package structure simple.",
+              "3": "The registry will:",
+              "4": "Discover the repository's canonical ",
+              "5": "schemas/",
+              "6": " directory by default.",
+              "7": "Accept an explicit schema root, preserving parser testability.",
+              "8": "Validate schema definitions with ",
+              "9": "Draft202012Validator.check_schema()",
+              "10": ".",
+              "11": "Cache compiled validators per schema root and filename.",
+              "12": "Use ",
+              "13": "FormatChecker()",
+              "14": " consistently.",
+              "15": "Expose named lookup and record-validation functions.",
+              "16": "Keep graph and cross-manifest integrity checks outside this module.",
+              "17": "We should first check the current working tree so the edit does not overwrite or conflict with other in-progress changes.",
+              "18": "Run this read-only command:",
+              "19": "f950a12c-68b0-59f3-b35a-dcf201b05932",
+              "20": null,
+              "21": "Paste the output. Then I’ll provide one guarded edit command to add the shared registry and migrate the parser without changing its public API."
+            },
+            "fallbackMarkdown": "The package has no existing schema module. I recommend adding `src/cics/schemas.py` rather than a nested package: this is a small shared service, and it keeps the current package structure simple.\n\nThe registry will\\:\n\n- Discover the repository's canonical `schemas/` directory by default.\n- Accept an explicit schema root, preserving parser testability.\n- Validate schema definitions with `Draft202012Validator.check_schema()`\\.\n- Cache compiled validators per schema root and filename.\n- Use `FormatChecker()` consistently.\n- Expose named lookup and record-validation functions.\n- Keep graph and cross-manifest integrity checks outside this module.\n\nWe should first check the current working tree so the edit does not overwrite or conflict with other in-progress changes.\n\nRun this read-only command\\:\n\n```bash\ngit status --short\n```\n\nPaste the output. Then I’ll provide one guarded edit command to add the shared registry and migrate the parser without changing its public API.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f16bc0c3-7153-420e-bf44-442a52a84519",
+          "request_id": "2fd87330-b132-4abc-b250-3a95b4b95066",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "711eda5a-9ba3-4769-8496-7e792c9f3005",
+          "turn_id": "2e203ebe-0579-47b1-9505-e5ec10f6a4a8",
+          "view_state": {},
+          "working_turn_id": "711eda5a-9ba3-4769-8496-7e792c9f3005"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930128.255067,
+        "weight": 1
+      },
+      "parent": "f16bc0c3-7153-420e-bf44-442a52a84519"
+    },
+    "d12c40b4-a7e3-4098-a88b-d0c4c84eeac7": {
+      "children": [
+        "691ddc8f-2665-4285-a0be-a999e79324ef"
+      ],
+      "id": "d12c40b4-a7e3-4098-a88b-d0c4c84eeac7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a few seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795930142.331566,
+        "end_turn": false,
+        "id": "d12c40b4-a7e3-4098-a88b-d0c4c84eeac7",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 3,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "12b4f855-0488-4fa9-a08b-aeb6554b08d2",
+          "reasoning_end_time": 1795930142.3283215,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795930138.85634,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "ef20068c-de5c-4ac6-8126-1118befd5524",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "991a771f-c3a1-4744-b580-7f6642309cf4",
+          "turn_id": "17d68c5d-004f-49e6-936d-abbc98fb2a4e",
+          "working_turn_id": "991a771f-c3a1-4744-b580-7f6642309cf4"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930142.331566,
+        "weight": 1
+      },
+      "parent": "3c31c4b7-6a0e-4453-805f-cdd9cdead662"
+    },
+    "d29db859-f170-4353-aaa8-2fc6832e361f": {
+      "children": [
+        "82dd3412-24c9-461c-9be8-ef3618f93024"
+      ],
+      "id": "d29db859-f170-4353-aaa8-2fc6832e361f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "3ccf16a4-264f-49a9-b82a-34d79c359852",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "I’m planning a shared validation module that centralizes the twelve schema filenames, loads validators from an optional schema root, and exposes consistent validation errors. The parser will translate those errors into its existing exception type without duplicating rules.",
+              "finished": true,
+              "summary": "Designing validation integration"
+            },
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Designed validation integration"
+            }
+          ]
+        },
+        "create_time": 1795930170.666699,
+        "end_turn": false,
+        "id": "d29db859-f170-4353-aaa8-2fc6832e361f",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "3ccf16a4-264f-49a9-b82a-34d79c359852",
+          "reasoning_group_id": "ec3a6f0c-b6e6-4a89-a39d-7ce4d73f2396",
+          "reasoning_start_time": 1795930158.7094467,
+          "reasoning_status": "is_reasoning",
+          "request_id": "381370fe-ae50-4dd1-b85f-70fb9afc3564",
+          "resolved_model_slug": "gpt-6-mini",
+          "summary_type": "raw_cot",
+          "tool_icons": [],
+          "turn_exchange_id": "835dccf0-a94a-4e00-9334-a8e19120a52f",
+          "turn_id": "1eca6da5-22c1-4160-aeca-039e0b6afc2a",
+          "working_turn_id": "835dccf0-a94a-4e00-9334-a8e19120a52f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930171.616071,
+        "weight": 1
+      },
+      "parent": "9a0ae00b-f2c2-4b59-a71b-7a311d4a9eba"
+    },
+    "d69a239b-e6d7-4790-9fc7-152977f01abe": {
+      "children": [
+        "86165300-0466-4bcc-a3c6-c9df1fefb64b"
+      ],
+      "id": "d69a239b-e6d7-4790-9fc7-152977f01abe",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Authorization confirmed. We’ll begin the CICS consolidation implementation under the established constraints:\n\n- One command at a time.\n- No GACP, chunking, embeddings, or Qdrant.\n- Preserve existing canonical identity and hashing implementations.\n- No unrelated Steam Deck changes.\n- No commits or pushes.\n- Inspect before editing; validate each change with the project `.venv`.\n\n**Step 1 — inspect the existing schema-loading implementation.**\n\nThe ChatGPT export parser already uses `Draft202012Validator` and `FormatChecker`. Before creating shared infrastructure, we need to see exactly how it loads schemas so the new implementation reuses rather than duplicates that logic.\n\nRun this single read-only command from the CICS repository root:\n\n```bash\nsed -n '1,300p' src/cics/ingestion/chatgpt_export.py\n```\n\nPaste the output. We’ll use it to define the smallest safe shared-schema change."
+          ]
+        },
+        "create_time": 1795930032.049061,
+        "end_turn": true,
+        "id": "d69a239b-e6d7-4790-9fc7-152977f01abe",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "u5e0jq",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,300p' src/cics/ingestion/chatgpt_export.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 816,
+              "matched_text": "```bash\nsed -n '1,300p' src/cics/ingestion/chatgpt_export.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 752,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "46c3b208-6eb4-5ca1-9f0d-13669ee616c2": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"1\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"5\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]))),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"9\"])),__dil.jsx(\"text\",null,__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"]),__dil.jsx(\"text\",null,__dilConstants[\"15\"]),(__dilConstants[\"17\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"16\"]}):__dilConstants[\"17\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"17\"].value}):__dilConstants[\"17\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"17\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"18\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Authorization confirmed. We’ll begin the CICS consolidation implementation under the established constraints:",
+              "1": "One command at a time.",
+              "2": "No GACP, chunking, embeddings, or Qdrant.",
+              "3": "Preserve existing canonical identity and hashing implementations.",
+              "4": "No unrelated Steam Deck changes.",
+              "5": "No commits or pushes.",
+              "6": "Inspect before editing; validate each change with the project ",
+              "7": ".venv",
+              "8": ".",
+              "9": "Step 1 — inspect the existing schema-loading implementation.",
+              "10": "The ChatGPT export parser already uses ",
+              "11": "Draft202012Validator",
+              "12": " and ",
+              "13": "FormatChecker",
+              "14": ". Before creating shared infrastructure, we need to see exactly how it loads schemas so the new implementation reuses rather than duplicates that logic.",
+              "15": "Run this single read-only command from the CICS repository root:",
+              "16": "46c3b208-6eb4-5ca1-9f0d-13669ee616c2",
+              "17": null,
+              "18": "Paste the output. We’ll use it to define the smallest safe shared-schema change."
+            },
+            "fallbackMarkdown": "Authorization confirmed. We’ll begin the CICS consolidation implementation under the established constraints\\:\n\n- One command at a time.\n- No GACP, chunking, embeddings, or Qdrant.\n- Preserve existing canonical identity and hashing implementations.\n- No unrelated Steam Deck changes.\n- No commits or pushes.\n- Inspect before editing; validate each change with the project `.venv`\\.\n\n**Step 1 — inspect the existing schema-loading implementation.**\n\nThe ChatGPT export parser already uses `Draft202012Validator` and `FormatChecker`\\. Before creating shared infrastructure, we need to see exactly how it loads schemas so the new implementation reuses rather than duplicates that logic.\n\nRun this single read-only command from the CICS repository root\\:\n\n```bash\nsed -n '1,300p' src/cics/ingestion/chatgpt_export.py\n```\n\nPaste the output. We’ll use it to define the smallest safe shared-schema change.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "a4590947-366f-445d-8eca-cf1cb8dc22d4",
+          "request_id": "47a9f948-0b5f-4b49-a35e-8694945333d5",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "ffb94c6f-50c7-41a6-918f-b4416a060a5f",
+          "turn_id": "de0a441f-6b5f-45d6-8ab6-8a45a8da7a4c",
+          "view_state": {},
+          "working_turn_id": "ffb94c6f-50c7-41a6-918f-b4416a060a5f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930038.76128,
+        "weight": 1
+      },
+      "parent": "a4590947-366f-445d-8eca-cf1cb8dc22d4"
+    },
+    "dc122075-c70c-4d2f-90c3-dfdfa58ae0e7": {
+      "children": [
+        "88210575-72d7-403b-a17c-a1f75f88f08a"
+      ],
+      "id": "dc122075-c70c-4d2f-90c3-dfdfa58ae0e7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "the format of your output was messed up. please repeat that"
+          ]
+        },
+        "create_time": 1795930271.534,
+        "end_turn": null,
+        "id": "dc122075-c70c-4d2f-90c3-dfdfa58ae0e7",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "8f0ab4d9-b7a0-48f8-924c-ede30d403a25",
+          "turn_exchange_id": "67b2a7a3-dedb-4e50-9c4e-744e266cf8f2",
+          "turn_id": "644d9142-968b-56c4-b7e1-ef5f8ecd84a9",
+          "working_turn_id": "67b2a7a3-dedb-4e50-9c4e-744e266cf8f2"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930277.762456,
+        "weight": 1
+      },
+      "parent": "29c8427a-6bb0-4f9f-92a4-87659a7f9095"
+    },
+    "ebe2a78e-528e-49b9-ac26-c90b0f232c36": {
+      "children": [
+        "c9a2ac9a-2b7f-45b2-a0e6-36fad85b40be"
+      ],
+      "id": "ebe2a78e-528e-49b9-ac26-c90b0f232c36",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The parser’s schema mapping is local, and its validation error type is part of the parser’s behavior. The migration will centralize all 12 schema definitions while preserving `ChatGPTExportError` for invalid ChatGPT records and keeping the existing `schema_root` override.\n\nI’ll avoid caching validators in this first pass. That prevents stale compiled schemas when tests or callers supply a custom schema directory.Run this single guarded edit command from the repository root. It creates `src/cics/schemas.py` and updates only the parser; it aborts if the expected source blocks differ or the new module already exists.\n\n```bash\npython - <<'PY'\nfrom pathlib import Path\n\nroot = Path.cwd()\nmodule_path = root / \"src/cics/schemas.py\"\nparser_path = root / \"src/cics/ingestion/chatgpt_export.py\"\nschema_dir = root / \"schemas\"\n\nif module_path.exists():\n    raise SystemExit(f\"ABORT: {module_path} already exists.\")\nif not parser_path.is_file():\n    raise SystemExit(f\"ABORT: parser not found: {parser_path}\")\n\nschema_files = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n    \"chunk\": \"chunk_record_v1.json\",\n    \"embedding_manifest\": \"embedding_manifest_record_v1.json\",\n    \"vector_payload\": \"vector_payload_v1.json\",\n    \"artifact_metadata\": \"artifact_metadata_v1.json\",\n    \"artifact_event\": \"artifact_event_v1.json\",\n    \"entity\": \"entity_v1.json\",\n}\nmissing = [name for name in schema_files.values() if not (schema_dir / name).is_file()]\nif missing:\n    raise SystemExit(f\"ABORT: canonical schema files missing: {missing}\")\n\nsource = parser_path.read_text(encoding=\"utf-8\")\n\nold_import = \"from jsonschema import Draft202012Validator, FormatChecker\\n\"\nnew_import = (\n    \"from cics.schemas import (\\n\"\n    \"    SCHEMA_FILES,\\n\"\n    \"    SchemaValidationError,\\n\"\n    \"    load_validators,\\n\"\n    \"    validate_record as validate_schema_record,\\n\"\n    \")\\n\"\n)\nold_mapping = '''SCHEMA_FILES = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n}\n'''\nold_helpers = '''def _schema_validators(schema_root: Path) -> dict[str, Draft202012Validator]:\n    validators = {}\n    for name, filename in SCHEMA_FILES.items():\n        schema = json.loads((schema_root / filename).read_text(encoding=\"utf-8\"))\n        Draft202012Validator.check_schema(schema)\n        validators[name] = Draft202012Validator(\n            schema,\n            format_checker=FormatChecker(),\n        )\n    return validators\n\n\ndef _validate_record(\n    validator: Draft202012Validator,\n    record: dict[str, Any],\n    label: str,\n) -> None:\n    errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n    if errors:\n        details = \"; \".join(\n            f\"{label}{list(error.path)}: {error.message}\" for error in errors\n        )\n        raise ChatGPTExportError(details)\n'''\nnew_helpers = '''def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n    try:\n        validate_schema_record(validator, record, label)\n    except SchemaValidationError as exc:\n        raise ChatGPTExportError(str(exc)) from exc\n'''\n\nfor label, old in (\n    (\"jsonschema import\", old_import),\n    (\"local schema mapping\", old_mapping),\n    (\"local schema helpers\", old_helpers),\n):\n    if source.count(old) != 1:\n        raise SystemExit(f\"ABORT: expected exactly one match for {label}.\")\n\nsource = source.replace(old_import, new_import, 1)\nsource = source.replace(old_mapping, \"\", 1)\nsource = source.replace(old_helpers, new_helpers, 1)\n\nold_loader_call = '''    schema_root = schema_root or Path(__file__).resolve().parents[3] / \"schemas\"\n    validators = _schema_validators(Path(schema_root))\n'''\nnew_loader_call = '''    validators = load_validators(schema_root, names=SCHEMA_FILES)\n'''\nif source.count(old_loader_call) != 1:\n    raise SystemExit(\"ABORT: expected exactly one parser schema-loader call.\")\n\nsource = source.replace(old_loader_call, new_loader_call, 1)\n\nmodule = '''\"\"\"Shared loading and validation for canonical CICS JSON schemas.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom pathlib import Path\nfrom typing import Any, Iterable\n\nfrom jsonschema import Draft202012Validator, FormatChecker\n\n\nSCHEMA_FILES = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n    \"chunk\": \"chunk_record_v1.json\",\n    \"embedding_manifest\": \"embedding_manifest_record_v1.json\",\n    \"vector_payload\": \"vector_payload_v1.json\",\n    \"artifact_metadata\": \"artifact_metadata_v1.json\",\n    \"artifact_event\": \"artifact_event_v1.json\",\n    \"entity\": \"entity_v1.json\",\n}\n\n\nclass SchemaValidationError(ValueError):\n    \"\"\"Raised when a record does not satisfy its canonical JSON schema.\"\"\"\n\n\ndef default_schema_root() -> Path:\n    \"\"\"Return the repository's canonical schemas directory.\"\"\"\n    return Path(__file__).resolve().parents[2] / \"schemas\"\n\n\ndef load_validators(\n    schema_root: str | Path | None = None,\n    *,\n    names: Iterable[str] | None = None,\n) -> dict[str, Draft202012Validator]:\n    \"\"\"Load and compile selected canonical schemas.\n\n    An explicit schema root supports isolated tests and controlled schema\n    directories. If names is omitted, all registered schemas are loaded.\n    \"\"\"\n    root = Path(schema_root) if schema_root is not None else default_schema_root()\n    selected = tuple(SCHEMA_FILES if names is None else names)\n    unknown = sorted(set(selected) - SCHEMA_FILES.keys())\n    if unknown:\n        raise KeyError(f\"Unknown CICS schema names: {unknown}\")\n\n    validators: dict[str, Draft202012Validator] = {}\n    for name in selected:\n        schema_path = root / SCHEMA_FILES[name]\n        schema = json.loads(schema_path.read_text(encoding=\"utf-8\"))\n        Draft202012Validator.check_schema(schema)\n        validators[name] = Draft202012Validator(\n            schema,\n            format_checker=FormatChecker(),\n        )\n    return validators\n\n\ndef validate_record(\n    validator: Draft202012Validator,\n    record: dict[str, Any],\n    label: str = \"record\",\n) -> None:\n    \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n    errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n    if errors:\n        details = \"; \".join(\n            f\"{label}{list(error.path)}: {error.message}\" for error in errors\n        )\n        raise SchemaValidationError(details)\n'''\n\nmodule_path.write_text(module, encoding=\"utf-8\")\nparser_path.write_text(source, encoding=\"utf-8\")\nprint(\"Created src/cics/schemas.py\")\nprint(\"Updated src/cics/ingestion/chatgpt_export.py\")\nprint(\"Registered schemas:\", len(schema_files))\nPY\n```\n\nAfter it completes, paste the output. We’ll run the parser tests first, then the full suite."
+          ]
+        },
+        "create_time": 1795930171.608854,
+        "end_turn": true,
+        "id": "ebe2a78e-528e-49b9-ac26-c90b0f232c36",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "xa69yz",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "python - <<'PY'\nfrom pathlib import Path\n\nroot = Path.cwd()\nmodule_path = root / \"src/cics/schemas.py\"\nparser_path = root / \"src/cics/ingestion/chatgpt_export.py\"\nschema_dir = root / \"schemas\"\n\nif module_path.exists():\n    raise SystemExit(f\"ABORT: {module_path} already exists.\")\nif not parser_path.is_file():\n    raise SystemExit(f\"ABORT: parser not found: {parser_path}\")\n\nschema_files = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n    \"chunk\": \"chunk_record_v1.json\",\n    \"embedding_manifest\": \"embedding_manifest_record_v1.json\",\n    \"vector_payload\": \"vector_payload_v1.json\",\n    \"artifact_metadata\": \"artifact_metadata_v1.json\",\n    \"artifact_event\": \"artifact_event_v1.json\",\n    \"entity\": \"entity_v1.json\",\n}\nmissing = [name for name in schema_files.values() if not (schema_dir / name).is_file()]\nif missing:\n    raise SystemExit(f\"ABORT: canonical schema files missing: {missing}\")\n\nsource = parser_path.read_text(encoding=\"utf-8\")\n\nold_import = \"from jsonschema import Draft202012Validator, FormatChecker\\n\"\nnew_import = (\n    \"from cics.schemas import (\\n\"\n    \"    SCHEMA_FILES,\\n\"\n    \"    SchemaValidationError,\\n\"\n    \"    load_validators,\\n\"\n    \"    validate_record as validate_schema_record,\\n\"\n    \")\\n\"\n)\nold_mapping = '''SCHEMA_FILES = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n}\n'''\nold_helpers = '''def _schema_validators(schema_root: Path) -> dict[str, Draft202012Validator]:\n    validators = {}\n    for name, filename in SCHEMA_FILES.items():\n        schema = json.loads((schema_root / filename).read_text(encoding=\"utf-8\"))\n        Draft202012Validator.check_schema(schema)\n        validators[name] = Draft202012Validator(\n            schema,\n            format_checker=FormatChecker(),\n        )\n    return validators\n\n\ndef _validate_record(\n    validator: Draft202012Validator,\n    record: dict[str, Any],\n    label: str,\n) -> None:\n    errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n    if errors:\n        details = \"; \".join(\n            f\"{label}{list(error.path)}: {error.message}\" for error in errors\n        )\n        raise ChatGPTExportError(details)\n'''\nnew_helpers = '''def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n    try:\n        validate_schema_record(validator, record, label)\n    except SchemaValidationError as exc:\n        raise ChatGPTExportError(str(exc)) from exc\n'''\n\nfor label, old in (\n    (\"jsonschema import\", old_import),\n    (\"local schema mapping\", old_mapping),\n    (\"local schema helpers\", old_helpers),\n):\n    if source.count(old) != 1:\n        raise SystemExit(f\"ABORT: expected exactly one match for {label}.\")\n\nsource = source.replace(old_import, new_import, 1)\nsource = source.replace(old_mapping, \"\", 1)\nsource = source.replace(old_helpers, new_helpers, 1)\n\nold_loader_call = '''    schema_root = schema_root or Path(__file__).resolve().parents[3] / \"schemas\"\n    validators = _schema_validators(Path(schema_root))\n'''\nnew_loader_call = '''    validators = load_validators(schema_root, names=SCHEMA_FILES)\n'''\nif source.count(old_loader_call) != 1:\n    raise SystemExit(\"ABORT: expected exactly one parser schema-loader call.\")\n\nsource = source.replace(old_loader_call, new_loader_call, 1)\n\nmodule = '''\"\"\"Shared loading and validation for canonical CICS JSON schemas.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom pathlib import Path\nfrom typing import Any, Iterable\n\nfrom jsonschema import Draft202012Validator, FormatChecker\n\n\nSCHEMA_FILES = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n    \"chunk\": \"chunk_record_v1.json\",\n    \"embedding_manifest\": \"embedding_manifest_record_v1.json\",\n    \"vector_payload\": \"vector_payload_v1.json\",\n    \"artifact_metadata\": \"artifact_metadata_v1.json\",\n    \"artifact_event\": \"artifact_event_v1.json\",\n    \"entity\": \"entity_v1.json\",\n}\n\n\nclass SchemaValidationError(ValueError):\n    \"\"\"Raised when a record does not satisfy its canonical JSON schema.\"\"\"\n\n\ndef default_schema_root() -> Path:\n    \"\"\"Return the repository's canonical schemas directory.\"\"\"\n    return Path(__file__).resolve().parents[2] / \"schemas\"\n\n\ndef load_validators(\n    schema_root: str | Path | None = None,\n    *,\n    names: Iterable[str] | None = None,\n) -> dict[str, Draft202012Validator]:\n    \"\"\"Load and compile selected canonical schemas.\n\n    An explicit schema root supports isolated tests and controlled schema\n    directories. If names is omitted, all registered schemas are loaded.\n    \"\"\"\n    root = Path(schema_root) if schema_root is not None else default_schema_root()\n    selected = tuple(SCHEMA_FILES if names is None else names)\n    unknown = sorted(set(selected) - SCHEMA_FILES.keys())\n    if unknown:\n        raise KeyError(f\"Unknown CICS schema names: {unknown}\")\n\n    validators: dict[str, Draft202012Validator] = {}\n    for name in selected:\n        schema_path = root / SCHEMA_FILES[name]\n        schema = json.loads(schema_path.read_text(encoding=\"utf-8\"))\n        Draft202012Validator.check_schema(schema)\n        validators[name] = Draft202012Validator(\n            schema,\n            format_checker=FormatChecker(),\n        )\n    return validators\n\n\ndef validate_record(\n    validator: Draft202012Validator,\n    record: dict[str, Any],\n    label: str = \"record\",\n) -> None:\n    \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n    errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n    if errors:\n        details = \"; \".join(\n            f\"{label}{list(error.path)}: {error.message}\" for error in errors\n        )\n        raise SchemaValidationError(details)\n'''\n\nmodule_path.write_text(module, encoding=\"utf-8\")\nparser_path.write_text(source, encoding=\"utf-8\")\nprint(\"Created src/cics/schemas.py\")\nprint(\"Updated src/cics/ingestion/chatgpt_export.py\")\nprint(\"Registered schemas:\", len(schema_files))\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 0,
+              "matched_text": "",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 0,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "f4c6cfc7-c365-57a2-87c7-f088607ecaf9": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The parser’s schema mapping is local, and its validation error type is part of the parser’s behavior. The migration will centralize all 12 schema definitions while preserving ",
+              "1": "ChatGPTExportError",
+              "2": " for invalid ChatGPT records and keeping the existing ",
+              "3": "schema_root",
+              "4": " override.",
+              "5": "I’ll avoid caching validators in this first pass. That prevents stale compiled schemas when tests or callers supply a custom schema directory.Run this single guarded edit command from the repository root. It creates ",
+              "6": "src/cics/schemas.py",
+              "7": " and updates only the parser; it aborts if the expected source blocks differ or the new module already exists.",
+              "8": "f4c6cfc7-c365-57a2-87c7-f088607ecaf9",
+              "9": null,
+              "10": "After it completes, paste the output. We’ll run the parser tests first, then the full suite."
+            },
+            "fallbackMarkdown": "The parser’s schema mapping is local, and its validation error type is part of the parser’s behavior. The migration will centralize all 12 schema definitions while preserving `ChatGPTExportError` for invalid ChatGPT records and keeping the existing `schema_root` override.\n\nI’ll avoid caching validators in this first pass. That prevents stale compiled schemas when tests or callers supply a custom schema directory.Run this single guarded edit command from the repository root. It creates `src/cics/schemas.py` and updates only the parser; it aborts if the expected source blocks differ or the new module already exists.\n\n```bash\npython - <<'PY'\nfrom pathlib import Path\n\nroot = Path.cwd()\nmodule_path = root / \"src/cics/schemas.py\"\nparser_path = root / \"src/cics/ingestion/chatgpt_export.py\"\nschema_dir = root / \"schemas\"\n\nif module_path.exists():\n    raise SystemExit(f\"ABORT: {module_path} already exists.\")\nif not parser_path.is_file():\n    raise SystemExit(f\"ABORT: parser not found: {parser_path}\")\n\nschema_files = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n    \"chunk\": \"chunk_record_v1.json\",\n    \"embedding_manifest\": \"embedding_manifest_record_v1.json\",\n    \"vector_payload\": \"vector_payload_v1.json\",\n    \"artifact_metadata\": \"artifact_metadata_v1.json\",\n    \"artifact_event\": \"artifact_event_v1.json\",\n    \"entity\": \"entity_v1.json\",\n}\nmissing = [name for name in schema_files.values() if not (schema_dir / name).is_file()]\nif missing:\n    raise SystemExit(f\"ABORT: canonical schema files missing: {missing}\")\n\nsource = parser_path.read_text(encoding=\"utf-8\")\n\nold_import = \"from jsonschema import Draft202012Validator, FormatChecker\\n\"\nnew_import = (\n    \"from cics.schemas import (\\n\"\n    \"    SCHEMA_FILES,\\n\"\n    \"    SchemaValidationError,\\n\"\n    \"    load_validators,\\n\"\n    \"    validate_record as validate_schema_record,\\n\"\n    \")\\n\"\n)\nold_mapping = '''SCHEMA_FILES = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n}\n'''\nold_helpers = '''def _schema_validators(schema_root: Path) -> dict[str, Draft202012Validator]:\n    validators = {}\n    for name, filename in SCHEMA_FILES.items():\n        schema = json.loads((schema_root / filename).read_text(encoding=\"utf-8\"))\n        Draft202012Validator.check_schema(schema)\n        validators[name] = Draft202012Validator(\n            schema,\n            format_checker=FormatChecker(),\n        )\n    return validators\n\ndef _validate_record(\n    validator: Draft202012Validator,\n    record: dict[str, Any],\n    label: str,\n) -> None:\n    errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n    if errors:\n        details = \"; \".join(\n            f\"{label}{list(error.path)}: {error.message}\" for error in errors\n        )\n        raise ChatGPTExportError(details)\n'''\nnew_helpers = '''def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n    try:\n        validate_schema_record(validator, record, label)\n    except SchemaValidationError as exc:\n        raise ChatGPTExportError(str(exc)) from exc\n'''\n\nfor label, old in (\n    (\"jsonschema import\", old_import),\n    (\"local schema mapping\", old_mapping),\n    (\"local schema helpers\", old_helpers),\n):\n    if source.count(old) != 1:\n        raise SystemExit(f\"ABORT: expected exactly one match for {label}.\")\n\nsource = source.replace(old_import, new_import, 1)\nsource = source.replace(old_mapping, \"\", 1)\nsource = source.replace(old_helpers, new_helpers, 1)\n\nold_loader_call = '''    schema_root = schema_root or Path(__file__).resolve().parents[3] / \"schemas\"\n    validators = _schema_validators(Path(schema_root))\n'''\nnew_loader_call = '''    validators = load_validators(schema_root, names=SCHEMA_FILES)\n'''\nif source.count(old_loader_call) != 1:\n    raise SystemExit(\"ABORT: expected exactly one parser schema-loader call.\")\n\nsource = source.replace(old_loader_call, new_loader_call, 1)\n\nmodule = '''\"\"\"Shared loading and validation for canonical CICS JSON schemas.\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nfrom pathlib import Path\nfrom typing import Any, Iterable\n\nfrom jsonschema import Draft202012Validator, FormatChecker\n\nSCHEMA_FILES = {\n    \"source\": \"source_record_v1.json\",\n    \"document\": \"document_record_v1.json\",\n    \"message\": \"message_record_v1.json\",\n    \"conversation_graph\": \"conversation_graph_record_v1.json\",\n    \"graph_node\": \"graph_node_record_v1.json\",\n    \"graph_edge\": \"graph_edge_record_v1.json\",\n    \"chunk\": \"chunk_record_v1.json\",\n    \"embedding_manifest\": \"embedding_manifest_record_v1.json\",\n    \"vector_payload\": \"vector_payload_v1.json\",\n    \"artifact_metadata\": \"artifact_metadata_v1.json\",\n    \"artifact_event\": \"artifact_event_v1.json\",\n    \"entity\": \"entity_v1.json\",\n}\n\nclass SchemaValidationError(ValueError):\n    \"\"\"Raised when a record does not satisfy its canonical JSON schema.\"\"\"\n\ndef default_schema_root() -> Path:\n    \"\"\"Return the repository's canonical schemas directory.\"\"\"\n    return Path(__file__).resolve().parents[2] / \"schemas\"\n\ndef load_validators(\n    schema_root: str | Path | None = None,\n    *,\n    names: Iterable[str] | None = None,\n) -> dict[str, Draft202012Validator]:\n    \"\"\"Load and compile selected canonical schemas.\n\n    An explicit schema root supports isolated tests and controlled schema\n    directories. If names is omitted, all registered schemas are loaded.\n    \"\"\"\n    root = Path(schema_root) if schema_root is not None else default_schema_root()\n    selected = tuple(SCHEMA_FILES if names is None else names)\n    unknown = sorted(set(selected) - SCHEMA_FILES.keys())\n    if unknown:\n        raise KeyError(f\"Unknown CICS schema names: {unknown}\")\n\n    validators: dict[str, Draft202012Validator] = {}\n    for name in selected:\n        schema_path = root / SCHEMA_FILES[name]\n        schema = json.loads(schema_path.read_text(encoding=\"utf-8\"))\n        Draft202012Validator.check_schema(schema)\n        validators[name] = Draft202012Validator(\n            schema,\n            format_checker=FormatChecker(),\n        )\n    return validators\n\ndef validate_record(\n    validator: Draft202012Validator,\n    record: dict[str, Any],\n    label: str = \"record\",\n) -> None:\n    \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n    errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n    if errors:\n        details = \"; \".join(\n            f\"{label}{list(error.path)}: {error.message}\" for error in errors\n        )\n        raise SchemaValidationError(details)\n'''\n\nmodule_path.write_text(module, encoding=\"utf-8\")\nparser_path.write_text(source, encoding=\"utf-8\")\nprint(\"Created src/cics/schemas.py\")\nprint(\"Updated src/cics/ingestion/chatgpt_export.py\")\nprint(\"Registered schemas:\", len(schema_files))\nPY\n```\n\nAfter it completes, paste the output. We’ll run the parser tests first, then the full suite.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "1a634a22-1c31-4805-ae4f-b4c0714e204a",
+          "request_id": "381370fe-ae50-4dd1-b85f-70fb9afc3564",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "835dccf0-a94a-4e00-9334-a8e19120a52f",
+          "turn_id": "1eca6da5-22c1-4160-aeca-039e0b6afc2a",
+          "view_state": {},
+          "working_turn_id": "835dccf0-a94a-4e00-9334-a8e19120a52f"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930206.515742,
+        "weight": 1
+      },
+      "parent": "1a634a22-1c31-4805-ae4f-b4c0714e204a"
+    },
+    "f16bc0c3-7153-420e-bf44-442a52a84519": {
+      "children": [
+        "cab13252-6b17-4f08-b1e6-b13e17f9e967"
+      ],
+      "id": "f16bc0c3-7153-420e-bf44-442a52a84519",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 4s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795930125.412051,
+        "end_turn": false,
+        "id": "f16bc0c3-7153-420e-bf44-442a52a84519",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 4,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "3c215ce1-130b-43b6-bdaa-37393cdd0afb",
+          "reasoning_end_time": 1795930125.4032373,
+          "reasoning_group_id": "a6937cdf-cd90-4423-bf90-83d280d7cb2a",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795930120.671998,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "2fd87330-b132-4abc-b250-3a95b4b95066",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "711eda5a-9ba3-4769-8496-7e792c9f3005",
+          "turn_id": "2e203ebe-0579-47b1-9505-e5ec10f6a4a8",
+          "working_turn_id": "711eda5a-9ba3-4769-8496-7e792c9f3005"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930125.422585,
+        "weight": 1
+      },
+      "parent": "048b2a95-67e6-4ba1-82b0-cc37f6b136cd"
+    },
+    "fc6d0161-3637-4d09-8bb1-6e697932b133": {
+      "children": [
+        "048b2a95-67e6-4ba1-82b0-cc37f6b136cd"
+      ],
+      "id": "fc6d0161-3637-4d09-8bb1-6e697932b133",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "No tests reference `_schema_validators()` or `_validate_record()` directly. That gives us room to replace the private loader without breaking an established test interface.\n\n**Next: inspect the package layout** so the shared registry goes in the right place and does not conflict with the repository-level `schemas/` directory.\n\n```bash\nfind src/cics -maxdepth 2 -type f -not -path '*/__pycache__/*' -printf '%P\\n' | sort\n```"
+          ]
+        },
+        "create_time": 1795930107.654363,
+        "end_turn": true,
+        "id": "fc6d0161-3637-4d09-8bb1-6e697932b133",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "of0uzq",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "find src/cics -maxdepth 2 -type f -not -path '*/__pycache__/*' -printf '%P\\n' | sort",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 425,
+              "matched_text": "```bash\nfind src/cics -maxdepth 2 -type f -not -path '*/__pycache__/*' -printf '%P\\n' | sort\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 329,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "72476577-9434-51de-b589-e815cc4d4e88": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]),(__dilConstants[\"10\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"9\"]}):__dilConstants[\"10\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"10\"].value}):__dilConstants[\"10\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"10\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "No tests reference ",
+              "1": "_schema_validators()",
+              "2": " or ",
+              "3": "_validate_record()",
+              "4": " directly. That gives us room to replace the private loader without breaking an established test interface.",
+              "5": "Next: inspect the package layout",
+              "6": " so the shared registry goes in the right place and does not conflict with the repository-level ",
+              "7": "schemas/",
+              "8": " directory.",
+              "9": "72476577-9434-51de-b589-e815cc4d4e88",
+              "10": null
+            },
+            "fallbackMarkdown": "No tests reference `_schema_validators()` or `_validate_record()` directly. That gives us room to replace the private loader without breaking an established test interface.\n\n**Next: inspect the package layout** so the shared registry goes in the right place and does not conflict with the repository-level `schemas/` directory.\n\n```bash\nfind src/cics -maxdepth 2 -type f -not -path '*/__pycache__/*' -printf '%P\\n' | sort\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "84a3fc6f-a808-48fb-a51a-3c4272d9b96f",
+          "request_id": "e3785528-60f2-4ca4-a01c-8465dd4052af",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "677b6c36-dbb7-43b1-a4f3-82d10e39e632",
+          "turn_id": "58a4ea23-dcab-4b44-91fe-d5ebbb76b44b",
+          "view_state": {},
+          "working_turn_id": "677b6c36-dbb7-43b1-a4f3-82d10e39e632"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795930110.859872,
+        "weight": 1
+      },
+      "parent": "84a3fc6f-a808-48fb-a51a-3c4272d9b96f"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "https://www.openai.com",
+    "https://json-schema.org/draft/2020-12/schema",
+    "t.name"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (49)",
+  "update_time": 1795968264.98475,
+  "voice": null
+}

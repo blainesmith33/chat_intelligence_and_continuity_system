@@ -1,0 +1,2123 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "5e9c2cca-68f9-4574-a81a-43b83bf31189",
+    "source_conversation_gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+    "source_conversation_id": "6b0c54df-e318-83e8-97aa-f2542e4dc8c1",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (56)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0c568b-5fe0-83e8-a202-2402a5f6de10",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1795970699.962679,
+  "current_node": "40302ecb-1ae3-4eef-87ae-2fc077bbb161",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "05b021cd-ecc1-4abb-be80-10bae377d48a": {
+      "children": [
+        "ed199c82-a427-479a-a170-30e00d8f495e"
+      ],
+      "id": "05b021cd-ecc1-4abb-be80-10bae377d48a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "},\n        }\n        node_records.append(node_record)\n\n    edge_records = []\n    edge_ordinal = 0\n    for parent_native_id in ordered_native_ids:\n        for child_native_id in mapping[parent_native_id].get(\"children\", []):\n            edge_source_locator = {\n                \"locator_type\": \"mapping_parent_child\",\n                \"parent_native_node_id\": parent_native_id,\n                \"child_native_node_id\": child_native_id,\n            }\n            edge_records.append({\n                \"schema_id\": \"cics.graph_edge_record.v1\",\n                \"schema_version\": 1,\n                \"edge_id\": edge_id(\n                    document_identifier,\n                    relationship_type=\"parent_child\",\n                    source_native_node_id=parent_native_id,\n                    target_native_node_id=child_native_id,\n                    source_locator=edge_source_locator,\n                    edge_ordinal=edge_ordinal,\n                ),\n                \"document_id\": document_identifier,\n                \"relationship_type\": \"parent_child\",\n                \"source_endpoint\": {\n                    \"native_node_id\": parent_native_id,\n                    \"node_id\": node_ids[parent_native_id],\n                    \"resolution_status\": \"resolved\",\n                    \"candidate_node_ids\": [],\n                },\n                \"target_endpoint\": {\n                    \"native_node_id\": child_native_id,\n                    \"node_id\": node_ids[child_native_id],\n                    \"resolution_status\": \"resolved\",\n                    \"candidate_node_ids\": [],\n                },\n                \"edge_ordinal\": edge_ordinal,\n                \"source_locator\": edge_source_locator,\n                \"parser_id\": PARSER_ID,\n                \"parser_version\": PARSER_VERSION,\n            })\n            edge_ordinal += 1\n\n    graph_record = {\n        \"schema_id\": \"cics.conversation_graph_record.v1\",\n        \"schema_version\": 1,\n        \"document_id\": document_identifier,\n        \"current_node_id\": (\n            node_ids[current_native_id] if current_native_id is not None else None\n\n\ndef test_edge_source_locator_separates_native_ids_containing_delimiters() -> None:\n    data = {\n        \"conversation_id\": \"locator-collision-test\",\n        \"title\": \"Locator collision regression\",\n        \"current_node\": None,\n        \"mapping\": {\n            \"A->B\": {\n                \"parent\": None,\n                \"children\": [\"C\"],\n            },\n            \"C\": {\n                \"parent\": \"A->B\",\n                \"children\": [],\n            },\n            \"A\": {\n                \"parent\": None,\n                \"children\": [\"B->C\"],\n            },\n            \"B->C\": {\n                \"parent\": \"A\",\n                \"children\": [],\n            },\n        },\n    }\n\n    parsed = parse_fixture(data)\n    edges = {\n        (\n            edge[\"source_endpoint\"][\"native_node_id\"],\n            edge[\"target_endpoint\"][\"native_node_id\"],\n        ): edge\n        for edge in parsed.edge_records\n    }\n\n    first = edges[(\"A->B\", \"C\")]\n    second = edges[(\"A\", \"B->C\")]\n\n    assert first[\"source_locator\"] == {\n        \"locator_type\": \"mapping_parent_child\",\n        \"parent_native_node_id\": \"A->B\",\n        \"child_native_node_id\": \"C\",\n    }\n    assert second[\"source_locator\"] == {\n        \"locator_type\": \"mapping_parent_child\",\n        \"parent_native_node_id\": \"A\",\n        \"child_native_node_id\": \"B->C\",\n    }\n    assert first[\"source_locator\"] != second[\"source_locator\"]\n    assert first[\"edge_id\"] != second[\"edge_id\"]"
+          ]
+        },
+        "create_time": 1795972018.37,
+        "end_turn": null,
+        "id": "05b021cd-ecc1-4abb-be80-10bae377d48a",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "2de24b83-c2f8-4ee0-a84d-2e8d4fac8164",
+          "turn_exchange_id": "960d2fc7-bc7c-4465-b652-bbfac2b012b9",
+          "turn_id": "50218214-9894-5e90-adc0-5a9ed5265e56",
+          "working_turn_id": "960d2fc7-bc7c-4465-b652-bbfac2b012b9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795972048.0288,
+        "weight": 1
+      },
+      "parent": "1c214b6a-ddd5-400b-9ef2-4d2c84890108"
+    },
+    "07024a7e-6e11-45d3-a3e2-d92738140616": {
+      "children": [
+        "3e1ba67c-0134-4bbd-9dde-29444fc49b95"
+      ],
+      "id": "07024a7e-6e11-45d3-a3e2-d92738140616",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "OK: parser locator\nOK: test fixture\nOK: test assertions\nOK: json import\nPatched parser locator and delimiter-collision regression fixture."
+          ]
+        },
+        "create_time": 1795972096.545,
+        "end_turn": null,
+        "id": "07024a7e-6e11-45d3-a3e2-d92738140616",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "a1ccf512-71d6-463e-b3b4-c9357c7c633a",
+          "turn_exchange_id": "f421b4f7-7816-47a8-88d8-43dd0eb73d8e",
+          "turn_id": "1303f992-d632-520e-aa34-e194f10b9ca8",
+          "working_turn_id": "f421b4f7-7816-47a8-88d8-43dd0eb73d8e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795972115.907116,
+        "weight": 1
+      },
+      "parent": "16c6472d-8a23-4ce9-9ec5-d8f2b3a19c7d"
+    },
+    "09fccbe0-385a-45ac-bcdd-5c252469f32e": {
+      "children": [
+        "e6454916-c94e-4bae-99c0-0a82c40d5a38"
+      ],
+      "id": "09fccbe0-385a-45ac-bcdd-5c252469f32e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "....................                                                                                                                                 [100%] \\\n**20 passed** in 0.93s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795972116.574,
+        "end_turn": null,
+        "id": "09fccbe0-385a-45ac-bcdd-5c252469f32e",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "34b300c6-367c-4937-b359-319b0c30bd79",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "fd24deb7-09b3-4b89-84bc-958fc54c6d05",
+          "turn_id": "89148e1d-fd0e-5c30-ae7f-95f484a84db9",
+          "working_turn_id": "fd24deb7-09b3-4b89-84bc-958fc54c6d05"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795972133.180693,
+        "weight": 1
+      },
+      "parent": "3e1ba67c-0134-4bbd-9dde-29444fc49b95"
+    },
+    "0a4e3a0c-f15d-412b-8bde-fceb0a9880cf": {
+      "children": [
+        "5e9c2cca-68f9-4574-a81a-43b83bf31189"
+      ],
+      "id": "0a4e3a0c-f15d-412b-8bde-fceb0a9880cf",
+      "message": null,
+      "parent": null
+    },
+    "13942230-bd7b-4cc3-82df-8e7b0f88542c": {
+      "children": [
+        "8f33e26e-5f2d-4138-b888-ea53cc5d1e55"
+      ],
+      "id": "13942230-bd7b-4cc3-82df-8e7b0f88542c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "7576914e-2b78-471e-892e-b15ed13a50e9",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "I’m defining a structured parent-child locator, serializing it canonically as compact JSON, and using that same schema for identity generation. I’m also planning collision tests where delimiter-based encodings would otherwise produce identical edge identifiers.",
+              "finished": true,
+              "summary": "Designing canonical locators"
+            },
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Designed canonical locators"
+            }
+          ]
+        },
+        "create_time": 1795970843.664755,
+        "end_turn": false,
+        "id": "13942230-bd7b-4cc3-82df-8e7b0f88542c",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7576914e-2b78-471e-892e-b15ed13a50e9",
+          "reasoning_start_time": 1795970830.4341173,
+          "reasoning_status": "is_reasoning",
+          "request_id": "74ddd6c9-871a-422a-8fad-3ab6fe521055",
+          "resolved_model_slug": "gpt-6-mini",
+          "summary_type": "raw_cot",
+          "tool_icons": [],
+          "turn_exchange_id": "fe2f8d29-4712-498b-865d-14afe2b583b0",
+          "turn_id": "ee8b403f-1415-481d-9b82-40ab17e83d96",
+          "working_turn_id": "fe2f8d29-4712-498b-865d-14afe2b583b0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970847.211763,
+        "weight": 1
+      },
+      "parent": "ea08ccdc-6ba6-41ce-b882-07068c6df885"
+    },
+    "16c6472d-8a23-4ce9-9ec5-d8f2b3a19c7d": {
+      "children": [
+        "07024a7e-6e11-45d3-a3e2-d92738140616"
+      ],
+      "id": "16c6472d-8a23-4ce9-9ec5-d8f2b3a19c7d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The current code confirms both failures. Apply this guarded patch. It changes the locator to the schema-compatible canonical JSON string and gives the regression fixture a single shared root.\n\nCopy and run the **entire block**, from `.venv/bin/python` through the final `PY`:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\nparser = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntests = Path(\"tests/unit/test_chatgpt_export.py\")\n\nparser_text = parser.read_text()\ntest_text = tests.read_text()\n\nold_locator = '''            edge_source_locator = {\n                \"locator_type\": \"mapping_parent_child\",\n                \"parent_native_node_id\": parent_native_id,\n                \"child_native_node_id\": child_native_id,\n            }'''\n\nnew_locator = '''            edge_source_locator = {\n                \"locator_type\": \"mapping_parent_child\",\n                \"value\": json.dumps(\n                    {\n                        \"parent_native_node_id\": parent_native_id,\n                        \"child_native_node_id\": child_native_id,\n                    },\n                    sort_keys=True,\n                    separators=(\",\", \":\"),\n                    ensure_ascii=False,\n                ),\n            }'''\n\nold_fixture = '''        \"mapping\": {\n            \"A->B\": {\n                \"parent\": None,\n                \"children\": [\"C\"],\n            },\n            \"C\": {\n                \"parent\": \"A->B\",\n                \"children\": [],\n            },\n            \"A\": {\n                \"parent\": None,\n                \"children\": [\"B->C\"],\n            },\n            \"B->C\": {\n                \"parent\": \"A\",\n                \"children\": [],\n            },\n        },'''\n\nnew_fixture = '''        \"mapping\": {\n            \"root\": {\n                \"parent\": None,\n                \"children\": [\"A->B\", \"A\"],\n            },\n            \"A->B\": {\n                \"parent\": \"root\",\n                \"children\": [\"C\"],\n            },\n            \"C\": {\n                \"parent\": \"A->B\",\n                \"children\": [],\n            },\n            \"A\": {\n                \"parent\": \"root\",\n                \"children\": [\"B->C\"],\n            },\n            \"B->C\": {\n                \"parent\": \"A\",\n                \"children\": [],\n            },\n        },'''\n\nold_assertions = '''    assert first[\"source_locator\"] == {\n        \"locator_type\": \"mapping_parent_child\",\n        \"parent_native_node_id\": \"A->B\",\n        \"child_native_node_id\": \"C\",\n    }\n    assert second[\"source_locator\"] == {\n        \"locator_type\": \"mapping_parent_child\",\n        \"parent_native_node_id\": \"A\",\n        \"child_native_node_id\": \"B->C\",\n    }'''\n\nnew_assertions = '''    assert first[\"source_locator\"][\"locator_type\"] == \"mapping_parent_child\"\n    assert second[\"source_locator\"][\"locator_type\"] == \"mapping_parent_child\"\n    assert json.loads(first[\"source_locator\"][\"value\"]) == {\n        \"parent_native_node_id\": \"A->B\",\n        \"child_native_node_id\": \"C\",\n    }\n    assert json.loads(second[\"source_locator\"][\"value\"]) == {\n        \"parent_native_node_id\": \"A\",\n        \"child_native_node_id\": \"B->C\",\n    }'''\n\nchecks = [\n    (\"parser locator\", parser_text.count(old_locator) == 1),\n    (\"test fixture\", test_text.count(old_fixture) == 1),\n    (\"test assertions\", test_text.count(old_assertions) == 1),\n    (\"json import\", \"import json\" in parser_text and \"import json\" in test_text),\n]\n\nfor name, passed in checks:\n    print(f\"{'OK' if passed else 'MISSING'}: {name}\")\n\nif not all(passed for _, passed in checks):\n    raise SystemExit(\"ABORT: expected source text or imports did not match; no files changed.\")\n\nparser.write_text(parser_text.replace(old_locator, new_locator, 1))\ntest_text = test_text.replace(old_fixture, new_fixture, 1)\ntest_text = test_text.replace(old_assertions, new_assertions, 1)\ntests.write_text(test_text)\n\nprint(\"Patched parser locator and delimiter-collision regression fixture.\")\nPY\n```\n\nIf it reports that an import is missing, it will abort without changing anything. Otherwise, we'll run the parser tests next."
+          ]
+        },
+        "create_time": 1795972026.145569,
+        "end_turn": true,
+        "id": "16c6472d-8a23-4ce9-9ec5-d8f2b3a19c7d",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "xyq5st",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\n\nparser = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntests = Path(\"tests/unit/test_chatgpt_export.py\")\n\nparser_text = parser.read_text()\ntest_text = tests.read_text()\n\nold_locator = '''            edge_source_locator = {\n                \"locator_type\": \"mapping_parent_child\",\n                \"parent_native_node_id\": parent_native_id,\n                \"child_native_node_id\": child_native_id,\n            }'''\n\nnew_locator = '''            edge_source_locator = {\n                \"locator_type\": \"mapping_parent_child\",\n                \"value\": json.dumps(\n                    {\n                        \"parent_native_node_id\": parent_native_id,\n                        \"child_native_node_id\": child_native_id,\n                    },\n                    sort_keys=True,\n                    separators=(\",\", \":\"),\n                    ensure_ascii=False,\n                ),\n            }'''\n\nold_fixture = '''        \"mapping\": {\n            \"A->B\": {\n                \"parent\": None,\n                \"children\": [\"C\"],\n            },\n            \"C\": {\n                \"parent\": \"A->B\",\n                \"children\": [],\n            },\n            \"A\": {\n                \"parent\": None,\n                \"children\": [\"B->C\"],\n            },\n            \"B->C\": {\n                \"parent\": \"A\",\n                \"children\": [],\n            },\n        },'''\n\nnew_fixture = '''        \"mapping\": {\n            \"root\": {\n                \"parent\": None,\n                \"children\": [\"A->B\", \"A\"],\n            },\n            \"A->B\": {\n                \"parent\": \"root\",\n                \"children\": [\"C\"],\n            },\n            \"C\": {\n                \"parent\": \"A->B\",\n                \"children\": [],\n            },\n            \"A\": {\n                \"parent\": \"root\",\n                \"children\": [\"B->C\"],\n            },\n            \"B->C\": {\n                \"parent\": \"A\",\n                \"children\": [],\n            },\n        },'''\n\nold_assertions = '''    assert first[\"source_locator\"] == {\n        \"locator_type\": \"mapping_parent_child\",\n        \"parent_native_node_id\": \"A->B\",\n        \"child_native_node_id\": \"C\",\n    }\n    assert second[\"source_locator\"] == {\n        \"locator_type\": \"mapping_parent_child\",\n        \"parent_native_node_id\": \"A\",\n        \"child_native_node_id\": \"B->C\",\n    }'''\n\nnew_assertions = '''    assert first[\"source_locator\"][\"locator_type\"] == \"mapping_parent_child\"\n    assert second[\"source_locator\"][\"locator_type\"] == \"mapping_parent_child\"\n    assert json.loads(first[\"source_locator\"][\"value\"]) == {\n        \"parent_native_node_id\": \"A->B\",\n        \"child_native_node_id\": \"C\",\n    }\n    assert json.loads(second[\"source_locator\"][\"value\"]) == {\n        \"parent_native_node_id\": \"A\",\n        \"child_native_node_id\": \"B->C\",\n    }'''\n\nchecks = [\n    (\"parser locator\", parser_text.count(old_locator) == 1),\n    (\"test fixture\", test_text.count(old_fixture) == 1),\n    (\"test assertions\", test_text.count(old_assertions) == 1),\n    (\"json import\", \"import json\" in parser_text and \"import json\" in test_text),\n]\n\nfor name, passed in checks:\n    print(f\"{'OK' if passed else 'MISSING'}: {name}\")\n\nif not all(passed for _, passed in checks):\n    raise SystemExit(\"ABORT: expected source text or imports did not match; no files changed.\")\n\nparser.write_text(parser_text.replace(old_locator, new_locator, 1))\ntest_text = test_text.replace(old_fixture, new_fixture, 1)\ntest_text = test_text.replace(old_assertions, new_assertions, 1)\ntests.write_text(test_text)\n\nprint(\"Patched parser locator and delimiter-collision regression fixture.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 3910,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\nparser = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntests = Path(\"tests/unit/test_chatgpt_export.py\")\n\nparser_text = parser.read_text()\ntest_text = tests.read_text()\n\nold_locator = '''            edge_source_locator = {\n                \"locator_type\": \"mapping_parent_child\",\n                \"parent_native_node_id\": parent_native_id,\n                \"child_native_node_id\": child_native_id,\n            }'''\n\nnew_locator = '''            edge_source_locator = {\n                \"locator_type\": \"mapping_parent_child\",\n                \"value\": json.dumps(\n                    {\n                        \"parent_native_node_id\": parent_native_id,\n                        \"child_native_node_id\": child_native_id,\n                    },\n                    sort_keys=True,\n                    separators=(\",\", \":\"),\n                    ensure_ascii=False,\n                ),\n            }'''\n\nold_fixture = '''        \"mapping\": {\n            \"A->B\": {\n                \"parent\": None,\n                \"children\": [\"C\"],\n            },\n            \"C\": {\n                \"parent\": \"A->B\",\n                \"children\": [],\n            },\n            \"A\": {\n                \"parent\": None,\n                \"children\": [\"B->C\"],\n            },\n            \"B->C\": {\n                \"parent\": \"A\",\n                \"children\": [],\n            },\n        },'''\n\nnew_fixture = '''        \"mapping\": {\n            \"root\": {\n                \"parent\": None,\n                \"children\": [\"A->B\", \"A\"],\n            },\n            \"A->B\": {\n                \"parent\": \"root\",\n                \"children\": [\"C\"],\n            },\n            \"C\": {\n                \"parent\": \"A->B\",\n                \"children\": [],\n            },\n            \"A\": {\n                \"parent\": \"root\",\n                \"children\": [\"B->C\"],\n            },\n            \"B->C\": {\n                \"parent\": \"A\",\n                \"children\": [],\n            },\n        },'''\n\nold_assertions = '''    assert first[\"source_locator\"] == {\n        \"locator_type\": \"mapping_parent_child\",\n        \"parent_native_node_id\": \"A->B\",\n        \"child_native_node_id\": \"C\",\n    }\n    assert second[\"source_locator\"] == {\n        \"locator_type\": \"mapping_parent_child\",\n        \"parent_native_node_id\": \"A\",\n        \"child_native_node_id\": \"B->C\",\n    }'''\n\nnew_assertions = '''    assert first[\"source_locator\"][\"locator_type\"] == \"mapping_parent_child\"\n    assert second[\"source_locator\"][\"locator_type\"] == \"mapping_parent_child\"\n    assert json.loads(first[\"source_locator\"][\"value\"]) == {\n        \"parent_native_node_id\": \"A->B\",\n        \"child_native_node_id\": \"C\",\n    }\n    assert json.loads(second[\"source_locator\"][\"value\"]) == {\n        \"parent_native_node_id\": \"A\",\n        \"child_native_node_id\": \"B->C\",\n    }'''\n\nchecks = [\n    (\"parser locator\", parser_text.count(old_locator) == 1),\n    (\"test fixture\", test_text.count(old_fixture) == 1),\n    (\"test assertions\", test_text.count(old_assertions) == 1),\n    (\"json import\", \"import json\" in parser_text and \"import json\" in test_text),\n]\n\nfor name, passed in checks:\n    print(f\"{'OK' if passed else 'MISSING'}: {name}\")\n\nif not all(passed for _, passed in checks):\n    raise SystemExit(\"ABORT: expected source text or imports did not match; no files changed.\")\n\nparser.write_text(parser_text.replace(old_locator, new_locator, 1))\ntest_text = test_text.replace(old_fixture, new_fixture, 1)\ntest_text = test_text.replace(old_assertions, new_assertions, 1)\ntests.write_text(test_text)\n\nprint(\"Patched parser locator and delimiter-collision regression fixture.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 278,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "bcf4ac3f-6c9a-5424-9b16-47d55922e65b": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"bold\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The current code confirms both failures. Apply this guarded patch. It changes the locator to the schema-compatible canonical JSON string and gives the regression fixture a single shared root.",
+              "1": "Copy and run the ",
+              "2": "entire block",
+              "3": ", from ",
+              "4": ".venv/bin/python",
+              "5": " through the final ",
+              "6": "PY",
+              "7": ":",
+              "8": "bcf4ac3f-6c9a-5424-9b16-47d55922e65b",
+              "9": null,
+              "10": "If it reports that an import is missing, it will abort without changing anything. Otherwise, we'll run the parser tests next."
+            },
+            "fallbackMarkdown": "The current code confirms both failures. Apply this guarded patch. It changes the locator to the schema-compatible canonical JSON string and gives the regression fixture a single shared root.\n\nCopy and run the **entire block**, from `.venv/bin/python` through the final `PY`\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\nparser = Path(\"src/cics/ingestion/chatgpt_export.py\")\ntests = Path(\"tests/unit/test_chatgpt_export.py\")\n\nparser_text = parser.read_text()\ntest_text = tests.read_text()\n\nold_locator = '''            edge_source_locator = {\n                \"locator_type\": \"mapping_parent_child\",\n                \"parent_native_node_id\": parent_native_id,\n                \"child_native_node_id\": child_native_id,\n            }'''\n\nnew_locator = '''            edge_source_locator = {\n                \"locator_type\": \"mapping_parent_child\",\n                \"value\": json.dumps(\n                    {\n                        \"parent_native_node_id\": parent_native_id,\n                        \"child_native_node_id\": child_native_id,\n                    },\n                    sort_keys=True,\n                    separators=(\",\", \":\"),\n                    ensure_ascii=False,\n                ),\n            }'''\n\nold_fixture = '''        \"mapping\": {\n            \"A->B\": {\n                \"parent\": None,\n                \"children\": [\"C\"],\n            },\n            \"C\": {\n                \"parent\": \"A->B\",\n                \"children\": [],\n            },\n            \"A\": {\n                \"parent\": None,\n                \"children\": [\"B->C\"],\n            },\n            \"B->C\": {\n                \"parent\": \"A\",\n                \"children\": [],\n            },\n        },'''\n\nnew_fixture = '''        \"mapping\": {\n            \"root\": {\n                \"parent\": None,\n                \"children\": [\"A->B\", \"A\"],\n            },\n            \"A->B\": {\n                \"parent\": \"root\",\n                \"children\": [\"C\"],\n            },\n            \"C\": {\n                \"parent\": \"A->B\",\n                \"children\": [],\n            },\n            \"A\": {\n                \"parent\": \"root\",\n                \"children\": [\"B->C\"],\n            },\n            \"B->C\": {\n                \"parent\": \"A\",\n                \"children\": [],\n            },\n        },'''\n\nold_assertions = '''    assert first[\"source_locator\"] == {\n        \"locator_type\": \"mapping_parent_child\",\n        \"parent_native_node_id\": \"A->B\",\n        \"child_native_node_id\": \"C\",\n    }\n    assert second[\"source_locator\"] == {\n        \"locator_type\": \"mapping_parent_child\",\n        \"parent_native_node_id\": \"A\",\n        \"child_native_node_id\": \"B->C\",\n    }'''\n\nnew_assertions = '''    assert first[\"source_locator\"][\"locator_type\"] == \"mapping_parent_child\"\n    assert second[\"source_locator\"][\"locator_type\"] == \"mapping_parent_child\"\n    assert json.loads(first[\"source_locator\"][\"value\"]) == {\n        \"parent_native_node_id\": \"A->B\",\n        \"child_native_node_id\": \"C\",\n    }\n    assert json.loads(second[\"source_locator\"][\"value\"]) == {\n        \"parent_native_node_id\": \"A\",\n        \"child_native_node_id\": \"B->C\",\n    }'''\n\nchecks = [\n    (\"parser locator\", parser_text.count(old_locator) == 1),\n    (\"test fixture\", test_text.count(old_fixture) == 1),\n    (\"test assertions\", test_text.count(old_assertions) == 1),\n    (\"json import\", \"import json\" in parser_text and \"import json\" in test_text),\n]\n\nfor name, passed in checks:\n    print(f\"{'OK' if passed else 'MISSING'}: {name}\")\n\nif not all(passed for _, passed in checks):\n    raise SystemExit(\"ABORT: expected source text or imports did not match; no files changed.\")\n\nparser.write_text(parser_text.replace(old_locator, new_locator, 1))\ntest_text = test_text.replace(old_fixture, new_fixture, 1)\ntest_text = test_text.replace(old_assertions, new_assertions, 1)\ntests.write_text(test_text)\n\nprint(\"Patched parser locator and delimiter-collision regression fixture.\")\nPY\n```\n\nIf it reports that an import is missing, it will abort without changing anything. Otherwise, we'll run the parser tests next.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "ed199c82-a427-479a-a170-30e00d8f495e",
+          "request_id": "2de24b83-c2f8-4ee0-a84d-2e8d4fac8164",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "960d2fc7-bc7c-4465-b652-bbfac2b012b9",
+          "turn_id": "07652095-02ce-4e69-aa41-65388d4b6ed7",
+          "view_state": {},
+          "working_turn_id": "960d2fc7-bc7c-4465-b652-bbfac2b012b9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795972047.737818,
+        "weight": 1
+      },
+      "parent": "ed199c82-a427-479a-a170-30e00d8f495e"
+    },
+    "1c214b6a-ddd5-400b-9ef2-4d2c84890108": {
+      "children": [
+        "05b021cd-ecc1-4abb-be80-10bae377d48a"
+      ],
+      "id": "1c214b6a-ddd5-400b-9ef2-4d2c84890108",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "That was an example of the JSON structure, not a shell command. Bash tried to execute its fields individually; it did not change the repository.\n\nRun this command instead. Copy the entire block, including `sed`:\n\n```bash\nsed -n '410,460p' src/cics/ingestion/chatgpt_export.py\nsed -n '315,370p' tests/unit/test_chatgpt_export.py\n```\n\nPaste both outputs. I'll provide the complete patch as one shell block, with no standalone JSON or Python to execute separately."
+          ]
+        },
+        "create_time": 1795970866.872524,
+        "end_turn": true,
+        "id": "1c214b6a-ddd5-400b-9ef2-4d2c84890108",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "4bitqm",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '410,460p' src/cics/ingestion/chatgpt_export.py\nsed -n '315,370p' tests/unit/test_chatgpt_export.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 332,
+              "matched_text": "```bash\nsed -n '410,460p' src/cics/ingestion/chatgpt_export.py\nsed -n '315,370p' tests/unit/test_chatgpt_export.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 214,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "a868ef60-9005-53c8-a606-dd3c318c516a": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "That was an example of the JSON structure, not a shell command. Bash tried to execute its fields individually; it did not change the repository.",
+              "1": "Run this command instead. Copy the entire block, including ",
+              "2": "sed",
+              "3": ":",
+              "4": "a868ef60-9005-53c8-a606-dd3c318c516a",
+              "5": null,
+              "6": "Paste both outputs. I'll provide the complete patch as one shell block, with no standalone JSON or Python to execute separately."
+            },
+            "fallbackMarkdown": "That was an example of the JSON structure, not a shell command. Bash tried to execute its fields individually; it did not change the repository.\n\nRun this command instead. Copy the entire block, including `sed`\\:\n\n```bash\nsed -n '410,460p' src/cics/ingestion/chatgpt_export.py\nsed -n '315,370p' tests/unit/test_chatgpt_export.py\n```\n\nPaste both outputs. I'll provide the complete patch as one shell block, with no standalone JSON or Python to execute separately.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "808bd3fc-04f2-4ce9-912f-fa92620fb397",
+          "request_id": "4883dcc8-d27a-487e-b795-9bf5529b6edc",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "0cd58c7d-3c6c-4456-8613-93eaf737b1e7",
+          "turn_id": "c8715160-e25d-48af-bc61-782b8eb631ba",
+          "view_state": {},
+          "working_turn_id": "0cd58c7d-3c6c-4456-8613-93eaf737b1e7"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970873.445603,
+        "weight": 1
+      },
+      "parent": "99873041-8fa2-4f8a-967a-94f81fbac210"
+    },
+    "1d4bd1ef-26cb-4b53-a8b8-32be3f1c6934": {
+      "children": [
+        "b3e692f5-c791-4d1d-b64e-9d188ac64a91"
+      ],
+      "id": "1d4bd1ef-26cb-4b53-a8b8-32be3f1c6934",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The test run exposed two separate issues. The structured locator is a sound correction, but its shape currently conflicts with the existing schema. The collision regression fixture also violates the parser's one-root tree requirement.\n\n- **Schema mismatch:** `source_locator` requires `locator_type` and `value`; it rejects the two additional native-ID fields.\n- **Fixture mismatch:** the collision test defines two roots, but this parser accepts exactly one.\n\nWe should inspect the schema before changing the implementation. Run:\n\n```bash\ngrep -n -A18 -B5 '\"source_locator\"' schemas/graph_edge_record_v1.schema.json\n```\n\nIf that path doesn't exist, paste the output; I'll adjust the inspection command. We should preserve the contract's locator shape rather than weaken schema validation just to make the test pass."
+          ]
+        },
+        "create_time": 1795970770.86734,
+        "end_turn": true,
+        "id": "1d4bd1ef-26cb-4b53-a8b8-32be3f1c6934",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "yr3ix6",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "grep -n -A18 -B5 '\"source_locator\"' schemas/graph_edge_record_v1.schema.json",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 623,
+              "matched_text": "```bash\ngrep -n -A18 -B5 '\"source_locator\"' schemas/graph_edge_record_v1.schema.json\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 535,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "659ed953-da61-5581-9f82-394fd095dd79": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"]))),__dil.jsx(\"text\",null,__dilConstants[\"11\"]),(__dilConstants[\"13\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"12\"]}):__dilConstants[\"13\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"13\"].value}):__dilConstants[\"13\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"13\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"14\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The test run exposed two separate issues. The structured locator is a sound correction, but its shape currently conflicts with the existing schema. The collision regression fixture also violates the parser's one-root tree requirement.",
+              "1": "Schema mismatch:",
+              "2": " ",
+              "3": "source_locator",
+              "4": " requires ",
+              "5": "locator_type",
+              "6": " and ",
+              "7": "value",
+              "8": "; it rejects the two additional native-ID fields.",
+              "9": "Fixture mismatch:",
+              "10": " the collision test defines two roots, but this parser accepts exactly one.",
+              "11": "We should inspect the schema before changing the implementation. Run:",
+              "12": "659ed953-da61-5581-9f82-394fd095dd79",
+              "13": null,
+              "14": "If that path doesn't exist, paste the output; I'll adjust the inspection command. We should preserve the contract's locator shape rather than weaken schema validation just to make the test pass."
+            },
+            "fallbackMarkdown": "The test run exposed two separate issues. The structured locator is a sound correction, but its shape currently conflicts with the existing schema. The collision regression fixture also violates the parser's one-root tree requirement.\n\n- **Schema mismatch\\:** `source_locator` requires `locator_type` and `value`; it rejects the two additional native-ID fields.\n- **Fixture mismatch\\:** the collision test defines two roots, but this parser accepts exactly one.\n\nWe should inspect the schema before changing the implementation. Run\\:\n\n```bash\ngrep -n -A18 -B5 '\"source_locator\"' schemas/graph_edge_record_v1.schema.json\n```\n\nIf that path doesn't exist, paste the output; I'll adjust the inspection command. We should preserve the contract's locator shape rather than weaken schema validation just to make the test pass.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "4fa65b7e-cdab-4ced-b76c-719e4d9ed97c",
+          "request_id": "e84e19be-3db1-488e-8c81-a38da4e896dd",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "a4c880b5-899d-42fe-b739-d6bb98c7c550",
+          "turn_id": "3a7815a7-0b8d-4425-8546-bbcb7e4b44ae",
+          "view_state": {},
+          "working_turn_id": "a4c880b5-899d-42fe-b739-d6bb98c7c550"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970837.090876,
+        "weight": 1
+      },
+      "parent": "4fa65b7e-cdab-4ced-b76c-719e4d9ed97c"
+    },
+    "3515f98e-13d2-4efd-b894-2b3945574926": {
+      "children": [
+        "ea08ccdc-6ba6-41ce-b882-07068c6df885"
+      ],
+      "id": "3515f98e-13d2-4efd-b894-2b3945574926",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Found it. Inspect the locator definition:\n\n```bash id=\"f7k3ms\"\ngrep -n -A20 -B5 '\"source_locator\"' schemas/graph_edge_record_v1.json\n```\n\nPaste the output. We need to retain the schema's required `locator_type`/`value` structure and encode the parent/child IDs without delimiter ambiguity."
+          ]
+        },
+        "create_time": 1795970815.041479,
+        "end_turn": true,
+        "id": "3515f98e-13d2-4efd-b894-2b3945574926",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "7wqjuk",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "grep -n -A20 -B5 '\"source_locator\"' schemas/graph_edge_record_v1.json",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 125,
+              "matched_text": "```bash\ngrep -n -A20 -B5 '\"source_locator\"' schemas/graph_edge_record_v1.json\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 44,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "236e17b1-9492-56e9-bbfb-57022f079637": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Found it. Inspect the locator definition:",
+              "1": "236e17b1-9492-56e9-bbfb-57022f079637",
+              "2": null,
+              "3": "Paste the output. We need to retain the schema's required ",
+              "4": "locator_type",
+              "5": "/",
+              "6": "value",
+              "7": " structure and encode the parent/child IDs without delimiter ambiguity."
+            },
+            "fallbackMarkdown": "Found it. Inspect the locator definition\\:\n\n```bash\ngrep -n -A20 -B5 '\"source_locator\"' schemas/graph_edge_record_v1.json\n```\n\nPaste the output. We need to retain the schema's required `locator_type`/`value` structure and encode the parent/child IDs without delimiter ambiguity.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "ec49236b-5370-4a26-94a3-f2b694a2329c",
+          "request_id": "1ecbe1cd-4e63-40e1-86a5-4c947946354e",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "a578a44e-1bdb-43db-9f4c-6525acc0e12b",
+          "turn_id": "d55bb033-ad0c-48e2-b551-38a49c77ddf5",
+          "view_state": {},
+          "working_turn_id": "a578a44e-1bdb-43db-9f4c-6525acc0e12b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970818.081756,
+        "weight": 1
+      },
+      "parent": "4cb983c0-06ce-42ec-8e25-e490a9811c6e"
+    },
+    "3d41af55-4eb1-4969-9c29-5787529078c1": {
+      "children": [
+        "4cb983c0-06ce-42ec-8e25-e490a9811c6e"
+      ],
+      "id": "3d41af55-4eb1-4969-9c29-5787529078c1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The schema file is elsewhere in the repository. Let's locate it without changing anything:\n\n```bash\nfind . -type f \\( -iname '*graph*edge*.json' -o -iname '*edge*record*.json' \\) -not -path './.venv/*'\n```\n\nPaste the results. We'll use the actual schema definition to determine the correct locator representation."
+          ]
+        },
+        "create_time": 1795970794.335715,
+        "end_turn": true,
+        "id": "3d41af55-4eb1-4969-9c29-5787529078c1",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "xnetor",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "find . -type f \\( -iname '*graph*edge*.json' -o -iname '*edge*record*.json' \\) -not -path './.venv/*'",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 206,
+              "matched_text": "```bash\nfind . -type f \\( -iname '*graph*edge*.json' -o -iname '*edge*record*.json' \\) -not -path './.venv/*'\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 93,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "b106ae05-03fe-5343-bd2b-1d5b99ea2af9": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The schema file is elsewhere in the repository. Let's locate it without changing anything:",
+              "1": "b106ae05-03fe-5343-bd2b-1d5b99ea2af9",
+              "2": null,
+              "3": "Paste the results. We'll use the actual schema definition to determine the correct locator representation."
+            },
+            "fallbackMarkdown": "The schema file is elsewhere in the repository. Let's locate it without changing anything\\:\n\n```bash\nfind . -type f \\( -iname '*graph*edge*.json' -o -iname '*edge*record*.json' \\) -not -path './.venv/*'\n```\n\nPaste the results. We'll use the actual schema definition to determine the correct locator representation.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "9abdcbaa-2809-48a6-b70b-77f75d9282ef",
+          "request_id": "781127e0-4f9a-4c5d-8b11-564926df9192",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "16e5ef5f-6d9d-4378-af56-ac75fbecc2bf",
+          "turn_id": "c51680cf-b6ad-480f-a534-45b7b36021ad",
+          "view_state": {},
+          "working_turn_id": "16e5ef5f-6d9d-4378-af56-ac75fbecc2bf"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970798.794516,
+        "weight": 1
+      },
+      "parent": "9abdcbaa-2809-48a6-b70b-77f75d9282ef"
+    },
+    "3e1ba67c-0134-4bbd-9dde-29444fc49b95": {
+      "children": [
+        "09fccbe0-385a-45ac-bcdd-5c252469f32e"
+      ],
+      "id": "3e1ba67c-0134-4bbd-9dde-29444fc49b95",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Patch applied successfully. Run the focused parser tests:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```\n\nPaste the result."
+          ]
+        },
+        "create_time": 1795972100.317497,
+        "end_turn": true,
+        "id": "3e1ba67c-0134-4bbd-9dde-29444fc49b95",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "fiu4nc",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 135,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 60,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "41e678fd-2623-51a9-a3fa-86510cb2f347": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Patch applied successfully. Run the focused parser tests:",
+              "1": "41e678fd-2623-51a9-a3fa-86510cb2f347",
+              "2": null,
+              "3": "Paste the result."
+            },
+            "fallbackMarkdown": "Patch applied successfully. Run the focused parser tests\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```\n\nPaste the result.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "594d989c-6fa5-4527-b1be-0ab83835f460",
+          "request_id": "a1ccf512-71d6-463e-b3b4-c9357c7c633a",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "f421b4f7-7816-47a8-88d8-43dd0eb73d8e",
+          "turn_id": "329d19d4-db15-47be-9652-d1be9dcac2b1",
+          "view_state": {},
+          "working_turn_id": "f421b4f7-7816-47a8-88d8-43dd0eb73d8e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795972104.022696,
+        "weight": 1
+      },
+      "parent": "07024a7e-6e11-45d3-a3e2-d92738140616"
+    },
+    "40302ecb-1ae3-4eef-87ae-2fc077bbb161": {
+      "children": [],
+      "id": "40302ecb-1ae3-4eef-87ae-2fc077bbb161",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">120 passed</badge>\n\nThe full test suite passes. Verify whitespace and review the final change summary:\n\n```bash id=\"h4g8qm\"\ngit diff --check && git status --short && git diff --stat\n```\n\nPaste the output. No commit or push will be made."
+          ]
+        },
+        "create_time": 1795972137.493926,
+        "end_turn": true,
+        "id": "40302ecb-1ae3-4eef-87ae-2fc077bbb161",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "xft9i2",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "git diff --check && git status --short && git diff --stat",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 168,
+              "matched_text": "```bash\ngit diff --check && git status --short && git diff --stat\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 99,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "942df882-1fd5-5b79-b997-e481254f6f34": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "120 passed",
+              "1": "The full test suite passes. Verify whitespace and review the final change summary:",
+              "2": "942df882-1fd5-5b79-b997-e481254f6f34",
+              "3": null,
+              "4": "Paste the output. No commit or push will be made."
+            },
+            "fallbackMarkdown": "(120 passed)\n\nThe full test suite passes. Verify whitespace and review the final change summary\\:\n\n```bash\ngit diff --check && git status --short && git diff --stat\n```\n\nPaste the output. No commit or push will be made.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "347f962f-b0d3-49d5-ac2b-ab0a379e17b9",
+          "request_id": "2f86737f-286c-4377-84c8-af3d71ae9a26",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "d1347fe8-a741-4cc4-9be2-1fd06146e294",
+          "turn_id": "dc875759-74e5-4ec7-87aa-e6b093f92d92",
+          "view_state": {},
+          "working_turn_id": "d1347fe8-a741-4cc4-9be2-1fd06146e294"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795972142.851766,
+        "weight": 1
+      },
+      "parent": "7f51bc27-58d6-4d78-91de-8e615a6bced2"
+    },
+    "4cb983c0-06ce-42ec-8e25-e490a9811c6e": {
+      "children": [
+        "3515f98e-13d2-4efd-b894-2b3945574926"
+      ],
+      "id": "4cb983c0-06ce-42ec-8e25-e490a9811c6e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "./.venv/*'\n./schemas/graph_edge_record_v1.json"
+          ]
+        },
+        "create_time": 1795970809.69,
+        "end_turn": null,
+        "id": "4cb983c0-06ce-42ec-8e25-e490a9811c6e",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "1ecbe1cd-4e63-40e1-86a5-4c947946354e",
+          "turn_exchange_id": "a578a44e-1bdb-43db-9f4c-6525acc0e12b",
+          "turn_id": "4e24bff2-bc90-5220-98b2-be1405718d4f",
+          "working_turn_id": "a578a44e-1bdb-43db-9f4c-6525acc0e12b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970833.231847,
+        "weight": 1
+      },
+      "parent": "3d41af55-4eb1-4969-9c29-5787529078c1"
+    },
+    "4fa65b7e-cdab-4ced-b76c-719e4d9ed97c": {
+      "children": [
+        "1d4bd1ef-26cb-4b53-a8b8-32be3f1c6934"
+      ],
+      "id": "4fa65b7e-cdab-4ced-b76c-719e4d9ed97c",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 7s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795970770.862963,
+        "end_turn": false,
+        "id": "4fa65b7e-cdab-4ced-b76c-719e4d9ed97c",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 7,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "4d2f0cf5-889e-4919-83b8-24b4797ad972",
+          "reasoning_end_time": 1795970770.8598201,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795970762.8636854,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "e84e19be-3db1-488e-8c81-a38da4e896dd",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "a4c880b5-899d-42fe-b739-d6bb98c7c550",
+          "turn_id": "3a7815a7-0b8d-4425-8546-bbcb7e4b44ae",
+          "working_turn_id": "a4c880b5-899d-42fe-b739-d6bb98c7c550"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970770.862963,
+        "weight": 1
+      },
+      "parent": "7771cf04-70f9-4d1c-a6f7-1255f7b06ce7"
+    },
+    "5c813205-f32e-4698-b8de-82d4ee25e268": {
+      "children": [
+        "bc27617a-2984-48c7-a445-d9bb3e4a3944"
+      ],
+      "id": "5c813205-f32e-4698-b8de-82d4ee25e268",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 8s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795970709.653943,
+        "end_turn": false,
+        "id": "5c813205-f32e-4698-b8de-82d4ee25e268",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 8,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "aa6225df-65a0-4718-b093-8db3ecab2a2b",
+          "reasoning_end_time": 1795970709.6482313,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795970701.0906343,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "4bd70760-a54b-4940-94d3-a5721db809ff",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "014d9b05-b1df-4741-8908-c0194bdaa269",
+          "turn_id": "ff36b8b4-805b-46d9-a489-eb754bf4b324",
+          "working_turn_id": "014d9b05-b1df-4741-8908-c0194bdaa269"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970709.653943,
+        "weight": 1
+      },
+      "parent": "aa6225df-65a0-4718-b093-8db3ecab2a2b"
+    },
+    "5e9c2cca-68f9-4574-a81a-43b83bf31189": {
+      "children": [
+        "72562f8f-7a40-435f-971b-46b129425311"
+      ],
+      "id": "5e9c2cca-68f9-4574-a81a-43b83bf31189",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Confirmed. Line 366 contains the two literal characters `\\n`, which Python interprets as an invalid line continuation.\n\nRun this guarded correction:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nif not data.endswith(b\"\\\\\\\\n\"):\n    raise SystemExit(\"ABORT: expected literal backslash-n at EOF not found.\")\n\npath.write_bytes(data[:-2] + b\"\\n\")\nprint(\"Corrected malformed EOF.\")\nPY\n```\n\nThen rerun:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```\n\nThe correction preserves the test content and changes only the invalid file ending."
+          ]
+        },
+        "create_time": 1795970673.142224,
+        "end_turn": true,
+        "id": "5e9c2cca-68f9-4574-a81a-43b83bf31189",
+        "metadata": {
+          "branching_from_conversation_id": "6b0c54df-e318-83e8-97aa-f2542e4dc8c1",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (56)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "y2debx",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "9t9d4g",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nif not data.endswith(b\"\\\\\\\\n\"):\n    raise SystemExit(\"ABORT: expected literal backslash-n at EOF not found.\")\n\npath.write_bytes(data[:-2] + b\"\\n\")\nprint(\"Corrected malformed EOF.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 473,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nif not data.endswith(b\"\\\\\\\\n\"):\n    raise SystemExit(\"ABORT: expected literal backslash-n at EOF not found.\")\n\npath.write_bytes(data[:-2] + b\"\\n\")\nprint(\"Corrected malformed EOF.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 151,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 564,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 489,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "3460c130-23ba-5e02-8399-3b867e664291": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              },
+              "5606c9e0-ed83-5a37-8bd2-7b1ec9b138fa": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),(__dilConstants[\"8\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"7\"]}):__dilConstants[\"8\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"8\"].value}):__dilConstants[\"8\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"8\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"9\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Confirmed. Line 366 contains the two literal characters ",
+              "1": "\\n",
+              "2": ", which Python interprets as an invalid line continuation.",
+              "3": "Run this guarded correction:",
+              "4": "3460c130-23ba-5e02-8399-3b867e664291",
+              "5": null,
+              "6": "Then rerun:",
+              "7": "5606c9e0-ed83-5a37-8bd2-7b1ec9b138fa",
+              "8": null,
+              "9": "The correction preserves the test content and changes only the invalid file ending."
+            },
+            "fallbackMarkdown": "Confirmed. Line 366 contains the two literal characters `\\n`, which Python interprets as an invalid line continuation.\n\nRun this guarded correction\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nif not data.endswith(b\"\\\\\\\\n\"):\n    raise SystemExit(\"ABORT: expected literal backslash-n at EOF not found.\")\n\npath.write_bytes(data[:-2] + b\"\\n\")\nprint(\"Corrected malformed EOF.\")\nPY\n```\n\nThen rerun\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```\n\nThe correction preserves the test content and changes only the invalid file ending.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "a388d557-3043-4dc2-b0df-884c61235b6b",
+          "view_state": {},
+          "working_turn_id": "16d62dce-8958-4886-ad57-f6f07235d955"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970687.013725,
+        "weight": 1
+      },
+      "parent": "0a4e3a0c-f15d-412b-8bde-fceb0a9880cf"
+    },
+    "72562f8f-7a40-435f-971b-46b129425311": {
+      "children": [
+        "aa6225df-65a0-4718-b093-8db3ecab2a2b"
+      ],
+      "id": "72562f8f-7a40-435f-971b-46b129425311",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\========================================================================== ERRORS ========================================================================== \\\n**\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_ ERROR collecting tests/unit/test_chatgpt_export.py \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_** \\\n.venv/lib/python3.14/site-packages/\\_pytest/python.py:528: in importtestmodule \\\n&#x20;   mod = import_path( \\\n.venv/lib/python3.14/site-packages/\\_pytest/pathlib.py:640: in import_path \\\n&#x20;   importlib.import_module(module_name) \\\n/usr/lib/python3.14/importlib/\\_\\_init\\_\\_.py:88: in import_module \\\n&#x20;   return \\_bootstrap.\\_gcd_import(name[level:], package, level) \\\n&#x20;          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ \\\n\\<frozen importlib.\\_bootstrap>:1406: in \\_gcd_import \\\n&#x20;   ??? \\\n\\<frozen importlib.\\_bootstrap>:1371: in \\_find_and_load \\\n&#x20;   ??? \\\n\\<frozen importlib.\\_bootstrap>:1342: in \\_find_and_load_unlocked \\\n&#x20;   ??? \\\n\\<frozen importlib.\\_bootstrap>:938: in \\_load_unlocked \\\n&#x20;   ??? \\\n.venv/lib/python3.14/site-packages/\\_pytest/assertion/rewrite.py:176: in exec_module \\\n&#x20;   source_hash, co = \\_rewrite_test(fn, self.config) \\\n&#x20;                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ \\\n.venv/lib/python3.14/site-packages/\\_pytest/assertion/rewrite.py:339: in \\_rewrite_test \\\n&#x20;   tree = ast.parse(source, filename=strfn) \\\n&#x20;          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ \\\n/usr/lib/python3.14/ast.py:46: in parse \\\n&#x20;   return compile(source, filename, mode, flags, \\\nE     File \"/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system/tests/unit/test_chatgpt_export.py\", line 366 \\\nE       \\n \\\nE        ^ \\\nE   SyntaxError: unexpected character after line continuation character \\\n**================================================================= short test summary info ==================================================================** \\\nERROR tests/unit/test_chatgpt_export.py \\\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! \\\n**1 error** in 0.23s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795970699.99,
+        "end_turn": null,
+        "id": "72562f8f-7a40-435f-971b-46b129425311",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "4bd70760-a54b-4940-94d3-a5721db809ff",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "014d9b05-b1df-4741-8908-c0194bdaa269",
+          "turn_id": "a58bd2f2-bb93-53fb-aa1b-a887c8ac5a12",
+          "working_turn_id": "014d9b05-b1df-4741-8908-c0194bdaa269"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970721.046301,
+        "weight": 1
+      },
+      "parent": "5e9c2cca-68f9-4574-a81a-43b83bf31189"
+    },
+    "7771cf04-70f9-4d1c-a6f7-1255f7b06ce7": {
+      "children": [
+        "4fa65b7e-cdab-4ced-b76c-719e4d9ed97c"
+      ],
+      "id": "7771cf04-70f9-4d1c-a6f7-1255f7b06ce7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "FFFFFFFF.........FFF                                                                                                                                 [100%]\n========================================================================= FAILURES =========================================================================\n___________________________________________________ test_parses_all_record_families_and_validates_graph ____________________________________________________\n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n>           validate_schema_record(validator, record, label)\n\nsrc/cics/ingestion/chatgpt_export.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def validate_record(\n        validator: Draft202012Validator,\n        record: dict[str, Any],\n        label: str = \"record\",\n    ) -> None:\n        \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n        errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n        if errors:\n            details = \"; \".join(\n                f\"{label}{list(error.path)}: {error.message}\" for error in errors\n            )\n>           raise SchemaValidationError(details)\nE           cics.schemas.SchemaValidationError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/schemas.py:76: SchemaValidationError\n\nThe above exception was the direct cause of the following exception:\n\n    def test_parses_all_record_families_and_validates_graph() -> None:\n>       parsed = parse_fixture()\n                 ^^^^^^^^^^^^^^^\n\ntests/unit/test_chatgpt_export.py:96: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_chatgpt_export.py:92: in parse_fixture\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/cics/ingestion/chatgpt_export.py:485: in parse_export_bytes\n    _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n            validate_schema_record(validator, record, label)\n        except SchemaValidationError as exc:\n>           raise ChatGPTExportError(str(exc)) from exc\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/ingestion/chatgpt_export.py:69: ChatGPTExportError\n________________________________________________ test_message_order_follows_depth_first_native_child_order _________________________________________________\n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n>           validate_schema_record(validator, record, label)\n\nsrc/cics/ingestion/chatgpt_export.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def validate_record(\n        validator: Draft202012Validator,\n        record: dict[str, Any],\n        label: str = \"record\",\n    ) -> None:\n        \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n        errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n        if errors:\n            details = \"; \".join(\n                f\"{label}{list(error.path)}: {error.message}\" for error in errors\n            )\n>           raise SchemaValidationError(details)\nE           cics.schemas.SchemaValidationError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/schemas.py:76: SchemaValidationError\n\nThe above exception was the direct cause of the following exception:\n\n    def test_message_order_follows_depth_first_native_child_order() -> None:\n>       parsed = parse_fixture()\n                 ^^^^^^^^^^^^^^^\n\ntests/unit/test_chatgpt_export.py:117: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_chatgpt_export.py:92: in parse_fixture\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/cics/ingestion/chatgpt_export.py:485: in parse_export_bytes\n    _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n            validate_schema_record(validator, record, label)\n        except SchemaValidationError as exc:\n>           raise ChatGPTExportError(str(exc)) from exc\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/ingestion/chatgpt_export.py:69: ChatGPTExportError\n______________________________________________ test_structural_nodes_preserve_absent_and_null_message_states _______________________________________________\n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n>           validate_schema_record(validator, record, label)\n\nsrc/cics/ingestion/chatgpt_export.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def validate_record(\n        validator: Draft202012Validator,\n        record: dict[str, Any],\n        label: str = \"record\",\n    ) -> None:\n        \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n        errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n        if errors:\n            details = \"; \".join(\n                f\"{label}{list(error.path)}: {error.message}\" for error in errors\n            )\n>           raise SchemaValidationError(details)\nE           cics.schemas.SchemaValidationError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/schemas.py:76: SchemaValidationError\n\nThe above exception was the direct cause of the following exception:\n\n    def test_structural_nodes_preserve_absent_and_null_message_states() -> None:\n>       parsed = parse_fixture()\n                 ^^^^^^^^^^^^^^^\n\ntests/unit/test_chatgpt_export.py:130: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_chatgpt_export.py:92: in parse_fixture\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/cics/ingestion/chatgpt_export.py:485: in parse_export_bytes\n    _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n            validate_schema_record(validator, record, label)\n        except SchemaValidationError as exc:\n>           raise ChatGPTExportError(str(exc)) from exc\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/ingestion/chatgpt_export.py:69: ChatGPTExportError\n_________________________________________________ test_edges_preserve_native_order_and_resolved_endpoints __________________________________________________\n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n>           validate_schema_record(validator, record, label)\n\nsrc/cics/ingestion/chatgpt_export.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def validate_record(\n        validator: Draft202012Validator,\n        record: dict[str, Any],\n        label: str = \"record\",\n    ) -> None:\n        \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n        errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n        if errors:\n            details = \"; \".join(\n                f\"{label}{list(error.path)}: {error.message}\" for error in errors\n            )\n>           raise SchemaValidationError(details)\nE           cics.schemas.SchemaValidationError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/schemas.py:76: SchemaValidationError\n\nThe above exception was the direct cause of the following exception:\n\n    def test_edges_preserve_native_order_and_resolved_endpoints() -> None:\n>       parsed = parse_fixture()\n                 ^^^^^^^^^^^^^^^\n\ntests/unit/test_chatgpt_export.py:145: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_chatgpt_export.py:92: in parse_fixture\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/cics/ingestion/chatgpt_export.py:485: in parse_export_bytes\n    _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n            validate_schema_record(validator, record, label)\n        except SchemaValidationError as exc:\n>           raise ChatGPTExportError(str(exc)) from exc\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/ingestion/chatgpt_export.py:69: ChatGPTExportError\n___________________________________________ test_text_projection_preserves_text_and_original_multimodal_content ____________________________________________\n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n>           validate_schema_record(validator, record, label)\n\nsrc/cics/ingestion/chatgpt_export.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def validate_record(\n        validator: Draft202012Validator,\n        record: dict[str, Any],\n        label: str = \"record\",\n    ) -> None:\n        \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n        errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n        if errors:\n            details = \"; \".join(\n                f\"{label}{list(error.path)}: {error.message}\" for error in errors\n            )\n>           raise SchemaValidationError(details)\nE           cics.schemas.SchemaValidationError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/schemas.py:76: SchemaValidationError\n\nThe above exception was the direct cause of the following exception:\n\n    def test_text_projection_preserves_text_and_original_multimodal_content() -> None:\n>       parsed = parse_fixture()\n                 ^^^^^^^^^^^^^^^\n\ntests/unit/test_chatgpt_export.py:167: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_chatgpt_export.py:92: in parse_fixture\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/cics/ingestion/chatgpt_export.py:485: in parse_export_bytes\n    _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n            validate_schema_record(validator, record, label)\n        except SchemaValidationError as exc:\n>           raise ChatGPTExportError(str(exc)) from exc\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/ingestion/chatgpt_export.py:69: ChatGPTExportError\n____________________________________________ test_reasoning_recap_is_excluded_but_original_content_is_preserved ____________________________________________\n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n>           validate_schema_record(validator, record, label)\n\nsrc/cics/ingestion/chatgpt_export.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def validate_record(\n        validator: Draft202012Validator,\n        record: dict[str, Any],\n        label: str = \"record\",\n    ) -> None:\n        \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n        errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n        if errors:\n            details = \"; \".join(\n                f\"{label}{list(error.path)}: {error.message}\" for error in errors\n            )\n>           raise SchemaValidationError(details)\nE           cics.schemas.SchemaValidationError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/schemas.py:76: SchemaValidationError\n\nThe above exception was the direct cause of the following exception:\n\n    def test_reasoning_recap_is_excluded_but_original_content_is_preserved() -> None:\n>       parsed = parse_fixture()\n                 ^^^^^^^^^^^^^^^\n\ntests/unit/test_chatgpt_export.py:176: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_chatgpt_export.py:92: in parse_fixture\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/cics/ingestion/chatgpt_export.py:485: in parse_export_bytes\n    _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n            validate_schema_record(validator, record, label)\n        except SchemaValidationError as exc:\n>           raise ChatGPTExportError(str(exc)) from exc\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/ingestion/chatgpt_export.py:69: ChatGPTExportError\n______________________________________________________ test_source_provenance_uses_exact_input_bytes _______________________________________________________\n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n>           validate_schema_record(validator, record, label)\n\nsrc/cics/ingestion/chatgpt_export.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def validate_record(\n        validator: Draft202012Validator,\n        record: dict[str, Any],\n        label: str = \"record\",\n    ) -> None:\n        \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n        errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n        if errors:\n            details = \"; \".join(\n                f\"{label}{list(error.path)}: {error.message}\" for error in errors\n            )\n>           raise SchemaValidationError(details)\nE           cics.schemas.SchemaValidationError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/schemas.py:76: SchemaValidationError\n\nThe above exception was the direct cause of the following exception:\n\n    def test_source_provenance_uses_exact_input_bytes() -> None:\n        data = make_export()\n        raw = json.dumps(data, ensure_ascii=False, separators=(\",\", \":\")).encode(\"utf-8\")\n>       parsed = parse_export_bytes(raw, observed_name=\"/private/path/export.raw.json\")\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/unit/test_chatgpt_export.py:189: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \nsrc/cics/ingestion/chatgpt_export.py:485: in parse_export_bytes\n    _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n            validate_schema_record(validator, record, label)\n        except SchemaValidationError as exc:\n>           raise ChatGPTExportError(str(exc)) from exc\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/ingestion/chatgpt_export.py:69: ChatGPTExportError\n_______________________________________________________ test_parser_identity_and_policy_are_explicit _______________________________________________________\n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n>           validate_schema_record(validator, record, label)\n\nsrc/cics/ingestion/chatgpt_export.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def validate_record(\n        validator: Draft202012Validator,\n        record: dict[str, Any],\n        label: str = \"record\",\n    ) -> None:\n        \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n        errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n        if errors:\n            details = \"; \".join(\n                f\"{label}{list(error.path)}: {error.message}\" for error in errors\n            )\n>           raise SchemaValidationError(details)\nE           cics.schemas.SchemaValidationError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/schemas.py:76: SchemaValidationError\n\nThe above exception was the direct cause of the following exception:\n\n    def test_parser_identity_and_policy_are_explicit() -> None:\n>       parsed = parse_fixture()\n                 ^^^^^^^^^^^^^^^\n\ntests/unit/test_chatgpt_export.py:197: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_chatgpt_export.py:92: in parse_fixture\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/cics/ingestion/chatgpt_export.py:485: in parse_export_bytes\n    _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n            validate_schema_record(validator, record, label)\n        except SchemaValidationError as exc:\n>           raise ChatGPTExportError(str(exc)) from exc\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/ingestion/chatgpt_export.py:69: ChatGPTExportError\n_________________________________________________________ test_parser_loads_only_required_schemas __________________________________________________________\n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n>           validate_schema_record(validator, record, label)\n\nsrc/cics/ingestion/chatgpt_export.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def validate_record(\n        validator: Draft202012Validator,\n        record: dict[str, Any],\n        label: str = \"record\",\n    ) -> None:\n        \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n        errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n        if errors:\n            details = \"; \".join(\n                f\"{label}{list(error.path)}: {error.message}\" for error in errors\n            )\n>           raise SchemaValidationError(details)\nE           cics.schemas.SchemaValidationError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/schemas.py:76: SchemaValidationError\n\nThe above exception was the direct cause of the following exception:\n\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7fb0d34cb230>\n\n    def test_parser_loads_only_required_schemas(monkeypatch) -> None:\n        import cics.ingestion.chatgpt_export as parser\n    \n        original_loader = parser.load_validators\n        observed = {}\n    \n        def tracking_loader(schema_root=None, *, names=None):\n            observed[\"names\"] = tuple(names) if names is not None else None\n            return original_loader(schema_root, names=names)\n    \n        monkeypatch.setattr(parser, \"load_validators\", tracking_loader)\n    \n>       parse_fixture()\n\ntests/unit/test_chatgpt_export.py:270: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_chatgpt_export.py:92: in parse_fixture\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/cics/ingestion/chatgpt_export.py:485: in parse_export_bytes\n    _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n            validate_schema_record(validator, record, label)\n        except SchemaValidationError as exc:\n>           raise ChatGPTExportError(str(exc)) from exc\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/ingestion/chatgpt_export.py:69: ChatGPTExportError\n__________________________________________________ test_edge_identity_survives_native_sibling_reordering ___________________________________________________\n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n>           validate_schema_record(validator, record, label)\n\nsrc/cics/ingestion/chatgpt_export.py:67: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def validate_record(\n        validator: Draft202012Validator,\n        record: dict[str, Any],\n        label: str = \"record\",\n    ) -> None:\n        \"\"\"Validate one record and report all errors in deterministic path order.\"\"\"\n        errors = sorted(validator.iter_errors(record), key=lambda error: list(error.path))\n        if errors:\n            details = \"; \".join(\n                f\"{label}{list(error.path)}: {error.message}\" for error in errors\n            )\n>           raise SchemaValidationError(details)\nE           cics.schemas.SchemaValidationError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/schemas.py:76: SchemaValidationError\n\nThe above exception was the direct cause of the following exception:\n\n    def test_edge_identity_survives_native_sibling_reordering() -> None:\n        first_export = make_export()\n        first_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")\n        first_export[\"mapping\"][\"sibling-node\"] = {\n            \"parent\": \"root\",\n            \"children\": [],\n        }\n    \n        reordered_export = make_export()\n        reordered_export[\"mapping\"][\"root\"][\"children\"].append(\"sibling-node\")\n        reordered_export[\"mapping\"][\"sibling-node\"] = {\n            \"parent\": \"root\",\n            \"children\": [],\n        }\n        reordered_export[\"mapping\"][\"root\"][\"children\"].reverse()\n    \n>       first = parse_fixture(first_export)\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntests/unit/test_chatgpt_export.py:291: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_chatgpt_export.py:92: in parse_fixture\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/cics/ingestion/chatgpt_export.py:485: in parse_export_bytes\n    _validate_record(validators[\"graph_edge\"], record, f\"edge[{index}]\")\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalidator = Draft202012Validator(schema={'$defs': {'endpoint': {'additionalProperties': False, 'properties': {'candidate_node_ids'..._checker=<FormatChecker checkers=['date', 'date-time', 'email', 'idn-email', 'ipv4', 'ipv6', 'regex', 'time', 'uuid']>)\nrecord = {'schema_id': 'cics.graph_edge_record.v1', 'schema_version': 1, 'edge_id': 'edge_bc418fe6af255185a48420f49c507adfa654387aebeff66bf07c4689478c5948', 'document_id': 'doc_993b4043d8857379965900b5dfd8e17512fea7b800dbbf91866236b04def9711', ...}\nlabel = 'edge[0]'\n\n    def _validate_record(validator: Any, record: dict[str, Any], label: str) -> None:\n        try:\n            validate_schema_record(validator, record, label)\n        except SchemaValidationError as exc:\n>           raise ChatGPTExportError(str(exc)) from exc\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional properties are not allowed ('child_native_node_id', 'parent_native_node_id' were unexpected)\n\nsrc/cics/ingestion/chatgpt_export.py:69: ChatGPTExportError\n___________________________________________ test_edge_source_locator_separates_native_ids_containing_delimiters ____________________________________________\n\n    def test_edge_source_locator_separates_native_ids_containing_delimiters() -> None:\n        data = {\n            \"conversation_id\": \"locator-collision-test\",\n            \"title\": \"Locator collision regression\",\n            \"current_node\": None,\n            \"mapping\": {\n                \"A->B\": {\n                    \"parent\": None,\n                    \"children\": [\"C\"],\n                },\n                \"C\": {\n                    \"parent\": \"A->B\",\n                    \"children\": [],\n                },\n                \"A\": {\n                    \"parent\": None,\n                    \"children\": [\"B->C\"],\n                },\n                \"B->C\": {\n                    \"parent\": \"A\",\n                    \"children\": [],\n                },\n            },\n        }\n    \n>       parsed = parse_fixture(data)\n                 ^^^^^^^^^^^^^^^^^^^\n\ntests/unit/test_chatgpt_export.py:342: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/unit/test_chatgpt_export.py:92: in parse_fixture\n    return parse_export_bytes(payload, observed_name=\"synthetic.raw.json\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/cics/ingestion/chatgpt_export.py:214: in parse_export_bytes\n    root_native_id = _validate_native_tree(mapping)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nmapping = {'A->B': {'parent': None, 'children': ['C']}, 'C': {'parent': 'A->B', 'children': []}, 'A': {'parent': None, 'children': ['B->C']}, 'B->C': {'parent': 'A', 'children': []}}\n\n    def _validate_native_tree(mapping: dict[str, Any]) -> str:\n        roots = []\n        for native_id, node in mapping.items():\n            if not isinstance(native_id, str) or not native_id:\n                raise ChatGPTExportError(\"Mapping contains an empty or non-string node ID.\")\n            if not isinstance(node, dict):\n                raise ChatGPTExportError(f\"Mapping node {native_id!r} is not an object.\")\n    \n            parent = node.get(\"parent\")\n            children = node.get(\"children\", [])\n            if parent in (None, \"\"):\n                roots.append(native_id)\n            elif not isinstance(parent, str) or parent not in mapping:\n                raise ChatGPTExportError(\n                    f\"Node {native_id!r} has an unresolved native parent {parent!r}.\"\n                )\n            if not isinstance(children, list):\n                raise ChatGPTExportError(\n                    f\"Node {native_id!r} has a non-list children field.\"\n                )\n            if any(not isinstance(child, str) or not child for child in children):\n                raise ChatGPTExportError(\n                    f\"Node {native_id!r} contains an invalid child reference.\"\n                )\n            if len(children) != len(set(children)):\n                raise ChatGPTExportError(\n                    f\"Node {native_id!r} contains duplicate child references.\"\n                )\n    \n            for child in children:\n                if child not in mapping:\n                    raise ChatGPTExportError(\n                        f\"Node {native_id!r} has an unresolved child {child!r}.\"\n                    )\n                if mapping[child].get(\"parent\") != native_id:\n                    raise ChatGPTExportError(\n                        f\"Parent/child relationship is not reciprocal: \"\n                        f\"{native_id!r} -> {child!r}.\"\n                    )\n    \n            if parent not in (None, \"\"):\n                if native_id not in mapping[parent].get(\"children\", []):\n                    raise ChatGPTExportError(\n                        f\"Child/parent relationship is not reciprocal: \"\n                        f\"{parent!r} -> {native_id!r}.\"\n                    )\n    \n        if len(roots) != 1:\n>           raise ChatGPTExportError(\n                f\"Expected exactly one mapping root; found {len(roots)}.\"\n            )\nE           cics.ingestion.chatgpt_export.ChatGPTExportError: Expected exactly one mapping root; found 2.\n\nsrc/cics/ingestion/chatgpt_export.py:182: ChatGPTExportError\n================================================================= short test summary info ==================================================================\nFAILED tests/unit/test_chatgpt_export.py::test_parses_all_record_families_and_validates_graph - cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional prop...\nFAILED tests/unit/test_chatgpt_export.py::test_message_order_follows_depth_first_native_child_order - cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional prop...\nFAILED tests/unit/test_chatgpt_export.py::test_structural_nodes_preserve_absent_and_null_message_states - cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional prop...\nFAILED tests/unit/test_chatgpt_export.py::test_edges_preserve_native_order_and_resolved_endpoints - cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional prop...\nFAILED tests/unit/test_chatgpt_export.py::test_text_projection_preserves_text_and_original_multimodal_content - cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional prop...\nFAILED tests/unit/test_chatgpt_export.py::test_reasoning_recap_is_excluded_but_original_content_is_preserved - cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional prop...\nFAILED tests/unit/test_chatgpt_export.py::test_source_provenance_uses_exact_input_bytes - cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional prop...\nFAILED tests/unit/test_chatgpt_export.py::test_parser_identity_and_policy_are_explicit - cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional prop...\nFAILED tests/unit/test_chatgpt_export.py::test_parser_loads_only_required_schemas - cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional prop...\nFAILED tests/unit/test_chatgpt_export.py::test_edge_identity_survives_native_sibling_reordering - cics.ingestion.chatgpt_export.ChatGPTExportError: edge[0]['source_locator']: 'value' is a required property; edge[0]['source_locator']: Additional prop...\nFAILED tests/unit/test_chatgpt_export.py::test_edge_source_locator_separates_native_ids_containing_delimiters - cics.ingestion.chatgpt_export.ChatGPTExportError: Expected exactly one mapping root; found 2.\n11 failed, 9 passed in 1.16s\n(1)(deck@ExosSteamDeck chat_intelligence_and_continuity_system)$"
+          ]
+        },
+        "create_time": 1795970760.814,
+        "end_turn": null,
+        "id": "7771cf04-70f9-4d1c-a6f7-1255f7b06ce7",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "e84e19be-3db1-488e-8c81-a38da4e896dd",
+          "turn_exchange_id": "a4c880b5-899d-42fe-b739-d6bb98c7c550",
+          "turn_id": "59c0a35e-a2a1-5f8c-81f2-10291159cc41",
+          "working_turn_id": "a4c880b5-899d-42fe-b739-d6bb98c7c550"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970779.411015,
+        "weight": 1
+      },
+      "parent": "bc27617a-2984-48c7-a445-d9bb3e4a3944"
+    },
+    "7f51bc27-58d6-4d78-91de-8e615a6bced2": {
+      "children": [
+        "40302ecb-1ae3-4eef-87ae-2fc077bbb161"
+      ],
+      "id": "7f51bc27-58d6-4d78-91de-8e615a6bced2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "........................................................................................................................                             [100%] \\\n**120 passed** in 1.24s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795972133.71,
+        "end_turn": null,
+        "id": "7f51bc27-58d6-4d78-91de-8e615a6bced2",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "2f86737f-286c-4377-84c8-af3d71ae9a26",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "d1347fe8-a741-4cc4-9be2-1fd06146e294",
+          "turn_id": "a8efb320-100d-5c71-8b07-2f958db45c57",
+          "working_turn_id": "d1347fe8-a741-4cc4-9be2-1fd06146e294"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795972140.767875,
+        "weight": 1
+      },
+      "parent": "e6454916-c94e-4bae-99c0-0a82c40d5a38"
+    },
+    "8f33e26e-5f2d-4138-b888-ea53cc5d1e55": {
+      "children": [
+        "ebb36ad3-bb37-4828-9f2a-7264917c1b0a"
+      ],
+      "id": "8f33e26e-5f2d-4138-b888-ea53cc5d1e55",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "621a564b-3cb0-48e5-85fc-f832ccbc5a6d",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795970847.215373,
+        "end_turn": false,
+        "id": "8f33e26e-5f2d-4138-b888-ea53cc5d1e55",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "13942230-bd7b-4cc3-82df-8e7b0f88542c",
+          "reasoning_start_time": 1795970830.4341173,
+          "reasoning_status": "is_reasoning",
+          "request_id": "74ddd6c9-871a-422a-8fad-3ab6fe521055",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "fe2f8d29-4712-498b-865d-14afe2b583b0",
+          "turn_id": "ee8b403f-1415-481d-9b82-40ab17e83d96",
+          "working_turn_id": "fe2f8d29-4712-498b-865d-14afe2b583b0"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795970847.215373,
+        "weight": 1
+      },
+      "parent": "13942230-bd7b-4cc3-82df-8e7b0f88542c"
+    },
+    "99873041-8fa2-4f8a-967a-94f81fbac210": {
+      "children": [
+        "1c214b6a-ddd5-400b-9ef2-4d2c84890108"
+      ],
+      "id": "99873041-8fa2-4f8a-967a-94f81fbac210",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\"locator_type\": \"mapping_parent_child\",\n  \"value\": \"{\\\"child_native_node_id\\\":\\\"C\\\",\\\"parent_native_node_id\\\":\\\"A->B\\\"}\"\n}\nbash: locator_type:: command not found\nbash: value:: command not found"
+          ]
+        },
+        "create_time": 1795970863.269,
+        "end_turn": null,
+        "id": "99873041-8fa2-4f8a-967a-94f81fbac210",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "4883dcc8-d27a-487e-b795-9bf5529b6edc",
+          "turn_exchange_id": "0cd58c7d-3c6c-4456-8613-93eaf737b1e7",
+          "turn_id": "d9296add-03b0-5afc-8488-dc2132f2f65f",
+          "working_turn_id": "0cd58c7d-3c6c-4456-8613-93eaf737b1e7"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970871.622256,
+        "weight": 1
+      },
+      "parent": "ecfac25a-527a-4d0f-9f6d-24adb5b0895a"
+    },
+    "9abdcbaa-2809-48a6-b70b-77f75d9282ef": {
+      "children": [
+        "3d41af55-4eb1-4969-9c29-5787529078c1"
+      ],
+      "id": "9abdcbaa-2809-48a6-b70b-77f75d9282ef",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 5s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795970794.332539,
+        "end_turn": false,
+        "id": "9abdcbaa-2809-48a6-b70b-77f75d9282ef",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 5,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "9758b637-52c8-4c99-86fd-e3a7aed45c3a",
+          "reasoning_end_time": 1795970794.3301325,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795970788.4978342,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "781127e0-4f9a-4c5d-8b11-564926df9192",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "16e5ef5f-6d9d-4378-af56-ac75fbecc2bf",
+          "turn_id": "c51680cf-b6ad-480f-a534-45b7b36021ad",
+          "working_turn_id": "16e5ef5f-6d9d-4378-af56-ac75fbecc2bf"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970794.332539,
+        "weight": 1
+      },
+      "parent": "b3e692f5-c791-4d1d-b64e-9d188ac64a91"
+    },
+    "aa6225df-65a0-4718-b093-8db3ecab2a2b": {
+      "children": [
+        "5c813205-f32e-4698-b8de-82d4ee25e268"
+      ],
+      "id": "aa6225df-65a0-4718-b093-8db3ecab2a2b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "7c83208f-6c5b-4393-9d4e-55236d9f6bd9",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795970709.650988,
+        "end_turn": false,
+        "id": "aa6225df-65a0-4718-b093-8db3ecab2a2b",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "341f3722-2912-4f33-9b0f-2d377f896d5b",
+          "reasoning_start_time": 1795970701.0906343,
+          "reasoning_status": "is_reasoning",
+          "request_id": "4bd70760-a54b-4940-94d3-a5721db809ff",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "014d9b05-b1df-4741-8908-c0194bdaa269",
+          "turn_id": "ff36b8b4-805b-46d9-a489-eb754bf4b324",
+          "working_turn_id": "014d9b05-b1df-4741-8908-c0194bdaa269"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795970709.650988,
+        "weight": 1
+      },
+      "parent": "72562f8f-7a40-435f-971b-46b129425311"
+    },
+    "b3e692f5-c791-4d1d-b64e-9d188ac64a91": {
+      "children": [
+        "9abdcbaa-2809-48a6-b70b-77f75d9282ef"
+      ],
+      "id": "b3e692f5-c791-4d1d-b64e-9d188ac64a91",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "grep: schemas/graph_edge_record_v1.schema.json: No such file or directory"
+          ]
+        },
+        "create_time": 1795970787.676,
+        "end_turn": null,
+        "id": "b3e692f5-c791-4d1d-b64e-9d188ac64a91",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "781127e0-4f9a-4c5d-8b11-564926df9192",
+          "turn_exchange_id": "16e5ef5f-6d9d-4378-af56-ac75fbecc2bf",
+          "turn_id": "d58deb2c-1a7e-5cb3-82d5-de4bbe4faffe",
+          "working_turn_id": "16e5ef5f-6d9d-4378-af56-ac75fbecc2bf"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970810.077544,
+        "weight": 1
+      },
+      "parent": "1d4bd1ef-26cb-4b53-a8b8-32be3f1c6934"
+    },
+    "bc27617a-2984-48c7-a445-d9bb3e4a3944": {
+      "children": [
+        "7771cf04-70f9-4d1c-a6f7-1255f7b06ce7"
+      ],
+      "id": "bc27617a-2984-48c7-a445-d9bb3e4a3944",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The previous correction had an escaping error on my side: it searched for **two backslashes followed by `n`**, while your file contains **one backslash followed by `n`**. It therefore did not match the malformed ending.\n\nRun this corrected block, which checks the exact bytes before changing anything:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nprint(\"Current ending:\", repr(data[-12:]))\n\nif data.endswith(b'\\\\n'):\n    path.write_bytes(data[:-2] + b'\\n')\n    print(\"Corrected: removed literal backslash-n and added a real newline.\")\nelse:\n    raise SystemExit(\"ABORT: expected literal backslash-n at EOF was not found.\")\nPY\n```\n\nThen rerun the parser tests:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```"
+          ]
+        },
+        "create_time": 1795970709.656809,
+        "end_turn": true,
+        "id": "bc27617a-2984-48c7-a445-d9bb3e4a3944",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "nqcv8u",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "6q5n21",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nprint(\"Current ending:\", repr(data[-12:]))\n\nif data.endswith(b'\\\\n'):\n    path.write_bytes(data[:-2] + b'\\n')\n    print(\"Corrected: removed literal backslash-n and added a real newline.\")\nelse:\n    raise SystemExit(\"ABORT: expected literal backslash-n at EOF was not found.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 722,
+              "matched_text": "```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nprint(\"Current ending:\", repr(data[-12:]))\n\nif data.endswith(b'\\\\n'):\n    path.write_bytes(data[:-2] + b'\\n')\n    print(\"Corrected: removed literal backslash-n and added a real newline.\")\nelse:\n    raise SystemExit(\"ABORT: expected literal backslash-n at EOF was not found.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 305,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 830,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 755,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "1decd988-141b-5729-b207-c0d28808be37": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              },
+              "8fa2889c-d0e1-5dca-82b1-951781caada5": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"])),__dilConstants[\"3\"],__dil.jsx(\"bold\",null,__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"])),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"]),(__dilConstants[\"12\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"11\"]}):__dilConstants[\"12\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"12\"].value}):__dilConstants[\"12\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"12\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The previous correction had an escaping error on my side: it searched for ",
+              "1": "two backslashes followed by ",
+              "2": "n",
+              "3": ", while your file contains ",
+              "4": "one backslash followed by ",
+              "5": "n",
+              "6": ". It therefore did not match the malformed ending.",
+              "7": "Run this corrected block, which checks the exact bytes before changing anything:",
+              "8": "1decd988-141b-5729-b207-c0d28808be37",
+              "9": null,
+              "10": "Then rerun the parser tests:",
+              "11": "8fa2889c-d0e1-5dca-82b1-951781caada5",
+              "12": null
+            },
+            "fallbackMarkdown": "The previous correction had an escaping error on my side: it searched for **two backslashes followed by `n`**, while your file contains **one backslash followed by `n`**\\. It therefore did not match the malformed ending.\n\nRun this corrected block, which checks the exact bytes before changing anything\\:\n\n```bash\n.venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npath = Path(\"tests/unit/test_chatgpt_export.py\")\ndata = path.read_bytes()\n\nprint(\"Current ending:\", repr(data[-12:]))\n\nif data.endswith(b'\\\\n'):\n    path.write_bytes(data[:-2] + b'\\n')\n    print(\"Corrected: removed literal backslash-n and added a real newline.\")\nelse:\n    raise SystemExit(\"ABORT: expected literal backslash-n at EOF was not found.\")\nPY\n```\n\nThen rerun the parser tests\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_chatgpt_export.py -q\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "5c813205-f32e-4698-b8de-82d4ee25e268",
+          "request_id": "4bd70760-a54b-4940-94d3-a5721db809ff",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "014d9b05-b1df-4741-8908-c0194bdaa269",
+          "turn_id": "ff36b8b4-805b-46d9-a489-eb754bf4b324",
+          "view_state": {},
+          "working_turn_id": "014d9b05-b1df-4741-8908-c0194bdaa269"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970721.993252,
+        "weight": 1
+      },
+      "parent": "5c813205-f32e-4698-b8de-82d4ee25e268"
+    },
+    "e6454916-c94e-4bae-99c0-0a82c40d5a38": {
+      "children": [
+        "7f51bc27-58d6-4d78-91de-8e615a6bced2"
+      ],
+      "id": "e6454916-c94e-4bae-99c0-0a82c40d5a38",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">20 passed</badge>\n\nThe parser regressions are resolved, including delimiter-safe edge identity and the schema-compatible locator.\n\nNext, run the full suite:\n\n```bash\n.venv/bin/python -m pytest -q\n```"
+          ]
+        },
+        "create_time": 1795972119.450215,
+        "end_turn": true,
+        "id": "e6454916-c94e-4bae-99c0-0a82c40d5a38",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "23gv2a",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 194,
+              "matched_text": "```bash\n.venv/bin/python -m pytest -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 153,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "50d2bfed-c005-5f0c-b420-61d44403431b": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),(__dilConstants[\"4\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"3\"]}):__dilConstants[\"4\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"4\"].value}):__dilConstants[\"4\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"4\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "20 passed",
+              "1": "The parser regressions are resolved, including delimiter-safe edge identity and the schema-compatible locator.",
+              "2": "Next, run the full suite:",
+              "3": "50d2bfed-c005-5f0c-b420-61d44403431b",
+              "4": null
+            },
+            "fallbackMarkdown": "(20 passed)\n\nThe parser regressions are resolved, including delimiter-safe edge identity and the schema-compatible locator.\n\nNext, run the full suite\\:\n\n```bash\n.venv/bin/python -m pytest -q\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "38e0ddbc-6631-4886-a832-252a30e53d2c",
+          "request_id": "34b300c6-367c-4937-b359-319b0c30bd79",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "fd24deb7-09b3-4b89-84bc-958fc54c6d05",
+          "turn_id": "6623898a-eafc-45bc-b504-09a24824b8e9",
+          "view_state": {},
+          "working_turn_id": "fd24deb7-09b3-4b89-84bc-958fc54c6d05"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795972123.336378,
+        "weight": 1
+      },
+      "parent": "09fccbe0-385a-45ac-bcdd-5c252469f32e"
+    },
+    "ea08ccdc-6ba6-41ce-b882-07068c6df885": {
+      "children": [
+        "13942230-bd7b-4cc3-82df-8e7b0f88542c"
+      ],
+      "id": "ea08ccdc-6ba6-41ce-b882-07068c6df885",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "33-    }, \\\n34-    \"edge_ordinal\": { \\\n35-      \"type\": \"integer\", \\\n36-      \"minimum\": 0 \\\n37-    }, \\\n38:    **\"source_locator\"**: { \\\n39-      \"type\": \"object\", \\\n40-      \"required\": [\"locator_type\", \"value\"], \\\n41-      \"properties\": { \\\n42-        \"locator_type\": { \\\n43-          \"type\": \"string\", \\\n44-          \"minLength\": 1 \\\n45-        }, \\\n46-        \"value\": { \\\n47-          \"type\": \"string\", \\\n48-          \"minLength\": 1 \\\n49-        } \\\n50-      }, \\\n51-      \"additionalProperties\": false \\\n52-    }, \\\n53-    \"parser_id\": { \\\n54-      \"type\": \"string\", \\\n55-      \"minLength\": 1 \\\n56-    }, \\\n57-    \"parser_version\": { \\\n58-      \"type\": \"string\", \\\n\\-- \\\n104-    \"document_id\", \\\n105-    \"relationship_type\", \\\n106-    \"source_endpoint\", \\\n107-    \"target_endpoint\", \\\n108-    \"edge_ordinal\", \\\n109:    **\"source_locator\"**, \\\n110-    \"parser_id\", \\\n111-    \"parser_version\" \\\n112-  ], \\\n113-  \"additionalProperties\": false \\\n114-}\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795970829.528,
+        "end_turn": null,
+        "id": "ea08ccdc-6ba6-41ce-b882-07068c6df885",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "74ddd6c9-871a-422a-8fad-3ab6fe521055",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "fe2f8d29-4712-498b-865d-14afe2b583b0",
+          "turn_id": "594c0756-99b2-5638-b544-22c755a818e9",
+          "working_turn_id": "fe2f8d29-4712-498b-865d-14afe2b583b0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970856.964619,
+        "weight": 1
+      },
+      "parent": "3515f98e-13d2-4efd-b894-2b3945574926"
+    },
+    "ebb36ad3-bb37-4828-9f2a-7264917c1b0a": {
+      "children": [
+        "ecfac25a-527a-4d0f-9f6d-24adb5b0895a"
+      ],
+      "id": "ebb36ad3-bb37-4828-9f2a-7264917c1b0a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 16s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795970847.218003,
+        "end_turn": false,
+        "id": "ebb36ad3-bb37-4828-9f2a-7264917c1b0a",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 16,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "8f33e26e-5f2d-4138-b888-ea53cc5d1e55",
+          "reasoning_end_time": 1795970847.2064488,
+          "reasoning_recap_type": "collapse",
+          "reasoning_start_time": 1795970830.4341173,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "74ddd6c9-871a-422a-8fad-3ab6fe521055",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "fe2f8d29-4712-498b-865d-14afe2b583b0",
+          "turn_id": "ee8b403f-1415-481d-9b82-40ab17e83d96",
+          "working_turn_id": "fe2f8d29-4712-498b-865d-14afe2b583b0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970847.218003,
+        "weight": 1
+      },
+      "parent": "8f33e26e-5f2d-4138-b888-ea53cc5d1e55"
+    },
+    "ecfac25a-527a-4d0f-9f6d-24adb5b0895a": {
+      "children": [
+        "99873041-8fa2-4f8a-967a-94f81fbac210"
+      ],
+      "id": "ecfac25a-527a-4d0f-9f6d-24adb5b0895a",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The schema confirms that `source_locator` must remain an object with exactly two string fields: `locator_type` and `value`.\n\nThe correction is to preserve the structured identity inside `value` as canonical JSON. For example:\n\n```json\n{\n  \"locator_type\": \"mapping_parent_child\",\n  \"value\": \"{\\\"child_native_node_id\\\":\\\"C\\\",\\\"parent_native_node_id\\\":\\\"A->B\\\"}\"\n}\n```\n\nThat keeps the schema intact while avoiding delimiter collisions. The identity hash can use the same canonical locator object.\n\nThe regression fixture also needs one root. We can put both test branches beneath a shared root, preserving the two ambiguous parent-child pairs.\n\nBefore patching, show me the current relevant code:\n\n```bash\nsed -n '410,460p' src/cics/ingestion/chatgpt_export.py && sed -n '315,370p' tests/unit/test_chatgpt_export.py\n```\n\nI'll provide one guarded patch for both corrections."
+          ]
+        },
+        "create_time": 1795970847.221418,
+        "end_turn": true,
+        "id": "ecfac25a-527a-4d0f-9f6d-24adb5b0895a",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "52fu6h",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "ktbff5",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "{\n  \"locator_type\": \"mapping_parent_child\",\n  \"value\": \"{\\\"child_native_node_id\\\":\\\"C\\\",\\\"parent_native_node_id\\\":\\\"A->B\\\"}\"\n}",
+                "language": "json",
+                "widget_type": "code_block"
+              },
+              "end_idx": 367,
+              "matched_text": "```json\n{\n  \"locator_type\": \"mapping_parent_child\",\n  \"value\": \"{\\\"child_native_node_id\\\":\\\"C\\\",\\\"parent_native_node_id\\\":\\\"A->B\\\"}\"\n}\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 229,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '410,460p' src/cics/ingestion/chatgpt_export.py && sed -n '315,370p' tests/unit/test_chatgpt_export.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 819,
+              "matched_text": "```bash\nsed -n '410,460p' src/cics/ingestion/chatgpt_export.py && sed -n '315,370p' tests/unit/test_chatgpt_export.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 698,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "cd517663-fea1-5e47-9cd2-50e6268952ac": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              },
+              "d71bae1b-5e99-569a-b501-da2008f71040": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"]),(__dilConstants[\"11\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"10\"]}):__dilConstants[\"11\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"11\"].value}):__dilConstants[\"11\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"11\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"12\"]),__dil.jsx(\"text\",null,__dilConstants[\"13\"]),__dil.jsx(\"text\",null,__dilConstants[\"14\"]),(__dilConstants[\"16\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"15\"]}):__dilConstants[\"16\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"16\"].value}):__dilConstants[\"16\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"16\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"17\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The schema confirms that ",
+              "1": "source_locator",
+              "2": " must remain an object with exactly two string fields: ",
+              "3": "locator_type",
+              "4": " and ",
+              "5": "value",
+              "6": ".",
+              "7": "The correction is to preserve the structured identity inside ",
+              "8": "value",
+              "9": " as canonical JSON. For example:",
+              "10": "cd517663-fea1-5e47-9cd2-50e6268952ac",
+              "11": null,
+              "12": "That keeps the schema intact while avoiding delimiter collisions. The identity hash can use the same canonical locator object.",
+              "13": "The regression fixture also needs one root. We can put both test branches beneath a shared root, preserving the two ambiguous parent-child pairs.",
+              "14": "Before patching, show me the current relevant code:",
+              "15": "d71bae1b-5e99-569a-b501-da2008f71040",
+              "16": null,
+              "17": "I'll provide one guarded patch for both corrections."
+            },
+            "fallbackMarkdown": "The schema confirms that `source_locator` must remain an object with exactly two string fields: `locator_type` and `value`\\.\n\nThe correction is to preserve the structured identity inside `value` as canonical JSON. For example\\:\n\n```json\n{\n  \"locator_type\": \"mapping_parent_child\",\n  \"value\": \"{\\\"child_native_node_id\\\":\\\"C\\\",\\\"parent_native_node_id\\\":\\\"A->B\\\"}\"\n}\n```\n\nThat keeps the schema intact while avoiding delimiter collisions. The identity hash can use the same canonical locator object.\n\nThe regression fixture also needs one root. We can put both test branches beneath a shared root, preserving the two ambiguous parent-child pairs.\n\nBefore patching, show me the current relevant code\\:\n\n```bash\nsed -n '410,460p' src/cics/ingestion/chatgpt_export.py && sed -n '315,370p' tests/unit/test_chatgpt_export.py\n```\n\nI'll provide one guarded patch for both corrections.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "ebb36ad3-bb37-4828-9f2a-7264917c1b0a",
+          "request_id": "74ddd6c9-871a-422a-8fad-3ab6fe521055",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "fe2f8d29-4712-498b-865d-14afe2b583b0",
+          "turn_id": "ee8b403f-1415-481d-9b82-40ab17e83d96",
+          "view_state": {},
+          "working_turn_id": "fe2f8d29-4712-498b-865d-14afe2b583b0"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795970854.507068,
+        "weight": 1
+      },
+      "parent": "ebb36ad3-bb37-4828-9f2a-7264917c1b0a"
+    },
+    "ed199c82-a427-479a-a170-30e00d8f495e": {
+      "children": [
+        "16c6472d-8a23-4ce9-9ec5-d8f2b3a19c7d"
+      ],
+      "id": "ed199c82-a427-479a-a170-30e00d8f495e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 6s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795972026.141014,
+        "end_turn": false,
+        "id": "ed199c82-a427-479a-a170-30e00d8f495e",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 6,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "3eda8587-58a7-4167-bad2-e3798014ed3c",
+          "reasoning_end_time": 1795972026.1376672,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795972019.198098,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "2de24b83-c2f8-4ee0-a84d-2e8d4fac8164",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "960d2fc7-bc7c-4465-b652-bbfac2b012b9",
+          "turn_id": "07652095-02ce-4e69-aa41-65388d4b6ed7",
+          "working_turn_id": "960d2fc7-bc7c-4465-b652-bbfac2b012b9"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795972026.141014,
+        "weight": 1
+      },
+      "parent": "05b021cd-ecc1-4abb-be80-10bae377d48a"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "t.name",
+    "https://www.openai.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (57)",
+  "update_time": 1795972142.886637,
+  "voice": null
+}

@@ -1,0 +1,2335 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "80f860c0-893d-420d-a4b5-9316ab8c6205",
+    "source_conversation_gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+    "source_conversation_id": "6b0cb092-08ac-83e8-8c13-68db9bf99322",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (87)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0cb1bb-fa68-83e8-9fc4-a0d808a269fd",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1795994044.657174,
+  "current_node": "01557c22-612c-425c-bd9e-e52a6d51ca27",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "01557c22-612c-425c-bd9e-e52a6d51ca27": {
+      "children": [],
+      "id": "01557c22-612c-425c-bd9e-e52a6d51ca27",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">238 tests passed</badge>\n\nThe turn-boundary clarification is now covered by the configuration tests. Both verification runs passed:\n\n- Configuration tests: **26 passed**\n- Full suite: **238 passed**\n- `git diff --check`: passed (no reported whitespace errors)\n\nThe versioned chunking policy contract is now more precise about `end_turn` behavior.\n\n**Next recommended step:** review the complete policy diff, then define the chunker’s deterministic turn-grouping algorithm before implementing chunk generation. We should keep the work uncommitted and continue to defer embeddings and vector storage."
+          ]
+        },
+        "create_time": 1795994349.617643,
+        "end_turn": true,
+        "id": "01557c22-612c-425c-bd9e-e52a6d51ca27",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"2\"],__dil.jsx(\"bold\",null,__dilConstants[\"3\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"],__dil.jsx(\"bold\",null,__dilConstants[\"5\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"]))),__dil.jsx(\"text\",null,__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "238 tests passed",
+              "1": "The turn-boundary clarification is now covered by the configuration tests. Both verification runs passed:",
+              "2": "Configuration tests: ",
+              "3": "26 passed",
+              "4": "Full suite: ",
+              "5": "238 passed",
+              "6": "git diff --check",
+              "7": ": passed (no reported whitespace errors)",
+              "8": "The versioned chunking policy contract is now more precise about ",
+              "9": "end_turn",
+              "10": " behavior.",
+              "11": "Next recommended step:",
+              "12": " review the complete policy diff, then define the chunker’s deterministic turn-grouping algorithm before implementing chunk generation. We should keep the work uncommitted and continue to defer embeddings and vector storage."
+            },
+            "fallbackMarkdown": "(238 tests passed)\n\nThe turn-boundary clarification is now covered by the configuration tests. Both verification runs passed\\:\n\n- Configuration tests: **26 passed**\n- Full suite: **238 passed**\n- `git diff --check`\\: passed (no reported whitespace errors)\n\nThe versioned chunking policy contract is now more precise about `end_turn` behavior.\n\n**Next recommended step\\:** review the complete policy diff, then define the chunker’s deterministic turn-grouping algorithm before implementing chunk generation. We should keep the work uncommitted and continue to defer embeddings and vector storage.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "92d7ad35-9c2a-4bd7-b91a-7e2a3199db72",
+          "request_id": "44d8eee9-21df-4593-9593-b15f43aa318d",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "bd2d6820-88b9-4281-a9d1-102b92a8ee9b",
+          "turn_id": "a24a610a-0c3e-4cf1-b52d-10b551aac590",
+          "view_state": {},
+          "working_turn_id": "bd2d6820-88b9-4281-a9d1-102b92a8ee9b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994352.722442,
+        "weight": 1
+      },
+      "parent": "608838d2-7aca-46be-9f58-4d43ff33bbc8"
+    },
+    "19bbbbef-2fb0-43b0-bb7f-16dad492a213": {
+      "children": [
+        "f3364f2c-6c2d-4d6d-9d14-e693a69bf4b6"
+      ],
+      "id": "19bbbbef-2fb0-43b0-bb7f-16dad492a213",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The configuration tests pass: **26/26**. The policy module is now wired into `CICSConfig`, and the policy hash includes both the four configurable values and the versioned algorithm contract.\n\nNext, run the full test suite and whitespace check to catch regressions outside configuration.```bash\n.venv/bin/python -m pytest -q && git diff --check && git status --short\n```\n\nPaste the complete output. No commit or push yet."
+          ]
+        },
+        "create_time": 1795994181.410152,
+        "end_turn": true,
+        "id": "19bbbbef-2fb0-43b0-bb7f-16dad492a213",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "acahnf",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "\nPaste the complete output. No commit or push yet.",
+                "widget_type": "code_block"
+              },
+              "end_idx": 447,
+              "matched_text": "```\n\nPaste the complete output. No commit or push yet.\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 389,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "cdce1599-1846-5e84-ac4b-393171a4ab80": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dilConstants[\"5\"],__dilConstants[\"6\"],__dilConstants[\"7\"],__dilConstants[\"8\"]),(__dilConstants[\"10\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"9\"]}):__dilConstants[\"10\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"10\"].value}):__dilConstants[\"10\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"10\"].value):null));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The configuration tests pass: ",
+              "1": "26/26",
+              "2": ". The policy module is now wired into ",
+              "3": "CICSConfig",
+              "4": ", and the policy hash includes both the four configurable values and the versioned algorithm contract.",
+              "5": "Next, run the full test suite and whitespace check to catch regressions outside configuration.",
+              "6": "```bash",
+              "7": "\n",
+              "8": ".venv/bin/python -m pytest -q && git diff --check && git status --short",
+              "9": "cdce1599-1846-5e84-ac4b-393171a4ab80",
+              "10": null
+            },
+            "fallbackMarkdown": "The configuration tests pass: **26/26**\\. The policy module is now wired into `CICSConfig`, and the policy hash includes both the four configurable values and the versioned algorithm contract.\n\nNext, run the full test suite and whitespace check to catch regressions outside configuration.\\`\\`\\`bash\n\\.venv/bin/python -m pytest -q &amp;&amp; git diff --check &amp;&amp; git status --short\n\n```\n\nPaste the complete output. No commit or push yet.\n```",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "c81709e4-e9ec-40a7-b509-303f039900ae",
+          "request_id": "6fb1e45a-0f99-443d-bbe1-ab599379add8",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "8d990180-fa52-4b90-b7d9-35272987af04",
+          "turn_id": "bcf56901-d258-49a4-bcfa-d99b81d5eddf",
+          "view_state": {},
+          "working_turn_id": "8d990180-fa52-4b90-b7d9-35272987af04"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994222.807166,
+        "weight": 1
+      },
+      "parent": "c81709e4-e9ec-40a7-b509-303f039900ae"
+    },
+    "1b449d3d-d99e-42d8-9aee-973913854f2b": {
+      "children": [
+        "dfb2c501-a53a-455c-bd18-babf613c1e60"
+      ],
+      "id": "1b449d3d-d99e-42d8-9aee-973913854f2b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "baa3cdaf-8c7b-41db-927a-aa5fec451b50",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "I’m defining a deterministic projection contract: explicit assistant end-turn markers take precedence, while the next user message provides a fallback boundary. I’ll update configuration, models, and tests without freezing fallback behavior.",
+              "finished": true,
+              "summary": "Clarifying the implementation"
+            },
+            {
+              "chunks": [],
+              "content": "I’m adding a standalone policy module to avoid circular imports, then wiring configuration and models through it. I’ll include deterministic projections, hashing, explicit boundary semantics, and focused tests for key stability and hash independence.",
+              "finished": true,
+              "summary": "Implementing policy metadata"
+            },
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Implemented policy metadata after clarifying requirements"
+            }
+          ]
+        },
+        "create_time": 1795994125.96187,
+        "end_turn": false,
+        "id": "1b449d3d-d99e-42d8-9aee-973913854f2b",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "baa3cdaf-8c7b-41db-927a-aa5fec451b50",
+          "reasoning_group_id": "223246f4-f1c2-47d7-becb-dbd6ef18786c",
+          "reasoning_start_time": 1795994113.8473768,
+          "reasoning_status": "is_reasoning",
+          "request_id": "2a4d534c-c345-460e-a66f-57b2895fbc86",
+          "resolved_model_slug": "gpt-6-mini",
+          "summary_type": "raw_cot",
+          "tool_icons": [],
+          "turn_exchange_id": "db406a89-0aab-4b79-89e5-ed9b0ca37109",
+          "turn_id": "89dc3c94-8f2e-48de-b108-1f5a44ac2935",
+          "working_turn_id": "db406a89-0aab-4b79-89e5-ed9b0ca37109"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994165.05602,
+        "weight": 1
+      },
+      "parent": "f67745d6-6e51-4fcb-b33b-77e7cd2cc9fe"
+    },
+    "1d0f1a68-9a66-436f-9364-cbfdfb7b09c0": {
+      "children": [
+        "a84592dd-8ab9-47bf-a22c-886f3ae49809"
+      ],
+      "id": "1d0f1a68-9a66-436f-9364-cbfdfb7b09c0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "<badge color=\"success\">238 tests passed</badge> The full suite passed in 6.23 seconds. `git diff --check` also passed, since the command continued to `git status`.\n\nThe working tree contains the five earlier modified files plus the new `chunking_policy.py`. Nothing has been committed.\n\nBefore proceeding to chunker implementation, I want to verify the new policy contract and its identity tests, particularly the treatment of missing or non-boolean `end_turn` metadata.\n\nRun:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && cat src/cics/corpus/chunking_policy.py && sed -n '1,240p' tests/unit/test_config.py\n```\n\nThis is a review step; no further edits yet."
+          ]
+        },
+        "create_time": 1795994274.064271,
+        "end_turn": true,
+        "id": "1d0f1a68-9a66-436f-9364-cbfdfb7b09c0",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "8kxpyu",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && cat src/cics/corpus/chunking_policy.py && sed -n '1,240p' tests/unit/test_config.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 646,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && cat src/cics/corpus/chunking_policy.py && sed -n '1,240p' tests/unit/test_config.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 452,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "57cca383-118a-58cc-98c6-499d5070faf2": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"0\"]),__dilConstants[\"1\"],__dil.jsx(\"code\",null,__dilConstants[\"2\"]),__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]),__dil.jsx(\"text\",null,__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"]),__dil.jsx(\"text\",null,__dilConstants[\"12\"]),(__dilConstants[\"14\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"13\"]}):__dilConstants[\"14\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"14\"].value}):__dilConstants[\"14\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"14\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"15\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "238 tests passed",
+              "1": " The full suite passed in 6.23 seconds. ",
+              "2": "git diff --check",
+              "3": " also passed, since the command continued to ",
+              "4": "git status",
+              "5": ".",
+              "6": "The working tree contains the five earlier modified files plus the new ",
+              "7": "chunking_policy.py",
+              "8": ". Nothing has been committed.",
+              "9": "Before proceeding to chunker implementation, I want to verify the new policy contract and its identity tests, particularly the treatment of missing or non-boolean ",
+              "10": "end_turn",
+              "11": " metadata.",
+              "12": "Run:",
+              "13": "57cca383-118a-58cc-98c6-499d5070faf2",
+              "14": null,
+              "15": "This is a review step; no further edits yet."
+            },
+            "fallbackMarkdown": "(238 tests passed) The full suite passed in 6.23 seconds. `git diff --check` also passed, since the command continued to `git status`\\.\n\nThe working tree contains the five earlier modified files plus the new `chunking_policy.py`\\. Nothing has been committed.\n\nBefore proceeding to chunker implementation, I want to verify the new policy contract and its identity tests, particularly the treatment of missing or non-boolean `end_turn` metadata.\n\nRun\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && cat src/cics/corpus/chunking_policy.py && sed -n '1,240p' tests/unit/test_config.py\n```\n\nThis is a review step; no further edits yet.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "79957c19-c452-464d-9ff6-ed0a9761829b",
+          "request_id": "1c1ac7d1-9732-4b61-843d-1b7abbefa5c0",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "95a4418b-5f0b-4ecc-a361-b3509e78932d",
+          "turn_id": "b7ab585a-3dd4-4971-bf8e-049bc4ca85c3",
+          "view_state": {},
+          "working_turn_id": "95a4418b-5f0b-4ecc-a361-b3509e78932d"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994278.72622,
+        "weight": 1
+      },
+      "parent": "79957c19-c452-464d-9ff6-ed0a9761829b"
+    },
+    "2415c3b7-2225-4027-9d53-cd2964c534f0": {
+      "children": [
+        "79957c19-c452-464d-9ff6-ed0a9761829b"
+      ],
+      "id": "2415c3b7-2225-4027-9d53-cd2964c534f0",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "3cd3dd33-4e99-4eac-b4eb-0cb1ce79a490",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795994274.056945,
+        "end_turn": false,
+        "id": "2415c3b7-2225-4027-9d53-cd2964c534f0",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "db6d6744-63fc-4294-8903-ffb99ba75820",
+          "reasoning_start_time": 1795994267.5743585,
+          "reasoning_status": "is_reasoning",
+          "request_id": "1c1ac7d1-9732-4b61-843d-1b7abbefa5c0",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "95a4418b-5f0b-4ecc-a361-b3509e78932d",
+          "turn_id": "b7ab585a-3dd4-4971-bf8e-049bc4ca85c3",
+          "working_turn_id": "95a4418b-5f0b-4ecc-a361-b3509e78932d"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795994274.056945,
+        "weight": 1
+      },
+      "parent": "6ec329c4-e3e2-4b4a-9d9a-1fc6a50dc684"
+    },
+    "2658ce37-6025-4a70-a268-c00bca5019f1": {
+      "children": [
+        "338cf79c-212d-45d7-ac08-81043376a5f1"
+      ],
+      "id": "2658ce37-6025-4a70-a268-c00bca5019f1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This establishes the important distinction:\n\n- `metadata.end_turn` is optional source metadata, not a required message-record field.\n- The current parser fixture sets it to `True` for assistant messages and `False` for user messages, but that is only a synthetic convention.\n- Therefore, the chunking policy should not depend exclusively on `end_turn`. It should use it as a turn-boundary signal when present and define a deterministic fallback for absent or non-boolean values.\n\nI recommend making the policy explicit:\n\n1. Preserve messages in active-branch ancestry order.\n2. Include only `user` and `assistant` messages.\n3. Treat an assistant message with `metadata.end_turn == true` as the preferred conversational-turn boundary.\n4. For missing or non-boolean `end_turn`, use the next user message as a fallback boundary.\n5. Never split a turn unless the chunk-size limit requires it.\n\nOne correction to the earlier proposal: a null `current_node_id` should produce zero chunks, with `no_active_branch` recorded as the reason.\n\n**Next, let's add the policy contract as a dedicated module**, rather than burying algorithm constants in the configuration model. The config model will combine that immutable contract with its four configurable values when calculating the hash.\n\nBefore I give you the edit command, inspect the package layout and existing policy conventions:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && find src/cics -maxdepth 2 -type f -name '*.py' | sort && find config -maxdepth 2 -type f -print 2>/dev/null | sort\n```\n\nNo implementation, schema, or manifest changes yet."
+          ]
+        },
+        "create_time": 1795994073.785486,
+        "end_turn": true,
+        "id": "2658ce37-6025-4a70-a268-c00bca5019f1",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "0vydz3",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && find src/cics -maxdepth 2 -type f -name '*.py' | sort && find config -maxdepth 2 -type f -print 2>/dev/null | sort",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1605,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && find src/cics -maxdepth 2 -type f -name '*.py' | sort && find config -maxdepth 2 -type f -print 2>/dev/null | sort\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1380,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "9ac59a42-bf45-57fe-8372-c33b36df6121": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"],__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"]))),__dil.jsx(\"text\",null,__dilConstants[\"11\"]),__dil.jsx(\"list\",{\"marker\":\"number\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"12\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"13\"],__dil.jsx(\"code\",null,__dilConstants[\"14\"]),__dilConstants[\"15\"],__dil.jsx(\"code\",null,__dilConstants[\"16\"]),__dilConstants[\"17\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"18\"],__dil.jsx(\"code\",null,__dilConstants[\"19\"]),__dilConstants[\"20\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"21\"],__dil.jsx(\"code\",null,__dilConstants[\"22\"]),__dilConstants[\"23\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"24\"]))),__dil.jsx(\"text\",null,__dilConstants[\"25\"],__dil.jsx(\"code\",null,__dilConstants[\"26\"]),__dilConstants[\"27\"],__dil.jsx(\"code\",null,__dilConstants[\"28\"]),__dilConstants[\"29\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"30\"]),__dilConstants[\"31\"]),__dil.jsx(\"text\",null,__dilConstants[\"32\"]),(__dilConstants[\"34\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"33\"]}):__dilConstants[\"34\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"34\"].value}):__dilConstants[\"34\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"34\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"35\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "This establishes the important distinction:",
+              "1": "metadata.end_turn",
+              "2": " is optional source metadata, not a required message-record field.",
+              "3": "The current parser fixture sets it to ",
+              "4": "True",
+              "5": " for assistant messages and ",
+              "6": "False",
+              "7": " for user messages, but that is only a synthetic convention.",
+              "8": "Therefore, the chunking policy should not depend exclusively on ",
+              "9": "end_turn",
+              "10": ". It should use it as a turn-boundary signal when present and define a deterministic fallback for absent or non-boolean values.",
+              "11": "I recommend making the policy explicit:",
+              "12": "Preserve messages in active-branch ancestry order.",
+              "13": "Include only ",
+              "14": "user",
+              "15": " and ",
+              "16": "assistant",
+              "17": " messages.",
+              "18": "Treat an assistant message with ",
+              "19": "metadata.end_turn == true",
+              "20": " as the preferred conversational-turn boundary.",
+              "21": "For missing or non-boolean ",
+              "22": "end_turn",
+              "23": ", use the next user message as a fallback boundary.",
+              "24": "Never split a turn unless the chunk-size limit requires it.",
+              "25": "One correction to the earlier proposal: a null ",
+              "26": "current_node_id",
+              "27": " should produce zero chunks, with ",
+              "28": "no_active_branch",
+              "29": " recorded as the reason.",
+              "30": "Next, let's add the policy contract as a dedicated module",
+              "31": ", rather than burying algorithm constants in the configuration model. The config model will combine that immutable contract with its four configurable values when calculating the hash.",
+              "32": "Before I give you the edit command, inspect the package layout and existing policy conventions:",
+              "33": "9ac59a42-bf45-57fe-8372-c33b36df6121",
+              "34": null,
+              "35": "No implementation, schema, or manifest changes yet."
+            },
+            "fallbackMarkdown": "This establishes the important distinction\\:\n\n- `metadata.end_turn` is optional source metadata, not a required message-record field.\n- The current parser fixture sets it to `True` for assistant messages and `False` for user messages, but that is only a synthetic convention.\n- Therefore, the chunking policy should not depend exclusively on `end_turn`\\. It should use it as a turn-boundary signal when present and define a deterministic fallback for absent or non-boolean values.\n\nI recommend making the policy explicit\\:\n\n1. Preserve messages in active-branch ancestry order.\n2. Include only `user` and `assistant` messages.\n3. Treat an assistant message with `metadata.end_turn == true` as the preferred conversational-turn boundary.\n4. For missing or non-boolean `end_turn`, use the next user message as a fallback boundary.\n5. Never split a turn unless the chunk-size limit requires it.\n\nOne correction to the earlier proposal: a null `current_node_id` should produce zero chunks, with `no_active_branch` recorded as the reason.\n\n**Next, let's add the policy contract as a dedicated module**, rather than burying algorithm constants in the configuration model. The config model will combine that immutable contract with its four configurable values when calculating the hash.\n\nBefore I give you the edit command, inspect the package layout and existing policy conventions\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && find src/cics -maxdepth 2 -type f -name '*.py' | sort && find config -maxdepth 2 -type f -print 2>/dev/null | sort\n```\n\nNo implementation, schema, or manifest changes yet.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "46c3c005-7d9e-47b3-8600-9c6324b1ec33",
+          "request_id": "3a21e3e1-17e2-43f0-828e-c933f2830c1c",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "0f07e91d-f440-46bc-8efb-b3d32ba6e5bc",
+          "turn_id": "8abe004c-be11-429b-809d-ab4f5c6725ea",
+          "view_state": {},
+          "working_turn_id": "0f07e91d-f440-46bc-8efb-b3d32ba6e5bc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994120.858284,
+        "weight": 1
+      },
+      "parent": "702e1deb-b155-469e-9031-abeb844dac56"
+    },
+    "338cf79c-212d-45d7-ac08-81043376a5f1": {
+      "children": [
+        "8c2f049a-96f3-444f-b621-ccca76840026"
+      ],
+      "id": "338cf79c-212d-45d7-ac08-81043376a5f1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "src/cics/config/__init__.py\nsrc/cics/config/loader.py\nsrc/cics/config/models.py\nsrc/cics/corpus/chunk_manifest.py\nsrc/cics/corpus/__init__.py\nsrc/cics/corpus/manifest.py\nsrc/cics/corpus/validation.py\nsrc/cics/graph/validation.py\nsrc/cics/ingestion/chatgpt_export.py\nsrc/cics/ingestion/__init__.py\nsrc/cics/__init__.py\nsrc/cics/provenance/hashing.py\nsrc/cics/provenance/identity.py\nsrc/cics/provenance/__init__.py\nsrc/cics/schemas.py\nconfig/examples/cics.example.toml"
+          ]
+        },
+        "create_time": 1795994092.22,
+        "end_turn": null,
+        "id": "338cf79c-212d-45d7-ac08-81043376a5f1",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "602e3cdf-2736-40bf-bd39-39376e850173",
+          "turn_exchange_id": "3f024241-7be7-432e-b384-cad83eb0b0fb",
+          "turn_id": "f5263bcf-d83e-50a0-b6c1-bb697a5f3ded",
+          "working_turn_id": "3f024241-7be7-432e-b384-cad83eb0b0fb"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994110.237765,
+        "weight": 1
+      },
+      "parent": "2658ce37-6025-4a70-a268-c00bca5019f1"
+    },
+    "4b4f87f1-0a11-4321-a777-ccae865b9c87": {
+      "children": [
+        "95a506e5-02ff-4b59-bd72-4c31dc22f059"
+      ],
+      "id": "4b4f87f1-0a11-4321-a777-ccae865b9c87",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "5f05baf8-9723-4c01-a306-8ae08f921ee1",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "I’m spotting one ambiguity: the fallback behavior should explicitly cover missing or non-boolean metadata, while `false` must clearly mean continuation. I’d clarify that sentence before locking the specification.",
+              "finished": true,
+              "summary": "Reviewing turn policy"
+            },
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Reviewed turn policy"
+            }
+          ]
+        },
+        "create_time": 1795994302.108668,
+        "end_turn": false,
+        "id": "4b4f87f1-0a11-4321-a777-ccae865b9c87",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "5f05baf8-9723-4c01-a306-8ae08f921ee1",
+          "reasoning_start_time": 1795994296.099805,
+          "reasoning_status": "is_reasoning",
+          "request_id": "79deab00-30f0-46ff-8a94-34d643f0a88e",
+          "resolved_model_slug": "gpt-6-mini",
+          "summary_type": "raw_cot",
+          "tool_icons": [],
+          "turn_exchange_id": "3b1829d0-ef4c-4018-bcc3-d801fecb7aff",
+          "turn_id": "60350677-4eb2-48b4-9b30-f60a9fe18f7e",
+          "working_turn_id": "3b1829d0-ef4c-4018-bcc3-d801fecb7aff"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994303.731062,
+        "weight": 1
+      },
+      "parent": "a84592dd-8ab9-47bf-a22c-886f3ae49809"
+    },
+    "52ed8e1b-885b-4e6f-bcb9-a5635d443873": {
+      "children": [
+        "702e1deb-b155-469e-9031-abeb844dac56"
+      ],
+      "id": "52ed8e1b-885b-4e6f-bcb9-a5635d443873",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The schema and identity checks confirm that chunk policy identity is already enforced throughout the chunk-record and manifest lineage. The existing manifest ordering is also explicitly based on `document_id`, `chunk_ordinal`, and `chunk_id`.\n\nThe remaining semantic point is turn detection. `metadata.end_turn` is preserved by ingestion, but the search results do not establish its behavior for every role or for missing values. I would not silently substitute role alternation: that can split multi-message assistant turns incorrectly.\n\nRun this targeted inspection:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && sed -n '1,180p' schemas/message_record_v1.json && sed -n '1,150p' schemas/conversation_graph_record_v1.json && sed -n '1,100p' tests/unit/test_chatgpt_export.py && rg -n 'end_turn' tests/fixtures tests/unit\n```\n\nAfter that, we can freeze the exact turn-boundary rule and add the complete versioned policy projection. No chunker implementation or schema changes at this stage."
+          ]
+        },
+        "create_time": 1795994050.932184,
+        "end_turn": true,
+        "id": "52ed8e1b-885b-4e6f-bcb9-a5635d443873",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "6wv82o",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && sed -n '1,180p' schemas/message_record_v1.json && sed -n '1,150p' schemas/conversation_graph_record_v1.json && sed -n '1,100p' tests/unit/test_chatgpt_export.py && rg -n 'end_turn' tests/fixtures tests/unit",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 889,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && sed -n '1,180p' schemas/message_record_v1.json && sed -n '1,150p' schemas/conversation_graph_record_v1.json && sed -n '1,100p' tests/unit/test_chatgpt_export.py && rg -n 'end_turn' tests/fixtures tests/unit\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 572,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "dd7c8613-111f-5a1b-86d5-b35f06424555": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"]),__dil.jsx(\"text\",null,__dilConstants[\"10\"]),(__dilConstants[\"12\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"11\"]}):__dilConstants[\"12\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"12\"].value}):__dilConstants[\"12\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"12\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"13\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The schema and identity checks confirm that chunk policy identity is already enforced throughout the chunk-record and manifest lineage. The existing manifest ordering is also explicitly based on ",
+              "1": "document_id",
+              "2": ", ",
+              "3": "chunk_ordinal",
+              "4": ", and ",
+              "5": "chunk_id",
+              "6": ".",
+              "7": "The remaining semantic point is turn detection. ",
+              "8": "metadata.end_turn",
+              "9": " is preserved by ingestion, but the search results do not establish its behavior for every role or for missing values. I would not silently substitute role alternation: that can split multi-message assistant turns incorrectly.",
+              "10": "Run this targeted inspection:",
+              "11": "dd7c8613-111f-5a1b-86d5-b35f06424555",
+              "12": null,
+              "13": "After that, we can freeze the exact turn-boundary rule and add the complete versioned policy projection. No chunker implementation or schema changes at this stage."
+            },
+            "fallbackMarkdown": "The schema and identity checks confirm that chunk policy identity is already enforced throughout the chunk-record and manifest lineage. The existing manifest ordering is also explicitly based on `document_id`, `chunk_ordinal`, and `chunk_id`\\.\n\nThe remaining semantic point is turn detection. `metadata.end_turn` is preserved by ingestion, but the search results do not establish its behavior for every role or for missing values. I would not silently substitute role alternation: that can split multi-message assistant turns incorrectly.\n\nRun this targeted inspection\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && sed -n '1,180p' schemas/message_record_v1.json && sed -n '1,150p' schemas/conversation_graph_record_v1.json && sed -n '1,100p' tests/unit/test_chatgpt_export.py && rg -n 'end_turn' tests/fixtures tests/unit\n```\n\nAfter that, we can freeze the exact turn-boundary rule and add the complete versioned policy projection. No chunker implementation or schema changes at this stage.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "bb5fdb49-c408-46fd-bffb-4d3d6ec5047f",
+          "request_id": "46fd4724-0afd-4b34-93b0-6e76f0524647",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "b5f30385-1d04-4af0-9764-7a532bbbd4d5",
+          "turn_id": "9feb5b10-281b-4430-b6ee-638320c48fff",
+          "view_state": {},
+          "working_turn_id": "b5f30385-1d04-4af0-9764-7a532bbbd4d5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994057.656805,
+        "weight": 1
+      },
+      "parent": "bb5fdb49-c408-46fd-bffb-4d3d6ec5047f"
+    },
+    "56474686-349f-41b5-8152-b2eaae300de3": {
+      "children": [
+        "ad237713-6410-4e41-aac5-6ec9afde4ef8"
+      ],
+      "id": "56474686-349f-41b5-8152-b2eaae300de3",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "I'll implement the policy as a separate versioned module and make `CICSConfig.chunking_policy_hash()` hash the complete contract—not just the four TOML settings.\n\nThe policy will explicitly capture active-branch selection, role filtering, turn-boundary handling, oversized-turn splitting, overlap, offsets, content hashing, ordering, and null-branch behavior. This changes policy identity only; it does not implement chunk generation, embeddings, vector storage, or schema changes.\n\nRun this single command. It creates the policy module, wires it into the configuration model, and updates the configuration tests. All edits have exact-anchor checks; if an expected section differs, the script stops rather than applying a partial change.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npolicy_path = Path(\"src/cics/corpus/chunking_policy.py\")\nmodels_path = Path(\"src/cics/config/models.py\")\ntests_path = Path(\"tests/unit/test_config.py\")\n\nif policy_path.exists():\n    raise SystemExit(f\"Refusing to overwrite existing file: {policy_path}\")\n\npolicy_source = '''\"\"\"Versioned hybrid conversational chunking policy contract.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Any\n\nfrom cics.provenance.hashing import hash_canonical_json\n\n\nPOLICY_SCHEMA_ID = \"cics.hybrid_chunking_policy.v1\"\nPOLICY_SCHEMA_VERSION = 1\n\n\ndef build_chunking_policy_projection(\n    *,\n    chunker_id: str,\n    chunker_version: str,\n    max_chunk_codepoints: int,\n    max_overlap_codepoints: int,\n) -> dict[str, Any]:\n    \"\"\"Build the complete, canonicalizable chunking policy projection.\"\"\"\n\n    return {\n        \"policy_schema_id\": POLICY_SCHEMA_ID,\n        \"policy_schema_version\": POLICY_SCHEMA_VERSION,\n        \"chunker_id\": chunker_id,\n        \"chunker_version\": chunker_version,\n        \"max_chunk_codepoints\": max_chunk_codepoints,\n        \"max_overlap_codepoints\": max_overlap_codepoints,\n        \"segmentation\": {\n            \"strategy\": \"conversational_turn_windows\",\n            \"active_branch\": \"root_to_current_node_ancestry\",\n            \"structural_nodes\": \"traverse_without_emitting_content\",\n            \"included_roles\": [\"user\", \"assistant\"],\n            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback\": \"next_user_message_starts_new_turn\",\n                \"explicit_false\": \"does_not_close_turn\",\n            },\n            \"turn_preservation\": \"preserve_complete_adjacent_turns_when_within_limit\",\n        },\n        \"oversized_turn_handling\": {\n            \"strategy\": \"split_at_message_boundaries_then_content_boundaries\",\n        },\n        \"overlap\": {\n            \"maximum_codepoints\": max_overlap_codepoints,\n            \"boundary_preference\": [\"message\", \"sentence\"],\n        },\n        \"offsets\": {\n            \"unit\": \"unicode_code_points\",\n            \"convention\": \"start_inclusive_end_exclusive\",\n        },\n        \"content_integrity\": {\n            \"hash_algorithm\": \"blake3\",\n            \"encoding\": \"utf-8\",\n            \"hash_input\": \"exact_chunk_content\",\n        },\n        \"ordering\": [\"document_id\", \"chunk_ordinal\", \"chunk_id\"],\n        \"no_active_branch\": {\n            \"output\": \"zero_chunks\",\n            \"reason\": \"no_active_branch\",\n        },\n    }\n\n\ndef chunking_policy_hash(projection: dict[str, Any]) -> str:\n    \"\"\"Return the canonical BLAKE3 hash of a complete policy projection.\"\"\"\n\n    return hash_canonical_json(projection)\n'''\n\nmodels = models_path.read_text(encoding=\"utf-8\")\nold_import = \"from cics.provenance.hashing import hash_canonical_json\\n\"\nnew_import = (\n    \"from cics.corpus.chunking_policy import (\\n\"\n    \"    build_chunking_policy_projection,\\n\"\n    \"    chunking_policy_hash,\\n\"\n    \")\\n\"\n)\nold_methods = '''    def chunking_policy_projection(self) -> dict[str, object]:\n        \"\"\"Return chunking settings that affect chunk output identity.\"\"\"\n\n        return {\n            \"chunker_id\": self.chunking.chunker_id,\n            \"chunker_version\": self.chunking.chunker_version,\n            \"max_chunk_codepoints\": self.chunking.max_chunk_codepoints,\n            \"max_overlap_codepoints\": self.chunking.max_overlap_codepoints,\n        }\n\n    def chunking_policy_hash(self) -> str:\n        \"\"\"Return the canonical BLAKE3 hash of the chunking policy.\"\"\"\n\n        return hash_canonical_json(self.chunking_policy_projection())\n'''\nnew_methods = '''    def chunking_policy_projection(self) -> dict[str, object]:\n        \"\"\"Return the complete versioned policy that determines chunk output.\"\"\"\n\n        return build_chunking_policy_projection(\n            chunker_id=self.chunking.chunker_id,\n            chunker_version=self.chunking.chunker_version,\n            max_chunk_codepoints=self.chunking.max_chunk_codepoints,\n            max_overlap_codepoints=self.chunking.max_overlap_codepoints,\n        )\n\n    def chunking_policy_hash(self) -> str:\n        \"\"\"Return the canonical BLAKE3 hash of the complete chunking policy.\"\"\"\n\n        return chunking_policy_hash(self.chunking_policy_projection())\n'''\n\nif models.count(old_import) != 1:\n    raise SystemExit(\"Expected hashing import exactly once; no files changed.\")\nif models.count(old_methods) != 1:\n    raise SystemExit(\"Expected chunking methods exactly once; no files changed.\")\n\ntests = tests_path.read_text(encoding=\"utf-8\")\nold_processing_chunking = '''        \"chunking\": {\n            \"chunker_id\": \"cics.chat_chunker\",\n            \"chunker_version\": \"1\",\n            \"max_chunk_codepoints\": 4000,\n            \"max_overlap_codepoints\": 400,\n        },'''\nnew_processing_chunking = '''        \"chunking\": load_config(config_path).chunking_policy_projection(),'''\n\nold_subsystem_assertion = '''    assert config.chunking_policy_projection() == {\n        \"chunker_id\": \"cics.chat_chunker\",\n        \"chunker_version\": \"1\",\n        \"max_chunk_codepoints\": 4000,\n        \"max_overlap_codepoints\": 400,\n    }\n'''\nnew_subsystem_assertion = '''    projection = config.chunking_policy_projection()\n    assert projection[\"policy_schema_id\"] == \"cics.hybrid_chunking_policy.v1\"\n    assert projection[\"policy_schema_version\"] == 1\n    assert projection[\"chunker_id\"] == \"cics.chat_chunker\"\n    assert projection[\"chunker_version\"] == \"1\"\n    assert projection[\"max_chunk_codepoints\"] == 4000\n    assert projection[\"max_overlap_codepoints\"] == 400\n    assert projection[\"segmentation\"] == {\n        \"strategy\": \"conversational_turn_windows\",\n        \"active_branch\": \"root_to_current_node_ancestry\",\n        \"structural_nodes\": \"traverse_without_emitting_content\",\n        \"included_roles\": [\"user\", \"assistant\"],\n        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback\": \"next_user_message_starts_new_turn\",\n            \"explicit_false\": \"does_not_close_turn\",\n        },\n        \"turn_preservation\": \"preserve_complete_adjacent_turns_when_within_limit\",\n    }\n    assert projection[\"oversized_turn_handling\"] == {\n        \"strategy\": \"split_at_message_boundaries_then_content_boundaries\",\n    }\n    assert projection[\"overlap\"] == {\n        \"maximum_codepoints\": 400,\n        \"boundary_preference\": [\"message\", \"sentence\"],\n    }\n    assert projection[\"offsets\"] == {\n        \"unit\": \"unicode_code_points\",\n        \"convention\": \"start_inclusive_end_exclusive\",\n    }\n    assert projection[\"content_integrity\"] == {\n        \"hash_algorithm\": \"blake3\",\n        \"encoding\": \"utf-8\",\n        \"hash_input\": \"exact_chunk_content\",\n    }\n    assert projection[\"ordering\"] == [\n        \"document_id\", \"chunk_ordinal\", \"chunk_id\"\n    ]\n    assert projection[\"no_active_branch\"] == {\n        \"output\": \"zero_chunks\",\n        \"reason\": \"no_active_branch\",\n    }\n'''\n\nif tests.count(old_processing_chunking) != 1:\n    raise SystemExit(\"Expected processing-policy test anchor exactly once.\")\nif tests.count(old_subsystem_assertion) != 1:\n    raise SystemExit(\"Expected subsystem-policy test anchor exactly once.\")\n\nmodels = models.replace(old_import, new_import, 1)\nmodels = models.replace(old_methods, new_methods, 1)\ntests = tests.replace(old_processing_chunking, new_processing_chunking, 1)\ntests = tests.replace(old_subsystem_assertion, new_subsystem_assertion, 1)\n\npolicy_path.write_text(policy_source, encoding=\"utf-8\")\nmodels_path.write_text(models, encoding=\"utf-8\")\ntests_path.write_text(tests, encoding=\"utf-8\")\nprint(\"Created versioned hybrid chunking policy and updated configuration tests.\")\nPY\n```\n\nThen run:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_config.py -q\n```\n\nOne important boundary: this defines and hashes the policy contract. The actual chunker must later implement these declared semantics exactly, with dedicated tests for active-branch traversal and turn handling."
+          ]
+        },
+        "create_time": 1795994128.271585,
+        "end_turn": true,
+        "id": "56474686-349f-41b5-8152-b2eaae300de3",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "4ijqce",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "zvmd1p",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npolicy_path = Path(\"src/cics/corpus/chunking_policy.py\")\nmodels_path = Path(\"src/cics/config/models.py\")\ntests_path = Path(\"tests/unit/test_config.py\")\n\nif policy_path.exists():\n    raise SystemExit(f\"Refusing to overwrite existing file: {policy_path}\")\n\npolicy_source = '''\"\"\"Versioned hybrid conversational chunking policy contract.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Any\n\nfrom cics.provenance.hashing import hash_canonical_json\n\n\nPOLICY_SCHEMA_ID = \"cics.hybrid_chunking_policy.v1\"\nPOLICY_SCHEMA_VERSION = 1\n\n\ndef build_chunking_policy_projection(\n    *,\n    chunker_id: str,\n    chunker_version: str,\n    max_chunk_codepoints: int,\n    max_overlap_codepoints: int,\n) -> dict[str, Any]:\n    \"\"\"Build the complete, canonicalizable chunking policy projection.\"\"\"\n\n    return {\n        \"policy_schema_id\": POLICY_SCHEMA_ID,\n        \"policy_schema_version\": POLICY_SCHEMA_VERSION,\n        \"chunker_id\": chunker_id,\n        \"chunker_version\": chunker_version,\n        \"max_chunk_codepoints\": max_chunk_codepoints,\n        \"max_overlap_codepoints\": max_overlap_codepoints,\n        \"segmentation\": {\n            \"strategy\": \"conversational_turn_windows\",\n            \"active_branch\": \"root_to_current_node_ancestry\",\n            \"structural_nodes\": \"traverse_without_emitting_content\",\n            \"included_roles\": [\"user\", \"assistant\"],\n            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback\": \"next_user_message_starts_new_turn\",\n                \"explicit_false\": \"does_not_close_turn\",\n            },\n            \"turn_preservation\": \"preserve_complete_adjacent_turns_when_within_limit\",\n        },\n        \"oversized_turn_handling\": {\n            \"strategy\": \"split_at_message_boundaries_then_content_boundaries\",\n        },\n        \"overlap\": {\n            \"maximum_codepoints\": max_overlap_codepoints,\n            \"boundary_preference\": [\"message\", \"sentence\"],\n        },\n        \"offsets\": {\n            \"unit\": \"unicode_code_points\",\n            \"convention\": \"start_inclusive_end_exclusive\",\n        },\n        \"content_integrity\": {\n            \"hash_algorithm\": \"blake3\",\n            \"encoding\": \"utf-8\",\n            \"hash_input\": \"exact_chunk_content\",\n        },\n        \"ordering\": [\"document_id\", \"chunk_ordinal\", \"chunk_id\"],\n        \"no_active_branch\": {\n            \"output\": \"zero_chunks\",\n            \"reason\": \"no_active_branch\",\n        },\n    }\n\n\ndef chunking_policy_hash(projection: dict[str, Any]) -> str:\n    \"\"\"Return the canonical BLAKE3 hash of a complete policy projection.\"\"\"\n\n    return hash_canonical_json(projection)\n'''\n\nmodels = models_path.read_text(encoding=\"utf-8\")\nold_import = \"from cics.provenance.hashing import hash_canonical_json\\n\"\nnew_import = (\n    \"from cics.corpus.chunking_policy import (\\n\"\n    \"    build_chunking_policy_projection,\\n\"\n    \"    chunking_policy_hash,\\n\"\n    \")\\n\"\n)\nold_methods = '''    def chunking_policy_projection(self) -> dict[str, object]:\n        \"\"\"Return chunking settings that affect chunk output identity.\"\"\"\n\n        return {\n            \"chunker_id\": self.chunking.chunker_id,\n            \"chunker_version\": self.chunking.chunker_version,\n            \"max_chunk_codepoints\": self.chunking.max_chunk_codepoints,\n            \"max_overlap_codepoints\": self.chunking.max_overlap_codepoints,\n        }\n\n    def chunking_policy_hash(self) -> str:\n        \"\"\"Return the canonical BLAKE3 hash of the chunking policy.\"\"\"\n\n        return hash_canonical_json(self.chunking_policy_projection())\n'''\nnew_methods = '''    def chunking_policy_projection(self) -> dict[str, object]:\n        \"\"\"Return the complete versioned policy that determines chunk output.\"\"\"\n\n        return build_chunking_policy_projection(\n            chunker_id=self.chunking.chunker_id,\n            chunker_version=self.chunking.chunker_version,\n            max_chunk_codepoints=self.chunking.max_chunk_codepoints,\n            max_overlap_codepoints=self.chunking.max_overlap_codepoints,\n        )\n\n    def chunking_policy_hash(self) -> str:\n        \"\"\"Return the canonical BLAKE3 hash of the complete chunking policy.\"\"\"\n\n        return chunking_policy_hash(self.chunking_policy_projection())\n'''\n\nif models.count(old_import) != 1:\n    raise SystemExit(\"Expected hashing import exactly once; no files changed.\")\nif models.count(old_methods) != 1:\n    raise SystemExit(\"Expected chunking methods exactly once; no files changed.\")\n\ntests = tests_path.read_text(encoding=\"utf-8\")\nold_processing_chunking = '''        \"chunking\": {\n            \"chunker_id\": \"cics.chat_chunker\",\n            \"chunker_version\": \"1\",\n            \"max_chunk_codepoints\": 4000,\n            \"max_overlap_codepoints\": 400,\n        },'''\nnew_processing_chunking = '''        \"chunking\": load_config(config_path).chunking_policy_projection(),'''\n\nold_subsystem_assertion = '''    assert config.chunking_policy_projection() == {\n        \"chunker_id\": \"cics.chat_chunker\",\n        \"chunker_version\": \"1\",\n        \"max_chunk_codepoints\": 4000,\n        \"max_overlap_codepoints\": 400,\n    }\n'''\nnew_subsystem_assertion = '''    projection = config.chunking_policy_projection()\n    assert projection[\"policy_schema_id\"] == \"cics.hybrid_chunking_policy.v1\"\n    assert projection[\"policy_schema_version\"] == 1\n    assert projection[\"chunker_id\"] == \"cics.chat_chunker\"\n    assert projection[\"chunker_version\"] == \"1\"\n    assert projection[\"max_chunk_codepoints\"] == 4000\n    assert projection[\"max_overlap_codepoints\"] == 400\n    assert projection[\"segmentation\"] == {\n        \"strategy\": \"conversational_turn_windows\",\n        \"active_branch\": \"root_to_current_node_ancestry\",\n        \"structural_nodes\": \"traverse_without_emitting_content\",\n        \"included_roles\": [\"user\", \"assistant\"],\n        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback\": \"next_user_message_starts_new_turn\",\n            \"explicit_false\": \"does_not_close_turn\",\n        },\n        \"turn_preservation\": \"preserve_complete_adjacent_turns_when_within_limit\",\n    }\n    assert projection[\"oversized_turn_handling\"] == {\n        \"strategy\": \"split_at_message_boundaries_then_content_boundaries\",\n    }\n    assert projection[\"overlap\"] == {\n        \"maximum_codepoints\": 400,\n        \"boundary_preference\": [\"message\", \"sentence\"],\n    }\n    assert projection[\"offsets\"] == {\n        \"unit\": \"unicode_code_points\",\n        \"convention\": \"start_inclusive_end_exclusive\",\n    }\n    assert projection[\"content_integrity\"] == {\n        \"hash_algorithm\": \"blake3\",\n        \"encoding\": \"utf-8\",\n        \"hash_input\": \"exact_chunk_content\",\n    }\n    assert projection[\"ordering\"] == [\n        \"document_id\", \"chunk_ordinal\", \"chunk_id\"\n    ]\n    assert projection[\"no_active_branch\"] == {\n        \"output\": \"zero_chunks\",\n        \"reason\": \"no_active_branch\",\n    }\n'''\n\nif tests.count(old_processing_chunking) != 1:\n    raise SystemExit(\"Expected processing-policy test anchor exactly once.\")\nif tests.count(old_subsystem_assertion) != 1:\n    raise SystemExit(\"Expected subsystem-policy test anchor exactly once.\")\n\nmodels = models.replace(old_import, new_import, 1)\nmodels = models.replace(old_methods, new_methods, 1)\ntests = tests.replace(old_processing_chunking, new_processing_chunking, 1)\ntests = tests.replace(old_subsystem_assertion, new_subsystem_assertion, 1)\n\npolicy_path.write_text(policy_source, encoding=\"utf-8\")\nmodels_path.write_text(models, encoding=\"utf-8\")\ntests_path.write_text(tests, encoding=\"utf-8\")\nprint(\"Created versioned hybrid chunking policy and updated configuration tests.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 0,
+              "matched_text": "",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 0,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_config.py -q",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 8618,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_config.py -q\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 8551,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "ab876f0e-0ec2-509f-ac57-c92671b744ee": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              },
+              "c1a08557-6453-5693-82d6-91aff59c5c75": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dilConstants[\"4\"]),(__dilConstants[\"6\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"5\"]}):__dilConstants[\"6\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"6\"].value}):__dilConstants[\"6\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"6\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),(__dilConstants[\"9\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"8\"]}):__dilConstants[\"9\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"9\"].value}):__dilConstants[\"9\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"9\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"10\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "I'll implement the policy as a separate versioned module and make ",
+              "1": "CICSConfig.chunking_policy_hash()",
+              "2": " hash the complete contract—not just the four TOML settings.",
+              "3": "The policy will explicitly capture active-branch selection, role filtering, turn-boundary handling, oversized-turn splitting, overlap, offsets, content hashing, ordering, and null-branch behavior. This changes policy identity only; it does not implement chunk generation, embeddings, vector storage, or schema changes.",
+              "4": "Run this single command. It creates the policy module, wires it into the configuration model, and updates the configuration tests. All edits have exact-anchor checks; if an expected section differs, the script stops rather than applying a partial change.",
+              "5": "c1a08557-6453-5693-82d6-91aff59c5c75",
+              "6": null,
+              "7": "Then run:",
+              "8": "ab876f0e-0ec2-509f-ac57-c92671b744ee",
+              "9": null,
+              "10": "One important boundary: this defines and hashes the policy contract. The actual chunker must later implement these declared semantics exactly, with dedicated tests for active-branch traversal and turn handling."
+            },
+            "fallbackMarkdown": "I'll implement the policy as a separate versioned module and make `CICSConfig.chunking_policy_hash()` hash the complete contract—not just the four TOML settings.\n\nThe policy will explicitly capture active-branch selection, role filtering, turn-boundary handling, oversized-turn splitting, overlap, offsets, content hashing, ordering, and null-branch behavior. This changes policy identity only; it does not implement chunk generation, embeddings, vector storage, or schema changes.\n\nRun this single command. It creates the policy module, wires it into the configuration model, and updates the configuration tests. All edits have exact-anchor checks; if an expected section differs, the script stops rather than applying a partial change.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npolicy_path = Path(\"src/cics/corpus/chunking_policy.py\")\nmodels_path = Path(\"src/cics/config/models.py\")\ntests_path = Path(\"tests/unit/test_config.py\")\n\nif policy_path.exists():\n    raise SystemExit(f\"Refusing to overwrite existing file: {policy_path}\")\n\npolicy_source = '''\"\"\"Versioned hybrid conversational chunking policy contract.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Any\n\nfrom cics.provenance.hashing import hash_canonical_json\n\nPOLICY_SCHEMA_ID = \"cics.hybrid_chunking_policy.v1\"\nPOLICY_SCHEMA_VERSION = 1\n\ndef build_chunking_policy_projection(\n    *,\n    chunker_id: str,\n    chunker_version: str,\n    max_chunk_codepoints: int,\n    max_overlap_codepoints: int,\n) -> dict[str, Any]:\n    \"\"\"Build the complete, canonicalizable chunking policy projection.\"\"\"\n\n    return {\n        \"policy_schema_id\": POLICY_SCHEMA_ID,\n        \"policy_schema_version\": POLICY_SCHEMA_VERSION,\n        \"chunker_id\": chunker_id,\n        \"chunker_version\": chunker_version,\n        \"max_chunk_codepoints\": max_chunk_codepoints,\n        \"max_overlap_codepoints\": max_overlap_codepoints,\n        \"segmentation\": {\n            \"strategy\": \"conversational_turn_windows\",\n            \"active_branch\": \"root_to_current_node_ancestry\",\n            \"structural_nodes\": \"traverse_without_emitting_content\",\n            \"included_roles\": [\"user\", \"assistant\"],\n            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback\": \"next_user_message_starts_new_turn\",\n                \"explicit_false\": \"does_not_close_turn\",\n            },\n            \"turn_preservation\": \"preserve_complete_adjacent_turns_when_within_limit\",\n        },\n        \"oversized_turn_handling\": {\n            \"strategy\": \"split_at_message_boundaries_then_content_boundaries\",\n        },\n        \"overlap\": {\n            \"maximum_codepoints\": max_overlap_codepoints,\n            \"boundary_preference\": [\"message\", \"sentence\"],\n        },\n        \"offsets\": {\n            \"unit\": \"unicode_code_points\",\n            \"convention\": \"start_inclusive_end_exclusive\",\n        },\n        \"content_integrity\": {\n            \"hash_algorithm\": \"blake3\",\n            \"encoding\": \"utf-8\",\n            \"hash_input\": \"exact_chunk_content\",\n        },\n        \"ordering\": [\"document_id\", \"chunk_ordinal\", \"chunk_id\"],\n        \"no_active_branch\": {\n            \"output\": \"zero_chunks\",\n            \"reason\": \"no_active_branch\",\n        },\n    }\n\ndef chunking_policy_hash(projection: dict[str, Any]) -> str:\n    \"\"\"Return the canonical BLAKE3 hash of a complete policy projection.\"\"\"\n\n    return hash_canonical_json(projection)\n'''\n\nmodels = models_path.read_text(encoding=\"utf-8\")\nold_import = \"from cics.provenance.hashing import hash_canonical_json\\n\"\nnew_import = (\n    \"from cics.corpus.chunking_policy import (\\n\"\n    \"    build_chunking_policy_projection,\\n\"\n    \"    chunking_policy_hash,\\n\"\n    \")\\n\"\n)\nold_methods = '''    def chunking_policy_projection(self) -> dict[str, object]:\n        \"\"\"Return chunking settings that affect chunk output identity.\"\"\"\n\n        return {\n            \"chunker_id\": self.chunking.chunker_id,\n            \"chunker_version\": self.chunking.chunker_version,\n            \"max_chunk_codepoints\": self.chunking.max_chunk_codepoints,\n            \"max_overlap_codepoints\": self.chunking.max_overlap_codepoints,\n        }\n\n    def chunking_policy_hash(self) -> str:\n        \"\"\"Return the canonical BLAKE3 hash of the chunking policy.\"\"\"\n\n        return hash_canonical_json(self.chunking_policy_projection())\n'''\nnew_methods = '''    def chunking_policy_projection(self) -> dict[str, object]:\n        \"\"\"Return the complete versioned policy that determines chunk output.\"\"\"\n\n        return build_chunking_policy_projection(\n            chunker_id=self.chunking.chunker_id,\n            chunker_version=self.chunking.chunker_version,\n            max_chunk_codepoints=self.chunking.max_chunk_codepoints,\n            max_overlap_codepoints=self.chunking.max_overlap_codepoints,\n        )\n\n    def chunking_policy_hash(self) -> str:\n        \"\"\"Return the canonical BLAKE3 hash of the complete chunking policy.\"\"\"\n\n        return chunking_policy_hash(self.chunking_policy_projection())\n'''\n\nif models.count(old_import) != 1:\n    raise SystemExit(\"Expected hashing import exactly once; no files changed.\")\nif models.count(old_methods) != 1:\n    raise SystemExit(\"Expected chunking methods exactly once; no files changed.\")\n\ntests = tests_path.read_text(encoding=\"utf-8\")\nold_processing_chunking = '''        \"chunking\": {\n            \"chunker_id\": \"cics.chat_chunker\",\n            \"chunker_version\": \"1\",\n            \"max_chunk_codepoints\": 4000,\n            \"max_overlap_codepoints\": 400,\n        },'''\nnew_processing_chunking = '''        \"chunking\": load_config(config_path).chunking_policy_projection(),'''\n\nold_subsystem_assertion = '''    assert config.chunking_policy_projection() == {\n        \"chunker_id\": \"cics.chat_chunker\",\n        \"chunker_version\": \"1\",\n        \"max_chunk_codepoints\": 4000,\n        \"max_overlap_codepoints\": 400,\n    }\n'''\nnew_subsystem_assertion = '''    projection = config.chunking_policy_projection()\n    assert projection[\"policy_schema_id\"] == \"cics.hybrid_chunking_policy.v1\"\n    assert projection[\"policy_schema_version\"] == 1\n    assert projection[\"chunker_id\"] == \"cics.chat_chunker\"\n    assert projection[\"chunker_version\"] == \"1\"\n    assert projection[\"max_chunk_codepoints\"] == 4000\n    assert projection[\"max_overlap_codepoints\"] == 400\n    assert projection[\"segmentation\"] == {\n        \"strategy\": \"conversational_turn_windows\",\n        \"active_branch\": \"root_to_current_node_ancestry\",\n        \"structural_nodes\": \"traverse_without_emitting_content\",\n        \"included_roles\": [\"user\", \"assistant\"],\n        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback\": \"next_user_message_starts_new_turn\",\n            \"explicit_false\": \"does_not_close_turn\",\n        },\n        \"turn_preservation\": \"preserve_complete_adjacent_turns_when_within_limit\",\n    }\n    assert projection[\"oversized_turn_handling\"] == {\n        \"strategy\": \"split_at_message_boundaries_then_content_boundaries\",\n    }\n    assert projection[\"overlap\"] == {\n        \"maximum_codepoints\": 400,\n        \"boundary_preference\": [\"message\", \"sentence\"],\n    }\n    assert projection[\"offsets\"] == {\n        \"unit\": \"unicode_code_points\",\n        \"convention\": \"start_inclusive_end_exclusive\",\n    }\n    assert projection[\"content_integrity\"] == {\n        \"hash_algorithm\": \"blake3\",\n        \"encoding\": \"utf-8\",\n        \"hash_input\": \"exact_chunk_content\",\n    }\n    assert projection[\"ordering\"] == [\n        \"document_id\", \"chunk_ordinal\", \"chunk_id\"\n    ]\n    assert projection[\"no_active_branch\"] == {\n        \"output\": \"zero_chunks\",\n        \"reason\": \"no_active_branch\",\n    }\n'''\n\nif tests.count(old_processing_chunking) != 1:\n    raise SystemExit(\"Expected processing-policy test anchor exactly once.\")\nif tests.count(old_subsystem_assertion) != 1:\n    raise SystemExit(\"Expected subsystem-policy test anchor exactly once.\")\n\nmodels = models.replace(old_import, new_import, 1)\nmodels = models.replace(old_methods, new_methods, 1)\ntests = tests.replace(old_processing_chunking, new_processing_chunking, 1)\ntests = tests.replace(old_subsystem_assertion, new_subsystem_assertion, 1)\n\npolicy_path.write_text(policy_source, encoding=\"utf-8\")\nmodels_path.write_text(models, encoding=\"utf-8\")\ntests_path.write_text(tests, encoding=\"utf-8\")\nprint(\"Created versioned hybrid chunking policy and updated configuration tests.\")\nPY\n```\n\nThen run\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_config.py -q\n```\n\nOne important boundary: this defines and hashes the policy contract. The actual chunker must later implement these declared semantics exactly, with dedicated tests for active-branch traversal and turn handling.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "76e3a256-d0dd-4ebf-b91b-95daf97a812f",
+          "request_id": "2a4d534c-c345-460e-a66f-57b2895fbc86",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "db406a89-0aab-4b79-89e5-ed9b0ca37109",
+          "turn_id": "89dc3c94-8f2e-48de-b108-1f5a44ac2935",
+          "view_state": {},
+          "working_turn_id": "db406a89-0aab-4b79-89e5-ed9b0ca37109"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994171.281785,
+        "weight": 1
+      },
+      "parent": "76e3a256-d0dd-4ebf-b91b-95daf97a812f"
+    },
+    "575e66b7-25a7-4796-b1d1-43d07e608013": {
+      "children": [
+        "bb5fdb49-c408-46fd-bffb-4d3d6ec5047f"
+      ],
+      "id": "575e66b7-25a7-4796-b1d1-43d07e608013",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "artifact_event_v1.json \\\nartifact_metadata_v1.json \\\nchunk_manifest_metadata_v1.json \\\nchunk_record_v1.json \\\nconversation_graph_record_v1.json \\\ndocument_record_v1.json \\\nembedding_manifest_record_v1.json \\\nentity_v1.json \\\ngraph_edge_record_v1.json \\\ngraph_node_record_v1.json \\\nmanifest_metadata_v1.json \\\nmessage_record_v1.json \\\nsource_record_v1.json \\\nvector_payload_v1.json \\\nschemas/chunk_manifest_metadata_v1.json \\\n61:    \"**chunk_policy_hash**\": { \\\n85:    \"**chunk_policy_hash**\", \\\n&#x20;\\\nsrc/cics/ingestion/chatgpt_export.py \\\n352:                \"**end_turn**\": message.get(\"**end_turn**\"), \\\n&#x20;\\\ntests/unit/test_schemas.py \\\n314:        \"**chunk_policy_hash**\": \"3\" \\* 64, \\\n&#x20;\\\nschemas/chunk_record_v1.json \\\n10:    \"**chunk_ordinal**\": {\"type\": \"integer\", \"minimum\": 0}, \\\n16:        \"required\": [\"message_id\", \"**start_offset**\", \"**end_offset**\"], \\\n19:          \"**start_offset**\": {\"type\": \"integer\", \"minimum\": 0}, \\\n20:          \"**end_offset**\": {\"type\": \"integer\", \"minimum\": 0} \\\n29:    \"**chunk_policy_hash**\": {\"type\": \"string\", \"pattern\": \"^[a-f0-9]{64}$\"}, \\\n38:  \"required\": [\"schema_id\", \"schema_version\", \"chunk_id\", \"document_id\", \"**chunk_ordinal**\", \"source_spans\", \"content\", \"content_hash\", \"chunker_id\", \"chunk\\\ner_version\", \"**chunk_policy_hash**\"], \\\n&#x20;\\\nschemas/vector_payload_v1.json \\\n20:    \"**chunk_ordinal**\": {\"type\": \"integer\", \"minimum\": 0}, \\\n&#x20;\\\ntests/unit/test_chunk_manifest.py \\\n42:        \"**start_offset**\": start, \\\n43:        \"**end_offset**\": end, \\\n54:        \"**chunk_policy_hash**\": POLICY_HASH, \\\n61:        \"**chunk_ordinal**\": 0, \\\n67:        \"**chunk_policy_hash**\": POLICY_HASH, \\\n81:        \"**chunk_policy_hash**\": POLICY_HASH, \\\n99:        \"**chunk_policy_hash**\": fields[\"**chunk_policy_hash**\"], \\\n193:        \"**chunk_policy_hash**\": POLICY_HASH, \\\n200:        \"**chunk_ordinal**\": 0, \\\n206:        \"**chunk_policy_hash**\": POLICY_HASH, \\\n221:        {\"message_id\": MESSAGE_ID, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n222:        {\"message_id\": second_id, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n241:        {\"message_id\": MESSAGE_ID, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n242:        {\"message_id\": second_id, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n262:        {\"message_id\": second_id, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n263:        {\"message_id\": MESSAGE_ID, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n274:        {\"message_id\": MESSAGE_ID, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n275:        {\"message_id\": MESSAGE_ID, \"**start_offset**\": 3, \"**end_offset**\": 7}, \\\n332:        {\"message_id\": MESSAGE_ID, \"**start_offset**\": 6, \"**end_offset**\": 11}, \\\n333:        {\"message_id\": MESSAGE_ID, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n&#x20;\\\ntests/unit/test_identity.py \\\n147:            {\"message_id\": msg1, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n148:            {\"message_id\": msg2, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n153:        **chunk_policy_hash**=policy_hash, \\\n158:            {\"message_id\": msg2, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n159:            {\"message_id\": msg1, \"**start_offset**\": 0, \"**end_offset**\": 5}, \\\n164:        **chunk_policy_hash**=policy_hash, \\\n252:        \"**chunk_policy_hash**\": blake3_hex(b\"chunk policy\"), \\\n275:    (\"**chunk_policy_hash**\", blake3_hex(b\"changed chunk policy\")), \\\n294:    (\"**chunk_policy_hash**\", \"0\" \\* 63), \\\n&#x20;\\\ntests/unit/test_chatgpt_export.py \\\n32:        \"**end_turn**\": role == \"assistant\", \\\n&#x20;\\\nsrc/cics/corpus/chunk_manifest.py \\\n65:        key = (document_identifier, record[\"**chunk_ordinal**\"], chunk_identifier) \\\n76:        if record[\"**chunk_ordinal**\"] != expected_ordinal: \\\n78:                f\"document {document_identifier!r} has **chunk_ordinal** \" \\\n79:                f\"{record['**chunk_ordinal**']}; expected {expected_ordinal}\" \\\n81:        next_ordinal[document_identifier] = record[\"**chunk_ordinal**\"] + 1 \\\n86:            record[\"**chunk_policy_hash**\"], \\\n94:            if span[\"**end_offset**\"] <= span[\"**start_offset**\"]\\: \\\n97:                    \"**end_offset** greater than **start_offset**\" \\\n111:                **chunk_policy_hash**=record[\"**chunk_policy_hash**\"], \\\n228:            **chunk_policy_hash**=metadata_record[\"**chunk_policy_hash**\"], \\\n240:                or record[\"**chunk_policy_hash**\"] != metadata_record[\"**chunk_policy_hash**\"] \\\n318:                start = span[\"**start_offset**\"] \\\n319:                end = span[\"**end_offset**\"] \\\n322:                    errors.append(f\"{label} **end_offset** exceeds message content length\") \\\n&#x20;\\\nsrc/cics/provenance/identity.py \\\n139:    **chunk_policy_hash**: str, \\\n148:        (**chunk_policy_hash**, \"**chunk_policy_hash**\"), \\\n159:        \"**chunk_policy_hash**\": **chunk_policy_hash**, \\\n301:    **chunk_policy_hash**: str, \\\n322:        (\"**chunk_policy_hash**\", **chunk_policy_hash**), \\\n347:        \"**chunk_policy_hash**\": **chunk_policy_hash**,\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795994044.299,
+        "end_turn": null,
+        "id": "575e66b7-25a7-4796-b1d1-43d07e608013",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "46fd4724-0afd-4b34-93b0-6e76f0524647",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "b5f30385-1d04-4af0-9764-7a532bbbd4d5",
+          "turn_id": "55882741-57df-544f-9038-98d639512783",
+          "working_turn_id": "b5f30385-1d04-4af0-9764-7a532bbbd4d5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994062.787539,
+        "weight": 1
+      },
+      "parent": "80f860c0-893d-420d-a4b5-9316ab8c6205"
+    },
+    "608838d2-7aca-46be-9f58-4d43ff33bbc8": {
+      "children": [
+        "01557c22-612c-425c-bd9e-e52a6d51ca27"
+      ],
+      "id": "608838d2-7aca-46be-9f58-4d43ff33bbc8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "..........................                                                                                                                           [100%] \\\n**26 passed** in 0.20s \\\n.................................................................................................................................................... [ 62%] \\\n..........................................................................................                                                           [100%] \\\n**238 passed** in 6.20s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795994347.761,
+        "end_turn": null,
+        "id": "608838d2-7aca-46be-9f58-4d43ff33bbc8",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "44d8eee9-21df-4593-9593-b15f43aa318d",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "bd2d6820-88b9-4281-a9d1-102b92a8ee9b",
+          "turn_id": "81a53d14-1cf4-5d25-ad8a-c01c76afaa18",
+          "working_turn_id": "bd2d6820-88b9-4281-a9d1-102b92a8ee9b"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994353.967502,
+        "weight": 1
+      },
+      "parent": "9418a619-f34c-484d-abbb-74f375f92ccf"
+    },
+    "6a382c80-a0eb-4b7c-9d49-86d7ee50a5ae": {
+      "children": [
+        "9418a619-f34c-484d-abbb-74f375f92ccf"
+      ],
+      "id": "6a382c80-a0eb-4b7c-9d49-86d7ee50a5ae",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795994318.028531,
+        "end_turn": false,
+        "id": "6a382c80-a0eb-4b7c-9d49-86d7ee50a5ae",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "6d8a2863-7d0b-44a1-b963-4d7532f97472",
+          "reasoning_end_time": 1795994317.5591397,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795994316.3752027,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "9ef49c28-2dd4-47a7-a9cb-b8e18f2cc4ef",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "df39093f-04a7-4aa9-9078-66b519797796",
+          "turn_id": "06fed7ad-dce7-4e85-9b01-574f369dd8c5",
+          "working_turn_id": "df39093f-04a7-4aa9-9078-66b519797796"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994318.028531,
+        "weight": 1
+      },
+      "parent": "85291821-1831-4731-bcf9-5855479748de"
+    },
+    "6d6335c0-1fd4-47e6-bbd6-040d657867b7": {
+      "children": [
+        "f3802f44-b576-4712-8b2e-e86ae1ee8215"
+      ],
+      "id": "6d6335c0-1fd4-47e6-bbd6-040d657867b7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 7s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795994303.736528,
+        "end_turn": false,
+        "id": "6d6335c0-1fd4-47e6-bbd6-040d657867b7",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 7,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "95a506e5-02ff-4b59-bd72-4c31dc22f059",
+          "reasoning_end_time": 1795994303.7272515,
+          "reasoning_recap_type": "collapse",
+          "reasoning_start_time": 1795994296.099805,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "79deab00-30f0-46ff-8a94-34d643f0a88e",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "3b1829d0-ef4c-4018-bcc3-d801fecb7aff",
+          "turn_id": "60350677-4eb2-48b4-9b30-f60a9fe18f7e",
+          "working_turn_id": "3b1829d0-ef4c-4018-bcc3-d801fecb7aff"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994303.736528,
+        "weight": 1
+      },
+      "parent": "95a506e5-02ff-4b59-bd72-4c31dc22f059"
+    },
+    "6ec329c4-e3e2-4b4a-9d9a-1fc6a50dc684": {
+      "children": [
+        "2415c3b7-2225-4027-9d53-cd2964c534f0"
+      ],
+      "id": "6ec329c4-e3e2-4b4a-9d9a-1fc6a50dc684",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            ".................................................................................................................................................... [ 62%] \\\n..........................................................................................                                                           [100%] \\\n**238 passed** in 6.23s \\\n&#x20;M src/cics/config/models.py \\\n&#x20;M src/cics/corpus/validation.py \\\n&#x20;M tests/unit/test_chunk_manifest.py \\\n&#x20;M tests/unit/test_config.py \\\n&#x20;M tests/unit/test_corpus_validation.py \\\n?? src/cics/corpus/chunking_policy.py\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795994266.627,
+        "end_turn": null,
+        "id": "6ec329c4-e3e2-4b4a-9d9a-1fc6a50dc684",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "1c1ac7d1-9732-4b61-843d-1b7abbefa5c0",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "95a4418b-5f0b-4ecc-a361-b3509e78932d",
+          "turn_id": "e91fc65d-2790-5f5c-9540-088ba8cf472a",
+          "working_turn_id": "95a4418b-5f0b-4ecc-a361-b3509e78932d"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994282.984544,
+        "weight": 1
+      },
+      "parent": "d7cebee0-a74b-4874-a8a5-5f9108d6747e"
+    },
+    "702e1deb-b155-469e-9031-abeb844dac56": {
+      "children": [
+        "2658ce37-6025-4a70-a268-c00bca5019f1"
+      ],
+      "id": "702e1deb-b155-469e-9031-abeb844dac56",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "{ \\\n&#x20; \"$schema\": \"[https://json-schema.org/draft/2020-12/schema](https://json-schema.org/draft/2020-12/schema)\", \\\n&#x20; \"title\": \"CICS Message Record v1\", \\\n&#x20; \"type\": \"object\", \\\n&#x20; \"properties\": { \\\n&#x20;   \"schema_id\": {\"const\": \"cics.message_record.v1\"}, \\\n&#x20;   \"schema_version\": {\"const\": 1}, \\\n&#x20;   \"message_id\": {\"type\": \"string\", \"pattern\": \"^msg\\_[a-f0-9]{64}$\"}, \\\n&#x20;   \"document_id\": {\"type\": \"string\", \"pattern\": \"^doc\\_[a-f0-9]{64}$\"}, \\\n&#x20;   \"source_order\": {\"type\": \"integer\", \"minimum\": 0}, \\\n&#x20;   \"role\": {\"type\": \"string\", \"minLength\": 1}, \\\n&#x20;   \"content\": {\"type\": \"string\"}, \\\n&#x20;   \"content_hash\": {\"type\": \"string\", \"pattern\": \"^[a-f0-9]{64}$\"}, \\\n&#x20;   \"source_locator\": { \\\n&#x20;     \"type\": \"object\", \\\n&#x20;     \"required\": [\"locator_type\", \"value\"], \\\n&#x20;     \"properties\": { \\\n&#x20;       \"locator_type\": {\"type\": \"string\", \"minLength\": 1}, \\\n&#x20;       \"value\": {\"type\": \"string\", \"minLength\": 1} \\\n&#x20;     }, \\\n&#x20;     \"additionalProperties\": false \\\n&#x20;   }, \\\n&#x20;   \"parser_id\": {\"type\": \"string\", \"minLength\": 1}, \\\n&#x20;   \"parser_version\": {\"type\": \"string\", \"minLength\": 1}, \\\n&#x20;   \"native_message_id\": {\"type\": \"string\", \"minLength\": 1}, \\\n&#x20;   \"created_at\": {\"type\": \"string\", \"format\": \"date-time\"}, \\\n&#x20;   \"author_name\": {\"type\": \"string\"}, \\\n&#x20;   \"content_type\": {\"type\": \"string\", \"minLength\": 1}, \\\n&#x20;   \"parent_message_id\": {\"type\": [\"string\", \"null\"], \"pattern\": \"^msg\\_[a-f0-9]{64}$\"}, \\\n&#x20;   \"branch_id\": {\"type\": [\"string\", \"null\"]}, \\\n&#x20;   \"metadata\": {\"type\": \"object\", \"additionalProperties\": true} \\\n&#x20; }, \\\n&#x20; \"required\": [\"schema_id\", \"schema_version\", \"message_id\", \"document_id\", \"source_order\", \"role\", \"content\", \"content_hash\", \"source_locator\", \"parser_id\",\\\n&#x20;\"parser_version\"], \\\n&#x20; \"additionalProperties\": false \\\n} \\\n&#x20;\\\n{ \\\n&#x20; \"$schema\": \"[https://json-schema.org/draft/2020-12/schema](https://json-schema.org/draft/2020-12/schema)\", \\\n&#x20; \"title\": \"CICS Conversation Graph Record v1\", \\\n&#x20; \"type\": \"object\", \\\n&#x20; \"properties\": { \\\n&#x20;   \"schema_id\": { \\\n&#x20;     \"const\": \"cics.conversation_graph_record.v1\" \\\n&#x20;   }, \\\n&#x20;   \"schema_version\": { \\\n&#x20;     \"const\": 1 \\\n&#x20;   }, \\\n&#x20;   \"document_id\": { \\\n&#x20;     \"type\": \"string\", \\\n&#x20;     \"pattern\": \"^doc\\_[a-f0-9]{64}$\" \\\n&#x20;   }, \\\n&#x20;   \"current_node_id\": { \\\n&#x20;     \"type\": [\"string\", \"null\"], \\\n&#x20;     \"pattern\": \"^node\\_[a-f0-9]{64}$\" \\\n&#x20;   }, \\\n&#x20;   \"source_locator\": { \\\n&#x20;     \"type\": \"object\", \\\n&#x20;     \"required\": [\"locator_type\", \"value\"], \\\n&#x20;     \"properties\": { \\\n&#x20;       \"locator_type\": { \\\n&#x20;         \"type\": \"string\", \\\n&#x20;         \"minLength\": 1 \\\n&#x20;       }, \\\n&#x20;       \"value\": { \\\n&#x20;         \"type\": \"string\", \\\n&#x20;         \"minLength\": 1 \\\n&#x20;       } \\\n&#x20;     }, \\\n&#x20;     \"additionalProperties\": false \\\n&#x20;   }, \\\n&#x20;   \"parser_id\": { \\\n&#x20;     \"type\": \"string\", \\\n&#x20;     \"minLength\": 1 \\\n&#x20;   }, \\\n&#x20;   \"parser_version\": { \\\n&#x20;     \"type\": \"string\", \\\n&#x20;     \"minLength\": 1 \\\n&#x20;   }, \\\n&#x20;   \"metadata\": { \\\n&#x20;     \"type\": \"object\", \\\n&#x20;     \"additionalProperties\": true \\\n&#x20;   } \\\n&#x20; }, \\\n&#x20; \"required\": [ \\\n&#x20;   \"schema_id\", \\\n&#x20;   \"schema_version\", \\\n&#x20;   \"document_id\", \\\n&#x20;   \"current_node_id\", \\\n&#x20;   \"source_locator\", \\\n&#x20;   \"parser_id\", \\\n&#x20;   \"parser_version\" \\\n&#x20; ], \\\n&#x20; \"additionalProperties\": false \\\n} \\\nimport json \\\n&#x20;\\\nimport pytest \\\n&#x20;\\\nfrom cics.ingestion.chatgpt_export import ( \\\n&#x20;   ChatGPTExportError, \\\n&#x20;   CONTENT_PROJECTION_POLICY, \\\n&#x20;   PARSER_ID, \\\n&#x20;   PARSER_VERSION, \\\n&#x20;   PARSER_SCHEMA_NAMES, \\\n&#x20;   parse_export_bytes, \\\n) \\\nfrom cics.provenance.hashing import blake3_hex \\\nfrom cics.provenance.identity import message_id \\\n&#x20;\\\n&#x20;\\\ndef make_message( \\\n&#x20;   native_id: str, \\\n&#x20;   role: str, \\\n&#x20;   content: dict, \\\n&#x20;   \\*, \\\n&#x20;   parent_timestamp: float | None = None, \\\n) -> dict: \\\n&#x20;   message = { \\\n&#x20;       \"id\": native_id, \\\n&#x20;       \"author\": {\"role\": role, \"name\": role}, \\\n&#x20;       \"content\": content, \\\n&#x20;       \"recipient\": \"all\", \\\n&#x20;       \"channel\": None, \\\n&#x20;       \"status\": \"finished_successfully\", \\\n&#x20;       \"weight\": 1, \\\n&#x20;       \"end_turn\": role == \"assistant\", \\\n&#x20;       \"create_time\": parent_timestamp, \\\n&#x20;       \"update_time\": None, \\\n&#x20;   } \\\n&#x20;   return message \\\n&#x20;\\\n&#x20;\\\ndef make_export() -> dict: \\\n&#x20;   return { \\\n&#x20;       \"conversation_id\": \"test-conversation-001\", \\\n&#x20;       \"title\": \"Synthetic parser regression\", \\\n&#x20;       \"current_node\": \"assistant-node\", \\\n&#x20;       \"mapping\": { \\\n&#x20;           \"root\": { \\\n&#x20;               \"parent\": None, \\\n&#x20;               \"children\": [\"null-node\"], \\\n&#x20;           }, \\\n&#x20;           \"null-node\": { \\\n&#x20;               \"parent\": \"root\", \\\n&#x20;               \"children\": [\"user-node\"], \\\n&#x20;               \"message\": None, \\\n&#x20;           }, \\\n&#x20;           \"user-node\": { \\\n&#x20;               \"parent\": \"null-node\", \\\n&#x20;               \"children\": [\"assistant-node\"], \\\n&#x20;               \"message\": make_message( \\\n&#x20;                   \"native-user-message\", \\\n&#x20;                   \"user\", \\\n&#x20;                   { \\\n&#x20;                       \"content_type\": \"text\", \\\n&#x20;                       \"parts\": [ \\\n&#x20;                           \"first line\", \\\n&#x20;                           {\"asset_pointer\": \"asset://preserved\"}, \\\n&#x20;                           \"second line\", \\\n&#x20;                       ], \\\n&#x20;                   }, \\\n&#x20;                   parent_timestamp=1700000000.25, \\\n&#x20;               ), \\\n&#x20;           }, \\\n&#x20;           \"assistant-node\": { \\\n&#x20;               \"parent\": \"user-node\", \\\n&#x20;               \"children\": [], \\\n&#x20;               \"message\": make_message( \\\n&#x20;                   \"native-assistant-message\", \\\n&#x20;                   \"assistant\", \\\n&#x20;                   { \\\n&#x20;                       \"content_type\": \"reasoning_recap\", \\\n&#x20;                       \"content\": \"This must not enter retrieval text.\", \\\n&#x20;                   }, \\\n&#x20;               ), \\\n&#x20;           }, \\\n&#x20;       }, \\\n&#x20;   } \\\n&#x20;\\\n&#x20;\\\ndef parse_fixture(data: dict | None = None): \\\n&#x20;   payload = json.dumps( \\\n&#x20;       data if data is not None else make_export(), \\\n&#x20;       ensure_ascii=False, \\\n&#x20;       separators=(\",\", \":\"), \\\n&#x20;   ).encode(\"utf-8\") \\\n&#x20;   return parse_export_bytes(payload, observed_name=\"synthetic.raw\\.json\") \\\n&#x20;\\\n&#x20;\\\ndef test_parses_all_record_families_and_validates_graph() -> None: \\\n&#x20;   parsed = parse_fixture() \\\n&#x20;\\\n&#x20;   assert parsed.report[\"mapping_node_count\"] == 4 \\\n&#x20;   assert parsed.report[\"message_count\"] == 2 \\\nrg: tests/fixtures: No such file or directory (os error 2) \\\ntests/unit/test_chatgpt_export.py \\\n32:        \"**end_turn**\": role == \"assistant\",\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795994072.36,
+        "end_turn": null,
+        "id": "702e1deb-b155-469e-9031-abeb844dac56",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "3a21e3e1-17e2-43f0-828e-c933f2830c1c",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "0f07e91d-f440-46bc-8efb-b3d32ba6e5bc",
+          "turn_id": "afcb63fa-bced-58ac-8c4c-3c061b301c91",
+          "working_turn_id": "0f07e91d-f440-46bc-8efb-b3d32ba6e5bc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994088.346695,
+        "weight": 1
+      },
+      "parent": "52ed8e1b-885b-4e6f-bcb9-a5635d443873"
+    },
+    "76e3a256-d0dd-4ebf-b91b-95daf97a812f": {
+      "children": [
+        "56474686-349f-41b5-8152-b2eaae300de3"
+      ],
+      "id": "76e3a256-d0dd-4ebf-b91b-95daf97a812f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 26s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795994165.081956,
+        "end_turn": false,
+        "id": "76e3a256-d0dd-4ebf-b91b-95daf97a812f",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 26,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7c67e353-02b3-4c8a-a23a-8e9dce7513e0",
+          "reasoning_end_time": 1795994139.89007,
+          "reasoning_group_id": "223246f4-f1c2-47d7-becb-dbd6ef18786c",
+          "reasoning_recap_type": "collapse",
+          "reasoning_start_time": 1795994113.8473768,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "2a4d534c-c345-460e-a66f-57b2895fbc86",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "db406a89-0aab-4b79-89e5-ed9b0ca37109",
+          "turn_id": "89dc3c94-8f2e-48de-b108-1f5a44ac2935",
+          "working_turn_id": "db406a89-0aab-4b79-89e5-ed9b0ca37109"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994165.081956,
+        "weight": 1
+      },
+      "parent": "dfb2c501-a53a-455c-bd18-babf613c1e60"
+    },
+    "79957c19-c452-464d-9ff6-ed0a9761829b": {
+      "children": [
+        "1d0f1a68-9a66-436f-9364-cbfdfb7b09c0"
+      ],
+      "id": "79957c19-c452-464d-9ff6-ed0a9761829b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 6s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795994274.060401,
+        "end_turn": false,
+        "id": "79957c19-c452-464d-9ff6-ed0a9761829b",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 6,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "2415c3b7-2225-4027-9d53-cd2964c534f0",
+          "reasoning_end_time": 1795994274.0538864,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795994267.5743585,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "1c1ac7d1-9732-4b61-843d-1b7abbefa5c0",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "95a4418b-5f0b-4ecc-a361-b3509e78932d",
+          "turn_id": "b7ab585a-3dd4-4971-bf8e-049bc4ca85c3",
+          "working_turn_id": "95a4418b-5f0b-4ecc-a361-b3509e78932d"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994274.060401,
+        "weight": 1
+      },
+      "parent": "2415c3b7-2225-4027-9d53-cd2964c534f0"
+    },
+    "80f860c0-893d-420d-a4b5-9316ab8c6205": {
+      "children": [
+        "575e66b7-25a7-4796-b1d1-43d07e608013"
+      ],
+      "id": "80f860c0-893d-420d-a4b5-9316ab8c6205",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This confirms the ingestion contract provides the information needed for branch-aware chunking:\n\n- `current_node` identifies the active endpoint.\n- `parent` and `children` define the conversation tree.\n- Native child ordering is preserved by pre-order DFS.\n- Messages carry `role`, `content`, `content_type`, `parent_message_id`, and `metadata.end_turn`.\n- Structural nodes without messages remain part of the graph.\n- Message `source_order` reflects deterministic traversal order.\n\nThe missing `schemas/graph_record_v1.json` path is not a blocker; that filename simply isn't present at the location queried.\n\n**Proposed hybrid policy projection**\n\n| Policy field | Contract |\n|---|---|\n| `policy_schema_version` | 1 |\n| `segmentation` | Conversational turn windows |\n| `active_branch` | Root-to-`current_node` ancestry |\n| `structural_nodes` | Traverse, but emit no content |\n| `included_roles` | `user`, `assistant` |\n| `turn_preservation` | Preserve complete adjacent turns where limits permit |\n| `oversized_turns` | Split at message boundaries, then content boundaries |\n| `max_chunk_codepoints` | 4,000 |\n| `max_overlap_codepoints` | 400 |\n| `overlap_boundaries` | Prefer message or sentence boundaries |\n| `offset_unit` | Unicode code points |\n| `offset_convention` | End-exclusive |\n| `content_hash` | BLAKE3 over exact UTF-8 content |\n| `ordering` | Document ID, chunk ordinal, chunk ID |\n| `no_active_branch` | Emit zero chunks; reason `no_active_branch` |\n\nOne semantic detail remains important before we freeze this: `metadata.end_turn` is available in the message records. We should establish whether it is authoritative for determining conversational turn boundaries, rather than relying only on role alternation.\n\nRun this final inspection:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && find schemas -maxdepth 1 -type f -printf '%f\\n' | sort && rg -n 'end_turn|chunk_policy_hash|chunk_ordinal|start_offset|end_offset' schemas src tests\n```\n\nThen we can freeze the policy contract and add tests for its canonical projection and hash."
+          ]
+        },
+        "create_time": 1795994016.589081,
+        "end_turn": true,
+        "id": "80f860c0-893d-420d-a4b5-9316ab8c6205",
+        "metadata": {
+          "branching_from_conversation_id": "6b0cb092-08ac-83e8-8c13-68db9bf99322",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (87)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "6o1ec9",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && find schemas -maxdepth 1 -type f -printf '%f\\n' | sort && rg -n 'end_turn|chunk_policy_hash|chunk_ordinal|start_offset|end_offset' schemas src tests",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2029,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && find schemas -maxdepth 1 -type f -printf '%f\\n' | sort && rg -n 'end_turn|chunk_policy_hash|chunk_ordinal|start_offset|end_offset' schemas src tests\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1770,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "4083b7b8-f5bb-5614-a288-2598dc8cd6e2": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"],__dil.jsx(\"code\",null,__dilConstants[\"15\"]),__dilConstants[\"16\"],__dil.jsx(\"code\",null,__dilConstants[\"17\"]),__dilConstants[\"18\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"19\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"20\"],__dil.jsx(\"code\",null,__dilConstants[\"21\"]),__dilConstants[\"22\"]))),__dil.jsx(\"text\",null,__dilConstants[\"23\"],__dil.jsx(\"code\",null,__dilConstants[\"24\"]),__dilConstants[\"25\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"26\"])),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"27\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"28\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"29\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"30\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"31\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"32\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"33\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"34\"],__dil.jsx(\"code\",null,__dilConstants[\"35\"]),__dilConstants[\"36\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"37\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"38\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"39\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"40\"]),__dilConstants[\"41\"],__dil.jsx(\"code\",null,__dilConstants[\"42\"])))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"43\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"44\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"45\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"46\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"47\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"48\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"49\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"50\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"51\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"52\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"53\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"54\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"55\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"56\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"57\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"58\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"59\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"60\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"61\"]))),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"62\"],__dil.jsx(\"code\",null,__dilConstants[\"63\"]))))),__dil.jsx(\"text\",null,__dilConstants[\"64\"],__dil.jsx(\"code\",null,__dilConstants[\"65\"]),__dilConstants[\"66\"]),__dil.jsx(\"text\",null,__dilConstants[\"67\"]),(__dilConstants[\"69\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"68\"]}):__dilConstants[\"69\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"69\"].value}):__dilConstants[\"69\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"69\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"70\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "This confirms the ingestion contract provides the information needed for branch-aware chunking:",
+              "1": "current_node",
+              "2": " identifies the active endpoint.",
+              "3": "parent",
+              "4": " and ",
+              "5": "children",
+              "6": " define the conversation tree.",
+              "7": "Native child ordering is preserved by pre-order DFS.",
+              "8": "Messages carry ",
+              "9": "role",
+              "10": ", ",
+              "11": "content",
+              "12": ", ",
+              "13": "content_type",
+              "14": ", ",
+              "15": "parent_message_id",
+              "16": ", and ",
+              "17": "metadata.end_turn",
+              "18": ".",
+              "19": "Structural nodes without messages remain part of the graph.",
+              "20": "Message ",
+              "21": "source_order",
+              "22": " reflects deterministic traversal order.",
+              "23": "The missing ",
+              "24": "schemas/graph_record_v1.json",
+              "25": " path is not a blocker; that filename simply isn't present at the location queried.",
+              "26": "Proposed hybrid policy projection",
+              "27": "Policy field",
+              "28": "Contract",
+              "29": "policy_schema_version",
+              "30": "1",
+              "31": "segmentation",
+              "32": "Conversational turn windows",
+              "33": "active_branch",
+              "34": "Root-to-",
+              "35": "current_node",
+              "36": " ancestry",
+              "37": "structural_nodes",
+              "38": "Traverse, but emit no content",
+              "39": "included_roles",
+              "40": "user",
+              "41": ", ",
+              "42": "assistant",
+              "43": "turn_preservation",
+              "44": "Preserve complete adjacent turns where limits permit",
+              "45": "oversized_turns",
+              "46": "Split at message boundaries, then content boundaries",
+              "47": "max_chunk_codepoints",
+              "48": "4,000",
+              "49": "max_overlap_codepoints",
+              "50": "400",
+              "51": "overlap_boundaries",
+              "52": "Prefer message or sentence boundaries",
+              "53": "offset_unit",
+              "54": "Unicode code points",
+              "55": "offset_convention",
+              "56": "End-exclusive",
+              "57": "content_hash",
+              "58": "BLAKE3 over exact UTF-8 content",
+              "59": "ordering",
+              "60": "Document ID, chunk ordinal, chunk ID",
+              "61": "no_active_branch",
+              "62": "Emit zero chunks; reason ",
+              "63": "no_active_branch",
+              "64": "One semantic detail remains important before we freeze this: ",
+              "65": "metadata.end_turn",
+              "66": " is available in the message records. We should establish whether it is authoritative for determining conversational turn boundaries, rather than relying only on role alternation.",
+              "67": "Run this final inspection:",
+              "68": "4083b7b8-f5bb-5614-a288-2598dc8cd6e2",
+              "69": null,
+              "70": "Then we can freeze the policy contract and add tests for its canonical projection and hash."
+            },
+            "fallbackMarkdown": "This confirms the ingestion contract provides the information needed for branch-aware chunking\\:\n\n- `current_node` identifies the active endpoint.\n- `parent` and `children` define the conversation tree.\n- Native child ordering is preserved by pre-order DFS.\n- Messages carry `role`, `content`, `content_type`, `parent_message_id`, and `metadata.end_turn`\\.\n- Structural nodes without messages remain part of the graph.\n- Message `source_order` reflects deterministic traversal order.\n\nThe missing `schemas/graph_record_v1.json` path is not a blocker; that filename simply isn't present at the location queried.\n\n**Proposed hybrid policy projection**\n\n| Policy field | Contract |\n|--------|--------|\n| `policy_schema_version` | 1 |\n| `segmentation` | Conversational turn windows |\n| `active_branch` | Root-to-`current_node` ancestry |\n| `structural_nodes` | Traverse, but emit no content |\n| `included_roles` | `user`, `assistant` |\n| `turn_preservation` | Preserve complete adjacent turns where limits permit |\n| `oversized_turns` | Split at message boundaries, then content boundaries |\n| `max_chunk_codepoints` | 4,000 |\n| `max_overlap_codepoints` | 400 |\n| `overlap_boundaries` | Prefer message or sentence boundaries |\n| `offset_unit` | Unicode code points |\n| `offset_convention` | End-exclusive |\n| `content_hash` | BLAKE3 over exact UTF-8 content |\n| `ordering` | Document ID, chunk ordinal, chunk ID |\n| `no_active_branch` | Emit zero chunks; reason `no_active_branch` |\n\nOne semantic detail remains important before we freeze this: `metadata.end_turn` is available in the message records. We should establish whether it is authoritative for determining conversational turn boundaries, rather than relying only on role alternation.\n\nRun this final inspection\\:\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && find schemas -maxdepth 1 -type f -printf '%f\\n' | sort && rg -n 'end_turn|chunk_policy_hash|chunk_ordinal|start_offset|end_offset' schemas src tests\n```\n\nThen we can freeze the policy contract and add tests for its canonical projection and hash.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "661f1396-a0c8-47bd-8c8c-921551c03cb0",
+          "view_state": {},
+          "working_turn_id": "6c39e99b-527e-4384-b8f3-49bbf5d0c727"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994026.190179,
+        "weight": 1
+      },
+      "parent": "8e6b5fa3-c211-4fce-b411-6f0273f062c4"
+    },
+    "85291821-1831-4731-bcf9-5855479748de": {
+      "children": [
+        "6a382c80-a0eb-4b7c-9d49-86d7ee50a5ae"
+      ],
+      "id": "85291821-1831-4731-bcf9-5855479748de",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "do it"
+          ]
+        },
+        "create_time": 1795994314.905,
+        "end_turn": null,
+        "id": "85291821-1831-4731-bcf9-5855479748de",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "9ef49c28-2dd4-47a7-a9cb-b8e18f2cc4ef",
+          "turn_exchange_id": "df39093f-04a7-4aa9-9078-66b519797796",
+          "turn_id": "a428eb0a-2469-5706-9047-8e40dbf2c7b9",
+          "working_turn_id": "df39093f-04a7-4aa9-9078-66b519797796"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994333.800093,
+        "weight": 1
+      },
+      "parent": "f3802f44-b576-4712-8b2e-e86ae1ee8215"
+    },
+    "8c2f049a-96f3-444f-b621-ccca76840026": {
+      "children": [
+        "f67745d6-6e51-4fcb-b33b-77e7cd2cc9fe"
+      ],
+      "id": "8c2f049a-96f3-444f-b621-ccca76840026",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The repository has no existing policy module or separate policy registry. I recommend adding `src/cics/corpus/chunking_policy.py` as the authoritative, immutable hybrid chunking contract.\n\nOne correction before implementation: we should not freeze the proposed `end_turn` fallback yet. It needs to be specified precisely enough that two independent implementations produce identical boundaries. The policy should explicitly identify that fallback rather than leave it implicit.\n\nThe module will define:\n\n- A versioned policy projection containing algorithm semantics.\n- A function that combines the policy with the four configured chunking values.\n- Canonical BLAKE3 hashing of that combined projection.\n- No embedding, vector-store, device, or deployment settings.\n\nThe configuration model will delegate to this module, keeping policy definition separate from configuration loading.\n\n**Next step:** I recommend implementing the policy module and its unit tests first, then wiring it into `CICSConfig`. This keeps the contract independently testable and avoids changing existing identity behavior accidentally."
+          ]
+        },
+        "create_time": 1795994094.165807,
+        "end_turn": true,
+        "id": "8c2f049a-96f3-444f-b621-ccca76840026",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"9\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"10\"]))),__dil.jsx(\"text\",null,__dilConstants[\"11\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"12\"]),__dilConstants[\"13\"],__dil.jsx(\"code\",null,__dilConstants[\"14\"]),__dilConstants[\"15\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The repository has no existing policy module or separate policy registry. I recommend adding ",
+              "1": "src/cics/corpus/chunking_policy.py",
+              "2": " as the authoritative, immutable hybrid chunking contract.",
+              "3": "One correction before implementation: we should not freeze the proposed ",
+              "4": "end_turn",
+              "5": " fallback yet. It needs to be specified precisely enough that two independent implementations produce identical boundaries. The policy should explicitly identify that fallback rather than leave it implicit.",
+              "6": "The module will define:",
+              "7": "A versioned policy projection containing algorithm semantics.",
+              "8": "A function that combines the policy with the four configured chunking values.",
+              "9": "Canonical BLAKE3 hashing of that combined projection.",
+              "10": "No embedding, vector-store, device, or deployment settings.",
+              "11": "The configuration model will delegate to this module, keeping policy definition separate from configuration loading.",
+              "12": "Next step:",
+              "13": " I recommend implementing the policy module and its unit tests first, then wiring it into ",
+              "14": "CICSConfig",
+              "15": ". This keeps the contract independently testable and avoids changing existing identity behavior accidentally."
+            },
+            "fallbackMarkdown": "The repository has no existing policy module or separate policy registry. I recommend adding `src/cics/corpus/chunking_policy.py` as the authoritative, immutable hybrid chunking contract.\n\nOne correction before implementation: we should not freeze the proposed `end_turn` fallback yet. It needs to be specified precisely enough that two independent implementations produce identical boundaries. The policy should explicitly identify that fallback rather than leave it implicit.\n\nThe module will define\\:\n\n- A versioned policy projection containing algorithm semantics.\n- A function that combines the policy with the four configured chunking values.\n- Canonical BLAKE3 hashing of that combined projection.\n- No embedding, vector-store, device, or deployment settings.\n\nThe configuration model will delegate to this module, keeping policy definition separate from configuration loading.\n\n**Next step\\:** I recommend implementing the policy module and its unit tests first, then wiring it into `CICSConfig`\\. This keeps the contract independently testable and avoids changing existing identity behavior accidentally.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "cd552368-de87-4e93-bd8d-c46efe068ab8",
+          "request_id": "602e3cdf-2736-40bf-bd39-39376e850173",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "3f024241-7be7-432e-b384-cad83eb0b0fb",
+          "turn_id": "fea3ee1d-f8b0-4cd0-9e84-d39659c72660",
+          "view_state": {},
+          "working_turn_id": "3f024241-7be7-432e-b384-cad83eb0b0fb"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994098.693341,
+        "weight": 1
+      },
+      "parent": "338cf79c-212d-45d7-ac08-81043376a5f1"
+    },
+    "8e6b5fa3-c211-4fce-b411-6f0273f062c4": {
+      "children": [
+        "80f860c0-893d-420d-a4b5-9316ab8c6205"
+      ],
+      "id": "8e6b5fa3-c211-4fce-b411-6f0273f062c4",
+      "message": null,
+      "parent": null
+    },
+    "9418a619-f34c-484d-abbb-74f375f92ccf": {
+      "children": [
+        "608838d2-7aca-46be-9f58-4d43ff33bbc8"
+      ],
+      "id": "9418a619-f34c-484d-abbb-74f375f92ccf",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "Run this command to update the policy contract and its matching test assertion. It checks that both expected sections exist exactly once before writing either file.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npolicy_path = Path(\"src/cics/corpus/chunking_policy.py\")\ntest_path = Path(\"tests/unit/test_config.py\")\n\npolicy = policy_path.read_text(encoding=\"utf-8\")\ntests = test_path.read_text(encoding=\"utf-8\")\n\nold_policy = '''            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback\": \"next_user_message_starts_new_turn\",\n                \"explicit_false\": \"does_not_close_turn\",\n            },'''\n\nnew_policy = '''            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback_when_end_turn_missing_or_non_boolean\": (\n                    \"next_user_message_starts_new_turn\"\n                ),\n                \"explicit_false\": \"assistant_message_continues_current_turn\",\n            },'''\n\nold_test = '''        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback\": \"next_user_message_starts_new_turn\",\n            \"explicit_false\": \"does_not_close_turn\",\n        },'''\n\nnew_test = '''        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback_when_end_turn_missing_or_non_boolean\": (\n                \"next_user_message_starts_new_turn\"\n            ),\n            \"explicit_false\": \"assistant_message_continues_current_turn\",\n        },'''\n\nif policy.count(old_policy) != 1:\n    raise SystemExit(\"Policy anchor mismatch; no files changed.\")\nif tests.count(old_test) != 1:\n    raise SystemExit(\"Test anchor mismatch; no files changed.\")\n\npolicy_path.write_text(policy.replace(old_policy, new_policy, 1), encoding=\"utf-8\")\ntest_path.write_text(tests.replace(old_test, new_test, 1), encoding=\"utf-8\")\n\nprint(\"Updated turn-boundary contract and test assertion.\")\nPY\n```\n\nThen verify:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_config.py -q && .venv/bin/python -m pytest -q && git diff --check\n```\n\nThis remains an uncommitted policy-contract change."
+          ]
+        },
+        "create_time": 1795994318.028922,
+        "end_turn": true,
+        "id": "9418a619-f34c-484d-abbb-74f375f92ccf",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "g9sroj",
+              "preview_language": null,
+              "previewable": false
+            },
+            "1": {
+              "edited": false,
+              "id": "c3hzf2",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "cd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npolicy_path = Path(\"src/cics/corpus/chunking_policy.py\")\ntest_path = Path(\"tests/unit/test_config.py\")\n\npolicy = policy_path.read_text(encoding=\"utf-8\")\ntests = test_path.read_text(encoding=\"utf-8\")\n\nold_policy = '''            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback\": \"next_user_message_starts_new_turn\",\n                \"explicit_false\": \"does_not_close_turn\",\n            },'''\n\nnew_policy = '''            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback_when_end_turn_missing_or_non_boolean\": (\n                    \"next_user_message_starts_new_turn\"\n                ),\n                \"explicit_false\": \"assistant_message_continues_current_turn\",\n            },'''\n\nold_test = '''        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback\": \"next_user_message_starts_new_turn\",\n            \"explicit_false\": \"does_not_close_turn\",\n        },'''\n\nnew_test = '''        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback_when_end_turn_missing_or_non_boolean\": (\n                \"next_user_message_starts_new_turn\"\n            ),\n            \"explicit_false\": \"assistant_message_continues_current_turn\",\n        },'''\n\nif policy.count(old_policy) != 1:\n    raise SystemExit(\"Policy anchor mismatch; no files changed.\")\nif tests.count(old_test) != 1:\n    raise SystemExit(\"Test anchor mismatch; no files changed.\")\n\npolicy_path.write_text(policy.replace(old_policy, new_policy, 1), encoding=\"utf-8\")\ntest_path.write_text(tests.replace(old_test, new_test, 1), encoding=\"utf-8\")\n\nprint(\"Updated turn-boundary contract and test assertion.\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2133,
+              "matched_text": "```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npolicy_path = Path(\"src/cics/corpus/chunking_policy.py\")\ntest_path = Path(\"tests/unit/test_config.py\")\n\npolicy = policy_path.read_text(encoding=\"utf-8\")\ntests = test_path.read_text(encoding=\"utf-8\")\n\nold_policy = '''            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback\": \"next_user_message_starts_new_turn\",\n                \"explicit_false\": \"does_not_close_turn\",\n            },'''\n\nnew_policy = '''            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback_when_end_turn_missing_or_non_boolean\": (\n                    \"next_user_message_starts_new_turn\"\n                ),\n                \"explicit_false\": \"assistant_message_continues_current_turn\",\n            },'''\n\nold_test = '''        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback\": \"next_user_message_starts_new_turn\",\n            \"explicit_false\": \"does_not_close_turn\",\n        },'''\n\nnew_test = '''        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback_when_end_turn_missing_or_non_boolean\": (\n                \"next_user_message_starts_new_turn\"\n            ),\n            \"explicit_false\": \"assistant_message_continues_current_turn\",\n        },'''\n\nif policy.count(old_policy) != 1:\n    raise SystemExit(\"Policy anchor mismatch; no files changed.\")\nif tests.count(old_test) != 1:\n    raise SystemExit(\"Test anchor mismatch; no files changed.\")\n\npolicy_path.write_text(policy.replace(old_policy, new_policy, 1), encoding=\"utf-8\")\ntest_path.write_text(tests.replace(old_test, new_test, 1), encoding=\"utf-8\")\n\nprint(\"Updated turn-boundary contract and test assertion.\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 166,
+              "type": "client_defined_widget"
+            },
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest tests/unit/test_config.py -q && .venv/bin/python -m pytest -q && git diff --check",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2270,
+              "matched_text": "```bash\n.venv/bin/python -m pytest tests/unit/test_config.py -q && .venv/bin/python -m pytest -q && git diff --check\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 2150,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "239c574d-f332-5e35-b89f-7bdb7bfb095d": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              },
+              "beab2467-454a-5d65-9db2-ce851a734f4e": {
+                "isStreaming": false,
+                "refIndex": 1,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),(__dilConstants[\"2\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"1\"]}):__dilConstants[\"2\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"2\"].value}):__dilConstants[\"2\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"2\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:1\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:1\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:1\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "Run this command to update the policy contract and its matching test assertion. It checks that both expected sections exist exactly once before writing either file.",
+              "1": "239c574d-f332-5e35-b89f-7bdb7bfb095d",
+              "2": null,
+              "3": "Then verify:",
+              "4": "beab2467-454a-5d65-9db2-ce851a734f4e",
+              "5": null,
+              "6": "This remains an uncommitted policy-contract change."
+            },
+            "fallbackMarkdown": "Run this command to update the policy contract and its matching test assertion. It checks that both expected sections exist exactly once before writing either file.\n\n```bash\ncd /run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system && .venv/bin/python - <<'PY'\nfrom pathlib import Path\n\npolicy_path = Path(\"src/cics/corpus/chunking_policy.py\")\ntest_path = Path(\"tests/unit/test_config.py\")\n\npolicy = policy_path.read_text(encoding=\"utf-8\")\ntests = test_path.read_text(encoding=\"utf-8\")\n\nold_policy = '''            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback\": \"next_user_message_starts_new_turn\",\n                \"explicit_false\": \"does_not_close_turn\",\n            },'''\n\nnew_policy = '''            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback_when_end_turn_missing_or_non_boolean\": (\n                    \"next_user_message_starts_new_turn\"\n                ),\n                \"explicit_false\": \"assistant_message_continues_current_turn\",\n            },'''\n\nold_test = '''        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback\": \"next_user_message_starts_new_turn\",\n            \"explicit_false\": \"does_not_close_turn\",\n        },'''\n\nnew_test = '''        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback_when_end_turn_missing_or_non_boolean\": (\n                \"next_user_message_starts_new_turn\"\n            ),\n            \"explicit_false\": \"assistant_message_continues_current_turn\",\n        },'''\n\nif policy.count(old_policy) != 1:\n    raise SystemExit(\"Policy anchor mismatch; no files changed.\")\nif tests.count(old_test) != 1:\n    raise SystemExit(\"Test anchor mismatch; no files changed.\")\n\npolicy_path.write_text(policy.replace(old_policy, new_policy, 1), encoding=\"utf-8\")\ntest_path.write_text(tests.replace(old_test, new_test, 1), encoding=\"utf-8\")\n\nprint(\"Updated turn-boundary contract and test assertion.\")\nPY\n```\n\nThen verify\\:\n\n```bash\n.venv/bin/python -m pytest tests/unit/test_config.py -q && .venv/bin/python -m pytest -q && git diff --check\n```\n\nThis remains an uncommitted policy-contract change.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "6a382c80-a0eb-4b7c-9d49-86d7ee50a5ae",
+          "request_id": "9ef49c28-2dd4-47a7-a9cb-b8e18f2cc4ef",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "df39093f-04a7-4aa9-9078-66b519797796",
+          "turn_id": "06fed7ad-dce7-4e85-9b01-574f369dd8c5",
+          "view_state": {},
+          "working_turn_id": "df39093f-04a7-4aa9-9078-66b519797796"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994330.024254,
+        "weight": 1
+      },
+      "parent": "6a382c80-a0eb-4b7c-9d49-86d7ee50a5ae"
+    },
+    "95a506e5-02ff-4b59-bd72-4c31dc22f059": {
+      "children": [
+        "6d6335c0-1fd4-47e6-bbd6-040d657867b7"
+      ],
+      "id": "95a506e5-02ff-4b59-bd72-4c31dc22f059",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "f3882e8b-244d-4f0f-91c5-a588deb69473",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795994303.733912,
+        "end_turn": false,
+        "id": "95a506e5-02ff-4b59-bd72-4c31dc22f059",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "4b4f87f1-0a11-4321-a777-ccae865b9c87",
+          "reasoning_start_time": 1795994296.099805,
+          "reasoning_status": "is_reasoning",
+          "request_id": "79deab00-30f0-46ff-8a94-34d643f0a88e",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "3b1829d0-ef4c-4018-bcc3-d801fecb7aff",
+          "turn_id": "60350677-4eb2-48b4-9b30-f60a9fe18f7e",
+          "working_turn_id": "3b1829d0-ef4c-4018-bcc3-d801fecb7aff"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795994303.733912,
+        "weight": 1
+      },
+      "parent": "4b4f87f1-0a11-4321-a777-ccae865b9c87"
+    },
+    "a84592dd-8ab9-47bf-a22c-886f3ae49809": {
+      "children": [
+        "4b4f87f1-0a11-4321-a777-ccae865b9c87"
+      ],
+      "id": "a84592dd-8ab9-47bf-a22c-886f3ae49809",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\"\"\"Versioned hybrid conversational chunking policy contract.\"\"\"\n\nfrom __future__ import annotations\n\nfrom typing import Any\n\nfrom cics.provenance.hashing import hash_canonical_json\n\n\nPOLICY_SCHEMA_ID = \"cics.hybrid_chunking_policy.v1\"\nPOLICY_SCHEMA_VERSION = 1\n\n\ndef build_chunking_policy_projection(\n    *,\n    chunker_id: str,\n    chunker_version: str,\n    max_chunk_codepoints: int,\n    max_overlap_codepoints: int,\n) -> dict[str, Any]:\n    \"\"\"Build the complete, canonicalizable chunking policy projection.\"\"\"\n\n    return {\n        \"policy_schema_id\": POLICY_SCHEMA_ID,\n        \"policy_schema_version\": POLICY_SCHEMA_VERSION,\n        \"chunker_id\": chunker_id,\n        \"chunker_version\": chunker_version,\n        \"max_chunk_codepoints\": max_chunk_codepoints,\n        \"max_overlap_codepoints\": max_overlap_codepoints,\n        \"segmentation\": {\n            \"strategy\": \"conversational_turn_windows\",\n            \"active_branch\": \"root_to_current_node_ancestry\",\n            \"structural_nodes\": \"traverse_without_emitting_content\",\n            \"included_roles\": [\"user\", \"assistant\"],\n            \"turn_boundary\": {\n                \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n                \"fallback\": \"next_user_message_starts_new_turn\",\n                \"explicit_false\": \"does_not_close_turn\",\n            },\n            \"turn_preservation\": \"preserve_complete_adjacent_turns_when_within_limit\",\n        },\n        \"oversized_turn_handling\": {\n            \"strategy\": \"split_at_message_boundaries_then_content_boundaries\",\n        },\n        \"overlap\": {\n            \"maximum_codepoints\": max_overlap_codepoints,\n            \"boundary_preference\": [\"message\", \"sentence\"],\n        },\n        \"offsets\": {\n            \"unit\": \"unicode_code_points\",\n            \"convention\": \"start_inclusive_end_exclusive\",\n        },\n        \"content_integrity\": {\n            \"hash_algorithm\": \"blake3\",\n            \"encoding\": \"utf-8\",\n            \"hash_input\": \"exact_chunk_content\",\n        },\n        \"ordering\": [\"document_id\", \"chunk_ordinal\", \"chunk_id\"],\n        \"no_active_branch\": {\n            \"output\": \"zero_chunks\",\n            \"reason\": \"no_active_branch\",\n        },\n    }\n\n\ndef chunking_policy_hash(projection: dict[str, Any]) -> str:\n    \"\"\"Return the canonical BLAKE3 hash of a complete policy projection.\"\"\"\n\n    return hash_canonical_json(projection)\nfrom pathlib import Path\n\nimport pytest\n\nfrom cics.config import ConfigError, load_config\nfrom cics.provenance.hashing import hash_canonical_json\n\n\nVALID_CONFIG = \"\"\"\n[paths]\ndata_root = \"data\"\nruntime_root = \"runtime\"\n\n[artifacts]\nstaging_root = \"runtime/artifacts/staging\"\ncommitted_root = \"runtime/artifacts/committed\"\n\n[corpus]\nmanifests_root = \"runtime/manifests\"\n\n[chunking]\nchunker_id = \"cics.chat_chunker\"\nchunker_version = \"1\"\nmax_chunk_codepoints = 4000\nmax_overlap_codepoints = 400\n\n[embeddings]\nmodel_id = \"nomic-ai/nomic-embed-text-v1.5\"\nvector_dimension = 768\nvector_dtype = \"float32\"\ndevice = \"cpu\"\nnormalize = false\n\n[vector_store]\nprovider = \"qdrant\"\nhost = \"127.0.0.1\"\nport = 6333\ncollection_logical_name = \"chat_rag\"\ndistance_metric = \"cosine\"\n\n[registry]\npolicy_path = \"config/registry_policy.json\"\n\n[runtime]\ncheckpoint_root = \"runtime/checkpoints\"\nlog_root = \"runtime/logs\"\n\"\"\"\n\n\ndef test_relative_paths_resolve_against_config_file(tmp_path: Path) -> None:\n    config_path = tmp_path / \"cics.toml\"\n    config_path.write_text(VALID_CONFIG, encoding=\"utf-8\")\n\n    config = load_config(config_path)\n\n    assert config.paths.data_root == (tmp_path / \"data\").resolve()\n    assert config.runtime.log_root == (tmp_path / \"runtime/logs\").resolve()\n\n\ndef test_unknown_keys_fail_closed(tmp_path: Path) -> None:\n    config_path = tmp_path / \"cics.toml\"\n    config_path.write_text(VALID_CONFIG + \"\\n[paths.extra]\\nfoo = 'bar'\\n\", encoding=\"utf-8\")\n\n    with pytest.raises(ConfigError):\n        load_config(config_path)\n\n\ndef test_no_hidden_default_configuration(monkeypatch: pytest.MonkeyPatch) -> None:\n    monkeypatch.delenv(\"CICS_CONFIG\", raising=False)\n    with pytest.raises(ConfigError):\n        load_config(None)\n\n\n\ndef test_missing_required_section_fails_closed(tmp_path: Path) -> None:\n    config_path = tmp_path / \"cics.toml\"\n    config_without_runtime = VALID_CONFIG.replace(\n        '[runtime]\\ncheckpoint_root = \"runtime/checkpoints\"\\nlog_root = \"runtime/logs\"\\n',\n        \"\",\n    )\n    assert config_without_runtime != VALID_CONFIG\n    config_path.write_text(config_without_runtime, encoding=\"utf-8\")\n\n    with pytest.raises(ConfigError, match=\"Missing required configuration sections\"):\n        load_config(config_path)\n\ndef test_missing_required_key_fails_closed(tmp_path: Path) -> None:\n    config_path = tmp_path / \"cics.toml\"\n    config_path.write_text(\n        VALID_CONFIG.replace('chunker_version = \"1\"', \"\"),\n        encoding=\"utf-8\",\n    )\n\n    with pytest.raises(ConfigError):\n        load_config(config_path)\n\ndef test_invalid_toml_fails_closed(tmp_path: Path) -> None:\n    config_path = tmp_path / \"cics.toml\"\n    config_path.write_text(\"[paths\\\\ndata_root = \", encoding=\"utf-8\")\n\n    with pytest.raises(ConfigError, match=\"Invalid TOML\"):\n        load_config(config_path)\n\n\ndef test_missing_configuration_file_fails_closed(tmp_path: Path) -> None:\n    with pytest.raises(ConfigError, match=\"Configuration file not found\"):\n        load_config(tmp_path / \"missing.toml\")\n\n\n@pytest.mark.parametrize(\n    (\"old\", \"new\"),\n    [\n        (\"vector_dimension = 768\", \"vector_dimension = true\"),\n        (\"vector_dimension = 768\", \"vector_dimension = 0\"),\n        (\"port = 6333\", \"port = false\"),\n        (\"port = 6333\", \"port = 0\"),\n        (\"normalize = false\", 'normalize = \"false\"'),\n        (\"max_chunk_codepoints = 4000\", \"max_chunk_codepoints = true\"),\n        (\"max_chunk_codepoints = 4000\", \"max_chunk_codepoints = 0\"),\n        (\"max_overlap_codepoints = 400\", \"max_overlap_codepoints = 4000\"),\n    ],\n)\ndef test_invalid_configuration_types_and_bounds_fail_closed(\n    tmp_path: Path,\n    old: str,\n    new: str,\n) -> None:\n    config_path = tmp_path / \"invalid.toml\"\n    assert VALID_CONFIG.count(old) == 1\n    config_path.write_text(VALID_CONFIG.replace(old, new), encoding=\"utf-8\")\n\n    with pytest.raises(ConfigError):\n        load_config(config_path)\n\ndef test_processing_policy_projection_contains_expected_fields(tmp_path: Path) -> None:\n    config_path = tmp_path / \"cics.toml\"\n    config_path.write_text(VALID_CONFIG, encoding=\"utf-8\")\n\n    projection = load_config(config_path).processing_policy_projection()\n\n    assert projection == {\n        \"chunking\": load_config(config_path).chunking_policy_projection(),\n        \"embeddings\": {\n            \"model_id\": \"nomic-ai/nomic-embed-text-v1.5\",\n            \"model_revision\": None,\n            \"vector_dimension\": 768,\n            \"vector_dtype\": \"float32\",\n            \"normalize\": False,\n        },\n        \"vector_store\": {\n            \"distance_metric\": \"cosine\",\n        },\n    }\n\n\ndef test_processing_policy_projection_excludes_deployment_settings(tmp_path: Path) -> None:\n    original_path = tmp_path / \"original.toml\"\n    deployment_path = tmp_path / \"deployment.toml\"\n\n    original_path.write_text(VALID_CONFIG, encoding=\"utf-8\")\n    deployment_config = (\n        VALID_CONFIG\n        .replace('data_root = \"data\"', 'data_root = \"/srv/cics/data\"')\n        .replace('runtime_root = \"runtime\"', 'runtime_root = \"/var/lib/cics\"')\n        .replace('host = \"127.0.0.1\"', 'host = \"192.0.2.10\"')\n        .replace(\"port = 6333\", \"port = 7444\")\n        .replace('device = \"cpu\"', 'device = \"cuda:0\"')\n    )\n    deployment_path.write_text(deployment_config, encoding=\"utf-8\")\n\n    original = load_config(original_path).processing_policy_projection()\n    deployment = load_config(deployment_path).processing_policy_projection()\n\n    assert original == deployment\n\n\n@pytest.mark.parametrize(\n    (\"old\", \"new\"),\n    [\n        ('chunker_version = \"1\"', 'chunker_version = \"2\"'),\n        (\"max_chunk_codepoints = 4000\", \"max_chunk_codepoints = 5000\"),\n        (\"max_overlap_codepoints = 400\", \"max_overlap_codepoints = 500\"),\n        ('vector_dtype = \"float32\"', 'vector_dtype = \"float64\"'),\n        (\"normalize = false\", \"normalize = true\"),\n        ('distance_metric = \"cosine\"', 'distance_metric = \"dot\"'),\n    ],\n)\ndef test_processing_policy_projection_changes_with_semantic_settings(\n    tmp_path: Path,\n    old: str,\n    new: str,\n) -> None:\n    original_path = tmp_path / \"original.toml\"\n    changed_path = tmp_path / \"changed.toml\"\n\n    original_path.write_text(VALID_CONFIG, encoding=\"utf-8\")\n    assert VALID_CONFIG.count(old) == 1\n    changed_path.write_text(VALID_CONFIG.replace(old, new), encoding=\"utf-8\")\n\n    original = load_config(original_path).processing_policy_projection()\n    changed = load_config(changed_path).processing_policy_projection()\n\n    assert original != changed\n\ndef test_chunking_policy_hash_uses_canonical_chunking_projection(\n    tmp_path: Path,\n) -> None:\n    config_path = tmp_path / \"cics.toml\"\n    config_path.write_text(VALID_CONFIG, encoding=\"utf-8\")\n    config = load_config(config_path)\n\n    assert config.chunking_policy_hash() == hash_canonical_json(\n        config.chunking_policy_projection()\n    )\n\n\ndef test_subsystem_policy_projections(tmp_path: Path) -> None:\n    config_path = tmp_path / \"cics.toml\"\n    config_path.write_text(VALID_CONFIG, encoding=\"utf-8\")\n    config = load_config(config_path)\n\n    projection = config.chunking_policy_projection()\n    assert projection[\"policy_schema_id\"] == \"cics.hybrid_chunking_policy.v1\"\n    assert projection[\"policy_schema_version\"] == 1\n    assert projection[\"chunker_id\"] == \"cics.chat_chunker\"\n    assert projection[\"chunker_version\"] == \"1\"\n    assert projection[\"max_chunk_codepoints\"] == 4000\n    assert projection[\"max_overlap_codepoints\"] == 400\n    assert projection[\"segmentation\"] == {\n        \"strategy\": \"conversational_turn_windows\",\n        \"active_branch\": \"root_to_current_node_ancestry\",\n        \"structural_nodes\": \"traverse_without_emitting_content\",\n        \"included_roles\": [\"user\", \"assistant\"],\n        \"turn_boundary\": {\n            \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n            \"fallback\": \"next_user_message_starts_new_turn\",\n            \"explicit_false\": \"does_not_close_turn\",\n        },\n        \"turn_preservation\": \"preserve_complete_adjacent_turns_when_within_limit\",\n    }"
+          ]
+        },
+        "create_time": 1795994293.853,
+        "end_turn": null,
+        "id": "a84592dd-8ab9-47bf-a22c-886f3ae49809",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "79deab00-30f0-46ff-8a94-34d643f0a88e",
+          "turn_exchange_id": "3b1829d0-ef4c-4018-bcc3-d801fecb7aff",
+          "turn_id": "4ea39665-7515-5276-bc0e-92671a283a55",
+          "working_turn_id": "3b1829d0-ef4c-4018-bcc3-d801fecb7aff"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994317.059899,
+        "weight": 1
+      },
+      "parent": "1d0f1a68-9a66-436f-9364-cbfdfb7b09c0"
+    },
+    "ad237713-6410-4e41-aac5-6ec9afde4ef8": {
+      "children": [
+        "c81709e4-e9ec-40a7-b509-303f039900ae"
+      ],
+      "id": "ad237713-6410-4e41-aac5-6ec9afde4ef8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "..........................                                                                                                                           [100%] \\\n**26 passed** in 0.19s\\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795994179.383,
+        "end_turn": null,
+        "id": "ad237713-6410-4e41-aac5-6ec9afde4ef8",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "6fb1e45a-0f99-443d-bbe1-ab599379add8",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "8d990180-fa52-4b90-b7d9-35272987af04",
+          "turn_id": "f3aabd82-a79c-5a5a-8b8e-b590ca38bf71",
+          "working_turn_id": "8d990180-fa52-4b90-b7d9-35272987af04"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994194.840981,
+        "weight": 1
+      },
+      "parent": "56474686-349f-41b5-8152-b2eaae300de3"
+    },
+    "bb5fdb49-c408-46fd-bffb-4d3d6ec5047f": {
+      "children": [
+        "52ed8e1b-885b-4e6f-bcb9-a5635d443873"
+      ],
+      "id": "bb5fdb49-c408-46fd-bffb-4d3d6ec5047f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 5s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795994050.926646,
+        "end_turn": false,
+        "id": "bb5fdb49-c408-46fd-bffb-4d3d6ec5047f",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 5,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "45c9afb7-b675-4662-a5fc-b24f979e0603",
+          "reasoning_end_time": 1795994050.9229612,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795994045.8768435,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "46fd4724-0afd-4b34-93b0-6e76f0524647",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "b5f30385-1d04-4af0-9764-7a532bbbd4d5",
+          "turn_id": "9feb5b10-281b-4430-b6ee-638320c48fff",
+          "working_turn_id": "b5f30385-1d04-4af0-9764-7a532bbbd4d5"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994050.926646,
+        "weight": 1
+      },
+      "parent": "575e66b7-25a7-4796-b1d1-43d07e608013"
+    },
+    "c81709e4-e9ec-40a7-b509-303f039900ae": {
+      "children": [
+        "19bbbbef-2fb0-43b0-bb7f-16dad492a213"
+      ],
+      "id": "c81709e4-e9ec-40a7-b509-303f039900ae",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for a couple of seconds",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795994182.511757,
+        "end_turn": false,
+        "id": "c81709e4-e9ec-40a7-b509-303f039900ae",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 1,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "ad0c3084-a411-45ab-b0e7-70ee5c29f8a2",
+          "reasoning_end_time": 1795994182.507048,
+          "reasoning_group_id": "7a8a2362-dc18-420d-9237-7a0db49b7ad9",
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795994180.5628693,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "6fb1e45a-0f99-443d-bbe1-ab599379add8",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "8d990180-fa52-4b90-b7d9-35272987af04",
+          "turn_id": "bcf56901-d258-49a4-bcfa-d99b81d5eddf",
+          "working_turn_id": "8d990180-fa52-4b90-b7d9-35272987af04"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994182.52001,
+        "weight": 1
+      },
+      "parent": "ad237713-6410-4e41-aac5-6ec9afde4ef8"
+    },
+    "d7cebee0-a74b-4874-a8a5-5f9108d6747e": {
+      "children": [
+        "6ec329c4-e3e2-4b4a-9d9a-1fc6a50dc684"
+      ],
+      "id": "d7cebee0-a74b-4874-a8a5-5f9108d6747e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The configuration tests pass: **26 passed in 0.19s**.\n\nRun the full test suite and whitespace check:\n\n```bash\n.venv/bin/python -m pytest -q && git diff --check && git status --short\n```\n\nPaste the complete output. No commit or push yet."
+          ]
+        },
+        "create_time": 1795994243.872759,
+        "end_turn": true,
+        "id": "d7cebee0-a74b-4874-a8a5-5f9108d6747e",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "rpz7a1",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": ".venv/bin/python -m pytest -q && git diff --check && git status --short",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 187,
+              "matched_text": "```bash\n.venv/bin/python -m pytest -q && git diff --check && git status --short\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 104,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "ea6375b2-7194-5c7c-a2c2-cf33aab3f9fc": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The configuration tests pass: ",
+              "1": "26 passed in 0.19s",
+              "2": ".",
+              "3": "Run the full test suite and whitespace check:",
+              "4": "ea6375b2-7194-5c7c-a2c2-cf33aab3f9fc",
+              "5": null,
+              "6": "Paste the complete output. No commit or push yet."
+            },
+            "fallbackMarkdown": "The configuration tests pass: **26 passed in 0.19s**\\.\n\nRun the full test suite and whitespace check\\:\n\n```bash\n.venv/bin/python -m pytest -q && git diff --check && git status --short\n```\n\nPaste the complete output. No commit or push yet.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "4507c5df-5ec1-44c3-90b2-ce4163522dfc",
+          "request_id": "c2883d9c-32d3-451a-aa57-71446193b4f7",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "ed28b3d7-6d4d-419b-a772-d1dd294602db",
+          "turn_id": "17c69634-024a-485e-bf8a-8cf824f6c602",
+          "view_state": {},
+          "working_turn_id": "ed28b3d7-6d4d-419b-a772-d1dd294602db"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994247.90416,
+        "weight": 1
+      },
+      "parent": "f3364f2c-6c2d-4d6d-9d14-e693a69bf4b6"
+    },
+    "dfb2c501-a53a-455c-bd18-babf613c1e60": {
+      "children": [
+        "76e3a256-d0dd-4ebf-b91b-95daf97a812f"
+      ],
+      "id": "dfb2c501-a53a-455c-bd18-babf613c1e60",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "5ecea384-0b40-4102-9b86-5f437a14add0",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795994165.056716,
+        "end_turn": false,
+        "id": "dfb2c501-a53a-455c-bd18-babf613c1e60",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "96c34b2a-4e07-45a5-9dd4-e2b5305a1dc9",
+          "reasoning_group_id": "223246f4-f1c2-47d7-becb-dbd6ef18786c",
+          "reasoning_start_time": 1795994113.8473768,
+          "reasoning_status": "is_reasoning",
+          "request_id": "2a4d534c-c345-460e-a66f-57b2895fbc86",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "db406a89-0aab-4b79-89e5-ed9b0ca37109",
+          "turn_id": "89dc3c94-8f2e-48de-b108-1f5a44ac2935",
+          "working_turn_id": "db406a89-0aab-4b79-89e5-ed9b0ca37109"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795994165.082613,
+        "weight": 1
+      },
+      "parent": "1b449d3d-d99e-42d8-9aee-973913854f2b"
+    },
+    "f3364f2c-6c2d-4d6d-9d14-e693a69bf4b6": {
+      "children": [
+        "d7cebee0-a74b-4874-a8a5-5f9108d6747e"
+      ],
+      "id": "f3364f2c-6c2d-4d6d-9d14-e693a69bf4b6",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "your format was messed up please repeat"
+          ]
+        },
+        "create_time": 1795994242.549,
+        "end_turn": null,
+        "id": "f3364f2c-6c2d-4d6d-9d14-e693a69bf4b6",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "c2883d9c-32d3-451a-aa57-71446193b4f7",
+          "turn_exchange_id": "ed28b3d7-6d4d-419b-a772-d1dd294602db",
+          "turn_id": "a67aab9c-c997-598f-85e7-160202305328",
+          "working_turn_id": "ed28b3d7-6d4d-419b-a772-d1dd294602db"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994265.070858,
+        "weight": 1
+      },
+      "parent": "19bbbbef-2fb0-43b0-bb7f-16dad492a213"
+    },
+    "f3802f44-b576-4712-8b2e-e86ae1ee8215": {
+      "children": [
+        "85291821-1831-4731-bcf9-5855479748de"
+      ],
+      "id": "f3802f44-b576-4712-8b2e-e86ae1ee8215",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The module structure is sound, and the configuration integration is consistent with the existing canonical hashing approach. I found one policy-contract ambiguity worth correcting before treating version 1 as stable.\n\n### Turn-boundary fallback needs to be explicit\n\nCurrently the projection says:\n\n- `preferred_signal`: assistant `end_turn == true`\n- `fallback`: next user message starts a new turn\n- `explicit_false`: does not close the turn\n\nIt does not explicitly state that the fallback applies only when `end_turn` is missing or non-boolean. That distinction matters for independent implementations.\n\nI recommend changing the `turn_boundary` projection to:\n\n```python\n\"turn_boundary\": {\n    \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n    \"fallback_when_end_turn_missing_or_non_boolean\": (\n        \"next_user_message_starts_new_turn\"\n    ),\n    \"explicit_false\": \"assistant_message_continues_current_turn\",\n},\n```\n\nThis makes the contract unambiguous:\n- `true`: assistant turn ends.\n- `false`: assistant continuation.\n- Missing or non-boolean: next user message establishes the boundary.\n\nI would make this correction and update the matching test assertion before moving on. No other implementation changes are needed from this review."
+          ]
+        },
+        "create_time": 1795994303.738578,
+        "end_turn": true,
+        "id": "f3802f44-b576-4712-8b2e-e86ae1ee8215",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "n9bmj1",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "\"turn_boundary\": {\n    \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n    \"fallback_when_end_turn_missing_or_non_boolean\": (\n        \"next_user_message_starts_new_turn\"\n    ),\n    \"explicit_false\": \"assistant_message_continues_current_turn\",\n},",
+                "language": "python",
+                "widget_type": "code_block"
+              },
+              "end_idx": 936,
+              "matched_text": "```python\n\"turn_boundary\": {\n    \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n    \"fallback_when_end_turn_missing_or_non_boolean\": (\n        \"next_user_message_starts_new_turn\"\n    ),\n    \"explicit_false\": \"assistant_message_continues_current_turn\",\n},\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 669,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "2ab32c0d-5226-594e-9bca-35e2f7d8ad93": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"title\",{\"size\":\"md\"},__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]))),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"6\"]),__dilConstants[\"7\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"]))),__dil.jsx(\"text\",null,__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"]),__dil.jsx(\"text\",null,__dilConstants[\"13\"],__dil.jsx(\"code\",null,__dilConstants[\"14\"]),__dilConstants[\"15\"]),(__dilConstants[\"17\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"16\"]}):__dilConstants[\"17\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"17\"].value}):__dilConstants[\"17\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"17\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"18\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"19\"]),__dilConstants[\"20\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dil.jsx(\"code\",null,__dilConstants[\"21\"]),__dilConstants[\"22\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"23\"]))),__dil.jsx(\"text\",null,__dilConstants[\"24\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The module structure is sound, and the configuration integration is consistent with the existing canonical hashing approach. I found one policy-contract ambiguity worth correcting before treating version 1 as stable.",
+              "1": "Turn-boundary fallback needs to be explicit",
+              "2": "Currently the projection says:",
+              "3": "preferred_signal",
+              "4": ": assistant ",
+              "5": "end_turn == true",
+              "6": "fallback",
+              "7": ": next user message starts a new turn",
+              "8": "explicit_false",
+              "9": ": does not close the turn",
+              "10": "It does not explicitly state that the fallback applies only when ",
+              "11": "end_turn",
+              "12": " is missing or non-boolean. That distinction matters for independent implementations.",
+              "13": "I recommend changing the ",
+              "14": "turn_boundary",
+              "15": " projection to:",
+              "16": "2ab32c0d-5226-594e-9bca-35e2f7d8ad93",
+              "17": null,
+              "18": "This makes the contract unambiguous:",
+              "19": "true",
+              "20": ": assistant turn ends.",
+              "21": "false",
+              "22": ": assistant continuation.",
+              "23": "Missing or non-boolean: next user message establishes the boundary.",
+              "24": "I would make this correction and update the matching test assertion before moving on. No other implementation changes are needed from this review."
+            },
+            "fallbackMarkdown": "The module structure is sound, and the configuration integration is consistent with the existing canonical hashing approach. I found one policy-contract ambiguity worth correcting before treating version 1 as stable.\n\n### Turn-boundary fallback needs to be explicit\n\nCurrently the projection says\\:\n\n- `preferred_signal`\\: assistant `end_turn == true`\n- `fallback`\\: next user message starts a new turn\n- `explicit_false`\\: does not close the turn\n\nIt does not explicitly state that the fallback applies only when `end_turn` is missing or non-boolean. That distinction matters for independent implementations.\n\nI recommend changing the `turn_boundary` projection to\\:\n\n```python\n\"turn_boundary\": {\n    \"preferred_signal\": \"assistant_metadata_end_turn_true\",\n    \"fallback_when_end_turn_missing_or_non_boolean\": (\n        \"next_user_message_starts_new_turn\"\n    ),\n    \"explicit_false\": \"assistant_message_continues_current_turn\",\n},\n```\n\nThis makes the contract unambiguous\\:\n\n- `true`\\: assistant turn ends.\n- `false`\\: assistant continuation.\n- Missing or non-boolean: next user message establishes the boundary.\n\nI would make this correction and update the matching test assertion before moving on. No other implementation changes are needed from this review.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "6d6335c0-1fd4-47e6-bbd6-040d657867b7",
+          "request_id": "79deab00-30f0-46ff-8a94-34d643f0a88e",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "3b1829d0-ef4c-4018-bcc3-d801fecb7aff",
+          "turn_id": "60350677-4eb2-48b4-9b30-f60a9fe18f7e",
+          "view_state": {},
+          "working_turn_id": "3b1829d0-ef4c-4018-bcc3-d801fecb7aff"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994308.519525,
+        "weight": 1
+      },
+      "parent": "6d6335c0-1fd4-47e6-bbd6-040d657867b7"
+    },
+    "f67745d6-6e51-4fcb-b33b-77e7cd2cc9fe": {
+      "children": [
+        "1b449d3d-d99e-42d8-9aee-973913854f2b"
+      ],
+      "id": "f67745d6-6e51-4fcb-b33b-77e7cd2cc9fe",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "do it"
+          ]
+        },
+        "create_time": 1795994112.597,
+        "end_turn": null,
+        "id": "f67745d6-6e51-4fcb-b33b-77e7cd2cc9fe",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "2a4d534c-c345-460e-a66f-57b2895fbc86",
+          "turn_exchange_id": "db406a89-0aab-4b79-89e5-ed9b0ca37109",
+          "turn_id": "f66045c6-500d-5f8a-a95b-4f50ef246756",
+          "working_turn_id": "db406a89-0aab-4b79-89e5-ed9b0ca37109"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795994166.512507,
+        "weight": 1
+      },
+      "parent": "8c2f049a-96f3-444f-b621-ccca76840026"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "t.name",
+    "https://www.openai.com",
+    "https://json-schema.org/draft/2020-12/schema"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (88)",
+  "update_time": 1795994354.067011,
+  "voice": null
+}

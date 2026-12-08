@@ -1,0 +1,2461 @@
+{
+  "async_status": null,
+  "atlas_mode_enabled": null,
+  "blocked_urls": [],
+  "context_scopes": null,
+  "context_truncation_continuation": {
+    "boundary_message_id": "4992e9dc-ef52-4c5f-8837-ee4d51567397",
+    "source_conversation_gizmo_id": null,
+    "source_conversation_id": "6b0b0ecb-7ed0-83e8-8113-560252449c84",
+    "source_conversation_owner_id": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+    "source_conversation_title": "Explain Data Export (15)",
+    "visible_from_message_id": null
+  },
+  "conversation_id": "6b0b124c-4a94-83e8-88fa-6db88562cbd6",
+  "conversation_origin": null,
+  "conversation_template_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "create_time": 1795887693.720572,
+  "current_node": "5beb891d-8d6c-485d-820b-2d1d3ed4a0ec",
+  "default_model_slug": "auto",
+  "disabled_tool_ids": [],
+  "gizmo_id": "g-p-69b0b52d77ac8191b6d6a653a3953d86",
+  "gizmo_type": "snorlax",
+  "is_archived": false,
+  "is_do_not_remember": false,
+  "is_read_only": null,
+  "is_starred": null,
+  "is_study_mode": false,
+  "is_temporary_chat": false,
+  "mapping": {
+    "0665111f-cce2-4414-bf64-46473b863e41": {
+      "children": [
+        "0668a52c-f26d-4e06-b21d-b9f1df845a36"
+      ],
+      "id": "0665111f-cce2-4414-bf64-46473b863e41",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The transcript is under the `2026` subdirectory. We have the exact path now.\n\nRun:\n\n```bash\nsed -n '1,100p' \"/home/deck/Documents/ChatGPT-Readable/Conversations/2026/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md\"\n```\n\nThis will let us inspect the rendered message format and identify what the 19,402 omission markers represent."
+          ]
+        },
+        "create_time": 1795888020.09472,
+        "end_turn": true,
+        "id": "0665111f-cce2-4414-bf64-46473b863e41",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "vgjbod",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,100p' \"/home/deck/Documents/ChatGPT-Readable/Conversations/2026/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md\"",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 245,
+              "matched_text": "```bash\nsed -n '1,100p' \"/home/deck/Documents/ChatGPT-Readable/Conversations/2026/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md\"\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 85,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "7d64d72d-813c-5998-9f7c-479c45d37b1a": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The transcript is under the ",
+              "1": "2026",
+              "2": " subdirectory. We have the exact path now.",
+              "3": "Run:",
+              "4": "7d64d72d-813c-5998-9f7c-479c45d37b1a",
+              "5": null,
+              "6": "This will let us inspect the rendered message format and identify what the 19,402 omission markers represent."
+            },
+            "fallbackMarkdown": "The transcript is under the `2026` subdirectory. We have the exact path now.\n\nRun\\:\n\n```bash\nsed -n '1,100p' \"/home/deck/Documents/ChatGPT-Readable/Conversations/2026/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md\"\n```\n\nThis will let us inspect the rendered message format and identify what the 19,402 omission markers represent.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7e2ae427-e9cd-4f54-a007-f01efeeb4137",
+          "request_id": "fc1fda6a-30c2-4c6b-88cb-753561e3d860",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "586e664d-5280-4cb0-b492-6ba654dd8c0a",
+          "turn_id": "7dfef651-52d2-49e7-b815-ca988442d0f4",
+          "view_state": {},
+          "working_turn_id": "586e664d-5280-4cb0-b492-6ba654dd8c0a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888024.338554,
+        "weight": 1
+      },
+      "parent": "68498395-b038-4186-8b6b-279c0fdf2c31"
+    },
+    "0668a52c-f26d-4e06-b21d-b9f1df845a36": {
+      "children": [
+        "efcf9950-c6e3-40fe-a739-df7968b0a813"
+      ],
+      "id": "0668a52c-f26d-4e06-b21d-b9f1df845a36",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\# Capture Mapping Diagnostics (1) \\\n&#x20;\\\n\\- Conversation ID: \\`6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d\\` \\\n\\- Created (UTC): 2026-11-21T19:28:08.940558+00:00 \\\n\\- Updated (UTC): 2026-11-21T19:34:26.596905+00:00 \\\n\\- Current node: \\`a62bc587-becd-43f3-9c8e-2e3e98a7c664\\` \\\n\\- Mapping nodes: 29 \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\## Conversation graph \\\n&#x20;\\\nAll graph nodes are represented below. Alternate continuations are preserved as separate branches. \\\n&#x20;\\\n\\#### Node \\`1eed29cb-1c81-40d0-b165-62521fb3a256\\` \\\n&#x20;\\\n[Empty structural node] \\\n&#x20;\\\n&#x20; #### Node \\`66596b24-1d5c-4996-a1f7-08d91a77514e\\` \\\n&#x20;\\\n&#x20; - Role: assistant \\\n&#x20; - Channel: final \\\n&#x20; - Timestamp (UTC): 2026-11-21T19:26:52.197013+00:00 \\\n&#x20; - Status: finished_successfully \\\n&#x20;\\\n&#x20; \\*\\*ASSISTANT\\*\\* \\\n&#x20;  \\\n&#x20; Yes—the export succeeded. Both files were downloaded, and the reported counts are internally consistent: \\\n&#x20;  \\\n&#x20; - \\*\\*32 mapping nodes\\*\\* \\\n&#x20; - \\*\\*31 messages\\*\\* \\\n&#x20; - \\*\\*9 user messages\\*\\* \\\n&#x20; - \\*\\*22 assistant messages\\*\\* \\\n&#x20; - \\*\\*20 readable messages\\*\\* \\\n&#x20;  \\\n&#x20; There is one detail I want to verify before calling this complete: \\\n&#x20;  \\\n&#x20; > Source: already-loaded ChatGPT page memory   \\\n&#x20; > Internal source: ChatGPT conversation endpoint \\\n&#x20;  \\\n&#x20; Those labels appear contradictory. The endpoint may be supplying the data while an older status label remains in the reporting code. \\\n&#x20;  \\\n&#x20; \\*\\*Next:\\*\\* Attach the downloaded \\`.raw\\.json\\` and \\`.md\\` files here. I'll verify that the raw archive contains the endpoint payload, the Markdown preserves t\\\nhe expected conversation, and the source reporting is accurate. Don't change the code yet. \\\n&#x20;\\\n&#x20;   #### Node \\`2bb601ef-b0da-40d1-9e4a-83e12db453b6\\` \\\n&#x20;\\\n&#x20;   - Role: user \\\n&#x20;   - Channel: None \\\n&#x20;   - Timestamp (UTC): 2026-11-21T19:28:09.129000+00:00 \\\n&#x20;   - Status: finished_successfully \\\n&#x20;\\\n&#x20;   \\*\\*USER\\*\\* \\\n&#x20;    \\\n&#x20;   I can't upload the files because of Open AIs shitty policy about stopping free users from benefiting from AI \\\n&#x20;\\\n&#x20;     #### Node \\`bd1aa574-d247-43f1-afbf-741a0721d3b2\\` \\\n&#x20;\\\n&#x20;     - Role: assistant \\\n&#x20;     - Channel: final \\\n&#x20;     - Timestamp (UTC): 2026-11-21T19:28:10.548645+00:00 \\\n&#x20;     - Status: finished_successfully \\\n&#x20;\\\n&#x20;     \\*\\*ASSISTANT\\*\\* \\\n&#x20;      \\\n&#x20;     We don't need to upload them. We can verify the files locally on your Steam Deck, without sending your conversation archive anywhere. \\\n&#x20;      \\\n&#x20;     I should have accounted for that limitation before asking you to upload them. \\\n&#x20;      \\\n&#x20;     Let's inspect the two files directly on your machine. Run this one command in Konsole: \\\n&#x20;      \\\n&#x20;     \\`\\`\\`bash \\\n&#x20;     cd \"/run/media/deck/Downloads\" 2>/dev/null || cd \"$HOME/Downloads\" || exit 1 \\\n&#x20;      \\\n&#x20;     printf '%s\\n' \"===== ARCHIVE FILES =====\" \\\n&#x20;     find . -maxdepth 1 -type f \\\\( -name 'Capture Mapping Diagnostics_6b01eee8-4374-83e8-b035-6be98be9045f.raw\\.json' -o -name 'Capture Mapping Diagnostics\\_\\\n6b01eee8-4374-83e8-b035-6be98be9045f.md' \\\\) -printf '%f | %s bytes\\n' \\\n&#x20;      \\\n&#x20;     printf '\\n%s\\n' \"===== RAW JSON STRUCTURE =====\" \\\n&#x20;     python - <<'PY' \\\n&#x20;     import json \\\n&#x20;     from pathlib import Path \\\n&#x20;      \\\n&#x20;     files = list(Path(\".\").glob(\"Capture Mapping Diagnostics_6b01eee8-4374-83e8-b035-6be98be9045f.raw\\.json\")) \\\n&#x20;     if len(files) != 1: \\\n&#x20;         raise SystemExit(f\"Expected one raw JSON file; found {len(files)}\") \\\n&#x20;      \\\n&#x20;     data = json.loads(files[0].read_text()) \\\n&#x20;     mapping = data.get(\"mapping\", {}) \\\n&#x20;     messages = [n.get(\"message\") for n in mapping.values() if isinstance(n, dict) and isinstance(n.get(\"message\"), dict)] \\\n&#x20;      \\\n&#x20;     print(\"Top-level keys:\", list(data.keys())) \\\n&#x20;     print(\"Conversation ID:\", data.get(\"conversation_id\")) \\\n&#x20;     print(\"Mapping nodes:\", len(mapping)) \\\n&#x20;     print(\"Messages:\", len(messages)) \\\n&#x20;     print(\"User:\", sum(m.get(\"author\", {}).get(\"role\") == \"user\" for m in messages)) \\\n&#x20;     print(\"Assistant:\", sum(m.get(\"author\", {}).get(\"role\") == \"assistant\" for m in messages)) \\\n&#x20;     print(\"System/internal:\", sum(m.get(\"author\", {}).get(\"role\") not in (\"user\", \"assistant\") for m in messages)) \\\n&#x20;     print(\"Current node present:\", data.get(\"current_node\") in mapping) \\\n&#x20;     PY \\\n&#x20;     \\`\\`\\` \\\n&#x20;      \\\n(**deck@ExosSteamDeck Documents**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795888044.611,
+        "end_turn": null,
+        "id": "0668a52c-f26d-4e06-b21d-b9f1df845a36",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "a50beb6c-8c99-4192-95aa-e5bca5c2a084",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "d02bdecd-ef11-4aec-9180-bae9bfebb060",
+          "turn_id": "8f7abac9-d05a-517d-8655-ce9311b06c85",
+          "working_turn_id": "d02bdecd-ef11-4aec-9180-bae9bfebb060"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888068.575207,
+        "weight": 1
+      },
+      "parent": "0665111f-cce2-4414-bf64-46473b863e41"
+    },
+    "141b81ed-d88e-477d-8698-aef5fac7760f": {
+      "children": [
+        "7b5d3157-f591-4e0b-a61e-c0e6aa76aae7"
+      ],
+      "id": "141b81ed-d88e-477d-8698-aef5fac7760f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The counts now reconcile exactly, and they reveal the precise composition of the 19,402 omissions.\n\n## Message visibility reconciliation\n\n| Source category | Count | Markdown treatment |\n|---|---:|---|\n| User — text | 20,155 | Rendered |\n| User — multimodal text | 1,943 | Rendered |\n| Assistant — final | 21,071 | Rendered |\n| Assistant — commentary | 1,353 | Rendered |\n| Assistant — thoughts | 10,853 | Omitted |\n| Assistant — reasoning recap | 7,929 | Omitted |\n| Assistant — text, null channel | 620 | Omitted |\n\n<badge color=\"success\">Exact reconciliation</badge>\n\n- User messages rendered: 22,098\n- Assistant messages rendered: 22,424\n- Assistant messages omitted: 19,402\n- Total source messages: 63,924\n\nThe 18,782 thoughts and reasoning-recap messages are intentionally excluded by the visibility policy. They remain preserved in the database's original content.\n\n**The unresolved category is the 620 assistant text messages with null channels.**\n\nWe should not automatically classify those as internal. Some may be intermediate or non-user-facing output, but the content type alone cannot establish that.\n\n## Inspect the 620 messages\n\nLet's sample their actual content and metadata before deciding whether the Markdown visibility rule is correct.\n\n```bash\npython3 - <<'PY'\nimport sqlite3\nimport json\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\ncon.row_factory = sqlite3.Row\n\nrows = con.execute(\"\"\"\nSELECT\n    c.title,\n    m.node_id,\n    m.message_id,\n    m.recipient,\n    m.status,\n    m.text_content,\n    m.metadata_json\nFROM messages m\nJOIN conversations c ON c.conversation_id = m.conversation_id\nWHERE m.role = 'assistant'\n  AND m.channel IS NULL\n  AND m.content_type = 'text'\nORDER BY m.create_time\nLIMIT 20\n\"\"\").fetchall()\n\nfor i, row in enumerate(rows, 1):\n    print(f\"\\n===== SAMPLE {i} =====\")\n    print(\"Conversation:\", row[\"title\"])\n    print(\"Node:\", row[\"node_id\"])\n    print(\"Recipient:\", row[\"recipient\"])\n    print(\"Status:\", row[\"status\"])\n    print(\"Text:\", (row[\"text_content\"] or \"\")[:700])\n    try:\n        metadata = json.loads(row[\"metadata_json\"] or \"{}\")\n        print(\"Metadata keys:\", list(metadata.keys()))\n    except Exception:\n        print(\"Metadata: could not parse\")\n\ncon.close()\nPY\n```\n\nThis is the remaining visibility-policy question—not a database-integrity problem. We should preserve the current outputs until we understand those 620 records."
+          ]
+        },
+        "create_time": 1795888140.806329,
+        "end_turn": true,
+        "id": "141b81ed-d88e-477d-8698-aef5fac7760f",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "kw43c6",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "python3 - <<'PY'\nimport sqlite3\nimport json\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\ncon.row_factory = sqlite3.Row\n\nrows = con.execute(\"\"\"\nSELECT\n    c.title,\n    m.node_id,\n    m.message_id,\n    m.recipient,\n    m.status,\n    m.text_content,\n    m.metadata_json\nFROM messages m\nJOIN conversations c ON c.conversation_id = m.conversation_id\nWHERE m.role = 'assistant'\n  AND m.channel IS NULL\n  AND m.content_type = 'text'\nORDER BY m.create_time\nLIMIT 20\n\"\"\").fetchall()\n\nfor i, row in enumerate(rows, 1):\n    print(f\"\\n===== SAMPLE {i} =====\")\n    print(\"Conversation:\", row[\"title\"])\n    print(\"Node:\", row[\"node_id\"])\n    print(\"Recipient:\", row[\"recipient\"])\n    print(\"Status:\", row[\"status\"])\n    print(\"Text:\", (row[\"text_content\"] or \"\")[:700])\n    try:\n        metadata = json.loads(row[\"metadata_json\"] or \"{}\")\n        print(\"Metadata keys:\", list(metadata.keys()))\n    except Exception:\n        print(\"Metadata: could not parse\")\n\ncon.close()\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2271,
+              "matched_text": "```bash\npython3 - <<'PY'\nimport sqlite3\nimport json\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\ncon.row_factory = sqlite3.Row\n\nrows = con.execute(\"\"\"\nSELECT\n    c.title,\n    m.node_id,\n    m.message_id,\n    m.recipient,\n    m.status,\n    m.text_content,\n    m.metadata_json\nFROM messages m\nJOIN conversations c ON c.conversation_id = m.conversation_id\nWHERE m.role = 'assistant'\n  AND m.channel IS NULL\n  AND m.content_type = 'text'\nORDER BY m.create_time\nLIMIT 20\n\"\"\").fetchall()\n\nfor i, row in enumerate(rows, 1):\n    print(f\"\\n===== SAMPLE {i} =====\")\n    print(\"Conversation:\", row[\"title\"])\n    print(\"Node:\", row[\"node_id\"])\n    print(\"Recipient:\", row[\"recipient\"])\n    print(\"Status:\", row[\"status\"])\n    print(\"Text:\", (row[\"text_content\"] or \"\")[:700])\n    try:\n        metadata = json.loads(row[\"metadata_json\"] or \"{}\")\n        print(\"Metadata keys:\", list(metadata.keys()))\n    except Exception:\n        print(\"Metadata: could not parse\")\n\ncon.close()\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1243,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "e133b78d-32f4-5428-8330-a703535ba8b4": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"1\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"2\"])),__dil.jsx(\"table-cell\",{\"header\":true,\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"4\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"5\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"6\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"7\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"9\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"10\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"11\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"12\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"13\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"14\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"15\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"16\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"17\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"18\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"19\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"20\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"21\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"22\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"23\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"24\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"25\"])))),__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"26\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"27\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"28\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"29\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"30\"]))),__dil.jsx(\"text\",null,__dilConstants[\"31\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"32\"])),__dil.jsx(\"text\",null,__dilConstants[\"33\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"34\"]),__dil.jsx(\"text\",null,__dilConstants[\"35\"]),(__dilConstants[\"37\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"36\"]}):__dilConstants[\"37\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"37\"].value}):__dilConstants[\"37\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"37\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"38\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The counts now reconcile exactly, and they reveal the precise composition of the 19,402 omissions.",
+              "1": "Message visibility reconciliation",
+              "2": "Source category",
+              "3": "Count",
+              "4": "Markdown treatment",
+              "5": "User — text",
+              "6": "20,155",
+              "7": "Rendered",
+              "8": "User — multimodal text",
+              "9": "1,943",
+              "10": "Rendered",
+              "11": "Assistant — final",
+              "12": "21,071",
+              "13": "Rendered",
+              "14": "Assistant — commentary",
+              "15": "1,353",
+              "16": "Rendered",
+              "17": "Assistant — thoughts",
+              "18": "10,853",
+              "19": "Omitted",
+              "20": "Assistant — reasoning recap",
+              "21": "7,929",
+              "22": "Omitted",
+              "23": "Assistant — text, null channel",
+              "24": "620",
+              "25": "Omitted",
+              "26": "Exact reconciliation",
+              "27": "User messages rendered: 22,098",
+              "28": "Assistant messages rendered: 22,424",
+              "29": "Assistant messages omitted: 19,402",
+              "30": "Total source messages: 63,924",
+              "31": "The 18,782 thoughts and reasoning-recap messages are intentionally excluded by the visibility policy. They remain preserved in the database's original content.",
+              "32": "The unresolved category is the 620 assistant text messages with null channels.",
+              "33": "We should not automatically classify those as internal. Some may be intermediate or non-user-facing output, but the content type alone cannot establish that.",
+              "34": "Inspect the 620 messages",
+              "35": "Let's sample their actual content and metadata before deciding whether the Markdown visibility rule is correct.",
+              "36": "e133b78d-32f4-5428-8330-a703535ba8b4",
+              "37": null,
+              "38": "This is the remaining visibility-policy question—not a database-integrity problem. We should preserve the current outputs until we understand those 620 records."
+            },
+            "fallbackMarkdown": "The counts now reconcile exactly, and they reveal the precise composition of the 19,402 omissions.\n\n## Message visibility reconciliation\n\n| Source category | Count | Markdown treatment |\n|--------|--------|--------|\n| User — text | 20,155 | Rendered |\n| User — multimodal text | 1,943 | Rendered |\n| Assistant — final | 21,071 | Rendered |\n| Assistant — commentary | 1,353 | Rendered |\n| Assistant — thoughts | 10,853 | Omitted |\n| Assistant — reasoning recap | 7,929 | Omitted |\n| Assistant — text, null channel | 620 | Omitted |\n\n(Exact reconciliation)\n\n- User messages rendered: 22,098\n- Assistant messages rendered: 22,424\n- Assistant messages omitted: 19,402\n- Total source messages: 63,924\n\nThe 18,782 thoughts and reasoning-recap messages are intentionally excluded by the visibility policy. They remain preserved in the database's original content.\n\n**The unresolved category is the 620 assistant text messages with null channels.**\n\nWe should not automatically classify those as internal. Some may be intermediate or non-user-facing output, but the content type alone cannot establish that.\n\n## Inspect the 620 messages\n\nLet's sample their actual content and metadata before deciding whether the Markdown visibility rule is correct.\n\n```bash\npython3 - <<'PY'\nimport sqlite3\nimport json\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\ncon.row_factory = sqlite3.Row\n\nrows = con.execute(\"\"\"\nSELECT\n    c.title,\n    m.node_id,\n    m.message_id,\n    m.recipient,\n    m.status,\n    m.text_content,\n    m.metadata_json\nFROM messages m\nJOIN conversations c ON c.conversation_id = m.conversation_id\nWHERE m.role = 'assistant'\n  AND m.channel IS NULL\n  AND m.content_type = 'text'\nORDER BY m.create_time\nLIMIT 20\n\"\"\").fetchall()\n\nfor i, row in enumerate(rows, 1):\n    print(f\"\\n===== SAMPLE {i} =====\")\n    print(\"Conversation:\", row[\"title\"])\n    print(\"Node:\", row[\"node_id\"])\n    print(\"Recipient:\", row[\"recipient\"])\n    print(\"Status:\", row[\"status\"])\n    print(\"Text:\", (row[\"text_content\"] or \"\")[:700])\n    try:\n        metadata = json.loads(row[\"metadata_json\"] or \"{}\")\n        print(\"Metadata keys:\", list(metadata.keys()))\n    except Exception:\n        print(\"Metadata: could not parse\")\n\ncon.close()\nPY\n```\n\nThis is the remaining visibility-policy question—not a database-integrity problem. We should preserve the current outputs until we understand those 620 records.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "dc7ca9d9-97f7-4da7-8b61-80aee2685ee8",
+          "request_id": "40b0473f-1135-4af2-afcb-250b47878d7c",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "ee511ce8-0b35-4e85-9bdf-0b0ef4b244cc",
+          "turn_id": "5c426c7a-1aca-431c-82d7-aa0e7acfa987",
+          "view_state": {},
+          "working_turn_id": "ee511ce8-0b35-4e85-9bdf-0b0ef4b244cc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888188.272086,
+        "weight": 1
+      },
+      "parent": "dc7ca9d9-97f7-4da7-8b61-80aee2685ee8"
+    },
+    "1bf18597-6dbc-44c1-b75a-8fe06e304733": {
+      "children": [
+        "357884f8-a675-4e04-90eb-7f631503bd1e"
+      ],
+      "id": "1bf18597-6dbc-44c1-b75a-8fe06e304733",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This sample changes the diagnosis. The Markdown renderer is working for at least this conversation: it correctly renders both assistant messages on the `final` channel and user messages with a null channel.\n\nThe earlier heading count of zero was a **measurement error**. The headings are indented according to graph depth, but the regular expression required them to begin at column zero.\n\nSo we should not conclude that assistant messages were globally omitted.\n\nWhat we have established:\n\n- The Markdown preserves graph nodes, including alternate branches.\n- User messages are rendered regardless of channel.\n- Assistant messages on `final` are rendered.\n- Other messages are replaced with explicit omission markers.\n- The SQLite database retains the original message content independently of that filtering.\n\n## Correct the corpus count\n\nRun this corrected read-only count:\n\n```bash\npython3 - <<'PY'\nfrom pathlib import Path\nfrom collections import Counter\nimport re\n\nroot = Path(\"/home/deck/Documents/ChatGPT-Readable/Conversations\")\ncounts = Counter()\n\nfor path in root.rglob(\"*.md\"):\n    text = path.read_text(encoding=\"utf-8\", errors=\"replace\")\n    counts[\"files\"] += 1\n    counts[\"user_headings\"] += len(re.findall(r\"^\\s*\\*\\*USER\\*\\*\\s*$\", text, re.M))\n    counts[\"assistant_headings\"] += len(re.findall(r\"^\\s*\\*\\*ASSISTANT\\*\\*\\s*$\", text, re.M))\n    counts[\"omitted_markers\"] += text.count(\"[Non-user-facing message omitted from transcript;\")\n    counts[\"empty_markers\"] += text.count(\"[No plain-text content]\")\n\nfor key, value in counts.items():\n    print(f\"{key}: {value:,}\")\nPY\n```\n\nThat gives us meaningful rendered user/assistant totals to compare with the 63,924 source messages. The 19,402 omission markers should then be analyzed by role, channel, and content type—not automatically classified as lost data."
+          ]
+        },
+        "create_time": 1795888058.042148,
+        "end_turn": true,
+        "id": "1bf18597-6dbc-44c1-b75a-8fe06e304733",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "iue9lx",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "python3 - <<'PY'\nfrom pathlib import Path\nfrom collections import Counter\nimport re\n\nroot = Path(\"/home/deck/Documents/ChatGPT-Readable/Conversations\")\ncounts = Counter()\n\nfor path in root.rglob(\"*.md\"):\n    text = path.read_text(encoding=\"utf-8\", errors=\"replace\")\n    counts[\"files\"] += 1\n    counts[\"user_headings\"] += len(re.findall(r\"^\\s*\\*\\*USER\\*\\*\\s*$\", text, re.M))\n    counts[\"assistant_headings\"] += len(re.findall(r\"^\\s*\\*\\*ASSISTANT\\*\\*\\s*$\", text, re.M))\n    counts[\"omitted_markers\"] += text.count(\"[Non-user-facing message omitted from transcript;\")\n    counts[\"empty_markers\"] += text.count(\"[No plain-text content]\")\n\nfor key, value in counts.items():\n    print(f\"{key}: {value:,}\")\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1596,
+              "matched_text": "```bash\npython3 - <<'PY'\nfrom pathlib import Path\nfrom collections import Counter\nimport re\n\nroot = Path(\"/home/deck/Documents/ChatGPT-Readable/Conversations\")\ncounts = Counter()\n\nfor path in root.rglob(\"*.md\"):\n    text = path.read_text(encoding=\"utf-8\", errors=\"replace\")\n    counts[\"files\"] += 1\n    counts[\"user_headings\"] += len(re.findall(r\"^\\s*\\*\\*USER\\*\\*\\s*$\", text, re.M))\n    counts[\"assistant_headings\"] += len(re.findall(r\"^\\s*\\*\\*ASSISTANT\\*\\*\\s*$\", text, re.M))\n    counts[\"omitted_markers\"] += text.count(\"[Non-user-facing message omitted from transcript;\")\n    counts[\"empty_markers\"] += text.count(\"[No plain-text content]\")\n\nfor key, value in counts.items():\n    print(f\"{key}: {value:,}\")\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 881,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "c3212ebd-c244-53be-8e22-65c76a384892": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"bold\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"]),__dil.jsx(\"text\",null,__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"9\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"10\"],__dil.jsx(\"code\",null,__dilConstants[\"11\"]),__dilConstants[\"12\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"13\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"14\"]))),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"15\"]),__dil.jsx(\"text\",null,__dilConstants[\"16\"]),(__dilConstants[\"18\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"17\"]}):__dilConstants[\"18\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"18\"].value}):__dilConstants[\"18\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"18\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"19\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "This sample changes the diagnosis. The Markdown renderer is working for at least this conversation: it correctly renders both assistant messages on the ",
+              "1": "final",
+              "2": " channel and user messages with a null channel.",
+              "3": "The earlier heading count of zero was a ",
+              "4": "measurement error",
+              "5": ". The headings are indented according to graph depth, but the regular expression required them to begin at column zero.",
+              "6": "So we should not conclude that assistant messages were globally omitted.",
+              "7": "What we have established:",
+              "8": "The Markdown preserves graph nodes, including alternate branches.",
+              "9": "User messages are rendered regardless of channel.",
+              "10": "Assistant messages on ",
+              "11": "final",
+              "12": " are rendered.",
+              "13": "Other messages are replaced with explicit omission markers.",
+              "14": "The SQLite database retains the original message content independently of that filtering.",
+              "15": "Correct the corpus count",
+              "16": "Run this corrected read-only count:",
+              "17": "c3212ebd-c244-53be-8e22-65c76a384892",
+              "18": null,
+              "19": "That gives us meaningful rendered user/assistant totals to compare with the 63,924 source messages. The 19,402 omission markers should then be analyzed by role, channel, and content type—not automatically classified as lost data."
+            },
+            "fallbackMarkdown": "This sample changes the diagnosis. The Markdown renderer is working for at least this conversation: it correctly renders both assistant messages on the `final` channel and user messages with a null channel.\n\nThe earlier heading count of zero was a **measurement error**\\. The headings are indented according to graph depth, but the regular expression required them to begin at column zero.\n\nSo we should not conclude that assistant messages were globally omitted.\n\nWhat we have established\\:\n\n- The Markdown preserves graph nodes, including alternate branches.\n- User messages are rendered regardless of channel.\n- Assistant messages on `final` are rendered.\n- Other messages are replaced with explicit omission markers.\n- The SQLite database retains the original message content independently of that filtering.\n\n## Correct the corpus count\n\nRun this corrected read-only count\\:\n\n```bash\npython3 - <<'PY'\nfrom pathlib import Path\nfrom collections import Counter\nimport re\n\nroot = Path(\"/home/deck/Documents/ChatGPT-Readable/Conversations\")\ncounts = Counter()\n\nfor path in root.rglob(\"*.md\"):\n    text = path.read_text(encoding=\"utf-8\", errors=\"replace\")\n    counts[\"files\"] += 1\n    counts[\"user_headings\"] += len(re.findall(r\"^\\s*\\*\\*USER\\*\\*\\s*$\", text, re.M))\n    counts[\"assistant_headings\"] += len(re.findall(r\"^\\s*\\*\\*ASSISTANT\\*\\*\\s*$\", text, re.M))\n    counts[\"omitted_markers\"] += text.count(\"[Non-user-facing message omitted from transcript;\")\n    counts[\"empty_markers\"] += text.count(\"[No plain-text content]\")\n\nfor key, value in counts.items():\n    print(f\"{key}: {value:,}\")\nPY\n```\n\nThat gives us meaningful rendered user/assistant totals to compare with the 63,924 source messages. The 19,402 omission markers should then be analyzed by role, channel, and content type—not automatically classified as lost data.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f2d67e47-c339-4b0c-b62e-a35617310096",
+          "request_id": "a50beb6c-8c99-4192-95aa-e5bca5c2a084",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "d02bdecd-ef11-4aec-9180-bae9bfebb060",
+          "turn_id": "d630cc30-1e80-49b1-991c-5774968a1a37",
+          "view_state": {},
+          "working_turn_id": "d02bdecd-ef11-4aec-9180-bae9bfebb060"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888068.213284,
+        "weight": 1
+      },
+      "parent": "f2d67e47-c339-4b0c-b62e-a35617310096"
+    },
+    "20881f25-7617-45da-b6a6-63a9be04fdcd": {
+      "children": [
+        "76559f0d-7dd2-4096-9d0b-5a74233a5a19"
+      ],
+      "id": "20881f25-7617-45da-b6a6-63a9be04fdcd",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The corpus contains **880 Markdown files and 19,402 omission markers**. That confirms substantial filtering, but the heading counts are inconclusive: the script searched for the exact format `**USER**` and `**ASSISTANT**`, which may not match the converter's actual heading syntax.\n\nThe 19,402 omissions are important. We need to distinguish messages intentionally excluded by the visibility policy from messages lost through a faulty channel check.\n\nRun this against one existing transcript:\n\n```bash\nsed -n '1,100p' \"/home/deck/Documents/ChatGPT-Readable/Conversations/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md\"\n```\n\nThat will show the actual Markdown structure and let us verify what the omission markers replaced before drawing conclusions about the entire corpus."
+          ]
+        },
+        "create_time": 1795887925.146629,
+        "end_turn": true,
+        "id": "20881f25-7617-45da-b6a6-63a9be04fdcd",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "loqy26",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '1,100p' \"/home/deck/Documents/ChatGPT-Readable/Conversations/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md\"",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 651,
+              "matched_text": "```bash\nsed -n '1,100p' \"/home/deck/Documents/ChatGPT-Readable/Conversations/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md\"\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 496,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "fbd219db-2755-5e81-8b54-d084adb1078e": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"bold\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"]),__dil.jsx(\"text\",null,__dilConstants[\"7\"]),__dil.jsx(\"text\",null,__dilConstants[\"8\"]),(__dilConstants[\"10\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"9\"]}):__dilConstants[\"10\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"10\"].value}):__dilConstants[\"10\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"10\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"11\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The corpus contains ",
+              "1": "880 Markdown files and 19,402 omission markers",
+              "2": ". That confirms substantial filtering, but the heading counts are inconclusive: the script searched for the exact format ",
+              "3": "**USER**",
+              "4": " and ",
+              "5": "**ASSISTANT**",
+              "6": ", which may not match the converter's actual heading syntax.",
+              "7": "The 19,402 omissions are important. We need to distinguish messages intentionally excluded by the visibility policy from messages lost through a faulty channel check.",
+              "8": "Run this against one existing transcript:",
+              "9": "fbd219db-2755-5e81-8b54-d084adb1078e",
+              "10": null,
+              "11": "That will show the actual Markdown structure and let us verify what the omission markers replaced before drawing conclusions about the entire corpus."
+            },
+            "fallbackMarkdown": "The corpus contains **880 Markdown files and 19,402 omission markers**\\. That confirms substantial filtering, but the heading counts are inconclusive: the script searched for the exact format `**USER**` and `**ASSISTANT**`, which may not match the converter's actual heading syntax.\n\nThe 19,402 omissions are important. We need to distinguish messages intentionally excluded by the visibility policy from messages lost through a faulty channel check.\n\nRun this against one existing transcript\\:\n\n```bash\nsed -n '1,100p' \"/home/deck/Documents/ChatGPT-Readable/Conversations/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md\"\n```\n\nThat will show the actual Markdown structure and let us verify what the omission markers replaced before drawing conclusions about the entire corpus.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "f93dda6c-9040-4480-818a-f407f49aca5b",
+          "request_id": "4d0a6406-f9db-4948-bd60-26b10798eaf4",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "8b4c8d3b-382d-4c64-8761-7d13bdbbc3d6",
+          "turn_id": "01169cef-f81d-48c7-ba9a-5312f8257086",
+          "view_state": {},
+          "working_turn_id": "8b4c8d3b-382d-4c64-8761-7d13bdbbc3d6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887936.381503,
+        "weight": 1
+      },
+      "parent": "f93dda6c-9040-4480-818a-f407f49aca5b"
+    },
+    "33b8742d-fbd7-472d-aa9d-b421c5de25d4": {
+      "children": [
+        "56b4c74e-64fa-47f9-9bd1-e2c4c0459ca1"
+      ],
+      "id": "33b8742d-fbd7-472d-aa9d-b421c5de25d4",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "This excerpt reveals two separate issues, and it clarifies an important part of the converter's design.\n\n## 1. The SQLite preservation layer is not the problem\n\nThe database insertion code stores:\n\n- The complete native mapping node in `raw_json`.\n- The original content object in `content_json`.\n- The original metadata object in `metadata_json`.\n- Extracted text in `text_content`.\n\nAll four were verified against the original export. No loss was detected in those fields.\n\n## 2. The Markdown transcript has a potentially serious visibility problem\n\nThe function `visible_transcript_message()` applies this rule:\n\n- All user messages are visible.\n- Assistant messages are visible only when their channel is `final` or `commentary`.\n- Thoughts are always excluded.\n\nBut our earlier full-export scan found all 63,924 messages had a null channel.\n\nIf that finding holds, **the Markdown transcript omits every assistant message**, not just internal reasoning.\n\nThat would make the Markdown files unsuitable as complete conversational histories, even though the SQLite database retains the original records.\n\nThere is a second issue: `message_text()` extracts from `content.parts`, but `reasoning_recap` stores its text in `content.content`, and `thoughts` uses `content.thoughts`. Those representations are retained in SQLite but are not extracted by this function.\n\n## 3. One targeted inspection before we classify the converter\n\nWe still need to locate the actual FTS insertion logic. The excerpt you supplied does not include it.\n\nRun:\n\n```bash\ngrep -n -C 10 -E 'message_search|CREATE VIRTUAL TABLE|visible_transcript_message|INSERT INTO messages' \\\n  /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py\n```\n\nThis will establish whether the FTS index applies transcript visibility filtering or uses a separate rule.\n\nThe current findings are:\n\n| Component | Assessment |\n|---|---|\n| SQLite raw preservation | Verified |\n| Graph preservation | Verified |\n| Extracted text | Partial projection |\n| Markdown visibility | Potentially excludes all assistant messages |\n| FTS filtering | Rule not yet established |\n\nWe should preserve the distinction between the faithful archive and its derived views. The archive is sound; the transcript and search projections still require validation."
+          ]
+        },
+        "create_time": 1795887705.574777,
+        "end_turn": true,
+        "id": "33b8742d-fbd7-472d-aa9d-b421c5de25d4",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "46x4dm",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "grep -n -C 10 -E 'message_search|CREATE VIRTUAL TABLE|visible_transcript_message|INSERT INTO messages' \\\n  /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1735,
+              "matched_text": "```bash\ngrep -n -C 10 -E 'message_search|CREATE VIRTUAL TABLE|visible_transcript_message|INSERT INTO messages' \\\n  /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1550,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "3b164eba-4198-50c6-bc7b-e356780c0716": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"],__dil.jsx(\"code\",null,__dilConstants[\"4\"]),__dilConstants[\"5\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"12\"],__dil.jsx(\"code\",null,__dilConstants[\"13\"]),__dilConstants[\"14\"]))),__dil.jsx(\"text\",null,__dilConstants[\"15\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"16\"]),__dil.jsx(\"text\",null,__dilConstants[\"17\"],__dil.jsx(\"code\",null,__dilConstants[\"18\"]),__dilConstants[\"19\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"20\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"21\"],__dil.jsx(\"code\",null,__dilConstants[\"22\"]),__dilConstants[\"23\"],__dil.jsx(\"code\",null,__dilConstants[\"24\"]),__dilConstants[\"25\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"26\"]))),__dil.jsx(\"text\",null,__dilConstants[\"27\"]),__dil.jsx(\"text\",null,__dilConstants[\"28\"],__dil.jsx(\"bold\",null,__dilConstants[\"29\"]),__dilConstants[\"30\"]),__dil.jsx(\"text\",null,__dilConstants[\"31\"]),__dil.jsx(\"text\",null,__dilConstants[\"32\"],__dil.jsx(\"code\",null,__dilConstants[\"33\"]),__dilConstants[\"34\"],__dil.jsx(\"code\",null,__dilConstants[\"35\"]),__dilConstants[\"36\"],__dil.jsx(\"code\",null,__dilConstants[\"37\"]),__dilConstants[\"38\"],__dil.jsx(\"code\",null,__dilConstants[\"39\"]),__dilConstants[\"40\"],__dil.jsx(\"code\",null,__dilConstants[\"41\"]),__dilConstants[\"42\"],__dil.jsx(\"code\",null,__dilConstants[\"43\"]),__dilConstants[\"44\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"45\"]),__dil.jsx(\"text\",null,__dilConstants[\"46\"]),__dil.jsx(\"text\",null,__dilConstants[\"47\"]),(__dilConstants[\"49\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"48\"]}):__dilConstants[\"49\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"49\"].value}):__dilConstants[\"49\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"49\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"50\"]),__dil.jsx(\"text\",null,__dilConstants[\"51\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"52\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"53\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"54\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"55\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"56\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"57\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"58\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"59\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"60\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"61\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"62\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"63\"])))),__dil.jsx(\"text\",null,__dilConstants[\"64\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "This excerpt reveals two separate issues, and it clarifies an important part of the converter's design.",
+              "1": "1. The SQLite preservation layer is not the problem",
+              "2": "The database insertion code stores:",
+              "3": "The complete native mapping node in ",
+              "4": "raw_json",
+              "5": ".",
+              "6": "The original content object in ",
+              "7": "content_json",
+              "8": ".",
+              "9": "The original metadata object in ",
+              "10": "metadata_json",
+              "11": ".",
+              "12": "Extracted text in ",
+              "13": "text_content",
+              "14": ".",
+              "15": "All four were verified against the original export. No loss was detected in those fields.",
+              "16": "2. The Markdown transcript has a potentially serious visibility problem",
+              "17": "The function ",
+              "18": "visible_transcript_message()",
+              "19": " applies this rule:",
+              "20": "All user messages are visible.",
+              "21": "Assistant messages are visible only when their channel is ",
+              "22": "final",
+              "23": " or ",
+              "24": "commentary",
+              "25": ".",
+              "26": "Thoughts are always excluded.",
+              "27": "But our earlier full-export scan found all 63,924 messages had a null channel.",
+              "28": "If that finding holds, ",
+              "29": "the Markdown transcript omits every assistant message",
+              "30": ", not just internal reasoning.",
+              "31": "That would make the Markdown files unsuitable as complete conversational histories, even though the SQLite database retains the original records.",
+              "32": "There is a second issue: ",
+              "33": "message_text()",
+              "34": " extracts from ",
+              "35": "content.parts",
+              "36": ", but ",
+              "37": "reasoning_recap",
+              "38": " stores its text in ",
+              "39": "content.content",
+              "40": ", and ",
+              "41": "thoughts",
+              "42": " uses ",
+              "43": "content.thoughts",
+              "44": ". Those representations are retained in SQLite but are not extracted by this function.",
+              "45": "3. One targeted inspection before we classify the converter",
+              "46": "We still need to locate the actual FTS insertion logic. The excerpt you supplied does not include it.",
+              "47": "Run:",
+              "48": "3b164eba-4198-50c6-bc7b-e356780c0716",
+              "49": null,
+              "50": "This will establish whether the FTS index applies transcript visibility filtering or uses a separate rule.",
+              "51": "The current findings are:",
+              "52": "Component",
+              "53": "Assessment",
+              "54": "SQLite raw preservation",
+              "55": "Verified",
+              "56": "Graph preservation",
+              "57": "Verified",
+              "58": "Extracted text",
+              "59": "Partial projection",
+              "60": "Markdown visibility",
+              "61": "Potentially excludes all assistant messages",
+              "62": "FTS filtering",
+              "63": "Rule not yet established",
+              "64": "We should preserve the distinction between the faithful archive and its derived views. The archive is sound; the transcript and search projections still require validation."
+            },
+            "fallbackMarkdown": "This excerpt reveals two separate issues, and it clarifies an important part of the converter's design.\n\n## 1\\. The SQLite preservation layer is not the problem\n\nThe database insertion code stores\\:\n\n- The complete native mapping node in `raw_json`\\.\n- The original content object in `content_json`\\.\n- The original metadata object in `metadata_json`\\.\n- Extracted text in `text_content`\\.\n\nAll four were verified against the original export. No loss was detected in those fields.\n\n## 2\\. The Markdown transcript has a potentially serious visibility problem\n\nThe function `visible_transcript_message()` applies this rule\\:\n\n- All user messages are visible.\n- Assistant messages are visible only when their channel is `final` or `commentary`\\.\n- Thoughts are always excluded.\n\nBut our earlier full-export scan found all 63,924 messages had a null channel.\n\nIf that finding holds, **the Markdown transcript omits every assistant message**, not just internal reasoning.\n\nThat would make the Markdown files unsuitable as complete conversational histories, even though the SQLite database retains the original records.\n\nThere is a second issue: `message_text()` extracts from `content.parts`, but `reasoning_recap` stores its text in `content.content`, and `thoughts` uses `content.thoughts`\\. Those representations are retained in SQLite but are not extracted by this function.\n\n## 3\\. One targeted inspection before we classify the converter\n\nWe still need to locate the actual FTS insertion logic. The excerpt you supplied does not include it.\n\nRun\\:\n\n```bash\ngrep -n -C 10 -E 'message_search|CREATE VIRTUAL TABLE|visible_transcript_message|INSERT INTO messages' \\\n  /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py\n```\n\nThis will establish whether the FTS index applies transcript visibility filtering or uses a separate rule.\n\nThe current findings are\\:\n\n| Component | Assessment |\n|--------|--------|\n| SQLite raw preservation | Verified |\n| Graph preservation | Verified |\n| Extracted text | Partial projection |\n| Markdown visibility | Potentially excludes all assistant messages |\n| FTS filtering | Rule not yet established |\n\nWe should preserve the distinction between the faithful archive and its derived views. The archive is sound; the transcript and search projections still require validation.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "fb261779-4d85-43d7-adc0-a757053c2e48",
+          "request_id": "7f232730-1bde-414f-9413-5ba0881adc2e",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "a6060bc8-ff79-4792-8734-2152f04e3493",
+          "turn_id": "687ef4f9-65da-440e-8f27-2b1a277b5431",
+          "view_state": {},
+          "working_turn_id": "a6060bc8-ff79-4792-8734-2152f04e3493"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887848.401375,
+        "weight": 1
+      },
+      "parent": "fb261779-4d85-43d7-adc0-a757053c2e48"
+    },
+    "357884f8-a675-4e04-90eb-7f631503bd1e": {
+      "children": [
+        "ccddcbf5-a9ec-46c8-923e-93cc3d5b8329"
+      ],
+      "id": "357884f8-a675-4e04-90eb-7f631503bd1e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "files: 880 \\\nuser_headings: 22,098 \\\nassistant_headings: 22,424 \\\nomitted_markers: 19,402 \\\nempty_markers: 596 \\\n(**deck@ExosSteamDeck Documents**)$\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795888095.567,
+        "end_turn": null,
+        "id": "357884f8-a675-4e04-90eb-7f631503bd1e",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "993ab893-6762-495e-994e-8dbff6019918",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "46ab0b8a-6b1a-40f2-bc9c-b3f84bc1123e",
+          "turn_id": "2ab00462-2af1-5547-921b-6b53c2ee91f5",
+          "working_turn_id": "46ab0b8a-6b1a-40f2-bc9c-b3f84bc1123e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888116.330671,
+        "weight": 1
+      },
+      "parent": "1bf18597-6dbc-44c1-b75a-8fe06e304733"
+    },
+    "39c0abe9-73ce-47b5-adac-80ffb10d99aa": {
+      "children": [
+        "98909b79-582d-4bb4-bed2-bba854bf4874"
+      ],
+      "id": "39c0abe9-73ce-47b5-adac-80ffb10d99aa",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "e2cb67c7-93b6-48ac-87bb-3b2384ff4943",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "I’m treating these 620 entries as assistant outputs lacking channel metadata. Most appear complete and user-facing, while 11 are blank; I’m checking whether all 609 nonempty entries belong in Markdown before changing rendering rules.",
+              "finished": true,
+              "summary": "Assessing visibility"
+            },
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": "Assessed visibility"
+            }
+          ]
+        },
+        "create_time": 1795888243.127865,
+        "end_turn": false,
+        "id": "39c0abe9-73ce-47b5-adac-80ffb10d99aa",
+        "metadata": {
+          "can_save": false,
+          "citations": [],
+          "content_references": [],
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "e2cb67c7-93b6-48ac-87bb-3b2384ff4943",
+          "reasoning_start_time": 1795888231.5954776,
+          "reasoning_status": "is_reasoning",
+          "request_id": "27d00dc5-6c59-44c5-ab1b-a8c037cb0a9b",
+          "resolved_model_slug": "gpt-6-mini",
+          "summary_type": "raw_cot",
+          "tool_icons": [],
+          "turn_exchange_id": "1b9369b9-549d-4aed-82c5-364500310730",
+          "turn_id": "744e75e6-d76c-4ffe-ad00-499a1f36a89a",
+          "working_turn_id": "1b9369b9-549d-4aed-82c5-364500310730"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888243.444339,
+        "weight": 1
+      },
+      "parent": "7b5d3157-f591-4e0b-a61e-c0e6aa76aae7"
+    },
+    "43f410f9-c9fb-4151-b843-e3ec42a84795": {
+      "children": [
+        "de4f64be-a3ed-4b92-9802-9b15cf793ca1"
+      ],
+      "id": "43f410f9-c9fb-4151-b843-e3ec42a84795",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The shell could not resolve the exact filename as entered. The line break in the pasted command may have split the UUID, or the generated filename may differ slightly.\n\nUse filename matching rather than typing the full name:\n\n```bash\nfind \"/home/deck/Documents/ChatGPT-Readable/Conversations\" \\\n  -maxdepth 1 -type f -name 'Capture Mapping Diagnostics*' \\\n  -print -quit |\nwhile IFS= read -r file; do\n    [ -n \"$file\" ] && sed -n '1,100p' \"$file\"\ndone\n```\n\nThis is read-only and avoids the UUID entirely."
+          ]
+        },
+        "create_time": 1795887968.739404,
+        "end_turn": true,
+        "id": "43f410f9-c9fb-4151-b843-e3ec42a84795",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "nado8q",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "find \"/home/deck/Documents/ChatGPT-Readable/Conversations\" \\\n  -maxdepth 1 -type f -name 'Capture Mapping Diagnostics*' \\\n  -print -quit |\nwhile IFS= read -r file; do\n    [ -n \"$file\" ] && sed -n '1,100p' \"$file\"\ndone",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 456,
+              "matched_text": "```bash\nfind \"/home/deck/Documents/ChatGPT-Readable/Conversations\" \\\n  -maxdepth 1 -type f -name 'Capture Mapping Diagnostics*' \\\n  -print -quit |\nwhile IFS= read -r file; do\n    [ -n \"$file\" ] && sed -n '1,100p' \"$file\"\ndone\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 227,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "30e47179-1030-59e7-861e-812bbd6bce11": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),(__dilConstants[\"3\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"2\"]}):__dilConstants[\"3\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"3\"].value}):__dilConstants[\"3\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"3\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"4\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The shell could not resolve the exact filename as entered. The line break in the pasted command may have split the UUID, or the generated filename may differ slightly.",
+              "1": "Use filename matching rather than typing the full name:",
+              "2": "30e47179-1030-59e7-861e-812bbd6bce11",
+              "3": null,
+              "4": "This is read-only and avoids the UUID entirely."
+            },
+            "fallbackMarkdown": "The shell could not resolve the exact filename as entered. The line break in the pasted command may have split the UUID, or the generated filename may differ slightly.\n\nUse filename matching rather than typing the full name\\:\n\n```bash\nfind \"/home/deck/Documents/ChatGPT-Readable/Conversations\" \\\n  -maxdepth 1 -type f -name 'Capture Mapping Diagnostics*' \\\n  -print -quit |\nwhile IFS= read -r file; do\n    [ -n \"$file\" ] && sed -n '1,100p' \"$file\"\ndone\n```\n\nThis is read-only and avoids the UUID entirely.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "8738dd8a-390e-4f3c-8c63-35622a75346f",
+          "request_id": "3e9e5d09-d441-414b-99d0-ef8269ecaf74",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "ff6b9515-e3ed-4f04-afa9-579a5f673ecc",
+          "turn_id": "6af02dfc-18d8-415f-b150-a144cbc87855",
+          "view_state": {},
+          "working_turn_id": "ff6b9515-e3ed-4f04-afa9-579a5f673ecc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887980.14977,
+        "weight": 1
+      },
+      "parent": "8738dd8a-390e-4f3c-8c63-35622a75346f"
+    },
+    "4992e9dc-ef52-4c5f-8837-ee4d51567397": {
+      "children": [
+        "cecb8dd4-20dd-49e7-be31-235bac23044b"
+      ],
+      "id": "4992e9dc-ef52-4c5f-8837-ee4d51567397",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The excerpt confirms an important distinction: `visible_transcript_message()` controls what appears in the human-readable transcript. It explicitly excludes `thoughts`, and only includes assistant messages on `final` or `commentary` channels.\n\nHowever, **we have not yet established that this function controls FTS indexing**. The 609 nonempty text messages missing from FTS could be excluded by a separate rule.\n\nThere is also a potential inconsistency worth resolving: our earlier scan found no populated message channels, whereas this function relies on channel values to determine assistant visibility.\n\nLet's inspect the complete extraction and indexing logic before drawing conclusions. Run:\n\n```bash\nsed -n '50,125p' /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py\nsed -n '330,425p' /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py\n```\n\nThis should establish whether transcript filtering and FTS filtering share the same rule, and exactly why those 609 messages are absent. No changes to the converter or database."
+          ]
+        },
+        "create_time": 1795887657.731365,
+        "end_turn": true,
+        "id": "4992e9dc-ef52-4c5f-8837-ee4d51567397",
+        "metadata": {
+          "branching_from_conversation_id": "6b0b0ecb-7ed0-83e8-8113-560252449c84",
+          "branching_from_conversation_owner": "user-5Ah3Jq5MjieLw3Vp9tHTJRDj",
+          "branching_from_conversation_title": "Explain Data Export (15)",
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "zhgakb",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "sed -n '50,125p' /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py\nsed -n '330,425p' /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 881,
+              "matched_text": "```bash\nsed -n '50,125p' /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py\nsed -n '330,425p' /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 701,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "is_context_truncation_continuation": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "4b528420-9771-5a77-821e-d842e629b976": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"],__dil.jsx(\"code\",null,__dilConstants[\"3\"]),__dilConstants[\"4\"],__dil.jsx(\"code\",null,__dilConstants[\"5\"]),__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"]),__dil.jsx(\"text\",null,__dilConstants[\"9\"],__dil.jsx(\"bold\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"]),__dil.jsx(\"text\",null,__dilConstants[\"12\"]),__dil.jsx(\"text\",null,__dilConstants[\"13\"]),(__dilConstants[\"15\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"14\"]}):__dilConstants[\"15\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"15\"].value}):__dilConstants[\"15\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"15\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"16\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The excerpt confirms an important distinction: ",
+              "1": "visible_transcript_message()",
+              "2": " controls what appears in the human-readable transcript. It explicitly excludes ",
+              "3": "thoughts",
+              "4": ", and only includes assistant messages on ",
+              "5": "final",
+              "6": " or ",
+              "7": "commentary",
+              "8": " channels.",
+              "9": "However, ",
+              "10": "we have not yet established that this function controls FTS indexing",
+              "11": ". The 609 nonempty text messages missing from FTS could be excluded by a separate rule.",
+              "12": "There is also a potential inconsistency worth resolving: our earlier scan found no populated message channels, whereas this function relies on channel values to determine assistant visibility.",
+              "13": "Let's inspect the complete extraction and indexing logic before drawing conclusions. Run:",
+              "14": "4b528420-9771-5a77-821e-d842e629b976",
+              "15": null,
+              "16": "This should establish whether transcript filtering and FTS filtering share the same rule, and exactly why those 609 messages are absent. No changes to the converter or database."
+            },
+            "fallbackMarkdown": "The excerpt confirms an important distinction: `visible_transcript_message()` controls what appears in the human-readable transcript. It explicitly excludes `thoughts`, and only includes assistant messages on `final` or `commentary` channels.\n\nHowever, **we have not yet established that this function controls FTS indexing**\\. The 609 nonempty text messages missing from FTS could be excluded by a separate rule.\n\nThere is also a potential inconsistency worth resolving: our earlier scan found no populated message channels, whereas this function relies on channel values to determine assistant visibility.\n\nLet's inspect the complete extraction and indexing logic before drawing conclusions. Run\\:\n\n```bash\nsed -n '50,125p' /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py\nsed -n '330,425p' /home/deck/Documents/OpenAI-export/tools/convert_chatgpt_export.py\n```\n\nThis should establish whether transcript filtering and FTS filtering share the same rule, and exactly why those 609 messages are absent. No changes to the converter or database.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_id": "e096b102-9930-4e8d-b23d-834eea01b74b",
+          "view_state": {},
+          "working_turn_id": "c46dec5e-c4da-4921-b3c5-9f8259477d56"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887664.649999,
+        "weight": 1
+      },
+      "parent": "922c6687-08b4-4d0b-800c-845f7864eef9"
+    },
+    "56b4c74e-64fa-47f9-9bd1-e2c4c0459ca1": {
+      "children": [
+        "5c6c0350-a282-4e5a-8c37-e4c360353c8d"
+      ],
+      "id": "56b4c74e-64fa-47f9-9bd1-e2c4c0459ca1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "50-        if isinstance(part, str): \\\n51-            output.append(part) \\\n52-        elif isinstance(part, dict): \\\n53-            pointer = part.get(\"asset_pointer\") \\\n54-            if pointer: \\\n55-                output.append(f\"[ATTACHMENT REFERENCE: {pointer}]\") \\\n56-            elif part.get(\"text\"): \\\n57-                output.append(str(part[\"text\"])) \\\n58-    return \"\\n\".join(output).strip() \\\n59- \\\n60:def **visible_transcript_message**(msg): \\\n61-    if not msg: \\\n62-        return False \\\n63- \\\n64-    role = (msg.get(\"author\") or {}).get(\"role\") \\\n65-    channel = msg.get(\"channel\") \\\n66-    content = msg.get(\"content\") or {} \\\n67-    content_type = content.get(\"content_type\") \\\n68- \\\n69-    if content_type == \"thoughts\": \\\n70-        return False \\\n\\-- \\\n87-    if not msg: \\\n88-        return \"[Empty structural node]\" \\\n89- \\\n90-    author = msg.get(\"author\") or {} \\\n91-    role = author.get(\"role\", \"unknown\") \\\n92-    name = author.get(\"name\") \\\n93-    channel = msg.get(\"channel\") \\\n94-    content = msg.get(\"content\") or {} \\\n95-    content_type = content.get(\"content_type\") \\\n96- \\\n97:    if not **visible_transcript_message**(msg): \\\n98-        return ( \\\n99-            f\"[Non-user-facing message omitted from transcript; \" \\\n100-            f\"role={role}, channel={channel}, \" \\\n101-            f\"content_type={content_type}. Original retained in database.]\" \\\n102-        ) \\\n103- \\\n104-    heading = role.upper() \\\n105-    if name: \\\n106-        heading += f\" ({name})\" \\\n107- \\\n\\-- \\\n345-                    ctype = content.get(\"content_type\") \\\n346- \\\n347-                    if msg: \\\n348-                        roles[str(role)] += 1 \\\n349-                        channels[str(channel)] += 1 \\\n350-                        content_types[str(ctype)] += 1 \\\n351-                        totals[\"messages\"] += 1 \\\n352- \\\n353-                    db.execute( \\\n354-                        \"\"\" \\\n355:                        **INSERT INTO messages** ( \\\n356-                            conversation_id, node_id, parent_id, \\\n357-                            children_json, message_id, role, author_name, \\\n358-                            channel, recipient, status, create_time, \\\n359-                            update_time, content_type, text_content, \\\n360-                            metadata_json, content_json, raw_json \\\n361-                        ) \\\n362-                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) \\\n363-                        \"\"\", \\\n364-                        ( \\\n365-                            conversation_id, \\\n(**deck@ExosSteamDeck Documents**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795887829.198,
+        "end_turn": null,
+        "id": "56b4c74e-64fa-47f9-9bd1-e2c4c0459ca1",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "da526899-9e5f-4252-94d4-b551783841c8",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "899970b8-54a6-41be-8d53-a907e5e42052",
+          "turn_id": "ae8cd68c-cbc8-5ff2-b36e-69b4a175ff1a",
+          "working_turn_id": "899970b8-54a6-41be-8d53-a907e5e42052"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887853.993921,
+        "weight": 1
+      },
+      "parent": "33b8742d-fbd7-472d-aa9d-b421c5de25d4"
+    },
+    "5a985421-0267-47d3-ad0e-5f2701dab06f": {
+      "children": [
+        "68498395-b038-4186-8b6b-279c0fdf2c31"
+      ],
+      "id": "5a985421-0267-47d3-ad0e-5f2701dab06f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "No output means the filename was not found directly inside the `Conversations` directory. The earlier corpus scan used recursive search, so the Markdown file may be in a subdirectory.\n\nRemove the depth restriction:\n\n```bash\nfind \"/home/deck/Documents/ChatGPT-Readable/Conversations\" \\\n  -type f -iname '*Capture Mapping Diagnostics*' -print\n```\n\nThis will show the actual path without opening or changing anything."
+          ]
+        },
+        "create_time": 1795888000.827431,
+        "end_turn": true,
+        "id": "5a985421-0267-47d3-ad0e-5f2701dab06f",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "028frf",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "find \"/home/deck/Documents/ChatGPT-Readable/Conversations\" \\\n  -type f -iname '*Capture Mapping Diagnostics*' -print",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 345,
+              "matched_text": "```bash\nfind \"/home/deck/Documents/ChatGPT-Readable/Conversations\" \\\n  -type f -iname '*Capture Mapping Diagnostics*' -print\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 217,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "15bde43a-2936-5191-a23b-9c677f8980c9": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),(__dilConstants[\"5\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"4\"]}):__dilConstants[\"5\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"5\"].value}):__dilConstants[\"5\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"5\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"6\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "No output means the filename was not found directly inside the ",
+              "1": "Conversations",
+              "2": " directory. The earlier corpus scan used recursive search, so the Markdown file may be in a subdirectory.",
+              "3": "Remove the depth restriction:",
+              "4": "15bde43a-2936-5191-a23b-9c677f8980c9",
+              "5": null,
+              "6": "This will show the actual path without opening or changing anything."
+            },
+            "fallbackMarkdown": "No output means the filename was not found directly inside the `Conversations` directory. The earlier corpus scan used recursive search, so the Markdown file may be in a subdirectory.\n\nRemove the depth restriction\\:\n\n```bash\nfind \"/home/deck/Documents/ChatGPT-Readable/Conversations\" \\\n  -type f -iname '*Capture Mapping Diagnostics*' -print\n```\n\nThis will show the actual path without opening or changing anything.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7d6a49b8-4a02-4ce6-9eef-790b39238da2",
+          "request_id": "2f86eb44-941b-406b-9e39-7bbf6cb8277d",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "57826780-f5e4-48de-8ef4-2293015e3edc",
+          "turn_id": "8a8a739c-57e8-4157-bc7a-0a1d7db20025",
+          "view_state": {},
+          "working_turn_id": "57826780-f5e4-48de-8ef4-2293015e3edc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888005.227031,
+        "weight": 1
+      },
+      "parent": "7d6a49b8-4a02-4ce6-9eef-790b39238da2"
+    },
+    "5beb891d-8d6c-485d-820b-2d1d3ed4a0ec": {
+      "children": [],
+      "id": "5beb891d-8d6c-485d-820b-2d1d3ed4a0ec",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "We have identified a genuine Markdown export defect.\n\nThe 620 assistant messages with null channels are not all internal messages. Your samples demonstrate that they include ordinary, completed assistant responses that should appear in the readable transcript.\n\nExamples include:\n- Technical explanations and diagnostic instructions.\n- Code modification guidance.\n- Project governance documents.\n- Conversation summaries and acknowledgements.\n\nTheir metadata also contains fields such as `message_type`, `model_slug`, `is_complete`, `finish_details`, and `turn_exchange_id`. These are useful evidence for classifying them, although none alone proves user-facing visibility.\n\n## Revised findings\n\n| Category | Count | Assessment |\n|---|---:|---|\n| Thoughts | 10,853 | Intentionally excluded |\n| Reasoning recaps | 7,929 | Intentionally excluded |\n| Null-channel assistant text | 620 | Visibility policy incorrectly excludes this category |\n| Of those, nonempty text | 609 | Confirmed missing from Markdown |\n| Of those, empty text | 11 | No readable message body to recover |\n\nThe Markdown export therefore omits **609 substantive assistant messages** that are preserved in SQLite.\n\nThis does not compromise the raw database or its message fidelity. It does compromise the completeness of the human-readable export.\n\n## One final classification check\n\nLet's inspect the metadata distribution across those 620 records. Run:\n\n```bash\npython3 - <<'PY'\nimport sqlite3\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\n\nquery = \"\"\"\nSELECT\n    COALESCE(json_extract(metadata_json, '$.message_type'), '<NULL>'),\n    COALESCE(json_extract(metadata_json, '$.finish_details'), '<NULL>'),\n    COALESCE(json_extract(metadata_json, '$.is_complete'), '<NULL>'),\n    COUNT(*),\n    SUM(CASE WHEN length(trim(text_content)) > 0 THEN 1 ELSE 0 END)\nFROM messages\nWHERE role = 'assistant'\n  AND channel IS NULL\n  AND content_type = 'text'\nGROUP BY 1, 2, 3\nORDER BY 4 DESC;\n\"\"\"\n\nprint(\"message_type | finish_details | is_complete | total | nonempty\")\nfor row in con.execute(query):\n    print(\" | \".join(str(v) for v in row))\n\ncon.close()\nPY\n```\n\nThen we can define a defensible visibility rule for the Markdown renderer without changing the underlying records or accidentally exposing thoughts and reasoning recaps."
+          ]
+        },
+        "create_time": 1795888243.450686,
+        "end_turn": true,
+        "id": "5beb891d-8d6c-485d-820b-2d1d3ed4a0ec",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "g2zs7d",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "python3 - <<'PY'\nimport sqlite3\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\n\nquery = \"\"\"\nSELECT\n    COALESCE(json_extract(metadata_json, '$.message_type'), '<NULL>'),\n    COALESCE(json_extract(metadata_json, '$.finish_details'), '<NULL>'),\n    COALESCE(json_extract(metadata_json, '$.is_complete'), '<NULL>'),\n    COUNT(*),\n    SUM(CASE WHEN length(trim(text_content)) > 0 THEN 1 ELSE 0 END)\nFROM messages\nWHERE role = 'assistant'\n  AND channel IS NULL\n  AND content_type = 'text'\nGROUP BY 1, 2, 3\nORDER BY 4 DESC;\n\"\"\"\n\nprint(\"message_type | finish_details | is_complete | total | nonempty\")\nfor row in con.execute(query):\n    print(\" | \".join(str(v) for v in row))\n\ncon.close()\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2191,
+              "matched_text": "```bash\npython3 - <<'PY'\nimport sqlite3\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\n\nquery = \"\"\"\nSELECT\n    COALESCE(json_extract(metadata_json, '$.message_type'), '<NULL>'),\n    COALESCE(json_extract(metadata_json, '$.finish_details'), '<NULL>'),\n    COALESCE(json_extract(metadata_json, '$.is_complete'), '<NULL>'),\n    COUNT(*),\n    SUM(CASE WHEN length(trim(text_content)) > 0 THEN 1 ELSE 0 END)\nFROM messages\nWHERE role = 'assistant'\n  AND channel IS NULL\n  AND content_type = 'text'\nGROUP BY 1, 2, 3\nORDER BY 4 DESC;\n\"\"\"\n\nprint(\"message_type | finish_details | is_complete | total | nonempty\")\nfor row in con.execute(query):\n    print(\" | \".join(str(v) for v in row))\n\ncon.close()\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1441,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "2dd664ba-1a97-5ccd-9855-20845e756e39": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"text\",null,__dilConstants[\"1\"]),__dil.jsx(\"text\",null,__dilConstants[\"2\"]),__dil.jsx(\"list\",{\"marker\":\"bullet\"},__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"3\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"5\"])),__dil.jsx(\"list-item\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"]))),__dil.jsx(\"text\",null,__dilConstants[\"7\"],__dil.jsx(\"code\",null,__dilConstants[\"8\"]),__dilConstants[\"9\"],__dil.jsx(\"code\",null,__dilConstants[\"10\"]),__dilConstants[\"11\"],__dil.jsx(\"code\",null,__dilConstants[\"12\"]),__dilConstants[\"13\"],__dil.jsx(\"code\",null,__dilConstants[\"14\"]),__dilConstants[\"15\"],__dil.jsx(\"code\",null,__dilConstants[\"16\"]),__dilConstants[\"17\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"18\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"19\"])),__dil.jsx(\"table-cell\",{\"header\":true,\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"20\"])),__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"21\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"22\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"23\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"24\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"25\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"26\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"27\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"28\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"29\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"30\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"31\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"32\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"33\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"34\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"35\"])),__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"36\"])))),__dil.jsx(\"text\",null,__dilConstants[\"37\"],__dil.jsx(\"bold\",null,__dilConstants[\"38\"]),__dilConstants[\"39\"]),__dil.jsx(\"text\",null,__dilConstants[\"40\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"41\"]),__dil.jsx(\"text\",null,__dilConstants[\"42\"]),(__dilConstants[\"44\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"43\"]}):__dilConstants[\"44\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"44\"].value}):__dilConstants[\"44\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"44\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"45\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "We have identified a genuine Markdown export defect.",
+              "1": "The 620 assistant messages with null channels are not all internal messages. Your samples demonstrate that they include ordinary, completed assistant responses that should appear in the readable transcript.",
+              "2": "Examples include:",
+              "3": "Technical explanations and diagnostic instructions.",
+              "4": "Code modification guidance.",
+              "5": "Project governance documents.",
+              "6": "Conversation summaries and acknowledgements.",
+              "7": "Their metadata also contains fields such as ",
+              "8": "message_type",
+              "9": ", ",
+              "10": "model_slug",
+              "11": ", ",
+              "12": "is_complete",
+              "13": ", ",
+              "14": "finish_details",
+              "15": ", and ",
+              "16": "turn_exchange_id",
+              "17": ". These are useful evidence for classifying them, although none alone proves user-facing visibility.",
+              "18": "Revised findings",
+              "19": "Category",
+              "20": "Count",
+              "21": "Assessment",
+              "22": "Thoughts",
+              "23": "10,853",
+              "24": "Intentionally excluded",
+              "25": "Reasoning recaps",
+              "26": "7,929",
+              "27": "Intentionally excluded",
+              "28": "Null-channel assistant text",
+              "29": "620",
+              "30": "Visibility policy incorrectly excludes this category",
+              "31": "Of those, nonempty text",
+              "32": "609",
+              "33": "Confirmed missing from Markdown",
+              "34": "Of those, empty text",
+              "35": "11",
+              "36": "No readable message body to recover",
+              "37": "The Markdown export therefore omits ",
+              "38": "609 substantive assistant messages",
+              "39": " that are preserved in SQLite.",
+              "40": "This does not compromise the raw database or its message fidelity. It does compromise the completeness of the human-readable export.",
+              "41": "One final classification check",
+              "42": "Let's inspect the metadata distribution across those 620 records. Run:",
+              "43": "2dd664ba-1a97-5ccd-9855-20845e756e39",
+              "44": null,
+              "45": "Then we can define a defensible visibility rule for the Markdown renderer without changing the underlying records or accidentally exposing thoughts and reasoning recaps."
+            },
+            "fallbackMarkdown": "We have identified a genuine Markdown export defect.\n\nThe 620 assistant messages with null channels are not all internal messages. Your samples demonstrate that they include ordinary, completed assistant responses that should appear in the readable transcript.\n\nExamples include\\:\n\n- Technical explanations and diagnostic instructions.\n- Code modification guidance.\n- Project governance documents.\n- Conversation summaries and acknowledgements.\n\nTheir metadata also contains fields such as `message_type`, `model_slug`, `is_complete`, `finish_details`, and `turn_exchange_id`\\. These are useful evidence for classifying them, although none alone proves user-facing visibility.\n\n## Revised findings\n\n| Category | Count | Assessment |\n|--------|--------|--------|\n| Thoughts | 10,853 | Intentionally excluded |\n| Reasoning recaps | 7,929 | Intentionally excluded |\n| Null-channel assistant text | 620 | Visibility policy incorrectly excludes this category |\n| Of those, nonempty text | 609 | Confirmed missing from Markdown |\n| Of those, empty text | 11 | No readable message body to recover |\n\nThe Markdown export therefore omits **609 substantive assistant messages** that are preserved in SQLite.\n\nThis does not compromise the raw database or its message fidelity. It does compromise the completeness of the human-readable export.\n\n## One final classification check\n\nLet's inspect the metadata distribution across those 620 records. Run\\:\n\n```bash\npython3 - <<'PY'\nimport sqlite3\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\n\nquery = \"\"\"\nSELECT\n    COALESCE(json_extract(metadata_json, '$.message_type'), '<NULL>'),\n    COALESCE(json_extract(metadata_json, '$.finish_details'), '<NULL>'),\n    COALESCE(json_extract(metadata_json, '$.is_complete'), '<NULL>'),\n    COUNT(*),\n    SUM(CASE WHEN length(trim(text_content)) > 0 THEN 1 ELSE 0 END)\nFROM messages\nWHERE role = 'assistant'\n  AND channel IS NULL\n  AND content_type = 'text'\nGROUP BY 1, 2, 3\nORDER BY 4 DESC;\n\"\"\"\n\nprint(\"message_type | finish_details | is_complete | total | nonempty\")\nfor row in con.execute(query):\n    print(\" | \".join(str(v) for v in row))\n\ncon.close()\nPY\n```\n\nThen we can define a defensible visibility rule for the Markdown renderer without changing the underlying records or accidentally exposing thoughts and reasoning recaps.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "dc1cd5fb-b8ff-4793-abc4-08fa625635ec",
+          "request_id": "27d00dc5-6c59-44c5-ab1b-a8c037cb0a9b",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "1b9369b9-549d-4aed-82c5-364500310730",
+          "turn_id": "744e75e6-d76c-4ffe-ad00-499a1f36a89a",
+          "view_state": {},
+          "working_turn_id": "1b9369b9-549d-4aed-82c5-364500310730"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888256.726796,
+        "weight": 1
+      },
+      "parent": "dc1cd5fb-b8ff-4793-abc4-08fa625635ec"
+    },
+    "5c6c0350-a282-4e5a-8c37-e4c360353c8d": {
+      "children": [
+        "b6561ebb-f9ac-4c2a-8596-00700f024840"
+      ],
+      "id": "5c6c0350-a282-4e5a-8c37-e4c360353c8d",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "The grep output confirms that `visible_transcript_message()` is used by Markdown rendering, not by the SQLite insertion path.\n\nIt also shows that our converter excerpt contains no FTS insertion logic. That is significant: the FTS index may be generated by a separate stage or a different script.\n\nWe can now make one firm finding:\n\n**The SQLite database is the reliable preservation layer. The Markdown transcript is a filtered presentation layer and must not be treated as a complete archive.**\n\nThere is also a likely defect in the Markdown visibility policy. If the earlier scan is correct that all native message channels are null, the condition requiring assistant channel `final` or `commentary` excludes all assistant messages.\n\n## Next: verify the Markdown output itself\n\nRather than infer the result from code alone, let's measure the existing Markdown corpus against the original message population.\n\nRun this read-only script:\n\n```bash\npython3 - <<'PY'\nfrom pathlib import Path\nfrom collections import Counter\nimport re\n\nROOT = Path(\"/home/deck/Documents/ChatGPT-Readable/Conversations\")\n\nfiles = list(ROOT.rglob(\"*.md\"))\ncounts = Counter()\nexamples = []\n\nfor path in files:\n    text = path.read_text(encoding=\"utf-8\", errors=\"replace\")\n    counts[\"files\"] += 1\n    counts[\"user_headings\"] += len(re.findall(r\"^\\*\\*USER\\*\\*$\", text, re.M))\n    counts[\"assistant_headings\"] += len(re.findall(r\"^\\*\\*ASSISTANT\\*\\*$\", text, re.M))\n    counts[\"omitted_markers\"] += text.count(\"[Non-user-facing message omitted from transcript;\")\n    counts[\"empty_markers\"] += text.count(\"[No plain-text content]\")\n    counts[\"attachment_markers\"] += text.count(\"[ATTACHMENT REFERENCE:\")\n\n    if len(examples) < 5:\n        examples.append((path.name, {\n            \"user\": len(re.findall(r\"^\\*\\*USER\\*\\*$\", text, re.M)),\n            \"assistant\": len(re.findall(r\"^\\*\\*ASSISTANT\\*\\*$\", text, re.M)),\n            \"omitted\": text.count(\"[Non-user-facing message omitted from transcript;\"),\n        }))\n\nprint(\"=== MARKDOWN CORPUS COUNTS ===\")\nfor key, value in counts.items():\n    print(f\"{key}: {value:,}\")\n\nprint(\"\\n=== SAMPLE CONVERSATIONS ===\")\nfor name, data in examples:\n    print(name, data)\nPY\n```\n\nThis will quantify the actual effect on the generated transcripts.\n\nAfter that, we should inspect the converter's FTS generation source separately, rather than continue assuming it is part of this script. We have already established that the database preserves the original records, so there is no reason to rebuild or modify anything during this investigation."
+          ]
+        },
+        "create_time": 1795887834.900467,
+        "end_turn": true,
+        "id": "5c6c0350-a282-4e5a-8c37-e4c360353c8d",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "md59t2",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "python3 - <<'PY'\nfrom pathlib import Path\nfrom collections import Counter\nimport re\n\nROOT = Path(\"/home/deck/Documents/ChatGPT-Readable/Conversations\")\n\nfiles = list(ROOT.rglob(\"*.md\"))\ncounts = Counter()\nexamples = []\n\nfor path in files:\n    text = path.read_text(encoding=\"utf-8\", errors=\"replace\")\n    counts[\"files\"] += 1\n    counts[\"user_headings\"] += len(re.findall(r\"^\\*\\*USER\\*\\*$\", text, re.M))\n    counts[\"assistant_headings\"] += len(re.findall(r\"^\\*\\*ASSISTANT\\*\\*$\", text, re.M))\n    counts[\"omitted_markers\"] += text.count(\"[Non-user-facing message omitted from transcript;\")\n    counts[\"empty_markers\"] += text.count(\"[No plain-text content]\")\n    counts[\"attachment_markers\"] += text.count(\"[ATTACHMENT REFERENCE:\")\n\n    if len(examples) < 5:\n        examples.append((path.name, {\n            \"user\": len(re.findall(r\"^\\*\\*USER\\*\\*$\", text, re.M)),\n            \"assistant\": len(re.findall(r\"^\\*\\*ASSISTANT\\*\\*$\", text, re.M)),\n            \"omitted\": text.count(\"[Non-user-facing message omitted from transcript;\"),\n        }))\n\nprint(\"=== MARKDOWN CORPUS COUNTS ===\")\nfor key, value in counts.items():\n    print(f\"{key}: {value:,}\")\n\nprint(\"\\n=== SAMPLE CONVERSATIONS ===\")\nfor name, data in examples:\n    print(name, data)\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 2194,
+              "matched_text": "```bash\npython3 - <<'PY'\nfrom pathlib import Path\nfrom collections import Counter\nimport re\n\nROOT = Path(\"/home/deck/Documents/ChatGPT-Readable/Conversations\")\n\nfiles = list(ROOT.rglob(\"*.md\"))\ncounts = Counter()\nexamples = []\n\nfor path in files:\n    text = path.read_text(encoding=\"utf-8\", errors=\"replace\")\n    counts[\"files\"] += 1\n    counts[\"user_headings\"] += len(re.findall(r\"^\\*\\*USER\\*\\*$\", text, re.M))\n    counts[\"assistant_headings\"] += len(re.findall(r\"^\\*\\*ASSISTANT\\*\\*$\", text, re.M))\n    counts[\"omitted_markers\"] += text.count(\"[Non-user-facing message omitted from transcript;\")\n    counts[\"empty_markers\"] += text.count(\"[No plain-text content]\")\n    counts[\"attachment_markers\"] += text.count(\"[ATTACHMENT REFERENCE:\")\n\n    if len(examples) < 5:\n        examples.append((path.name, {\n            \"user\": len(re.findall(r\"^\\*\\*USER\\*\\*$\", text, re.M)),\n            \"assistant\": len(re.findall(r\"^\\*\\*ASSISTANT\\*\\*$\", text, re.M)),\n            \"omitted\": text.count(\"[Non-user-facing message omitted from transcript;\"),\n        }))\n\nprint(\"=== MARKDOWN CORPUS COUNTS ===\")\nfor key, value in counts.items():\n    print(f\"{key}: {value:,}\")\n\nprint(\"\\n=== SAMPLE CONVERSATIONS ===\")\nfor name, data in examples:\n    print(name, data)\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 941,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "bd43aca4-f622-54bb-98fe-13b52f59d42a": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"],__dil.jsx(\"code\",null,__dilConstants[\"1\"]),__dilConstants[\"2\"]),__dil.jsx(\"text\",null,__dilConstants[\"3\"]),__dil.jsx(\"text\",null,__dilConstants[\"4\"]),__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"5\"])),__dil.jsx(\"text\",null,__dilConstants[\"6\"],__dil.jsx(\"code\",null,__dilConstants[\"7\"]),__dilConstants[\"8\"],__dil.jsx(\"code\",null,__dilConstants[\"9\"]),__dilConstants[\"10\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"11\"]),__dil.jsx(\"text\",null,__dilConstants[\"12\"]),__dil.jsx(\"text\",null,__dilConstants[\"13\"]),(__dilConstants[\"15\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"14\"]}):__dilConstants[\"15\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"15\"].value}):__dilConstants[\"15\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"15\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"16\"]),__dil.jsx(\"text\",null,__dilConstants[\"17\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "The grep output confirms that ",
+              "1": "visible_transcript_message()",
+              "2": " is used by Markdown rendering, not by the SQLite insertion path.",
+              "3": "It also shows that our converter excerpt contains no FTS insertion logic. That is significant: the FTS index may be generated by a separate stage or a different script.",
+              "4": "We can now make one firm finding:",
+              "5": "The SQLite database is the reliable preservation layer. The Markdown transcript is a filtered presentation layer and must not be treated as a complete archive.",
+              "6": "There is also a likely defect in the Markdown visibility policy. If the earlier scan is correct that all native message channels are null, the condition requiring assistant channel ",
+              "7": "final",
+              "8": " or ",
+              "9": "commentary",
+              "10": " excludes all assistant messages.",
+              "11": "Next: verify the Markdown output itself",
+              "12": "Rather than infer the result from code alone, let's measure the existing Markdown corpus against the original message population.",
+              "13": "Run this read-only script:",
+              "14": "bd43aca4-f622-54bb-98fe-13b52f59d42a",
+              "15": null,
+              "16": "This will quantify the actual effect on the generated transcripts.",
+              "17": "After that, we should inspect the converter's FTS generation source separately, rather than continue assuming it is part of this script. We have already established that the database preserves the original records, so there is no reason to rebuild or modify anything during this investigation."
+            },
+            "fallbackMarkdown": "The grep output confirms that `visible_transcript_message()` is used by Markdown rendering, not by the SQLite insertion path.\n\nIt also shows that our converter excerpt contains no FTS insertion logic. That is significant: the FTS index may be generated by a separate stage or a different script.\n\nWe can now make one firm finding\\:\n\n**The SQLite database is the reliable preservation layer. The Markdown transcript is a filtered presentation layer and must not be treated as a complete archive.**\n\nThere is also a likely defect in the Markdown visibility policy. If the earlier scan is correct that all native message channels are null, the condition requiring assistant channel `final` or `commentary` excludes all assistant messages.\n\n## Next: verify the Markdown output itself\n\nRather than infer the result from code alone, let's measure the existing Markdown corpus against the original message population.\n\nRun this read-only script\\:\n\n```bash\npython3 - <<'PY'\nfrom pathlib import Path\nfrom collections import Counter\nimport re\n\nROOT = Path(\"/home/deck/Documents/ChatGPT-Readable/Conversations\")\n\nfiles = list(ROOT.rglob(\"*.md\"))\ncounts = Counter()\nexamples = []\n\nfor path in files:\n    text = path.read_text(encoding=\"utf-8\", errors=\"replace\")\n    counts[\"files\"] += 1\n    counts[\"user_headings\"] += len(re.findall(r\"^\\*\\*USER\\*\\*$\", text, re.M))\n    counts[\"assistant_headings\"] += len(re.findall(r\"^\\*\\*ASSISTANT\\*\\*$\", text, re.M))\n    counts[\"omitted_markers\"] += text.count(\"[Non-user-facing message omitted from transcript;\")\n    counts[\"empty_markers\"] += text.count(\"[No plain-text content]\")\n    counts[\"attachment_markers\"] += text.count(\"[ATTACHMENT REFERENCE:\")\n\n    if len(examples) < 5:\n        examples.append((path.name, {\n            \"user\": len(re.findall(r\"^\\*\\*USER\\*\\*$\", text, re.M)),\n            \"assistant\": len(re.findall(r\"^\\*\\*ASSISTANT\\*\\*$\", text, re.M)),\n            \"omitted\": text.count(\"[Non-user-facing message omitted from transcript;\"),\n        }))\n\nprint(\"=== MARKDOWN CORPUS COUNTS ===\")\nfor key, value in counts.items():\n    print(f\"{key}: {value:,}\")\n\nprint(\"\\n=== SAMPLE CONVERSATIONS ===\")\nfor name, data in examples:\n    print(name, data)\nPY\n```\n\nThis will quantify the actual effect on the generated transcripts.\n\nAfter that, we should inspect the converter's FTS generation source separately, rather than continue assuming it is part of this script. We have already established that the database preserves the original records, so there is no reason to rebuild or modify anything during this investigation.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "e6e64326-769c-41c6-ab54-f5960c4c629e",
+          "request_id": "da526899-9e5f-4252-94d4-b551783841c8",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "899970b8-54a6-41be-8d53-a907e5e42052",
+          "turn_id": "a5499058-7240-457a-92bb-356df7c0674f",
+          "view_state": {},
+          "working_turn_id": "899970b8-54a6-41be-8d53-a907e5e42052"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887861.616616,
+        "weight": 1
+      },
+      "parent": "56b4c74e-64fa-47f9-9bd1-e2c4c0459ca1"
+    },
+    "68498395-b038-4186-8b6b-279c0fdf2c31": {
+      "children": [
+        "0665111f-cce2-4414-bf64-46473b863e41"
+      ],
+      "id": "68498395-b038-4186-8b6b-279c0fdf2c31",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "(**deck@ExosSteamDeck Documents**)$ find \"/home/deck/Documents/ChatGPT-Readable/Conversations\" \\ \\\n&#x20; -type f -iname '\\*Capture Mapping Diagnostics\\*' -print \\\n/home/deck/Documents/ChatGPT-Readable/Conversations/2026/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md \\\n/home/deck/Documents/ChatGPT-Readable/Conversations/2026/Capture Mapping Diagnostics [6b01eee8-4374-83e8-b035-6be98be9045f].md \\\n(**deck@ExosSteamDeck Documents**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795888015.173,
+        "end_turn": null,
+        "id": "68498395-b038-4186-8b6b-279c0fdf2c31",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "fc1fda6a-30c2-4c6b-88cb-753561e3d860",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "586e664d-5280-4cb0-b492-6ba654dd8c0a",
+          "turn_id": "72ec4dd5-b25b-5879-b035-f26d7d426e23",
+          "working_turn_id": "586e664d-5280-4cb0-b492-6ba654dd8c0a"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888051.97672,
+        "weight": 1
+      },
+      "parent": "5a985421-0267-47d3-ad0e-5f2701dab06f"
+    },
+    "76559f0d-7dd2-4096-9d0b-5a74233a5a19": {
+      "children": [
+        "8738dd8a-390e-4f3c-8c63-35622a75346f"
+      ],
+      "id": "76559f0d-7dd2-4096-9d0b-5a74233a5a19",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "(**deck@ExosSteamDeck Documents**)$ sed -n '1,100p' \"/home/deck/Documents/ChatGPT-Readable/Conversations/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84\\\nf-75b7d5dc6f9d].md\" \\\nsed: can't read /home/deck/Documents/ChatGPT-Readable/Conversations/Capture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md: No such file \\\nor directory \\\n(**2**)(**deck@ExosSteamDeck Documents**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795887959.735,
+        "end_turn": null,
+        "id": "76559f0d-7dd2-4096-9d0b-5a74233a5a19",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "3e9e5d09-d441-414b-99d0-ef8269ecaf74",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "ff6b9515-e3ed-4f04-afa9-579a5f673ecc",
+          "turn_id": "96e2da60-1e08-5878-bd5a-e35b98dc6330",
+          "working_turn_id": "ff6b9515-e3ed-4f04-afa9-579a5f673ecc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887984.0182,
+        "weight": 1
+      },
+      "parent": "20881f25-7617-45da-b6a6-63a9be04fdcd"
+    },
+    "7b13776d-fd1e-48c5-9ff9-388aa6f3335e": {
+      "children": [
+        "dc7ca9d9-97f7-4da7-8b61-80aee2685ee8"
+      ],
+      "id": "7b13776d-fd1e-48c5-9ff9-388aa6f3335e",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "a6f62f07-c70c-4cc7-9db4-78ef72cddcaf",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795888140.798349,
+        "end_turn": false,
+        "id": "7b13776d-fd1e-48c5-9ff9-388aa6f3335e",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "10dd91ed-afa8-4be3-a790-256885a51bf4",
+          "reasoning_start_time": 1795888129.5552545,
+          "reasoning_status": "is_reasoning",
+          "request_id": "40b0473f-1135-4af2-afcb-250b47878d7c",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "ee511ce8-0b35-4e85-9bdf-0b0ef4b244cc",
+          "turn_id": "5c426c7a-1aca-431c-82d7-aa0e7acfa987",
+          "working_turn_id": "ee511ce8-0b35-4e85-9bdf-0b0ef4b244cc"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795888140.798349,
+        "weight": 1
+      },
+      "parent": "caad432c-2990-43a3-8550-7a82955da0d2"
+    },
+    "7b5d3157-f591-4e0b-a61e-c0e6aa76aae7": {
+      "children": [
+        "39c0abe9-73ce-47b5-adac-80ffb10d99aa"
+      ],
+      "id": "7b5d3157-f591-4e0b-a61e-c0e6aa76aae7",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\===== SAMPLE 1 ===== \\\nConversation: 1. AI Diagnostician – Project Index \\\nNode: 738cd8b7-83a9-412c-b4c5-e1bb47f2e9cd \\\nRecipient: all \\\nStatus: finished_successfully \\\nText:  \\\nMetadata keys: ['can_save', 'finish_details', 'is_complete', 'parent_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 2 ===== \\\nConversation: 3a. Execution Engine & Remote Ops \\\nNode: 9b5f1fdc-30e8-4d77-bbab-2d48e8144d51 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText:  \\\nMetadata keys: ['can_save', 'finish_details', 'is_complete', 'parent_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 3 ===== \\\nConversation: 3a. Execution Engine & Remote Ops \\\nNode: e91c5fa3-07db-4b58-ac49-397e387b3459 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: It looks like there was no output indicating the key verification step. I believe the verification check may have been skipped. \\\n&#x20;\\\nLet's confirm the configuration is correct: \\\n&#x20;\\\n1\\. Verify you set \\`TARGET_HOSTKEY_SHA256\\` correctly (it should be exported in the current shell session). \\\n2\\. Ensure the environment variable is available by running: \\\n&#x20;\\\n\\`\\`\\`bash \\\necho $TARGET_HOSTKEY_SHA256 \\\n\\`\\`\\` \\\n&#x20;\\\nThis should output: \\\n&#x20;\\\n\\`\\`\\` \\\nSHA256:RN8Ig0OPuEtEwptBIh4Yc4ZKRfo6KUwTOHulnSoV3u8 \\\n\\`\\`\\` \\\n&#x20;\\\n\\### Next step: \\\nPlease run this again, but let's make sure the export persists in the current session by using \\`env\\`: \\\n&#x20;\\\n\\`\\`\\`bash \\\nenv | grep TARGET_HOSTKEY_SHA256 \\\n\\`\\`\\` \\\n&#x20;\\\nIf it shows up correctly, we should see the remote identity check printed \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'is_complete', 'message_type', 'model_slug', 'parent\\_\\\nid', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 4 ===== \\\nConversation: 3a. Execution Engine & Remote Ops \\\nNode: 0c60b994-3d5c-4207-9ee8-bea47ecbfc93 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: The \\`TARGET_HOSTKEY_SHA256\\` is correctly set. Since it's still not printing anything during the diagnostic process, we can add a debug print inside th\\\ne script to make sure that the key verification process is being reached. \\\n&#x20;\\\nPlease add this snippet after the line that checks the \\`TARGET_HOSTKEY_SHA256\\` in the script: \\\n&#x20;\\\n\\`\\`\\`python \\\nprint(f\"Checking remote identity for {TARGET} with expected fingerprint: {os.environ['TARGET_HOSTKEY_SHA256']}\") \\\n\\`\\`\\` \\\n&#x20;\\\nThis will confirm if the identity check is being performed. \\\n&#x20;\\\nOnce added, re-run the script and see if you get the fingerprint verification message in the output. Let me know what it prints! \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'is_complete', 'message_type', 'model_slug', 'parent\\_\\\nid', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 5 ===== \\\nConversation: 3a. Execution Engine & Remote Ops \\\nNode: e59f1551-abbc-475e-9fb8-4f0c930222a8 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: To incorporate the \\`TARGET_HOSTKEY_SHA256\\` check as you requested into \\`fixes.py\\`, here's what we need to do: \\\n&#x20;\\\n1\\. \\*\\*Add the \\`TARGET_HOSTKEY_SHA256\\` validation\\*\\*: \\\n&#x20;  - This will ensure that when you execute remote commands over SSH, it checks whether the remote host's SSH key matches the provided fingerprint. \\\n&#x20;\\\n2\\. \\*\\*Incorporate the functionality inside the relevant functions\\*\\*, particularly during remote execution of fixes. \\\n&#x20;\\\n\\### Steps: \\\n&#x20;\\\n\\- Add a function to validate the SSH fingerprint from \\`TARGET_HOSTKEY_SHA256\\`. \\\n\\- Ensure this check is applied before proceeding with remote operations. \\\n&#x20;\\\nHere's the updated version of \\`fixes.py\\` with the necessary modification: \\\n&#x20;\\\n\\`\\`\\`python \\\nimport os \\\nimport shlex \\\n&#x20;\\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'is_complete', 'message_type', 'model_slug', 'parent\\_\\\nid', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 6 ===== \\\nConversation: 3a. Execution Engine & Remote Ops \\\nNode: 740ccb89-1e90-467a-9754-644c6a35f208 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: It looks like the fingerprint check passed since there are no errors about pinning the host key. \\\n&#x20;\\\nNow, let's test the \\*\\*fail closed\\*\\* behavior by running with an invalid fingerprint: \\\n&#x20;\\\n\\`\\`\\`bash \\\nexport TARGET=\"kimberly@192.168.1.4\" \\\nexport TARGET_HOSTKEY_SHA256=\"SHA256:WRONGWRONGWRONGWRONGWRONGWRONGWRONGWRONGWRONG=\" \\\nSTEP_APPROVAL=1 python agent.py --dry-run \\\n\\`\\`\\` \\\n&#x20;\\\nYou should get an error like: \\\n\\- \\`Host key fingerprint mismatch\\` \\\n\\- or \\`No pinned host key\\` \\\n&#x20;\\\nLet me know if you see that error! \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'message_type', 'model_slug', 'parent_id', 'request_id', 'turn_exchange\\\n\\_id'] \\\n&#x20;\\\n\\===== SAMPLE 7 ===== \\\nConversation: 3a. Execution Engine & Remote Ops \\\nNode: 05668f3c-04c0-4a11-96f8-14bcfdb8407d \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: It seems like you weren't prompted with an error related to the mismatched fingerprint. This means the fingerprint validation is not working as expect\\\ned. \\\n&#x20;\\\nLet’s confirm the following: \\\n1\\. Make sure the \\`TARGET_HOSTKEY_SHA256\\` is correctly set to a known, invalid fingerprint. \\\n2\\. Ensure the \\`\\_verify_remote_host_pinned()\\` method in your script is executing as expected. \\\n&#x20;\\\nIf you want, I can walk you through debugging the verification code or help you adjust the logic for pinning. Let me know if you'd like to proceed that way! \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'is_complete', 'message_type', 'model_slug', 'parent\\_\\\nid', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 8 ===== \\\nConversation: 3a. Execution Engine & Remote Ops \\\nNode: 43817f79-e7b6-4ce4-8e6d-11f4005e2eb1 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: I completely understand your frustration, and I’m truly sorry for the missteps so far. Let's focus on getting things back on track. \\\n&#x20;\\\nTo answer your question: we’ve worked through quite a bit of setup already. Here’s where we stand and what’s left: \\\n&#x20;\\\n\\### What We’ve Addressed So Far: \\\n1\\. \\*\\*Remote diagnostics collection\\*\\*: You've been able to run diagnostics remotely using \\`TARGET\\` and \\`TARGET_HOSTKEY_SHA256\\` to authenticate and collect da\\\nta from a remote machine. We added time-stamps and logging for context. \\\n&#x20;   \\\n2\\. \\*\\*Local model issues\\*\\*: We tried setting up the local model, running diagnostics, and fixing the AI timeout problem. \\\n&#x20;\\\n3\\. \\*\\*Fingerprint verification\\*\\*: We’ve tried to make sure SSH key \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'is_complete', 'message_type', 'model_slug', 'parent\\_\\\nid', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 9 ===== \\\nConversation: Patent Creation Costs US \\\nNode: 0065343d-0097-4e1c-9ada-f1e6fe5174b7 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: Here’s a clear summary of \\*\\*how much it costs (in the United States) to create something and get a patent\\*\\* — from basic government fees up through ty\\\npical attorney and total costs: \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\## 🧾 \\*\\*1) Government (USPTO) Fees – What the Patent Office Charges\\*\\* \\\n&#x20;\\\nThe U.S. Patent and Trademark Office (USPTO) charges fees for filing and processing your patent application. These vary based on your \\*\\*entity size\\*\\*:   \\\n\\- \\*\\*Micro entity\\*\\* (very small inventors) – lowest fees   \\\n\\- \\*\\*Small entity\\*\\* (individual or small business) – mid-level   \\\n\\- \\*\\*Large entity\\*\\* (big companies) – highest fees citeturn0search9 \\\n&#x20;\\\n\\*\\*Typical USPTO fees (2025–2026):\\*\\* \\\n\\- \\*\\*Provisional application filing fee\\*\\* (establishes “paten \\\nMetadata keys: ['can_save', 'citations', 'client_reported_search_source', 'content_references', 'default_model_slug', 'message_type', 'model_slug', 'parent\\_\\\nid', 'request_id', 'safe_urls', 'search_result_groups', 'search_source', 'search_turns_count', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 10 ===== \\\nConversation: 5a. Safety, Dry-Run & Human Approval System \\\nNode: b3bf2a0f-b075-450f-b122-f8c46ae3bbfd \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: ## 🔒 LOCKED GOVERNANCE ADDENDUM   \\\n\\### AUTHORITATIVE VS DESCRIPTIVE DATA (LOCKED) \\\n&#x20;\\\nThis addendum defines the \\*\\*authoritative vs descriptive data distinction\\*\\* in Aletheia Forensis, establishing \\*\\*clear boundaries\\*\\* for system behavior and \\\ndecision-making. \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\## 1) Data Authority Classes (LOCKED) \\\n&#x20;\\\nThe system distinguishes \\*\\*two distinct authority classes\\*\\*: \\\n&#x20;\\\n\\### AUTHORITATIVE DATA: \\\n\\- \\*\\*EvidenceObjects\\*\\*: Immutable representations of evidence in the system. \\\n\\- \\*\\*EvidenceSnapshots\\*\\*: Collections of evidence objects bound together at a given point in time. \\\n\\- \\*\\*Derived Objects Bound to Evidence\\*\\*: \\\n&#x20; - \\`IdentityObject\\` \\\n&#x20; - \\`QualityObject\\` \\\n&#x20; - \\`DuplicateObject\\` \\\n&#x20; - \\`ArchiveEntry\\` \\\n&#x20; - \\`Plan\\` (inclu \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'gizmo_id', 'is_complete', 'message_type', 'model_slu\\\ng', 'parent_id', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 11 ===== \\\nConversation: 6a. Archive & Catalog Generator \\\nNode: c50aefaf-b875-458e-a78a-eda39777a4d2 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: Acknowledged. The following is formatted for \\*\\*direct inclusion\\*\\* as a \\*\\*LOCKED governance addendum\\*\\* and applies \\*\\*system-wide\\*\\* to all subsystems an\\\nd artifacts. \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\## 🔒 LOCKED GOVERNANCE ADDENDUM   \\\n\\### AUTHORITATIVE VS DESCRIPTIVE DATA (LOCKED) \\\n&#x20;\\\n\\*\\*Purpose:\\*\\*   \\\nStrictly separate authoritative data, which governs system decisions and actions, from descriptive data, which is for human-facing explanations and summarie\\\ns. This distinction ensures that non-authoritative data cannot alter or override system behavior. \\\n&#x20;\\\nThis addendum applies to \\*\\*all subsystems\\*\\*, \\*\\*data inputs/outputs\\*\\*, \\*\\*artifacts\\*\\*, and \\*\\*decisions\\*\\*. \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\### Authority Class Distinction \\\n&#x20;\\\nThe system distinguishes data by its \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'gizmo_id', 'is_complete', 'message_type', 'model_slu\\\ng', 'parent_id', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 12 ===== \\\nConversation: 11a. Content Filtering & Editing \\\nNode: 0a5e37d9-2e3f-4163-b6d1-5936d82b1c55 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: Acknowledged. This \\*\\*🔒 LOCKED GOVERNANCE ADDENDUM — AUTHORITATIVE VS DESCRIPTIVE DATA\\*\\* is now \\*\\*globally binding\\*\\* and \\*\\*explicitly enforced\\*\\* withi\\\nn Subsystem 7 (Content Filtering & Editing). Below is the \\*\\*formal, additive integration\\*\\*, ensuring clarity, enforcement, and system-wide consistency. \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\## Subsystem 7 Governance Binding   \\\n\\### 🔒 AUTHORITATIVE VS DESCRIPTIVE DATA (LOCKED) \\\n&#x20;\\\n\\#### Authority Class Definitions \\\n&#x20;\\\nThe system distinguishes \\*\\*data by authority class\\*\\* into two categories: \\\n&#x20;\\\n1\\. \\*\\*AUTHORITATIVE\\*\\* (binding for decision-making and comparison): \\\n&#x20;  - \\*\\*EvidenceObjects\\*\\* and \\*\\*EvidenceSnapshots\\*\\* \\\n&#x20;  - \\*\\*Derived objects\\*\\* bound to evidence, including: \\\n&#x20;    - IdentityObject \\\n&#x20;   \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'gizmo_id', 'is_complete', 'message_type', 'model_slu\\\ng', 'parent_id', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 13 ===== \\\nConversation: 8a: Advisory Intelligence Layer (local AI intelligence layer) \\\nNode: 36aea66e-3550-44dc-996f-ced45441fd05 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: Below is a \\*\\*lock-ready enforcement patch\\*\\* that applies the \\*\\*AUTHORITATIVE VS DESCRIPTIVE DATA (LOCKED)\\*\\* addendum explicitly to \\*\\*Subsystem 8 (Advi\\\nsory Intelligence Layer)\\*\\*. This is written to be appended verbatim and is consistent with all previously locked governance rules. \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\## Subsystem 8 Patch   \\\n\\### 🔒 Add: \\*\\*Authoritative vs Descriptive Data Enforcement (LOCKED)\\*\\* \\\n&#x20;\\\n\\#### Scope \\\n&#x20;\\\nThis rule governs the distinction and treatment of \\*\\*authoritative\\*\\* and \\*\\*descriptive\\*\\* data in \\*\\*Subsystem 8\\*\\*. It applies to \\*\\*all data\\*\\* produced, refer\\\nenced, or consumed by Subsystem 8, including: \\\n&#x20;\\\n\\- AdvisoryPacket v1.0   \\\n\\- Conflict notices   \\\n\\- Hypotheses   \\\n\\- Explanations   \\\n\\- RetrievalSet entries   \\\n\\-  \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'gizmo_id', 'is_complete', 'message_type', 'model_slu\\\ng', 'parent_id', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 14 ===== \\\nConversation: Aletheia Forensis a: The Reel Forensics Engine – Project Index \\\nNode: f94bda65-bf17-4d79-8f19-25621221faff \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: Confirmed. \\*\\*Step 8 is complete.\\*\\* \\\n&#x20;\\\nWe have now gone through all the global governance rules, one step at a time. \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\## \\*\\*Final Check\\*\\*:  \\\n&#x20;\\\nAt this point, all the \\*\\*global rules\\*\\* have been locked into \\*\\*all subsystem chats\\*\\*. \\\n&#x20;\\\n\\### What we’ve accomplished: \\\n\\- Step 1: \\*\\*No raw logs as authority\\*\\* \\\n\\- Step 2: \\*\\*Schema compatibility and version enforcement\\*\\* \\\n\\- Step 3: \\*\\*Stop-state algebra is authoritative\\*\\* \\\n\\- Step 4: \\*\\*Evidence snapshot binding is mandatory for persistence\\*\\* \\\n\\- Step 5: \\*\\*Approval invalidation on evidence or policy change\\*\\* \\\n\\- Step 6: \\*\\*Advisory outputs are never authoritative\\*\\* \\\n\\- Step 7: \\*\\*Determinism envelope and reproducibility\\*\\* \\\n\\- Step 8: \\*\\*Authoritative vs descriptive data bou \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'gizmo_id', 'is_complete', 'message_type', 'model_slu\\\ng', 'parent_id', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 15 ===== \\\nConversation: Aletheia Forensis a: The Reel Forensics Engine – Project Index \\\nNode: e2791493-74fe-4fbe-8b46-87f3921f8335 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: Yes, exactly.  \\\n&#x20;\\\nNow that all the \\*\\*global rules\\*\\* are locked in and each subsystem chat is fortified, \\*\\*we move on to subsystem-specific work\\*\\*.  \\\n&#x20;\\\n\\*\\*Step 1\\*\\* in that process is to begin with \\*\\*Subsystem 1: Evidence & Fingerprinting Engine\\*\\*. This is where we’ll apply the same “hardening” process: \\\n&#x20;\\\n1\\. Start with the \\*\\*Project Charter\\*\\* and \\*\\*global rules\\*\\*. \\\n2\\. Define the subsystem’s specific terms, evidence types, and rules (tighten everything up and ensure there are \\*\\*no gaps\\*\\* or \\*\\*drift\\*\\*). \\\n3\\. Drill into \\*\\*specific mechanics\\*\\* (like extractors, hashing methods, and evidence persistence). \\\n&#x20;\\\nSo, yes — when you’re ready, move over to \\*\\*Subsystem 1: Evidence & Fingerprinting Engine\\*\\* and we’ll  \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'gizmo_id', 'is_complete', 'message_type', 'model_slu\\\ng', 'parent_id', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 16 ===== \\\nConversation: 1a. Evidence & Fingerprinting Engine \\\nNode: 6a82552f-47f1-4e22-92ec-1d9ebe18a1ee \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: Now that we have the full, locked governance framework and foundational rules in place, I have \\*\\*no new suggestions\\*\\* or \\*\\*questions\\*\\*.  \\\n&#x20;\\\nHere's why: \\\n&#x20;\\\n\\### 1) \\*\\*Consistency is assured\\*\\*   \\\nAll governance, evidence, authority, and decision rules are: \\\n\\- \\*\\*comprehensively defined\\*\\*, \\\n\\- \\*\\*fully integrated\\*\\*, \\\n\\- and \\*\\*enforced across subsystems\\*\\*. \\\n&#x20;\\\n\\### 2) \\*\\*Internal cohesion is strong\\*\\*   \\\nThere are \\*\\*no gaps\\*\\* in the system's reasoning process: \\\n\\- Evidence references are \\*\\*immutable and reproducible\\*\\*. \\\n\\- Authority and descriptive data are \\*\\*strictly separated\\*\\*. \\\n\\- Stop-states are \\*\\*typed and enforceable\\*\\*. \\\n\\- Conflicts are \\*\\*never ignored\\*\\*. \\\n\\- \\*\\*No drift\\*\\* is allowed in schema, determinism, or evidence \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'gizmo_id', 'is_complete', 'message_type', 'model_slu\\\ng', 'parent_id', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 17 ===== \\\nConversation: 1a. Evidence & Fingerprinting Engine \\\nNode: 6db46c64-d003-45cd-8bdc-c9af486015b9 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: You're welcome! I'm glad we locked everything down solidly. \\\n&#x20;\\\nAs you move forward with \\*\\*Subsystem 2 (Identity Resolution & Cut Logic)\\*\\*, feel free to reach out if you need to revisit anything from Subsystem 1, or if n\\\new questions arise as you start fleshing out the identity and cut resolution processes. \\\n&#x20;\\\nGood luck, and I'm here to help anytime you need to discuss further details or harden additional logic. \\\n&#x20;\\\nLet me know how it goes! \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'gizmo_id', 'is_complete', 'message_type', 'model_slu\\\ng', 'parent_id', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 18 ===== \\\nConversation: 2a. Identity Resolution & Cut Logic \\\nNode: fe44efe5-0478-4997-849a-1007f457dc72 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: I will now conduct a \\*\\*final audit\\*\\* of \\*\\*Chat 1 — Subsystem 1 (Evidence & Snapshots)\\*\\* to ensure there are \\*\\*no open questions or suggestions\\*\\* after\\\n&#x20;all recent updates and changes. This includes checking that everything has been integrated, locked, and harmonized with \\*\\*Subsystem 2\\*\\* and other subsystem\\\n&#x20;interdependencies. \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\### Final Audit of Chat 1 (Subsystem 1 — Evidence & Snapshots) \\\n&#x20;\\\n\\#### 1) \\*\\*EvidenceSnapshot Binding (LOCKED)\\*\\* \\\n\\- \\*\\*Requirement:\\*\\* Evidence snapshots must be linked to every persisted artifact, including EvidenceObjects, IdentityObjects, and others. \\\n\\- \\*\\*Enforcement:\\*\\* Any artifact that lacks \\`evidence_snapshot_id\\` or mismatches must hard-fail. \\\n\\- \\*\\*Status:\\*\\* \\*\\*Fully in \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'gizmo_id', 'is_complete', 'message_type', 'model_slu\\\ng', 'parent_id', 'request_id', 'turn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 19 ===== \\\nConversation: 2a. Identity Resolution & Cut Logic \\\nNode: c7ee8c44-d1f1-4d79-b945-491668c42ff7 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: Understood. I will now go through \\*\\*Chat 2 — Identity Resolution & Cut Logic\\*\\* and ensure there are \\*\\*no further questions or suggestions\\*\\* within thi\\\ns chat. I will \\*\\*not\\*\\* reference any information from Chat 1 or Chat 3. \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\### Step-by-Step Review of \\*\\*Chat 2 — Identity Resolution & Cut Logic\\*\\* \\\n&#x20;\\\n1\\. \\*\\*Authority & Scope\\*\\*:   \\\n&#x20;  - Subsystem 2's authority is explicitly defined, including its non-authoritative role for quality, duplication, and metadata enrichment. This has been th\\\noroughly locked and scoped.   \\\n&#x20;  - There are no conflicts in this scope. \\*\\*No further suggestions.\\*\\* \\\n&#x20;\\\n2\\. \\*\\*IdentityObject v1.0\\*\\*:   \\\n&#x20;  - The fields for IdentityObject are clearly defined, and the contract includes r \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'gizmo_id', 'message_type', 'model_slug', 'parent_id', 'request_id', 't\\\nurn_exchange_id'] \\\n&#x20;\\\n\\===== SAMPLE 20 ===== \\\nConversation: 3a. Quality Assessment Engine (PQ / EC) \\\nNode: 5dc7d9dc-bf87-4936-8f38-7bbd9f49bb56 \\\nRecipient: all \\\nStatus: finished_successfully \\\nText: Let's go through \\*\\*Chat #3\\*\\* and ensure everything is locked down to meet the same standards and rigor we've established for \\*\\*Chats 1-2\\*\\*. I will che\\\nck for: \\\n&#x20;\\\n\\- Any missing cross-chat dependencies \\\n\\- Any unaddressed gaps or ambiguities \\\n\\- Any structural or semantic drift \\\n\\- Any open-ended decisions or questions \\\n&#x20;\\\nI'll process this step-by-step and indicate anything that requires final locking or clarification. \\\n&#x20;\\\n\\--- \\\n&#x20;\\\n\\## \\*\\*Chat #3 Review — Subsystem 3 (PQ/EC) and Governance Addenda\\*\\* \\\n&#x20;\\\n\\### \\*\\*1. PQ/EC Functionality Review:\\*\\* \\\n&#x20;\\\n1\\. \\*\\*Are all PQ/EC assignment rules clear and deterministic?\\*\\* \\\n&#x20;  - Yes. All \\*\\*monotonicity\\*\\*, \\*\\*disqualifiers\\*\\*, and \\*\\*comparison behaviors\\*\\* are well-defined. \\\n&#x20;  - \\*\\*No ambig \\\nMetadata keys: ['can_save', 'citations', 'content_references', 'default_model_slug', 'finish_details', 'gizmo_id', 'is_complete', 'message_type', 'model_slu\\\ng', 'parent_id', 'request_id', 'turn_exchange_id'] \\\n(**deck@ExosSteamDeck Documents**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795888230.545,
+        "end_turn": null,
+        "id": "7b5d3157-f591-4e0b-a61e-c0e6aa76aae7",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "27d00dc5-6c59-44c5-ab1b-a8c037cb0a9b",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "1b9369b9-549d-4aed-82c5-364500310730",
+          "turn_id": "90b4c78f-79a6-5568-95e2-f50506c59b0d",
+          "working_turn_id": "1b9369b9-549d-4aed-82c5-364500310730"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888255.209069,
+        "weight": 1
+      },
+      "parent": "141b81ed-d88e-477d-8698-aef5fac7760f"
+    },
+    "7d6a49b8-4a02-4ce6-9eef-790b39238da2": {
+      "children": [
+        "5a985421-0267-47d3-ad0e-5f2701dab06f"
+      ],
+      "id": "7d6a49b8-4a02-4ce6-9eef-790b39238da2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 6s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795888000.805173,
+        "end_turn": false,
+        "id": "7d6a49b8-4a02-4ce6-9eef-790b39238da2",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 6,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "412ffd22-acd9-4c7b-b828-68bc5391e5cd",
+          "reasoning_end_time": 1795888000.8006234,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795887994.2842116,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "2f86eb44-941b-406b-9e39-7bbf6cb8277d",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "57826780-f5e4-48de-8ef4-2293015e3edc",
+          "turn_id": "8a8a739c-57e8-4157-bc7a-0a1d7db20025",
+          "working_turn_id": "57826780-f5e4-48de-8ef4-2293015e3edc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888000.805173,
+        "weight": 1
+      },
+      "parent": "de4f64be-a3ed-4b92-9802-9b15cf793ca1"
+    },
+    "840fcf40-54df-49b4-8eff-359a37e196aa": {
+      "children": [
+        "fb261779-4d85-43d7-adc0-a757053c2e48"
+      ],
+      "id": "840fcf40-54df-49b4-8eff-359a37e196aa",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "55580807-6020-4913-a01d-86888e8b12dd",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795887705.567965,
+        "end_turn": false,
+        "id": "840fcf40-54df-49b4-8eff-359a37e196aa",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "a4ff19b4-b0c9-41ce-86e2-dcb1bc336041",
+          "reasoning_start_time": 1795887695.3871784,
+          "reasoning_status": "is_reasoning",
+          "request_id": "7f232730-1bde-414f-9413-5ba0881adc2e",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "a6060bc8-ff79-4792-8734-2152f04e3493",
+          "turn_id": "687ef4f9-65da-440e-8f27-2b1a277b5431",
+          "working_turn_id": "a6060bc8-ff79-4792-8734-2152f04e3493"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795887705.567965,
+        "weight": 1
+      },
+      "parent": "cecb8dd4-20dd-49e7-be31-235bac23044b"
+    },
+    "8738dd8a-390e-4f3c-8c63-35622a75346f": {
+      "children": [
+        "43f410f9-c9fb-4151-b843-e3ec42a84795"
+      ],
+      "id": "8738dd8a-390e-4f3c-8c63-35622a75346f",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 7s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795887968.734397,
+        "end_turn": false,
+        "id": "8738dd8a-390e-4f3c-8c63-35622a75346f",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 7,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "35f2321f-9a42-4f02-9a0d-c3a584a0b6dd",
+          "reasoning_end_time": 1795887968.730673,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795887961.2525823,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "3e9e5d09-d441-414b-99d0-ef8269ecaf74",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "ff6b9515-e3ed-4f04-afa9-579a5f673ecc",
+          "turn_id": "6af02dfc-18d8-415f-b150-a144cbc87855",
+          "working_turn_id": "ff6b9515-e3ed-4f04-afa9-579a5f673ecc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887968.734397,
+        "weight": 1
+      },
+      "parent": "76559f0d-7dd2-4096-9d0b-5a74233a5a19"
+    },
+    "922c6687-08b4-4d0b-800c-845f7864eef9": {
+      "children": [
+        "4992e9dc-ef52-4c5f-8837-ee4d51567397"
+      ],
+      "id": "922c6687-08b4-4d0b-800c-845f7864eef9",
+      "message": null,
+      "parent": null
+    },
+    "98909b79-582d-4bb4-bed2-bba854bf4874": {
+      "children": [
+        "dc1cd5fb-b8ff-4793-abc4-08fa625635ec"
+      ],
+      "id": "98909b79-582d-4bb4-bed2-bba854bf4874",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "256ad984-8409-462d-a80e-320e7094ebaa",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795888243.446862,
+        "end_turn": false,
+        "id": "98909b79-582d-4bb4-bed2-bba854bf4874",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "39c0abe9-73ce-47b5-adac-80ffb10d99aa",
+          "reasoning_start_time": 1795888231.5954776,
+          "reasoning_status": "is_reasoning",
+          "request_id": "27d00dc5-6c59-44c5-ab1b-a8c037cb0a9b",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "1b9369b9-549d-4aed-82c5-364500310730",
+          "turn_id": "744e75e6-d76c-4ffe-ad00-499a1f36a89a",
+          "working_turn_id": "1b9369b9-549d-4aed-82c5-364500310730"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795888243.446862,
+        "weight": 1
+      },
+      "parent": "39c0abe9-73ce-47b5-adac-80ffb10d99aa"
+    },
+    "b6561ebb-f9ac-4c2a-8596-00700f024840": {
+      "children": [
+        "fd47e1c4-03b0-47bf-a602-1dca3357a846"
+      ],
+      "id": "b6561ebb-f9ac-4c2a-8596-00700f024840",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "\\=== MARKDOWN CORPUS COUNTS === \\\nfiles: 880 \\\nuser_headings: 0 \\\nassistant_headings: 0 \\\nomitted_markers: 19,402 \\\nempty_markers: 596 \\\nattachment_markers: 2,970 \\\n&#x20;\\\n\\=== SAMPLE CONVERSATIONS === \\\nCapture Mapping Diagnostics (1) [6b01f0c8-6218-83e8-b84f-75b7d5dc6f9d].md {'user': 0, 'assistant': 0, 'omitted': 11} \\\nIteration drift explanation [69d1398a-b59c-83e8-ba3f-e7f6e96c3aa9].md {'user': 0, 'assistant': 0, 'omitted': 23} \\\nS0c\\_ Project Index [69912a28-e0c8-8328-967d-240e576e7e8e].md {'user': 0, 'assistant': 0, 'omitted': 6} \\\nRecover Formatted Drive Data [6b03cbe2-b560-83e8-8349-9597c558ef2e].md {'user': 0, 'assistant': 0, 'omitted': 17} \\\nCannabis Research Design Help [69c685ff-7e40-83e8-b3f0-7960c09d8a75].md {'user': 0, 'assistant': 0, 'omitted': 6} \\\n(**deck@ExosSteamDeck Documents**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795887912.879,
+        "end_turn": null,
+        "id": "b6561ebb-f9ac-4c2a-8596-00700f024840",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "4d0a6406-f9db-4948-bd60-26b10798eaf4",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "8b4c8d3b-382d-4c64-8761-7d13bdbbc3d6",
+          "turn_id": "0044fd52-b2e9-5159-b00c-93f636db755b",
+          "working_turn_id": "8b4c8d3b-382d-4c64-8761-7d13bdbbc3d6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887936.050163,
+        "weight": 1
+      },
+      "parent": "5c6c0350-a282-4e5a-8c37-e4c360353c8d"
+    },
+    "caad432c-2990-43a3-8550-7a82955da0d2": {
+      "children": [
+        "7b13776d-fd1e-48c5-9ff9-388aa6f3335e"
+      ],
+      "id": "caad432c-2990-43a3-8550-7a82955da0d2",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "assistant  | final              | text                 | 21,071 \\\nuser       | \\<NULL>             | text                 | 20,155 \\\nassistant  | \\<NULL>             | thoughts             | 10,853 \\\nassistant  | \\<NULL>             | reasoning_recap      | 7,929 \\\nuser       | \\<NULL>             | multimodal_text      | 1,943 \\\nassistant  | commentary         | text                 | 1,353 \\\nassistant  | \\<NULL>             | text                 | 620 \\\n(**deck@ExosSteamDeck Documents**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795888128.11,
+        "end_turn": null,
+        "id": "caad432c-2990-43a3-8550-7a82955da0d2",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "40b0473f-1135-4af2-afcb-250b47878d7c",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "ee511ce8-0b35-4e85-9bdf-0b0ef4b244cc",
+          "turn_id": "cc0c2128-d014-5669-82c8-c2c29517d305",
+          "working_turn_id": "ee511ce8-0b35-4e85-9bdf-0b0ef4b244cc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888153.778787,
+        "weight": 1
+      },
+      "parent": "ccddcbf5-a9ec-46c8-923e-93cc3d5b8329"
+    },
+    "ccddcbf5-a9ec-46c8-923e-93cc3d5b8329": {
+      "children": [
+        "caad432c-2990-43a3-8550-7a82955da0d2"
+      ],
+      "id": "ccddcbf5-a9ec-46c8-923e-93cc3d5b8329",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": "final",
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "These corrected counts materially change the assessment.\n\n## Markdown corpus: measured results\n\n| Metric | Count |\n|---|---:|\n| Conversation files | 880 |\n| Rendered user messages | 22,098 |\n| Rendered assistant messages | 22,424 |\n| **Total rendered messages** | **44,522** |\n| Explicitly omitted messages | 19,402 |\n| Empty-content markers | 596 |\n\nThe rendered total plus omission markers is 63,924—the exact number of content-bearing source messages.\n\n<badge color=\"success\">Reconciles exactly</badge>\n\nThis is strong evidence that the Markdown renderer accounts for every source message, either by rendering it or by inserting an omission marker. It does not establish that every rendered message's text is complete, but it rules out wholesale message loss in the Markdown export.\n\nOne distinction remains: the 596 empty-content markers may overlap with the omission markers, so we should not add them to the totals.\n\n## Next validation: classify the 19,402 omissions\n\nWe need to determine whether they are expected internal messages or user-facing messages incorrectly filtered because of missing channel metadata.\n\nRun this read-only SQL query against the existing database:\n\n```bash\npython3 - <<'PY'\nimport sqlite3\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\n\nquery = \"\"\"\nSELECT\n    role,\n    COALESCE(channel, '<NULL>') AS channel,\n    COALESCE(content_type, '<NULL>') AS content_type,\n    COUNT(*) AS messages\nFROM messages\nWHERE role IN ('user', 'assistant')\nGROUP BY role, channel, content_type\nORDER BY messages DESC;\n\"\"\"\n\nfor row in con.execute(query):\n    print(f\"{row[0]:10} | {row[1]:18} | {row[2]:20} | {row[3]:,}\")\n\ncon.close()\nPY\n```\n\nThis will let us compare the actual omission policy against the source population and identify any category that deserves a visibility-policy review."
+          ]
+        },
+        "create_time": 1795888100.44207,
+        "end_turn": true,
+        "id": "ccddcbf5-a9ec-46c8-923e-93cc3d5b8329",
+        "metadata": {
+          "can_save": true,
+          "citations": [],
+          "code_blocks": {
+            "0": {
+              "edited": false,
+              "id": "gxxurr",
+              "preview_language": null,
+              "previewable": false
+            }
+          },
+          "content_references": [
+            {
+              "alt": null,
+              "category": "code_block",
+              "data": {
+                "content": "python3 - <<'PY'\nimport sqlite3\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\n\nquery = \"\"\"\nSELECT\n    role,\n    COALESCE(channel, '<NULL>') AS channel,\n    COALESCE(content_type, '<NULL>') AS content_type,\n    COUNT(*) AS messages\nFROM messages\nWHERE role IN ('user', 'assistant')\nGROUP BY role, channel, content_type\nORDER BY messages DESC;\n\"\"\"\n\nfor row in con.execute(query):\n    print(f\"{row[0]:10} | {row[1]:18} | {row[2]:20} | {row[3]:,}\")\n\ncon.close()\nPY",
+                "language": "bash",
+                "widget_type": "code_block"
+              },
+              "end_idx": 1691,
+              "matched_text": "```bash\npython3 - <<'PY'\nimport sqlite3\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\n\nquery = \"\"\"\nSELECT\n    role,\n    COALESCE(channel, '<NULL>') AS channel,\n    COALESCE(content_type, '<NULL>') AS content_type,\n    COUNT(*) AS messages\nFROM messages\nWHERE role IN ('user', 'assistant')\nGROUP BY role, channel, content_type\nORDER BY messages DESC;\n\"\"\"\n\nfor row in con.execute(query):\n    print(f\"{row[0]:10} | {row[1]:18} | {row[2]:20} | {row[3]:,}\")\n\ncon.close()\nPY\n```",
+              "prompt_text": null,
+              "refs": [],
+              "safe_urls": [],
+              "start_idx": 1164,
+              "type": "client_defined_widget"
+            }
+          ],
+          "conversation_followup_suggestions_eligible": true,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "finish_details": {
+            "stop_tokens": [
+              200002
+            ],
+            "type": "stop"
+          },
+          "is_complete": true,
+          "message_type": "next",
+          "model_dil_v2": {
+            "appData": {
+              "opGenui": {
+                "componentResults": {},
+                "interactionSurface": "mainline",
+                "modelDataBindings": {}
+              }
+            },
+            "clientDefinedWidgets": {
+              "7da594c9-9700-5153-a729-c821335b9552": {
+                "isStreaming": false,
+                "refIndex": 0,
+                "status": "resolved"
+              }
+            },
+            "code": "DIL.render(__dil.jsx(()=>{const __dilConstants=DIL.useConstants();const __dilModelDataBindings=DIL.useAppData((appData)=>appData.opGenui?.modelDataBindings??{});return __dil.jsx(__dil.Fragment,null,__dil.jsx(\"text\",null,__dilConstants[\"0\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"1\"]),__dil.jsx(\"table\",null,__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",{\"header\":true},__dil.jsx(\"text\",null,__dilConstants[\"2\"])),__dil.jsx(\"table-cell\",{\"header\":true,\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"3\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"4\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"5\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"6\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"7\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"8\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"9\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"10\"]))),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dil.jsx(\"bold\",null,__dilConstants[\"11\"])))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"12\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"13\"]))),__dil.jsx(\"table-row\",null,__dil.jsx(\"table-cell\",null,__dil.jsx(\"text\",null,__dilConstants[\"14\"])),__dil.jsx(\"table-cell\",{\"align\":\"end\"},__dil.jsx(\"text\",null,__dilConstants[\"15\"])))),__dil.jsx(\"text\",null,__dilConstants[\"16\"]),__dil.jsx(\"badge\",{\"color\":\"success\"},__dilConstants[\"17\"]),__dil.jsx(\"text\",null,__dilConstants[\"18\"]),__dil.jsx(\"text\",null,__dilConstants[\"19\"]),__dil.jsx(\"title\",{\"size\":\"lg\"},__dilConstants[\"20\"]),__dil.jsx(\"text\",null,__dilConstants[\"21\"]),__dil.jsx(\"text\",null,__dilConstants[\"22\"]),(__dilConstants[\"24\"]==null?__dil.jsx(\"__chatgptClientDefinedWidget\",{\"key\":\"cdw:0\",\"invocationId\":__dilConstants[\"23\"]}):__dilConstants[\"24\"].type===\"math\"?__dil.jsx(\"math\",{\"key\":\"cdw:0\",\"value\":__dilConstants[\"24\"].value}):__dilConstants[\"24\"].type===\"text\"?__dil.jsx(\"text\",{\"key\":\"cdw:0\"},__dilConstants[\"24\"].value):null),__dil.jsx(\"text\",null,__dilConstants[\"25\"]));},{\"key\":\"body:0\"}));",
+            "constants": {
+              "0": "These corrected counts materially change the assessment.",
+              "1": "Markdown corpus: measured results",
+              "2": "Metric",
+              "3": "Count",
+              "4": "Conversation files",
+              "5": "880",
+              "6": "Rendered user messages",
+              "7": "22,098",
+              "8": "Rendered assistant messages",
+              "9": "22,424",
+              "10": "Total rendered messages",
+              "11": "44,522",
+              "12": "Explicitly omitted messages",
+              "13": "19,402",
+              "14": "Empty-content markers",
+              "15": "596",
+              "16": "The rendered total plus omission markers is 63,924—the exact number of content-bearing source messages.",
+              "17": "Reconciles exactly",
+              "18": "This is strong evidence that the Markdown renderer accounts for every source message, either by rendering it or by inserting an omission marker. It does not establish that every rendered message's text is complete, but it rules out wholesale message loss in the Markdown export.",
+              "19": "One distinction remains: the 596 empty-content markers may overlap with the omission markers, so we should not add them to the totals.",
+              "20": "Next validation: classify the 19,402 omissions",
+              "21": "We need to determine whether they are expected internal messages or user-facing messages incorrectly filtered because of missing channel metadata.",
+              "22": "Run this read-only SQL query against the existing database:",
+              "23": "7da594c9-9700-5153-a729-c821335b9552",
+              "24": null,
+              "25": "This will let us compare the actual omission policy against the source population and identify any category that deserves a visibility-policy review."
+            },
+            "fallbackMarkdown": "These corrected counts materially change the assessment.\n\n## Markdown corpus: measured results\n\n| Metric | Count |\n|--------|--------|\n| Conversation files | 880 |\n| Rendered user messages | 22,098 |\n| Rendered assistant messages | 22,424 |\n| **Total rendered messages** | **44,522** |\n| Explicitly omitted messages | 19,402 |\n| Empty-content markers | 596 |\n\nThe rendered total plus omission markers is 63,924—the exact number of content-bearing source messages.\n\n(Reconciles exactly)\n\nThis is strong evidence that the Markdown renderer accounts for every source message, either by rendering it or by inserting an omission marker. It does not establish that every rendered message's text is complete, but it rules out wholesale message loss in the Markdown export.\n\nOne distinction remains: the 596 empty-content markers may overlap with the omission markers, so we should not add them to the totals.\n\n## Next validation: classify the 19,402 omissions\n\nWe need to determine whether they are expected internal messages or user-facing messages incorrectly filtered because of missing channel metadata.\n\nRun this read-only SQL query against the existing database\\:\n\n```bash\npython3 - <<'PY'\nimport sqlite3\n\ndb = \"/home/deck/Documents/ChatGPT-Readable/Index/chatgpt_archive.sqlite\"\ncon = sqlite3.connect(db)\n\nquery = \"\"\"\nSELECT\n    role,\n    COALESCE(channel, '<NULL>') AS channel,\n    COALESCE(content_type, '<NULL>') AS content_type,\n    COUNT(*) AS messages\nFROM messages\nWHERE role IN ('user', 'assistant')\nGROUP BY role, channel, content_type\nORDER BY messages DESC;\n\"\"\"\n\nfor row in con.execute(query):\n    print(f\"{row[0]:10} | {row[1]:18} | {row[2]:20} | {row[3]:,}\")\n\ncon.close()\nPY\n```\n\nThis will let us compare the actual omission policy against the source population and identify any category that deserves a visibility-policy review.",
+            "fallbackMarkdownVersion": 1
+          },
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "07e4ad5b-8732-4d1f-8ff4-8124bb650734",
+          "request_id": "993ab893-6762-495e-994e-8dbff6019918",
+          "resolved_model_slug": "gpt-6-mini",
+          "search_result_groups": [],
+          "turn_exchange_id": "46ab0b8a-6b1a-40f2-bc9c-b3f84bc1123e",
+          "turn_id": "3e0f3b55-0ec3-46ef-a9b7-01a7eeb4bc0c",
+          "view_state": {},
+          "working_turn_id": "46ab0b8a-6b1a-40f2-bc9c-b3f84bc1123e"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888111.447492,
+        "weight": 1
+      },
+      "parent": "357884f8-a675-4e04-90eb-7f631503bd1e"
+    },
+    "cecb8dd4-20dd-49e7-be31-235bac23044b": {
+      "children": [
+        "840fcf40-54df-49b4-8eff-359a37e196aa"
+      ],
+      "id": "cecb8dd4-20dd-49e7-be31-235bac23044b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "if isinstance(part, str): \\\n&#x20;           output.append(part) \\\n&#x20;       elif isinstance(part, dict): \\\n&#x20;           pointer = part.get(\"asset_pointer\") \\\n&#x20;           if pointer: \\\n&#x20;               output.append(f\"[ATTACHMENT REFERENCE: {pointer}]\") \\\n&#x20;           elif part.get(\"text\"): \\\n&#x20;               output.append(str(part[\"text\"])) \\\n&#x20;   return \"\\n\".join(output).strip() \\\n&#x20;\\\ndef visible_transcript_message(msg): \\\n&#x20;   if not msg: \\\n&#x20;       return False \\\n&#x20;\\\n&#x20;   role = (msg.get(\"author\") or {}).get(\"role\") \\\n&#x20;   channel = msg.get(\"channel\") \\\n&#x20;   content = msg.get(\"content\") or {} \\\n&#x20;   content_type = content.get(\"content_type\") \\\n&#x20;\\\n&#x20;   if content_type == \"thoughts\": \\\n&#x20;       return False \\\n&#x20;\\\n&#x20;   if role == \"user\": \\\n&#x20;       return True \\\n&#x20;\\\n&#x20;   if role == \"assistant\" and channel in (\"final\", \"commentary\"): \\\n&#x20;       return True \\\n&#x20;\\\n&#x20;   return False \\\n&#x20;\\\ndef message_text(msg): \\\n&#x20;   content = msg.get(\"content\") or {} \\\n&#x20;   return parts_to_text(content.get(\"parts\")) \\\n&#x20;\\\ndef render_message(node): \\\n&#x20;   msg = node.get(\"message\") \\\n&#x20;\\\n&#x20;   if not msg: \\\n&#x20;       return \"[Empty structural node]\" \\\n&#x20;\\\n&#x20;   author = msg.get(\"author\") or {} \\\n&#x20;   role = author.get(\"role\", \"unknown\") \\\n&#x20;   name = author.get(\"name\") \\\n&#x20;   channel = msg.get(\"channel\") \\\n&#x20;   content = msg.get(\"content\") or {} \\\n&#x20;   content_type = content.get(\"content_type\") \\\n&#x20;\\\n&#x20;   if not visible_transcript_message(msg): \\\n&#x20;       return ( \\\n&#x20;           f\"[Non-user-facing message omitted from transcript; \" \\\n&#x20;           f\"role={role}, channel={channel}, \" \\\n&#x20;           f\"content_type={content_type}. Original retained in database.]\" \\\n&#x20;       ) \\\n&#x20;\\\n&#x20;   heading = role.upper() \\\n&#x20;   if name: \\\n&#x20;       heading += f\" ({name})\" \\\n&#x20;\\\n&#x20;   body = message_text(msg) \\\n&#x20;   return f\"\\*\\*{heading}\\*\\*\\n\\n{body or '[No plain-text content]'}\" \\\n&#x20;\\\ndef conversation_markdown(conv): \\\n&#x20;   mapping = conv.get(\"mapping\") or {} \\\n&#x20;   current_node = conv.get(\"current_node\") \\\n&#x20;\\\n&#x20;   lines = [ \\\n&#x20;       f\"# {conv.get('title') or 'Untitled conversation'}\", \\\n&#x20;       \"\", \\\n&#x20;       f\"- Conversation ID: \\`{conv.get('id')}\\`\", \\\n&#x20;       f\"- Created (UTC): {timestamp(conv.get('create_time'))}\", \\\n&#x20;       f\"- Updated (UTC): {timestamp(conv.get('update_time'))}\", \\\n&#x20;       f\"- Current node: \\`{current_node}\\`\", \\\n&#x20;       f\"- Mapping nodes: {len(mapping)}\", \\\n&#x20;       \"\", \\\n&#x20;       \"---\", \\\n&#x20;       \"\", \\\n&#x20;                       conv.get(\"update_time\"), \\\n&#x20;                       conv.get(\"current_node\"), \\\n&#x20;                       sum(1 for n in mapping.values() if n.get(\"message\")), \\\n&#x20;                       branch_count, \\\n&#x20;                       json_text(conv) \\\n&#x20;                   ) \\\n&#x20;               ) \\\n&#x20;\\\n&#x20;               for node_id, node in mapping.items(): \\\n&#x20;                   msg = node.get(\"message\") or {} \\\n&#x20;                   author = msg.get(\"author\") or {} \\\n&#x20;                   content = msg.get(\"content\") or {} \\\n&#x20;\\\n&#x20;                   role = author.get(\"role\") \\\n&#x20;                   channel = msg.get(\"channel\") \\\n&#x20;                   ctype = content.get(\"content_type\") \\\n&#x20;\\\n&#x20;                   if msg: \\\n&#x20;                       roles[str(role)] += 1 \\\n&#x20;                       channels[str(channel)] += 1 \\\n&#x20;                       content_types[str(ctype)] += 1 \\\n&#x20;                       totals[\"messages\"] += 1 \\\n&#x20;\\\n&#x20;                   db.execute( \\\n&#x20;                       \"\"\" \\\n&#x20;                       INSERT INTO messages ( \\\n&#x20;                           conversation_id, node_id, parent_id, \\\n&#x20;                           children_json, message_id, role, author_name, \\\n&#x20;                           channel, recipient, status, create_time, \\\n&#x20;                           update_time, content_type, text_content, \\\n&#x20;                           metadata_json, content_json, raw_json \\\n&#x20;                       ) \\\n&#x20;                       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) \\\n&#x20;                       \"\"\", \\\n&#x20;                       ( \\\n&#x20;                           conversation_id, \\\n&#x20;                           node_id, \\\n&#x20;                           node.get(\"parent\"), \\\n&#x20;                           json_text(node.get(\"children\") or []), \\\n&#x20;                           msg.get(\"id\"), \\\n&#x20;                           role, \\\n&#x20;                           author.get(\"name\"), \\\n&#x20;                           channel, \\\n&#x20;                           msg.get(\"recipient\"), \\\n&#x20;                           msg.get(\"status\"), \\\n&#x20;                           msg.get(\"create_time\"), \\\n&#x20;                           msg.get(\"update_time\"), \\\n&#x20;                           ctype, \\\n&#x20;                           message_text(msg), \\\n&#x20;                           json_text(msg.get(\"metadata\") or {}), \\\n&#x20;                           json_text(content), \\\n&#x20;                           json_text(node) \\\n&#x20;                       ) \\\n&#x20;                   ) \\\n&#x20;\\\n&#x20;               created = conv.get(\"create_time\") \\\n&#x20;               try: \\\n&#x20;                   year = datetime.fromtimestamp( \\\n&#x20;                       float(created), timezone.utc \\\n&#x20;                   ).strftime(\"%Y\") \\\n&#x20;               except (ValueError, TypeError, OverflowError): \\\n&#x20;                   year = \"Unknown-Year\" \\\n&#x20;\\\n&#x20;               year_dir = os.path.join(CONVERSATIONS_DIR, year) \\\n&#x20;               os.makedirs(year_dir, exist_ok=True) \\\n&#x20;\\\n&#x20;               title = safe_filename(conv.get(\"title\")) \\\n&#x20;               output_name = f\"{title} [{conversation_id}].md\" \\\n&#x20;               output_path = os.path.join(year_dir, output_name) \\\n&#x20;\\\n&#x20;               with open(output_path, \"w\", encoding=\"utf-8\") as output_file: \\\n&#x20;                   output_file.write(conversation_markdown(conv)) \\\n&#x20;\\\n&#x20;               totals[\"conversations\"] += 1 \\\n&#x20;               totals[\"nodes\"] += len(mapping) \\\n&#x20;               totals[\"branches\"] += branch_count \\\n&#x20;               file_conversations += 1 \\\n&#x20;\\\n&#x20;           db.commit() \\\n&#x20;           print(f\"  Imported {file_conversations} conversations\") \\\n&#x20;\\\n&#x20;   report_lines.extend([ \\\n&#x20;       f\"Conversation files: {len(json_files)}\", \\\n&#x20;       f\"Conversations imported: {totals['conversations']}\", \\\n&#x20;       f\"Message nodes: {totals['nodes']}\", \\\n&#x20;       f\"Messages with content: {totals['messages']}\", \\\n&#x20;       f\"Branch points: {totals['branches']}\", \\\n&#x20;       f\"Conversations without IDs: {totals['conversations_without_id']}\", \\\n&#x20;       \"\", \\\n&#x20;       \"MESSAGE ROLES\" \\\n&#x20;   ]) \\\n&#x20;\\\n&#x20;   for key, value in sorted(roles.items()): \\\n&#x20;       report_lines.append(f\"{key}: {value}\") \\\n&#x20;\\\n&#x20;   report_lines.extend([\"\", \"MESSAGE CHANNELS\"]) \\\n(**deck@ExosSteamDeck Documents**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795887693.741,
+        "end_turn": null,
+        "id": "cecb8dd4-20dd-49e7-be31-235bac23044b",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "7f232730-1bde-414f-9413-5ba0881adc2e",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "a6060bc8-ff79-4792-8734-2152f04e3493",
+          "turn_id": "2d597bc5-0ac7-5747-93a6-e09fa53fa027",
+          "working_turn_id": "a6060bc8-ff79-4792-8734-2152f04e3493"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887718.198124,
+        "weight": 1
+      },
+      "parent": "4992e9dc-ef52-4c5f-8837-ee4d51567397"
+    },
+    "dc1cd5fb-b8ff-4793-abc4-08fa625635ec": {
+      "children": [
+        "5beb891d-8d6c-485d-820b-2d1d3ed4a0ec"
+      ],
+      "id": "dc1cd5fb-b8ff-4793-abc4-08fa625635ec",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 11s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795888243.448923,
+        "end_turn": false,
+        "id": "dc1cd5fb-b8ff-4793-abc4-08fa625635ec",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 11,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "98909b79-582d-4bb4-bed2-bba854bf4874",
+          "reasoning_end_time": 1795888243.4407902,
+          "reasoning_recap_type": "collapse",
+          "reasoning_start_time": 1795888231.5954776,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "27d00dc5-6c59-44c5-ab1b-a8c037cb0a9b",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "1b9369b9-549d-4aed-82c5-364500310730",
+          "turn_id": "744e75e6-d76c-4ffe-ad00-499a1f36a89a",
+          "working_turn_id": "1b9369b9-549d-4aed-82c5-364500310730"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888243.448923,
+        "weight": 1
+      },
+      "parent": "98909b79-582d-4bb4-bed2-bba854bf4874"
+    },
+    "dc7ca9d9-97f7-4da7-8b61-80aee2685ee8": {
+      "children": [
+        "141b81ed-d88e-477d-8698-aef5fac7760f"
+      ],
+      "id": "dc7ca9d9-97f7-4da7-8b61-80aee2685ee8",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 11s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795888140.802154,
+        "end_turn": false,
+        "id": "dc7ca9d9-97f7-4da7-8b61-80aee2685ee8",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 11,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "7b13776d-fd1e-48c5-9ff9-388aa6f3335e",
+          "reasoning_end_time": 1795888140.795549,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795888129.5552545,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "40b0473f-1135-4af2-afcb-250b47878d7c",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "ee511ce8-0b35-4e85-9bdf-0b0ef4b244cc",
+          "turn_id": "5c426c7a-1aca-431c-82d7-aa0e7acfa987",
+          "working_turn_id": "ee511ce8-0b35-4e85-9bdf-0b0ef4b244cc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888140.802154,
+        "weight": 1
+      },
+      "parent": "7b13776d-fd1e-48c5-9ff9-388aa6f3335e"
+    },
+    "de4f64be-a3ed-4b92-9802-9b15cf793ca1": {
+      "children": [
+        "7d6a49b8-4a02-4ce6-9eef-790b39238da2"
+      ],
+      "id": "de4f64be-a3ed-4b92-9802-9b15cf793ca1",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "user"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "text",
+          "parts": [
+            "(**2**)(**deck@ExosSteamDeck Documents**)$ find \"/home/deck/Documents/ChatGPT-Readable/Conversations\" \\ \\\n&#x20; -maxdepth 1 -type f -name 'Capture Mapping Diagnostics\\*' \\ \\\n&#x20; -print -quit | \\\nwhile IFS= read -r file; do \\\n&#x20;   [ -n \"$file\" ] && sed -n '1,100p' \"$file\" \\\ndone \\\n(**deck@ExosSteamDeck Documents**)$ \\\n&#x20;\\\n&#x20;"
+          ]
+        },
+        "create_time": 1795887993.2,
+        "end_turn": null,
+        "id": "de4f64be-a3ed-4b92-9802-9b15cf793ca1",
+        "metadata": {
+          "can_save": false,
+          "message_source": null,
+          "request_id": "2f86eb44-941b-406b-9e39-7bbf6cb8277d",
+          "serialization_metadata": {
+            "render_format": "markdown"
+          },
+          "turn_exchange_id": "57826780-f5e4-48de-8ef4-2293015e3edc",
+          "turn_id": "38dd125d-4e1c-538e-880d-5730f851bbb0",
+          "working_turn_id": "57826780-f5e4-48de-8ef4-2293015e3edc"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888021.249175,
+        "weight": 1
+      },
+      "parent": "43f410f9-c9fb-4151-b843-e3ec42a84795"
+    },
+    "efcf9950-c6e3-40fe-a739-df7968b0a813": {
+      "children": [
+        "f2d67e47-c339-4b0c-b62e-a35617310096"
+      ],
+      "id": "efcf9950-c6e3-40fe-a739-df7968b0a813",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "032ab57e-f3b5-484b-867d-575ec29a213a",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795888058.041555,
+        "end_turn": false,
+        "id": "efcf9950-c6e3-40fe-a739-df7968b0a813",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "d8a5ce7f-d021-4c7c-84f1-819494d42a38",
+          "reasoning_start_time": 1795888045.9774334,
+          "reasoning_status": "is_reasoning",
+          "request_id": "a50beb6c-8c99-4192-95aa-e5bca5c2a084",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "d02bdecd-ef11-4aec-9180-bae9bfebb060",
+          "turn_id": "d630cc30-1e80-49b1-991c-5774968a1a37",
+          "working_turn_id": "d02bdecd-ef11-4aec-9180-bae9bfebb060"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795888058.041555,
+        "weight": 1
+      },
+      "parent": "0668a52c-f26d-4e06-b21d-b9f1df845a36"
+    },
+    "f2d67e47-c339-4b0c-b62e-a35617310096": {
+      "children": [
+        "1bf18597-6dbc-44c1-b75a-8fe06e304733"
+      ],
+      "id": "f2d67e47-c339-4b0c-b62e-a35617310096",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 11s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795888058.041844,
+        "end_turn": false,
+        "id": "f2d67e47-c339-4b0c-b62e-a35617310096",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 11,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "efcf9950-c6e3-40fe-a739-df7968b0a813",
+          "reasoning_end_time": 1795888057.8679316,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795888045.9774334,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "a50beb6c-8c99-4192-95aa-e5bca5c2a084",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "d02bdecd-ef11-4aec-9180-bae9bfebb060",
+          "turn_id": "d630cc30-1e80-49b1-991c-5774968a1a37",
+          "working_turn_id": "d02bdecd-ef11-4aec-9180-bae9bfebb060"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795888058.041844,
+        "weight": 1
+      },
+      "parent": "efcf9950-c6e3-40fe-a739-df7968b0a813"
+    },
+    "f93dda6c-9040-4480-818a-f407f49aca5b": {
+      "children": [
+        "20881f25-7617-45da-b6a6-63a9be04fdcd"
+      ],
+      "id": "f93dda6c-9040-4480-818a-f407f49aca5b",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 11s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795887925.143664,
+        "end_turn": false,
+        "id": "f93dda6c-9040-4480-818a-f407f49aca5b",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 11,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "fd47e1c4-03b0-47bf-a602-1dca3357a846",
+          "reasoning_end_time": 1795887925.1375487,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795887913.9149797,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "4d0a6406-f9db-4948-bd60-26b10798eaf4",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "8b4c8d3b-382d-4c64-8761-7d13bdbbc3d6",
+          "turn_id": "01169cef-f81d-48c7-ba9a-5312f8257086",
+          "working_turn_id": "8b4c8d3b-382d-4c64-8761-7d13bdbbc3d6"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887925.143664,
+        "weight": 1
+      },
+      "parent": "fd47e1c4-03b0-47bf-a602-1dca3357a846"
+    },
+    "fb261779-4d85-43d7-adc0-a757053c2e48": {
+      "children": [
+        "33b8742d-fbd7-472d-aa9d-b421c5de25d4"
+      ],
+      "id": "fb261779-4d85-43d7-adc0-a757053c2e48",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content": "Worked for 10s",
+          "content_type": "reasoning_recap"
+        },
+        "create_time": 1795887705.57131,
+        "end_turn": false,
+        "id": "fb261779-4d85-43d7-adc0-a757053c2e48",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "disable_turn_actions": true,
+          "finished_duration_sec": 10,
+          "hide_inline_actions": true,
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "840fcf40-54df-49b4-8eff-359a37e196aa",
+          "reasoning_end_time": 1795887705.5647554,
+          "reasoning_recap_type": "hide_all",
+          "reasoning_start_time": 1795887695.3871784,
+          "reasoning_status": "reasoning_ended",
+          "request_id": "7f232730-1bde-414f-9413-5ba0881adc2e",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "a6060bc8-ff79-4792-8734-2152f04e3493",
+          "turn_id": "687ef4f9-65da-440e-8f27-2b1a277b5431",
+          "working_turn_id": "a6060bc8-ff79-4792-8734-2152f04e3493"
+        },
+        "recipient": "all",
+        "status": "finished_successfully",
+        "update_time": 1795887705.57131,
+        "weight": 1
+      },
+      "parent": "840fcf40-54df-49b4-8eff-359a37e196aa"
+    },
+    "fd47e1c4-03b0-47bf-a602-1dca3357a846": {
+      "children": [
+        "f93dda6c-9040-4480-818a-f407f49aca5b"
+      ],
+      "id": "fd47e1c4-03b0-47bf-a602-1dca3357a846",
+      "message": {
+        "author": {
+          "metadata": {},
+          "name": null,
+          "role": "assistant"
+        },
+        "channel": null,
+        "content": {
+          "content_type": "thoughts",
+          "source_analysis_msg_id": "6dfbe344-cf5f-41fa-b1b2-d0afe0ca1f84",
+          "thoughts": [
+            {
+              "chunks": [],
+              "content": "",
+              "finished": true,
+              "summary": ""
+            }
+          ]
+        },
+        "create_time": 1795887925.140453,
+        "end_turn": false,
+        "id": "fd47e1c4-03b0-47bf-a602-1dca3357a846",
+        "metadata": {
+          "can_save": false,
+          "conversation_followup_suggestions_eligible": false,
+          "cot_version": "v5",
+          "default_model_slug": "auto",
+          "message_type": "next",
+          "model_slug": "gpt-6-mini",
+          "model_switcher_deny": [],
+          "parent_id": "02434646-2fe7-46d6-b468-2082ca209e97",
+          "reasoning_start_time": 1795887913.9149797,
+          "reasoning_status": "is_reasoning",
+          "request_id": "4d0a6406-f9db-4948-bd60-26b10798eaf4",
+          "resolved_model_slug": "gpt-6-mini",
+          "turn_exchange_id": "8b4c8d3b-382d-4c64-8761-7d13bdbbc3d6",
+          "turn_id": "01169cef-f81d-48c7-ba9a-5312f8257086",
+          "working_turn_id": "8b4c8d3b-382d-4c64-8761-7d13bdbbc3d6"
+        },
+        "recipient": "all",
+        "status": "in_progress",
+        "update_time": 1795887925.140453,
+        "weight": 1
+      },
+      "parent": "b6561ebb-f9ac-4c2a-8596-00700f024840"
+    }
+  },
+  "memory_scope": "global_enabled",
+  "moderation_results": [],
+  "owner": null,
+  "pinned_time": null,
+  "plugin_ids": null,
+  "safe_urls": [
+    "t.name",
+    "https://www.openai.com",
+    "https://github.com/blainesmith33/chat_intelligence_and_continuity_system/blob/main/docs/reconstruction/CICS_EXPORT_DOMAIN_MODEL.md",
+    "https://github.com/blainesmith33/chat_intelligence_and_continuity_system/blob/main/docs/reconstruction/CICS_EXPORT_DOMAIN_MODEL.md?utm_source=chatgpt.com"
+  ],
+  "sectioned_conversation": null,
+  "sugar_item_id": null,
+  "sugar_item_visible": false,
+  "title": "Explain Data Export (16)",
+  "update_time": 1795967773.877855,
+  "voice": null
+}
