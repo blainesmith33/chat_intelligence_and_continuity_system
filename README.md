@@ -1,21 +1,82 @@
 # CICS — Chat Intelligence & Continuity System
 
-CICS is a human-governed conversation intelligence and continuity system. Its purpose is to preserve, retrieve, relate, and evaluate evidence from long-running conversations so that project decisions, requirements, commitments, reversals, unresolved questions, and unfinished work can be recovered with their original context.
+**Preserving intellectual and operational continuity across human–AI collaboration.**
 
-CICS is intended to support continuity across chats, models, machines, and workstreams without allowing generated summaries or model assumptions to silently become authoritative project state. It remains a partially implemented project, not a complete, portable, end-to-end continuity platform. The canonical repository now includes tested configuration/schema foundations, native ChatGPT export ingestion with graph validation, deterministic conversation chunking and retrieval-eligibility policy, and a validated 50-conversation retrieval pilot. The current evidence and boundaries are summarized below and documented in [the implementation status](docs/reconstruction/CICS_IMPLEMENTATION_STATUS.md).
+CICS is a local-first, human-governed intelligence and continuity system designed to address the fragmentation of knowledge, context, decisions, and ongoing work across AI conversations, models, machines, and projects.
 
-## The problem CICS addresses
+Long-running human–AI collaboration generates substantial intellectual and technical knowledge. Requirements evolve, architectures are developed, decisions are revised, implementations are attempted, problems are investigated, and evidence accumulates. Yet conversational AI environments do not inherently preserve the complete continuity of that work.
 
-Long-running technical work becomes fragmented across conversations, handoffs, repositories, machines, and changing model context. Important decisions can be buried or lost; earlier proposals can be mistaken for current decisions; project names and boundaries can be conflated; and instructions or generated code can be reported as completed work without evidence.
+CICS is intended to transform fragmented conversational history into a durable, retrievable, provenance-backed foundation for continuing intellectual and technical work. Its purpose is not merely to recover what was said, but to help establish what was decided, why, by whom, what evidence supported it, whether it remains valid, and what is necessary to continue the work accurately.
 
-CICS is intended to provide durable, local-first access to the underlying conversation evidence and then add continuity capabilities that distinguish:
+CICS uses reusable retrieval infrastructure provided by the separate [Retrieval Augmented Generation System (RAGS)](https://github.com/blainesmith33/retrieval_augmented_generation_system). Retrieval is a foundational capability, not the complete purpose of CICS.
 
-- what a person explicitly decided;
-- what an AI system proposed or inferred;
-- what was actually implemented and supported by artifacts;
-- what changed, was superseded, or remains unresolved.
+**Development status:** partially implemented. Conversation ingestion, deterministic chunking, provenance foundations and a bounded retrieval pilot have been implemented and tested. Higher-level continuity intelligence, authoritative project-state reconstruction, automated context handoffs and complete artifact governance remain development objectives. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the current engineering checkpoint.
 
-The system must preserve provenance and uncertainty rather than manufacture a clean narrative when the source material is incomplete or contradictory.
+## The human–AI continuity problem
+
+Long-running technical work becomes fragmented across conversations, handoffs, repositories, machines and changing model context. The human repeatedly has to reconstruct context that is unavailable to the receiving AI. Important decisions can be buried; earlier proposals can be mistaken for current decisions; project names and boundaries can be conflated; and generated code or instructions can be reported as completed work without evidence.
+
+Search alone cannot establish the significance, authority or current validity of a retrieved statement. A summary can help transfer context, but may omit the correction that invalidates an earlier conclusion. A highly ranked passage can be relevant without containing enough evidence to answer a question.
+
+CICS addresses these distinctions by preserving source evidence and its relationships rather than treating history as an undifferentiated collection of text.
+
+## What CICS is — and is not
+
+| Capability | Generic retrieval or memory alone | Intended CICS |
+|---|---|---|
+| Recover relevant historical information | Core retrieval capability | Foundational capability |
+| Preserve source provenance and conversation relationships | Depends on implementation | Required |
+| Distinguish proposals, decisions and verified work | Not inherent | Required |
+| Track corrections, reversals and unresolved commitments | Not inherent | Continuity objective |
+| Establish authoritative project identity | Not inherent | Governed registry objective |
+| Reconstruct context for continuing work | May supply relevant passages or summaries | Primary objective |
+| Review and promote derived artifacts | Not inherent | Human-governed lifecycle objective |
+
+CICS is not a generic RAG engine, a replacement for engineering source repositories, an autonomous authority over project state, or a claim that all historical conversation content is true. These distinctions describe design intent, not a feature-completion checklist.
+
+## A practical continuity use case
+
+A real manual workflow motivating this architecture is the transfer of technical context between two project conversations: development and validation occur in one conversation; a second conversation needs to understand the project; the human requests a deep reconstruction of the earlier work; repository documentation is updated; and relevant context is transferred into the receiving conversation.
+
+The intended CICS workflow would make this process more systematic:
+
+1. Preserve the original conversation evidence and its provenance.
+2. Retrieve evidence relevant to the receiving task.
+3. Evaluate project identity, chronology, decisions, contradictions and authority.
+4. Assemble a reviewable continuity package with source references, verified state, uncertainty and outstanding work.
+5. Supply the relevant context to the receiving AI, retaining human review and decision authority.
+
+This is a motivating use case, not a demonstration of an implemented automated handoff.
+
+## Conceptual architecture
+
+```mermaid
+flowchart TD
+    H["Human authority: direction, decisions, approval"] --> C
+    subgraph CICS["CICS — intelligence and continuity"]
+        C["Conversation interpretation"] --> I["Decisions, claims, chronology and contradictions"]
+        I --> P["Project identity and continuity reconstruction"]
+        P --> A["Reviewable artifacts and context handoffs"]
+    end
+    C <--> R["RAGS — shared retrieval infrastructure"]
+    R <--> CH["Chat RAG — conversation evidence"]
+    R <--> E["Engineering RAG — separate technical corpus"]
+    K["Authoritative project and internal records"] --> P
+    A --> H
+```
+
+This is a conceptual target architecture, not a deployed topology. The Engineering RAG corpus remains independent; the depicted retrieval relationships represent intended interfaces. Authoritative project records retain their authority independently of retrieval infrastructure.
+
+The intended processing lifecycle is:
+
+1. Preserve source exports and establish stable source identity.
+2. Normalize conversation data while retaining native identifiers, roles, timestamps, graph relationships and provenance.
+3. Segment content deterministically with exact references to originating message spans.
+4. Build indexes and retrieve relevant evidence using shared RAG capabilities.
+5. Interpret evidence for continuity, including decisions, reversals, tasks, commitments, claims, contradictions, timelines and unresolved work.
+6. Relate evidence to authoritative project and repository records.
+7. Produce reviewable artifacts with explicit provenance, status and uncertainty.
+8. Stage, review, approve or reject, and promote artifacts through a governed lifecycle.
 
 ## Core operating principles
 
@@ -37,20 +98,15 @@ CICS work distinguishes three related but separate knowledge domains:
 
 These domains may be linked where justified, but their records, authority, and corpus boundaries must remain explicit. A conversation mentioning a project is evidence about that project; it is not by itself authoritative proof of the project's identity, current implementation state, or ownership.
 
-## Intended architecture and responsibilities
+## Continuity intelligence and project identity
 
-The intended CICS workflow is broader than vector search:
+The intended intelligence layer must distinguish what a human explicitly decided from what an AI proposed or inferred; what was implemented from what was verified; and what remains current from what was superseded. It must preserve contradictory evidence rather than manufacture a clean narrative.
 
-1. Preserve source exports and establish stable source identity.
-2. Parse and normalize conversation data while retaining roles, timestamps, native identifiers, and source provenance where available.
-3. Segment content deterministically, retaining references to the originating conversation and message spans.
-4. Use shared RAG infrastructure to build indexes and retrieve relevant evidence.
-5. Interpret retrieved conversation evidence for continuity: decisions and reversals, tasks and commitments, claims, contradictions, timelines, project identity, aliases, and unresolved work.
-6. Relate conversation evidence to authoritative project/repository records and other approved knowledge.
-7. Produce reviewable artifacts with explicit provenance and status.
-8. Stage, review, approve or reject, and promote artifacts through a governed lifecycle.
+### Project identity and registry
 
-### Shared RAG boundary
+Project identity must be grounded in authoritative evidence such as the user's repository and filesystem organization and explicitly governed registry records. Conversation text, filename pattern matching, or model inference may provide clues, but must not independently establish project identity or merge projects. This distinction became important after earlier text-extraction experiments produced false positives.
+
+## Shared RAGS infrastructure boundary
 
 CICS is a **consumer of reusable RAG capabilities**, not the owner of the generic RAG engine. Generic corpus mechanics, chunk execution, embedding generation, vector-store adapters, retrieval execution, deterministic corpus validation, and reusable build auditing belong in a shared RAG system.
 
@@ -58,15 +114,19 @@ CICS owns its conversation-specific semantics, source interpretation, continuity
 
 The boundary decision is documented in [CICS_RAG_BOUNDARY_DECISION.md](docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md). Some hashing, identity, and schema files currently in this repository were introduced before that boundary was settled; their presence is transitional and does not establish final ownership.
 
-### Project identity and registry
-
-Project identity must be grounded in authoritative evidence such as the user's repository and filesystem organization and explicitly governed registry records. Conversation text, filename pattern matching, or model inference may provide clues, but must not independently establish project identity or merge projects. This distinction became important after earlier text-extraction experiments produced false positives.
-
-### Human/local/cloud collaboration
+## Human, local AI and cloud AI collaboration
 
 The conversations describe a collaboration model in which the user directs the work, local AI supports retrieval and persistent context, and cloud AI contributes reasoning, synthesis, and implementation assistance. The intended interaction includes explicit handoffs, scoped responsibilities, reviewable outputs, and a human-controlled stop/approval point.
 
 This is an architectural direction, not a claim that CICS currently operates an automated multi-model orchestrator. Historical collaboration relied substantially on manual or UI-mediated coordination. A complete automated collaboration loop and its integrations remain unimplemented.
+
+## Relationship to adjacent projects
+
+- **Shared RAG system:** owns reusable corpus processing, embedding, vector-store, retrieval, and corpus-validation infrastructure. CICS is a consumer through a defined interface; the initial shared runtime exists and consumer integration remains separate work.
+- **Engineering RAG:** a separate technical knowledge corpus/system. It can provide technical evidence to CICS, but it is not a CICS subsystem and its corpus should not be absorbed into Chat RAG.
+- **PEIS — Personal Engineering Intelligence System:** a separate governed engineering environment for planning, executing, evaluating, and improving technical work. CICS may provide continuity or knowledge services to PEIS through an explicit interface; a completed integration is not present here.
+- **KGI:** a separate knowledge-governance initiative with conceptual overlap around authoritative records and evidence lifecycle. Ownership and integration should remain explicit rather than assumed.
+- **Other projects discussed in conversations:** subjects represented in the evidence, not automatically CICS components.
 
 ## What currently exists in this repository
 
@@ -82,13 +142,7 @@ The current canonical repository contains tested implementation foundations and 
 
 The chunking and retrieval pilot is a tested foundation, not a complete shared-RAG integration. The generic RAG ownership boundary remains as documented above; implementation placement and interface ownership must be resolved deliberately rather than inferred from current file locations.
 
-## Historical implementation evidence and limitations
-
-The recovered conversations document several historical implementation efforts, including local chat parsing/chunking, embedding generation, Qdrant indexing and retrieval, engineering-corpus experiments, artifact-governance utilities, and deterministic corpus-control work. They also document changing corpus counts, integration defects, machine-specific paths, incomplete work, rejected approaches, and differences between intended architecture and delivered behavior.
-
-Reported historical counts and demonstrations are tied to particular points in time and should not be treated as the current state of this checkout or as proof of a reproducible deployment. The reconstruction documents distinguish direct implementation evidence, user reports, architectural decisions, and unresolved claims.
-
-## Current implementation checkpoint (2026-12-08)
+## Current implementation and validation — 2026-12-08
 
 | Area | Evidence |
 |---|---|
@@ -105,23 +159,13 @@ Reported historical counts and demonstrations are tied to particular points in t
 
 CICS remains partially implemented. The bounded pilot demonstrates ingestion through retrieval, not a production-ready continuity platform or automated governed project-state extraction. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for detailed measurements, lineage, replay and limitations. Historical reconstruction documents remain historical evidence.
 
-## December 8, 2026 — shared runtime handoff
+The CICS implementation checkpoint is commit `663a1ef`. RAGS has an initial extracted Python runtime at checkpoint `fe54a6e`, including windowed BGE embedding, SQLite FTS5 lexical search, persistent local Qdrant exact dense retrieval and reciprocal rank fusion. Shared-package test execution, byte-equivalence replay and consumer integration remain pending. The current environment blocker and detailed replay accounting are recorded in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
-CICS implementation commit `663a1ef` is on `main` and includes v3 language-aware chunking, retrieval metadata and adaptive source context. The expanded private pilot processed 50 of 880 conversations, 4,174 chunks and 4,980 embedding windows; 311 CICS tests passed. The reported persistent replay bundle is approximately 94 MB and was reported byte-equivalent in the development session; this documentation update did not independently rerun it. Core artifact accounting is 70.1 MB, a different scope from the bundle total.
+## Limitations and development roadmap
 
-[RAGS](https://github.com/blainesmith33/retrieval_augmented_generation_system) now has an initial extracted Python runtime (checkpoint `fe54a6e`): BGE windowed embedding, SQLite FTS5 lexical search, persistent local Qdrant exact dense retrieval and reciprocal rank fusion. It is no longer merely a donor inventory. Consumer integration, shared-package test execution and byte-equivalence replay remain pending. The latest local session encountered Python 3.14 dependency/import trouble in the vector-store test; lexical search passed, Python 3.12 and uv were not available, and environment setup was constrained by download bandwidth. No successful shared-runtime test run is claimed.
+The immediate gate is to establish a compatible isolated RAGS environment, execute shared tests and compare sealed donor replay outputs before consumer integration. Evidence sufficiency must then be evaluated on fresh supported and unsupported questions, retaining wider keyword as a comparator and measuring adaptive context cost. Retrieval success does not establish answer correctness. Full-corpus processing remains pending and is not authorized by the bounded pilot alone.
 
-The next gate is to establish a compatible isolated environment, run shared tests, replay the sealed donor artifacts through RAGS and compare outputs, then evaluate evidence sufficiency on fresh supported and unsupported questions. Wider keyword is a required comparator; adaptive context helps code and separated corrections but costs more context. Full-corpus processing remains pending, not authorized by the pilot alone.
-
-## Relationship to adjacent projects
-
-- **Shared RAG system:** owns reusable corpus processing, embedding, vector-store, retrieval, and corpus-validation infrastructure. CICS is a consumer through a defined interface; the initial shared runtime exists and consumer integration remains separate work.
-- **Engineering RAG:** a separate technical knowledge corpus/system. It can provide technical evidence to CICS, but it is not a CICS subsystem and its corpus should not be absorbed into Chat RAG.
-- **PEIS — Personal Engineering Intelligence System:** a separate governed engineering environment for planning, executing, evaluating, and improving technical work. CICS may provide continuity or knowledge services to PEIS through an explicit interface; a completed integration is not present here.
-- **KGI:** a separate knowledge-governance initiative with conceptual overlap around authoritative records and evidence lifecycle. Ownership and integration should remain explicit rather than assumed.
-- **Other projects discussed in conversations:** subjects represented in the evidence, not automatically CICS components.
-
-## Current reconstruction priorities
+### Broader reconstruction and development priorities
 
 The repository's reconstruction work identifies the following priorities:
 
@@ -136,11 +180,23 @@ The repository's reconstruction work identifies the following priorities:
 
 These are reconstruction and development priorities, not assertions that the capabilities are already implemented.
 
-## Development and authorship context
+## Historical implementation evidence and limitations
 
-The recovered records show the user defining project objectives, architecture boundaries, preservation requirements, machine roles, governance expectations, and acceptance criteria, while using AI systems extensively for implementation assistance, troubleshooting, analysis, and documentation. The records also show the user correcting project attribution, rejecting unsupported completion claims, and requiring evidence before historical work is treated as current capability.
+The recovered conversations document several historical implementation efforts, including local chat parsing/chunking, embedding generation, Qdrant indexing and retrieval, engineering-corpus experiments, artifact-governance utilities, and deterministic corpus-control work. They also document changing corpus counts, integration defects, machine-specific paths, incomplete work, rejected approaches, and differences between intended architecture and delivered behavior.
 
-This is best described as a human-directed, AI-assisted engineering effort. The repository should distinguish user-approved decisions from AI-generated proposals and should not imply that every implementation detail was independently authored by the user.
+Reported historical counts and demonstrations are tied to particular points in time and should not be treated as the current state of this checkout or as proof of a reproducible deployment. The reconstruction documents distinguish direct implementation evidence, user reports, architectural decisions, and unresolved claims.
+
+## Documentation hierarchy
+
+| Document | Responsibility |
+|---|---|
+| README.md | Project identity, purpose, architecture and concise implementation checkpoint |
+| [PROJECT_STATUS.md](PROJECT_STATUS.md) | Current implementation, validation, benchmarks, blockers and next gates |
+| [Project reconstruction](docs/reconstruction/CICS_PROJECT_RECONSTRUCTION.md) | Origins, evolution and recovered project intent |
+| [Architecture reconstruction](docs/reconstruction/CICS_ARCHITECTURE_RECONSTRUCTION.md) | Architectural evidence and historical decisions |
+| [Implementation reconstruction](docs/reconstruction/CICS_IMPLEMENTATION_STATUS.md) | Historical implementation evidence and limitations |
+| [Evidence index](docs/reconstruction/CICS_EVIDENCE_INDEX.md) | Traceability to supporting source material |
+| [RAG boundary decision](docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md) | Ownership and separation between CICS and shared RAG |
 
 ## Repository guide
 
@@ -158,3 +214,13 @@ This is best described as a human-directed, AI-assisted engineering effort. The 
 - [Recovered conversation exports](extracted_chats/)
 
 The `extracted_chats/` directory preserves the recovered Markdown exports and associated raw JSON archives used to reconstruct project intent, decisions, implementation history, and unresolved questions.
+
+## Development and authorship context
+
+The recovered records show the user defining project objectives, architecture boundaries, preservation requirements, machine roles, governance expectations, and acceptance criteria, while using AI systems extensively for implementation assistance, troubleshooting, analysis, and documentation. The records also show the user correcting project attribution, rejecting unsupported completion claims, and requiring evidence before historical work is treated as current capability.
+
+This is best described as a human-directed, AI-assisted engineering effort. The repository should distinguish user-approved decisions from AI-generated proposals and should not imply that every implementation detail was independently authored by the user.
+
+---
+
+**Retrieval makes historical knowledge accessible. Intelligence makes it interpretable. Governance establishes its authority. Continuity makes it useful for carrying work forward.**
