@@ -1,6 +1,14 @@
 # PROJECT_STATUS — Chat Intelligence and Continuity System
 
-Verified on 2026-12-08 (America/Phoenix) from the `main` checkout at `8f9a9ac`, with the implementation changes described below in the working tree.
+Pilot verified on 2026-12-08 (America/Phoenix) from `8f9a9ac` with implementation changes subsequently committed to `main` as `663a1ef`. Documentation updated after the shared runtime checkpoint `fe54a6e`.
+
+## December 8, 2026 — shared runtime handoff
+
+CICS implementation commit `663a1ef` is on `main` and includes v3 language-aware chunking, retrieval metadata and adaptive source context. The expanded private pilot processed 50 of 880 conversations, 4,174 chunks and 4,980 embedding windows; 311 CICS tests passed. The reported persistent replay bundle is approximately 94 MB and was reported byte-equivalent in the development session; this documentation update did not independently rerun it. Core artifact accounting is 70.1 MB, a different scope from the bundle total.
+
+[RAGS](https://github.com/blainesmith33/retrieval_augmented_generation_system) now has an initial extracted Python runtime (checkpoint `fe54a6e`): BGE windowed embedding, SQLite FTS5 lexical search, persistent local Qdrant exact dense retrieval and reciprocal rank fusion. It is no longer merely a donor inventory. Consumer integration, shared-package test execution and byte-equivalence replay remain pending. The latest local session encountered Python 3.14 dependency/import trouble in the vector-store test; lexical search passed, Python 3.12 and uv were not available, and environment setup was constrained by download bandwidth. No successful shared-runtime test run is claimed.
+
+The next gate is to establish a compatible isolated environment, run shared tests, replay the sealed donor artifacts through RAGS and compare outputs, then evaluate evidence sufficiency on fresh supported and unsupported questions. Wider keyword is a required comparator; adaptive context helps code and separated corrections but costs more context. Full-corpus processing remains pending, not authorized by the pilot alone.
 
 ## Current checkpoint
 
@@ -8,7 +16,7 @@ CICS expanded the personal ChatGPT pilot to **50 conversations and 4,174 chunks*
 
 The full suite passed **311 tests**, up from the reproduced baseline of 309. The prior ten-question ranking report reproduced byte for byte before expansion. The expanded run reused the validated ingestion, v3 chunking, embedding, and vector index contracts.
 
-The shared [Retrieval Augmented Generation System checkout](../retrieval_augmented_generation_system/README.md) remains an architecture and donor inventory repository. The pilot used its manifest-to-embedding-to-vector-store design with ONNX Runtime, Tokenizers, and Qdrant Client. Its small orchestration scripts live with the private pilot. CICS owns conversation classification and adjacent-context policy under the [RAG boundary decision](docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md).
+The shared [Retrieval Augmented Generation System checkout](../retrieval_augmented_generation_system/README.md) was an architecture and donor inventory repository at the pilot checkpoint; an initial executable runtime has since been extracted. The pilot used its manifest-to-embedding-to-vector-store design with ONNX Runtime, Tokenizers, and Qdrant Client. Its small orchestration scripts live with the private pilot. CICS owns conversation classification and adjacent-context policy under the [RAG boundary decision](docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md).
 
 ## Verified inputs and November pilot
 
