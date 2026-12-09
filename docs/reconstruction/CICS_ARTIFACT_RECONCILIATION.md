@@ -46,3 +46,13 @@ The current repository preserves R1 artifact utilities, R2 retrieval/registry sc
 - Review recovered specifications with human authority before canonical promotion or implementation.
 
 No new executable implementation or schema is authorized by this inventory. The audit is incomplete; this document is a durable checkpoint, not a certification of completeness.
+
+## Initial screening checkpoint — 141/141
+
+All 141 Markdown exports have now been fetched and screened in sequential batches (16 batches, tree order). This was targeted line-pattern screening, not exhaustive semantic reading; negative matches do not establish absence. Both numbered 36 exports were included separately.
+
+Additional follow-up evidence: Explain Data Export (2), proposed adapter contract; (31), (32), (34), (41), contract gaps and stale status; both (36), configuration policy; (52), (54), graph/message requirements and edge identity conflict; (61), (62), manifest metadata; (72), (73), remaining chunking contract question; (81), (82), source-span contract; (87), (88), graph_record_v1.json naming discrepancy; (89), chunk lineage; Hand-Off Validation, Contract Execution Mode; System Scale Evolution, explicitly missing Retrieval Contract and unresolved formal specifications. Compare against current implementation and RAGS before disposition.
+
+Explicit creation references for graph schemas and validation, ingestion and schema registry, manifest and chunk manifest modules and tests correspond to existing tree entries. Historical artifact_input.py, parse_and_write.py and canonical_control_layer_config.json are preserved in donor snapshots. No additional confirmed missing standalone implementation file was established by the screening alone.
+
+Initial screening gate complete; semantic review, candidate disposition, raw branch checks, adjacent repository comparison and recovery remain open.
