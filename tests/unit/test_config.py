@@ -307,3 +307,21 @@ def test_processing_policy_projection_composes_subsystem_projections(
         "embeddings": config.embedding_policy_projection(),
         "vector_store": config.vector_store_policy_projection(),
     }
+
+
+def test_section_language_policy_has_distinct_identity_and_caps(tmp_path: Path) -> None:
+    config_path = tmp_path / "cics.toml"
+    config_path.write_text(VALID_CONFIG, encoding="utf-8")
+    legacy = load_config(config_path).chunking_policy_hash()
+    config_path.write_text(
+        VALID_CONFIG.replace('chunker_version = "1"', 'chunker_version = "2"'),
+        encoding="utf-8",
+    )
+    config = load_config(config_path)
+    policy = config.chunking_policy_projection()
+    assert config.chunking_policy_hash() != legacy
+    assert policy["policy_schema_version"] == 2
+    assert policy["section"]["source"] == "document.metadata.corpus_section"
+    assert policy["language"]["technical_max_codepoints"] == 2500
+    assert policy["language"]["technical_max_overlap"] == 250
+    assert policy["overlap"]["scope"] == "within_oversized_source_blocks"

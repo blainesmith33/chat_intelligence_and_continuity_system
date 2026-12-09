@@ -4,6 +4,13 @@ from __future__ import annotations
 
 from typing import Any
 
+from cics.corpus.chat_blocks import (
+    CODE_MAX_CODEPOINTS,
+    CODE_MAX_OVERLAP,
+    LITERAL_EXAMPLE_CHUNKER_VERSION,
+    SECTION_LANGUAGE_CHUNKER_VERSIONS,
+    UNCLASSIFIED_SECTION,
+)
 from cics.provenance.hashing import hash_canonical_json
 from cics.corpus.retrieval_policy import build_retrieval_policy_projection
 
@@ -21,7 +28,7 @@ def build_chunking_policy_projection(
 ) -> dict[str, Any]:
     """Build the complete, canonicalizable chunking policy projection."""
 
-    return {
+    projection = {
         "policy_schema_id": POLICY_SCHEMA_ID,
         "policy_schema_version": POLICY_SCHEMA_VERSION,
         "chunker_id": chunker_id,
@@ -65,6 +72,47 @@ def build_chunking_policy_projection(
             "reason": "no_active_branch",
         },
     }
+
+
+    if chunker_version in SECTION_LANGUAGE_CHUNKER_VERSIONS:
+        code_maximum = min(CODE_MAX_CODEPOINTS, max_chunk_codepoints)
+        projection.update(
+            policy_schema_id="cics.hybrid_chunking_policy.v2",
+            policy_schema_version=2,
+            section={
+                "source": "document.metadata.corpus_section",
+                "missing": UNCLASSIFIED_SECTION,
+                "missing_status": "needs_review",
+            },
+            language={
+                "strategy": "markdown_fences_and_conservative_snippet_detection",
+                "prose_bucket": "prose",
+                "fence_labels": "declared_label_with_alias_normalization",
+                "unlabeled_fences": "conservative_snippet_or_needs_review",
+                "order": "contiguous_source_order",
+                "technical_max_codepoints": code_maximum,
+                "technical_max_overlap": min(
+                    max_overlap_codepoints, CODE_MAX_OVERLAP, code_maximum - 1
+                ),
+            },
+            oversized_turn_handling={
+                "strategy": "split_at_language_and_message_boundaries_then_within_blocks",
+                "prose_boundary_preference": ["paragraph", "sentence", "line", "word"],
+                "technical_boundary_preference": ["line"],
+                "fallback": "codepoint",
+            },
+            overlap={
+                "maximum_codepoints": max_overlap_codepoints,
+                "scope": "within_oversized_source_blocks",
+                "continuation_preference": ["structural_boundary", "codepoint_for_hard_split"],
+            },
+        )
+        projection["segmentation"]["strategy"] = "section_then_language_and_conversational_turns"
+    if chunker_version == LITERAL_EXAMPLE_CHUNKER_VERSION:
+        projection["language"]["unlabeled_fences"] = (
+            "conservative_snippets_and_literal_file_examples_or_needs_review"
+        )
+    return projection
 
 
 def chunking_policy_hash(projection: dict[str, Any]) -> str:

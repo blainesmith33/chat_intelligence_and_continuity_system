@@ -1,11 +1,158 @@
-# PROJECT_STATUS — chat_intelligence_and_continuity_system
+# PROJECT_STATUS — Chat Intelligence and Continuity System
 
-Reviewed: 2026-12-08.
+Verified on 2026-12-08 (America/Phoenix) from the `main` checkout at `8f9a9ac`, with the implementation changes described below in the working tree.
 
-## Current state and next work
+## Current checkpoint
 
-Partial canonical Python implementation with configuration, 12 schemas, native export ingestion, graph validation, provenance and deterministic chunking. Detailed status records 28 exports validated, single-conversation pilot 236 messages (169 eligible, 67 excluded), 113 chunks and 294 tests passing on 2026-11-29 at a34e334. These results were not rerun. Donor snapshots are historical, not canonical runtime. Next: chunk-quality audit, corpus orchestration, shared RAG interface, authoritative project registry and continuity extraction. Canonical embeddings/vector loading and end-to-end retrieval remain incomplete. See docs/reconstruction/CICS_IMPLEMENTATION_STATUS.md.
+CICS expanded the personal ChatGPT pilot to **50 conversations and 4,174 chunks**. Retrieval rankings degraded on some previously evaluated questions, while a new independent set showed strong retrieval of supported evidence using wider keyword context. Adaptive hybrid retrieval recovered the previously missed Python implementation and a correction across turns. All tested methods still returned ranked hits for all six unsupported questions. **Full-corpus processing remains pending.**
 
-## Verification scope
+The full suite passed **311 tests**, up from the reproduced baseline of 309. The prior ten-question ranking report reproduced byte for byte before expansion. The expanded run reused the validated ingestion, v3 chunking, embedding, and vector index contracts.
 
-Static repository tree and README review; historical results are not independently reproduced. No runtime tests, implementation changes or lifecycle approvals performed. See [README.md](README.md) for detailed context.
+The shared [Retrieval Augmented Generation System checkout](../retrieval_augmented_generation_system/README.md) remains an architecture and donor inventory repository. The pilot used its manifest-to-embedding-to-vector-store design with ONNX Runtime, Tokenizers, and Qdrant Client. Its small orchestration scripts live with the private pilot. CICS owns conversation classification and adjacent-context policy under the [RAG boundary decision](docs/reconstruction/CICS_RAG_BOUNDARY_DECISION.md).
+
+## Verified inputs and November pilot
+
+- The supplied `/run/media/deck/20_TB` mount was absent. The CICS checkout, shared RAG checkout, `chat_exports`, and `project_data` were verified under `/run/media/deck/WD5T/data_archive`.
+- The native OpenAI export has nine JSON shards with a total of 880 conversation objects. Each retains the conversation identifier, mapping graph, and current node. The read-only `ChatGPT-Readable/Index/chatgpt_archive.sqlite` holds 880 conversations, 64,804 node rows, and 43,926 FTS rows. All 880 conversation IDs matched the native export, and 28 cross-shard sample objects matched their deserialized SQLite `raw_json` and graph counts. All five pilot objects were also verified against SQLite. The pilot read the exact object bytes from the original shards and recorded the shard, array index, byte range, and object hash for each conversation.
+- The November 29 chunk manifest on `/run/media/deck/blAIne-476GB-SAM` passed read-only validation and rebuilt byte for byte under v1 from the archived 732,508-byte conversation export. It contained 113 chunks from 169 eligible messages and had 35 internal cuts, including 17 through alphanumeric text and 34 inside source lines. The source spans had zero overlap, and all chunks lacked section and language metadata.
+
+## Section and language implementation
+
+- The [canonical chunker](src/cics/corpus/chunking.py) keeps active-branch selection, fail-closed eligibility, source order, compatible turn packing, exact Unicode source spans, and the existing identity and manifest contracts. The example configuration selects v3. Versions 1 and 2 remain available for historical rebuilds.
+- Version 2 resolves the conversation section from explicitly assigned `document.metadata.corpus_section` before classifying message spans. The pilot supplied three existing archive folder labels corroborated by matching native IDs. The other two conversations received `unclassified` with review status. These are organizational labels.
+- [Language segmentation](src/cics/corpus/chat_blocks.py) keeps supported Markdown fences, delimiters, and indentation in their source spans. It normalizes declared language aliases and applies conservative snippet detection to unlabeled text. Ordinary prose has a `prose` bucket without a natural-language prediction. Unknown unlabeled fences stay reviewable.
+- At the pilot settings, prose uses a 4,000-codepoint cap and up to 400 codepoints of within-block overlap. Technical blocks use 2,500 and 250 respectively. Oversized prose prefers paragraph, sentence, line, or word boundaries. Oversized technical blocks prefer lines, with a codepoint fallback. Overlap stays within a source block. Technical fragments retain their original block offsets and fence status. The [versioned policy projection](src/cics/corpus/chunking_policy.py) records the limits and segmentation rules.
+
+## Prior v2 pilot quality
+
+| Check | Verified result |
+|---|---|
+| Size and density | v1 produced 298 chunks on the same five native objects. v2 produced 1,609, with a median of 101 codepoints and 593 chunks below 64. The sample deliberately included long code-heavy conversations, branched conversations, prose, and a shorter troubleshooting thread. |
+| Section coverage | Three source folder labels accounted for 499 chunks. Two conversations lacked a corroborating folder assignment and accounted for 1,110 unclassified chunks. |
+| Language coverage | 776 prose, 249 Bash, 201 fenced text, 174 Python, 172 other, 24 JSON, 12 config, and 1 YAML. The 172 `other` chunks need label review. Spot inspection confirmed Python, YAML, shell commands, JSON examples, and prose. Some source-declared Bash fences contain terminal output, and some source-declared JSON examples contain placeholders. Declared labels are evidence of author formatting. |
+| Code integrity and overlap | 656 fenced blocks detected. Of these, 648 fit intact and eight required fragmentation. One source fence was unclosed. Twelve mid-line cut or overlap offsets were traced to six oversized single-line JSON blocks. Exact coverage checks measured 35,455 repeated source codepoints across the full pilot. |
+| Retrieval suitability | Six sample-derived SQLite FTS5 probes returned the expected conversation and language at rank one and reconstructed the result from its source spans. They covered prose, Bash, Python, JSON, and YAML. Short prompts and technical fragments can require adjacent chunks for interpretation. Held-out semantic relevance and vector retrieval remain unverified. |
+
+## v3 chunk quality and adjacent context
+
+- Audited all **593** short chunks. The set contains 341 complete fences, 243 prose segments at language boundaries, eight complete inferred snippets, and one whole message. Of the short prose segments, 208 had heading or introduction markers. Complete commands, filenames, and brief code or configuration examples can be useful on their own. Introductions and brief responses often need neighbors. The audit found zero short same-language split tails, and v3 retained the original boundaries.
+- Reviewed the **172** unknown labels. v3 corrected 17 literal filenames, paths, directories, or copy locations to `text` and two clear file commands to `bash`. The remaining 153 include quantities and progress output, diagrams and templates, and prose or mixed literals lacking enough evidence for a specific technical label. All 1,609 content strings, source spans, section labels, and ordinals matched v2.
+- [Adjacent context](src/cics/corpus/retrieval_context.py) returns original chunk records in ordinal order and stops at a gap or section boundary within one conversation. The audit checked all 1,609 windows at a radius of two, including 1,492 with multiple original language labels and 20 clipped at conversation edges. Valid source order and source spans were preserved in every window.
+
+## Prior bounded semantic retrieval
+
+The pilot used the pinned quantized BGE small English model on CPU through ONNX Runtime 1.22.0. It generated 1,609 normalized 384-dimensional float32 vectors. The 183 chunks over the model's 510-content-token allowance were embedded in overlapping token windows and pooled back to one vector per source chunk. Inference covered 1,839 document windows and 12 query windows. All embedding rows and Qdrant payloads passed schema validation and bind to canonical chunk IDs and content hashes. Qdrant Client 1.15.1 reopened the persistent exact-cosine collection and checked every point. Its top-ten query scores matched independent cosine calculations. [BGE model card](https://huggingface.co/BAAI/bge-small-en-v1.5)
+
+The 12 questions were drafted from user-turn summaries before ranking and covered concepts, decisions, code, and surrounding context. Evidence judgments were frozen before scoring. A hit requires a single ranked result to contain all evidence required by a predeclared evidence path. Each expanded result includes up to two neighboring chunks on each side of its anchor.
+
+| Retrieval method | Hit@1 | Hit@5 | Hit@10 | MRR@10 | Complete evidence across the top 5 combined |
+|---|---:|---:|---:|---:|---:|
+| SQLite FTS5 keyword | 1/12 | 1/12 | 1/12 | 0.0833 | 1/12 |
+| Keyword with adjacent context | 3/12 | 5/12 | 5/12 | 0.3194 | 5/12 |
+| Qdrant dense cosine | 0/12 | 1/12 | 2/12 | 0.0509 | 2/12 |
+| Dense with adjacent context | 1/12 | 3/12 | 5/12 | 0.1730 | 4/12 |
+
+Dense search recovered a paraphrased governance question that keyword search missed. Adjacent context recovered evidence split between prose and configuration and between a tentative wording and a later correction. Both methods missed complete evidence for five questions. The dense method missed the correct conversation entirely for one correction, and both methods surfaced execution-output JSON for a question that asked for the Python implementation. Widening the context radius to four improved top-five hits to 6/12 for keyword and 4/12 for dense, with the same five questions still incomplete across both methods. Per-query expectations, rankings, scores, evidence coverage, and source references are in the private report.
+
+## Hybrid retrieval and source-aware context
+
+The shared RAG checkout documents hybrid search, ranking, reranking, filtering, and adjacency as reusable capabilities. Its donor inventory describes earlier RRF experiments and the checkout contains no runnable shared engine or cross-encoder. The private comparison adapter reuses SQLite FTS5, the preserved local Qdrant collection, and Qdrant Client's existing reciprocal-rank fusion. CICS supplies [source-aware context](src/cics/corpus/retrieval_context.py) and [retrieval content types](src/cics/corpus/retrieval_metadata.py). Context follows the original technical block, source message, or active-branch turn and can include immediate neighbors. It preserves conversation, section, original chunk order, language labels, and source spans. [Qdrant hybrid query documentation](https://qdrant.tech/documentation/search/hybrid-queries/)
+
+Verified the model and tokenizer hashes, prior embedding and manifest hashes, query-only instruction, 512-token input handling, normalized 384-dimensional outputs, and exact cosine scores against the Qdrant hits. Singleton encoding had at least 0.995 cosine with its sealed batch vector and shared 9.5 of ten dense candidates on average in development and 9.3 on the independent set. This model produced useful semantic candidates and showed limited precision on the development questions as a standalone retriever. The comparisons use the same sealed query vectors across configurations. [BGE model card](https://huggingface.co/BAAI/bge-small-en-v1.5)
+
+The independent search included 93 chunks from the five new personal conversations and all 1,609 original chunks as distractors. Questions, judgments, corpus selection, and the selected configuration were frozen before independent rankings. A hit requires complete evidence within one result window. Candidate coverage measures the mean fraction of required evidence groups found in the best predeclared path over up to 80 keyword and 80 dense candidates. Latency is the median local search and context lookup with query embedding included for dense and hybrid methods. Context size is mean returned source codepoints per top-five result.
+
+| Data and method | Hit@1 | Hit@5 | Hit@10 | MRR@10 | Mean candidate coverage | Mean context codepoints | Median ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Development keyword | 1/12 | 1/12 | 1/12 | .0833 | 66.7% | 1,059 | 1.0 |
+| Development dense | 0/12 | 1/12 | 2/12 | .0509 | 70.8% | 1,948 | 15.7 |
+| Development hybrid RRF | 1/12 | 2/12 | 2/12 | .1111 | 87.5% | 1,509 | 16.9 |
+| Development hybrid and source context | 2/12 | 7/12 | 7/12 | .3472 | 87.5% | 6,437 | 16.9 |
+| Development hybrid with contextual reranking | 4/12 | 7/12 | 7/12 | .4028 | 87.5% | 6,880 | 25.9 |
+| Independent keyword, two neighbors per side | 7/10 | 8/10 | 9/10 | .7325 | 80.0% | 7,156 | 1.1 |
+| Independent dense, two neighbors per side | 6/10 | 9/10 | 9/10 | .7033 | 90.0% | 9,681 | 19.4 |
+| Independent dense, four neighbors per side | 7/10 | 9/10 | 10/10 | .7633 | 90.0% | 14,131 | 19.4 |
+| Independent hybrid with contextual reranking | 7/10 | 9/10 | 9/10 | .7667 | 90.0% | 9,176 | 30.0 |
+
+Each base leg found a complete raw evidence path for seven or eight development questions respectively. Their union found complete paths for ten. The original Python implementation query exposed a ranking and content-type problem. Its JSON and Python language labels were correct. Both deeper candidate legs retrieved Python evidence, while typed execution-output JSON dominated their first results. Metadata promoted implementation chunks, and contextual reranking moved the first complete implementation window from fused rank 25 to rank 16. The top-ten miss remains. The independent hybrid missed the question requiring two separated memory estimates. Wider dense context recovered it at rank ten. The private diagnosis records all twelve development queries and the labeled end-to-end rankings.
+
+## Retrieval quality artifacts and replay
+
+The private bundle is in `/run/media/deck/WD5T/data_archive/project_data/cics-retrieval-quality-2026-12-08`. It includes `REPLAY.md`, `DIAGNOSIS.md`, both sets of scores, the freeze and selection receipts, the independent chunk and vector manifests, and its local Qdrant collection. A separate native replay reproduced the independent chunk manifest, document and query embeddings, payloads, dense ranks, and both comparison reports byte for byte. Timing measurements are recorded separately.
+
+## Expanded sample, lineage, and retrieval
+
+The sample retained all ten previously evaluated conversations. It added twelve sources for new questions and 28 distractors using archive node counts, text characteristics, fence labels, execution markers, and revision markers. It includes 16 short, 21 medium, and 13 long conversations by archive node count. Seventeen used multiple explicit fence labels. Forty-six had at least one broad revision marker and eight had execution-output markers. These markers guided sampling. Seven conversations inherited existing archive folder labels, with the rest unclassified. The twelve source conversations and their questions were selected without reference to their rankings.
+
+Canonical processing preserved 2,913 parsed messages and verified complete codepoint coverage of all 2,033 retrieval-eligible messages. The seven manifests and upstream relationships validated. All 4,174 embeddings and Qdrant payloads bind to the existing chunk and source contracts. The collection reopened with every point and exact cosine checks passed. The 22 previous queries retained their sealed query vectors. The new benchmark and comparison methods were frozen before its rankings ran.
+
+[Adaptive source context](src/cics/corpus/retrieval_context.py) uses the active-branch turn map and ranked evidence from the same conversation and section. It can join separated turns or include fragments from an original code block under a 12-chunk and 16,500-codepoint budget. Each returned record preserves its language, source offsets, and original position. The Python implementation query reached rank eight with adaptive context while fixed hybrid and wider dense missed it in their top ten. Its accepted Python fragments occur within the original code block. Typed execution-output JSON is distinct from implementation evidence, and the observed JSON and Python language labels were correct. The prior memory correction also reached rank two with adaptive context.
+
+### Effect of a larger candidate corpus
+
+| Prior benchmark | Method | Earlier Hit@5 | Expanded Hit@5 | Earlier MRR@10 | Expanded MRR@10 |
+|---|---|---:|---:|---:|---:|
+| Development, 12 questions | Wider dense | 4/12 | 4/12 | .2619 | .2272 |
+| Development, 12 questions | Previous hybrid | 7/12 | 5/12 | .4028 | .3188 |
+| Prior independent, 10 questions | Wider dense | 9/10 | 9/10 | .7633 | .6867 |
+| Prior independent, 10 questions | Previous hybrid | 9/10 | 9/10 | .7667 | .6733 |
+
+With the original 1,702 passage vectors held fixed in a diagnostic index, expanded previous-hybrid top-five performance was 4/12 on development and 9/10 on the prior independent set. Additional competitors affected the rankings even with the original passage vectors preserved. Fresh batch embeddings for the same old passage IDs had mean cosine .99638 and minimum .96901 against the earlier vectors.
+
+### New frozen 30-question evaluation
+
+There are 24 supported and six unsupported questions. A hit requires complete evidence in one ranked context. Candidate coverage is the average fraction of evidence groups covered by the best declared path in the raw candidate pool. Each leg searches up to 80 candidates. Context size is mean returned codepoints per top-five result on the supported cases. Latency includes query embedding for semantic methods and excludes initialization and scoring.
+
+| Method | Hit@1 | Hit@5 | Hit@10 | Candidate coverage | Complete evidence across top 5 | Context codepoints | Median ms |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Keyword | 13/24 | 14/24 | 15/24 | 91.0% | 14/24 | 1,770 | 1.9 |
+| Dense | 11/24 | 15/24 | 15/24 | 88.2% | 18/24 | 1,947 | 20.6 |
+| Wider keyword | 20/24 | 24/24 | 24/24 | 91.0% | 24/24 | 9,749 | 1.9 |
+| Wider dense | 19/24 | 22/24 | 23/24 | 88.2% | 22/24 | 11,321 | 20.6 |
+| Previous hybrid | 19/24 | 23/24 | 24/24 | 92.4% | 23/24 | 8,057 | 30.7 |
+| Adaptive hybrid | 21/24 | 23/24 | 23/24 | 92.4% | 23/24 | 10,524 | 41.6 |
+
+Adaptive improved first-rank coverage over the previous hybrid, used more context, and lost one top-ten hit. Wider keyword was the strongest top-five and top-ten configuration for this set. All configurations returned hits for all six unsupported questions. Their dense top scores overlapped supported scores, and the current retrieval modes have no evidence-sufficiency rejection. The reports and diagnosis include exact per-query rankings, sources, residual failures, and the frozen judgments.
+
+### Measured build and full-corpus estimates
+
+Embedding 4,174 chunks through 4,980 document windows took **222.1 seconds** on CPU, or **18.8 chunks/s**, with about **1.12 GiB** peak resident memory. Qdrant build, reopen, and verification took **4.15 seconds**, about **1,007 points/s**, with about **238 MiB** peak resident memory. The exact-cosine Qdrant store used **19.7 MB**, the float32 matrix **6.4 MB**, canonical manifests **28.3 MB**, source relations **8.9 MB**, and the in-memory FTS5 database allocated **5.6 MB**. Core persistent artifacts total **70.1 MB**.
+
+Linear scaling by archive conversation count and by archive node rows gives planning scenarios of **73,000–93,000 chunks**, **65–82 minutes** of CPU embedding, **73–92 seconds** of local index build and verification, and **1.23–1.56 GB** of core persistent artifacts, plus roughly **99–125 MB** of FTS5 allocation. The archive node ratio uses 64,804 SQLite node rows as a workload proxy. These are projections from the bounded sample. Full-scale memory, exact-search latency, variance in eligible text length, and readiness for a persistent shared service remain unmeasured.
+
+## Expanded artifacts and replay
+
+The private bundle is in `/run/media/deck/WD5T/data_archive/project_data/cics-expanded-pilot-2026-12-08`. Its `REPLAY.md` covers selection, canonical ingestion, embedding, Qdrant, and both benchmarks. It includes the evaluation freeze, per-query reports, diagnosis, resource receipt, and local vector store. The expanded chunk manifest BLAKE3 is `56ca66c991ff16f6cd0de0ac46209b94ce2e23e67dc67f80e6b7cef900185dab`. The embedding build is `emb_d5580e08b1d726b9d2152ca00ea2e3aaf9bbe419c56af8a62a7ecec8c296fcfe`.
+
+## Next execution checkpoint
+
+Keep the evaluation sets sealed. The next bounded shared RAG checkpoint is evidence-sufficiency evaluation on a fresh supported and unsupported set, with wider keyword as a comparator and adaptive reconstruction tested for code and separated corrections. Measure search latency and memory at another bounded corpus size before any full-corpus build. Unsupported retrieval, legacy rank degradation, and adaptive context cost remain the principal readiness blockers.
+
+## v3 semantic pilot artifacts and replay
+
+The private bundle is in `/run/media/deck/WD5T/data_archive/project_data/cics-semantic-pilot-2026-12-08`. Use its `REPLAY.md` from the CICS checkout. It documents replaying the chunk build and running offline inference, manifest binding, Qdrant loading, and evaluation in a fresh directory. The bundle contains the manifests, pinned model files, question and judgment sets, short-chunk and language review records, vector matrices, Qdrant collection, and retrieval report.
+
+The v3 chunk manifest BLAKE3 is `5b0414758e1eecd24b9915df2cbb779bda7b99625e3c44069cad9844bc674ff3`. The embedding build is `emb_20b71a67d8c31fac6646ca2c2ea78e5ad377ae26f8aaada72eb6fed937136717`. The vector matrix BLAKE3 is `4b1de881c43e44cca2eec477ed3c82f39c2208f9b907574e49f3fe8572049736`.
+
+A second run built from separately replayed v3 chunks and a fresh Qdrant collection. The document embeddings, query embeddings, embedding manifest, vector payloads, dense rankings, and complete retrieval report matched byte for byte.
+
+## Prior v2 pilot artifact and replay
+
+The private bundle is in `/run/media/deck/WD5T/data_archive/project_data/cics-chat-pilot-2026-12-08`. It includes the seven manifests with sidecars, `audit.json`, `quality.json`, and the bounded `replay.py` and `audit_chunks.py` scripts. The chunk manifest BLAKE3 is `74f3c62319b853a7deb13824c613758371205ff6d6b34e4cf2599d49f37bf461`. The original export and archive were opened read-only. Generated artifacts remain outside Git.
+
+Replay from the CICS checkout using the Python environment with the project dependencies and a config set to chunker version 2. Supply a fresh output directory.
+
+```bash
+archive_root=/run/media/deck/WD5T/data_archive
+pilot_bundle="$archive_root/project_data/cics-chat-pilot-2026-12-08"
+pilot_python=/run/media/deck/blAIne-476GB-SAM/blAIne/repositories/chat_intelligence_and_continuity_system/.venv/bin/python
+pilot_replay_root=$(mktemp -d /tmp/cics-pilot-replay.XXXXXX)
+sed 's/chunker_version = "3"/chunker_version = "2"/' config/examples/cics.example.toml > "$pilot_replay_root/cics-v2.toml"
+PYTHONPATH=src "$pilot_python" "$pilot_bundle/replay.py" \
+  --exports "$archive_root/chat_exports" \
+  --config "$pilot_replay_root/cics-v2.toml" \
+  --output "$pilot_replay_root/pilot" \
+  --created-at 2026-12-09T03:39:16Z
+PYTHONPATH=src "$pilot_python" "$pilot_bundle/audit_chunks.py" "$pilot_replay_root/pilot"
+cmp "$pilot_bundle/chunks_manifest.jsonl" "$pilot_replay_root/pilot/chunks_manifest.jsonl"
+```

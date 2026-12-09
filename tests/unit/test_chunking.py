@@ -286,17 +286,19 @@ def chunk_fixture(messages, *, current="n-last"):
     )
 
 
-def make_chunks(messages, *, maximum=4000, overlap=400):
+def make_chunks(messages, *, maximum=4000, overlap=400, version="1", section=None):
     from cics.corpus.chunking import build_chunk_records
 
     document, graph_record, nodes, records = chunk_fixture(messages)
+    if section is not None:
+        document["metadata"] = {"corpus_section": section}
     return build_chunk_records(
         document_record=document,
         graph_record=graph_record,
         node_records=nodes,
         message_records=records,
         chunker_id="cics.chat_chunker",
-        chunker_version="1",
+        chunker_version=version,
         max_chunk_codepoints=maximum,
         max_overlap_codepoints=min(overlap, max(0, maximum - 1)),
         chunk_policy_hash="c" * 64,
@@ -429,3 +431,128 @@ def test_malformed_metadata_uses_next_user_fallback_boundary(metadata):
         [item["message_id"] for item in turn]
         for turn in conversational_turns(messages)
     ] == [["u1", "a1"], ["u2", "a2"]]
+
+
+def test_section_and_languages_preserve_source_order_and_exact_fences():
+    text = (
+        "Résumé: a user choice.\r\n\r\n"
+        "````py example\r\n"
+        "value = '```'\r\n"
+        "```\r\n"
+        "````\r\n\r\n"
+        "~~~sh\r\n"
+        "echo test\r\n"
+        "~~~\r\n"
+        "Next steps."
+    )
+    items = [
+        {"role": "user", "content": "How should this be handled?"},
+        {"role": "assistant", "content": text, "metadata": {"end_turn": True}},
+        {"role": "assistant", "content": "Hidden", "metadata": {"channel": "analysis"}},
+    ]
+    chunks = make_chunks(items, version="2", section="Existing Section")
+    assert [chunk["language"] for chunk in chunks] == ["prose", "python", "bash", "prose"]
+    assert {chunk["section"] for chunk in chunks} == {"Existing Section"}
+    assert chunks[0]["content"].startswith(items[0]["content"] + "\n")
+    assert chunks[1]["content"] == "````py example\r\nvalue = '```'\r\n```\r\n````\r\n\r\n"
+    assert chunks[1]["metadata"]["fence_closed"] is True
+    assert chunks[1]["metadata"]["block_fragment"] is False
+    assert chunks[2]["content"] == "~~~sh\r\necho test\r\n~~~\r\n"
+    assert chunks[3]["content"] == "Next steps."
+    assert [chunk["chunk_ordinal"] for chunk in chunks] == list(range(4))
+    offsets = []
+    for chunk in chunks:
+        pieces = []
+        for span in chunk["source_spans"]:
+            index = int(span["message_id"].split("-")[1])
+            start, end = span["start_offset"], span["end_offset"]
+            pieces.append(items[index]["content"][start:end])
+            if index == 1:
+                offsets.extend(range(start, end))
+        assert chunk["content"] == "\n".join(pieces)
+    assert offsets == list(range(len(text)))
+    assert make_chunks(items, version="2", section="Existing Section") == chunks
+
+
+def test_missing_section_and_ambiguous_fence_remain_reviewable():
+    chunks = make_chunks(
+        [{"role": "user", "content": "Consider: this is prose.\n\n```\nambiguous example"}],
+        version="2",
+    )
+    assert [c["language"] for c in chunks] == ["prose", "other"]
+    assert {c["section"] for c in chunks} == {"unclassified"}
+    assert {c["metadata"]["section_status"] for c in chunks} == {"needs_review"}
+    assert chunks[1]["metadata"]["language_evidence"] == "needs_review"
+    assert chunks[1]["metadata"]["fence_closed"] is False
+
+
+def test_unfenced_classification_uses_whole_paragraph_evidence():
+    text = (
+        "Note: use examples such as [this] in prose.\n\n"
+        '{"purpose": "example"}\n\n'
+        "import math\nprint(math.pi)\n\n"
+        "$ cd /tmp\n$ pwd\n\n"
+        "mode=local\nactive=true\n\n"
+        '"Here is the explanation."'
+    )
+    chunks = make_chunks([{"role": "user", "content": text}], version="2")
+    assert [c["language"] for c in chunks] == ["prose", "json", "python", "bash", "config", "prose"]
+    assert "".join(c["content"] for c in chunks) == text
+
+
+def test_prose_overlap_is_bounded_and_reuses_exact_sentence():
+    text = "First sentence. Second sentence. Third sentence."
+    inputs = [{"role": "user", "content": text}]
+    chunks = make_chunks(inputs, version="2", maximum=34, overlap=17)
+    assert [c["content"] for c in chunks] == [
+        "First sentence. Second sentence. ",
+        "Second sentence. Third sentence.",
+    ]
+    first, second = (c["source_spans"][0] for c in chunks)
+    assert first["end_offset"] - second["start_offset"] == 17
+    nonoverlapping = make_chunks(inputs, version="2", maximum=34, overlap=0)
+    assert "".join(c["content"] for c in nonoverlapping) == text
+
+
+def test_long_fence_fragments_keep_line_boundaries_and_code_overlap():
+    text = "```python\n" + "".join(f'print("{i:04}")\n' for i in range(260)) + "```"
+    chunks = make_chunks([{"role": "assistant", "content": text}], version="2")
+    assert len(chunks) == 2
+    assert all(c["language"] == "python" and c["character_count"] <= 2500 for c in chunks)
+    assert all(c["metadata"]["block_fragment"] for c in chunks)
+    assert all(c["metadata"]["block_end_offset"] == len(text) for c in chunks)
+    first, second = (c["source_spans"][0] for c in chunks)
+    assert 0 < first["end_offset"] - second["start_offset"] <= 250
+    assert text[first["end_offset"] - 1] == text[second["start_offset"] - 1] == "\n"
+    assert chunks[0]["content"] + text[first["end_offset"]:second["end_offset"]] == text
+
+
+def test_unlabeled_fences_distinguish_commands_paths_and_uncertainty():
+    content = (
+        "```\npython example.py\npytest -q\n```\n"
+        "```\n~/chat/exports\n```\n"
+        "```\n~5 hours of background work\n```"
+    )
+    chunks = make_chunks([{"role": "assistant", "content": content}], version="2")
+    assert [chunk["language"] for chunk in chunks] == ["bash", "text", "other"]
+    assert [chunk["metadata"]["language_evidence"] for chunk in chunks] == [
+        "inferred_snippet", "inferred_snippet", "needs_review"
+    ]
+    assert all(chunk["metadata"]["fence_closed"] for chunk in chunks)
+
+
+def test_v3_corrects_literal_examples_without_guessing_about_unlabeled_text():
+    content = (
+        "```\noutputs/\nchunks/\nembeddings.npy\n```\n"
+        "```\nexample@host:/home/example/output\n```\n"
+        "```\nsource .venv/bin/activate\ntouch result.txt\n```\n"
+        "```\n768\n```\n"
+        "```\ntouch wood\n```"
+    )
+    messages = [{"role": "assistant", "content": content}]
+    old = make_chunks(messages, version="2")
+    current = make_chunks(messages, version="3")
+    assert [chunk["language"] for chunk in old] == ["other"] * 5
+    assert [chunk["language"] for chunk in current] == ["text", "text", "bash", "other", "other"]
+    assert [chunk["source_spans"] for chunk in old] == [chunk["source_spans"] for chunk in current]
+    assert "".join(chunk["content"] for chunk in current) == content

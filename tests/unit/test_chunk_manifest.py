@@ -424,7 +424,8 @@ def test_chunk_lineage_rejects_reverse_ordered_disjoint_spans():
             metadata_for(data), data, [message_record("hello world")]
         )
 
-def test_chunker_output_passes_manifest_and_lineage_validation():
+@pytest.mark.parametrize("version", ["1", "2"])
+def test_chunker_output_passes_manifest_and_lineage_validation(version):
     first_id = "msg_" + "e" * 64
     second_id = "msg_" + "f" * 64
 
@@ -471,6 +472,7 @@ def test_chunker_output_passes_manifest_and_lineage_validation():
         document_record={
             "document_id": DOCUMENT_ID,
             "source_id": SOURCE_ID,
+            "metadata": {"corpus_section": "assigned-by-source"},
         },
         graph_record={
             "document_id": DOCUMENT_ID,
@@ -479,7 +481,7 @@ def test_chunker_output_passes_manifest_and_lineage_validation():
         node_records=nodes,
         message_records=messages,
         chunker_id="cics.chat_chunker",
-        chunker_version="1",
+        chunker_version=version,
         max_chunk_codepoints=1000,
         max_overlap_codepoints=0,
         chunk_policy_hash=POLICY_HASH,
@@ -489,4 +491,5 @@ def test_chunker_output_passes_manifest_and_lineage_validation():
     assert chunks[0]["content"] == "Question\nAnswer"
 
     data = serialize_chunk_manifest_records(chunks)
-    validate_chunk_manifest_lineage(metadata_for(data), data, messages)
+    metadata = build_metadata(data, chunker_version=version)
+    validate_chunk_manifest_lineage(metadata, data, messages)
