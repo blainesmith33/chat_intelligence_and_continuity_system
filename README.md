@@ -2,7 +2,7 @@
 
 CICS is a human-governed conversation intelligence and continuity system. Its purpose is to preserve, retrieve, relate, and evaluate evidence from long-running conversations so that project decisions, requirements, commitments, reversals, unresolved questions, and unfinished work can be recovered with their original context.
 
-CICS is intended to support continuity across chats, models, machines, and workstreams without allowing generated summaries or model assumptions to silently become authoritative project state. It remains a partially implemented project, not a complete, portable, end-to-end continuity platform. The canonical repository now includes tested configuration/schema foundations, native ChatGPT export ingestion with graph validation, deterministic conversation chunking and retrieval-eligibility policy, and a successful single-conversation chunking pilot. The current evidence and boundaries are summarized below and documented in [the implementation status](docs/reconstruction/CICS_IMPLEMENTATION_STATUS.md).
+CICS is intended to support continuity across chats, models, machines, and workstreams without allowing generated summaries or model assumptions to silently become authoritative project state. It remains a partially implemented project, not a complete, portable, end-to-end continuity platform. The canonical repository now includes tested configuration/schema foundations, native ChatGPT export ingestion with graph validation, deterministic conversation chunking and retrieval-eligibility policy, and a validated 50-conversation retrieval pilot. The current evidence and boundaries are summarized below and documented in [the implementation status](docs/reconstruction/CICS_IMPLEMENTATION_STATUS.md).
 
 ## The problem CICS addresses
 
@@ -70,17 +70,17 @@ This is an architectural direction, not a claim that CICS currently operates an 
 
 ## What currently exists in this repository
 
-The current canonical repository contains tested implementation foundations and a first bounded chunking pilot:
+The current canonical repository contains tested implementation foundations and a bounded end-to-end retrieval pilot:
 
 - **Configuration and policy:** typed configuration models and a strict TOML loader in `src/cics/config/`, including deterministic semantic policy projections for chunking and downstream processing. The loader requires an explicit configuration file or `CICS_CONFIG`, rejects unknown keys, and resolves relative paths against the selected configuration file.
 - **Schema registry and record contracts:** a shared registry loads and validates all 12 canonical JSON Schemas; record contracts cover source, document, message, chunk, embedding-manifest, vector-payload, artifact, and entity data.
 - **Native conversation ingestion:** `src/cics/ingestion/chatgpt_export.py` parses native ChatGPT export JSON and emits source, document, message, conversation-graph, graph-node, and graph-edge records while retaining source provenance and original content metadata. The parser and graph validation were exercised against 28 real exports.
 - **Provenance and manifests:** BLAKE3 hashing, canonical JSON serialization, namespaced identities, canonical intake manifests, and chunk-manifest lineage validation provide deterministic record and build provenance.
 - **Deterministic conversation chunking:** `src/cics/corpus/chunking.py` applies active-branch selection, a versioned fail-closed retrieval-eligibility policy, and configured size/overlap rules. Parsed source messages remain preserved even when a message is excluded from retrieval chunks.
-- **Unit tests:** the full project suite passed **294 tests** on 2026-11-29.
+- **Unit tests:** the full project suite passed **311 tests** on 2026-12-08.
 - **Reconstruction evidence:** project, architecture, implementation-status, evidence-index, and ownership-boundary documents are maintained in `docs/reconstruction/`.
 
-The chunking implementation is a tested foundation, not a complete shared-RAG integration. The generic RAG ownership boundary remains as documented above; implementation placement and interface ownership must be resolved deliberately rather than inferred from current file locations.
+The chunking and retrieval pilot is a tested foundation, not a complete shared-RAG integration. The generic RAG ownership boundary remains as documented above; implementation placement and interface ownership must be resolved deliberately rather than inferred from current file locations.
 
 ## Historical implementation evidence and limitations
 
@@ -88,31 +88,34 @@ The recovered conversations document several historical implementation efforts, 
 
 Reported historical counts and demonstrations are tied to particular points in time and should not be treated as the current state of this checkout or as proof of a reproducible deployment. The reconstruction documents distinguish direct implementation evidence, user reports, architectural decisions, and unresolved claims.
 
-## Current implementation checkpoint (2026-11-29)
+## Current implementation checkpoint (2026-12-08)
 
-The latest verified repository checkpoint is:
+| Area | Evidence |
+|---|---|
+| Archive | 880 conversations, 64,804 graph nodes; native export IDs matched SQLite |
+| Expanded pilot | 50 conversations, 2,913 preserved messages, 2,033 eligible messages, 4,174 chunks |
+| Chunking | v3 section/language-aware segmentation, exact source spans, active-branch policy |
+| Embedding | Quantized BGE small English, ONNX CPU, 384-dimensional normalized vectors, 4,980 windows |
+| Index | Persistent local Qdrant exact cosine and SQLite FTS5 |
+| Retrieval | Keyword, dense, RRF hybrid, fixed and adaptive source context |
+| Tests | 311 CICS tests passed |
+| New benchmark | 24 supported and 6 unsupported questions; wider keyword Hit@5 24/24, adaptive hybrid 23/24 |
+| Readiness | All methods returned hits for all six unsupported questions; legacy ranking degradation and context cost remain |
+| Scale | 73,000–93,000 chunks projected; full corpus not built |
 
-| Area | Current evidence | Status |
-|---|---|---|
-| Native ChatGPT export ingestion | 28 real exports parsed; source/document/message and conversation-graph/node/edge records validated. | Implemented and corpus-tested |
-| Configuration, schemas, and policy | Fail-closed configuration, 12-schema registry, deterministic chunking policy, and retrieval-eligibility policy. | Implemented and unit-tested |
-| Conversation chunking | Deterministic chunk records with source lineage and manifest validation. | Implemented and unit-tested |
-| Single-conversation pilot | 732,508-byte source; 236 parsed/preserved messages; 169 eligible and 67 excluded; 113 chunks produced. | Successful bounded pilot |
-| Reproducibility | Second in-memory build matched; upstream manifest and chunk-lineage validation passed. | Confirmed in pilot |
-| Automated tests | Full suite: **294 passed** in 6.86 seconds. | Confirmed 2026-11-29 |
-| Git state | Implementation commit `a34e334` and status-document update are on `main`; the latest documented repository status is in the linked implementation-status file. | Confirmed at checkpoint |
+CICS remains partially implemented. The bounded pilot demonstrates ingestion through retrieval, not a production-ready continuity platform or automated governed project-state extraction. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for detailed measurements, lineage, replay and limitations. Historical reconstruction documents remain historical evidence.
 
-The defensible overall status remains:
+## December 8, 2026 — shared runtime handoff
 
-**CICS is partially implemented.** The repository now demonstrates native conversation ingestion, graph validation, deterministic chunking, retrieval eligibility, and a successful single-conversation pilot. It does not yet demonstrate a fresh-machine, reproducible, end-to-end workflow that builds or consumes a shared index, retrieves evidence, performs continuity analysis, and produces governed project-state artifacts.
+CICS implementation commit `663a1ef` is on `main` and includes v3 language-aware chunking, retrieval metadata and adaptive source context. The expanded private pilot processed 50 of 880 conversations, 4,174 chunks and 4,980 embedding windows; 311 CICS tests passed. The reported persistent replay bundle is approximately 94 MB and was reported byte-equivalent in the development session; this documentation update did not independently rerun it. Core artifact accounting is 70.1 MB, a different scope from the bundle total.
 
-The pilot is limited to one explicitly selected conversation. It is not evidence of corpus-scale readiness or retrieval quality. A read-only chunk-quality audit is the next validation milestone. Embedding generation, Qdrant/vector-store loading, and end-to-end retrieval have **not started**. No corpus-scale processing is authorized by the current checkpoint.
+[RAGS](https://github.com/blainesmith33/retrieval_augmented_generation_system) now has an initial extracted Python runtime (checkpoint `fe54a6e`): BGE windowed embedding, SQLite FTS5 lexical search, persistent local Qdrant exact dense retrieval and reciprocal rank fusion. It is no longer merely a donor inventory. Consumer integration, shared-package test execution and byte-equivalence replay remain pending. The latest local session encountered Python 3.14 dependency/import trouble in the vector-store test; lexical search passed, Python 3.12 and uv were not available, and environment setup was constrained by download bandwidth. No successful shared-runtime test run is claimed.
 
-Consult the [implementation-status document](docs/reconstruction/CICS_IMPLEMENTATION_STATUS.md) and [evidence index](docs/reconstruction/CICS_EVIDENCE_INDEX.md) for detailed evidence, limitations, and historical context.
+The next gate is to establish a compatible isolated environment, run shared tests, replay the sealed donor artifacts through RAGS and compare outputs, then evaluate evidence sufficiency on fresh supported and unsupported questions. Wider keyword is a required comparator; adaptive context helps code and separated corrections but costs more context. Full-corpus processing remains pending, not authorized by the pilot alone.
 
 ## Relationship to adjacent projects
 
-- **Shared RAG system:** owns reusable corpus processing, embedding, vector-store, retrieval, and corpus-validation infrastructure. CICS is a consumer through a defined interface; the shared implementation and integration remain separate work.
+- **Shared RAG system:** owns reusable corpus processing, embedding, vector-store, retrieval, and corpus-validation infrastructure. CICS is a consumer through a defined interface; the initial shared runtime exists and consumer integration remains separate work.
 - **Engineering RAG:** a separate technical knowledge corpus/system. It can provide technical evidence to CICS, but it is not a CICS subsystem and its corpus should not be absorbed into Chat RAG.
 - **PEIS — Personal Engineering Intelligence System:** a separate governed engineering environment for planning, executing, evaluating, and improving technical work. CICS may provide continuity or knowledge services to PEIS through an explicit interface; a completed integration is not present here.
 - **KGI:** a separate knowledge-governance initiative with conceptual overlap around authoritative records and evidence lifecycle. Ownership and integration should remain explicit rather than assumed.
