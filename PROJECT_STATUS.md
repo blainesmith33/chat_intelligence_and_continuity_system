@@ -1,5 +1,48 @@
 # PROJECT_STATUS — Chat Intelligence and Continuity System
 
+## Phase 32B governed Codex session normalization
+
+Adapter **1.0.1** projects the verified Phase 32A archive into the existing CICS source, document, and message schemas. A separate native ledger retains exact object and line provenance for every observation, including tool calls, execution telemetry, turn boundaries, and compaction. The local ACMP 0.1.0 contract assessment found compatible boundaries for exact-byte preservation, lineage, and scoped authority. The bundle uses CICS schemas and manifest binding. [Architecture, identity contract, and runbook](docs/CODEX_SESSION_NORMALIZATION.md)
+
+| Measure | Verified total |
+| --- | ---: |
+| Preserved JSONL files | 60 |
+| Preserved input bytes | 293,571,339 |
+| Accounted source lines | 56,758 |
+| Canonical snapshot documents | 60 |
+| Canonical messages | 2,965 |
+| Metadata entries / distinct primary IDs in the preservation inventory | 61 / 60 |
+| Native record shapes | 108 |
+| Compaction observations | 92 |
+| Explicit escalation requests | 190 |
+| Matched tool correlations | 9,309 |
+| Unmatched tool observations with explicit call IDs | 395 |
+| Malformed, unsupported, or excluded lines | 0 |
+
+The 190 observations record requests to escalate. The 9,309 correlations link recorded observations to prior requests by native call ID within a snapshot. The 395 unmatched observations retain their IDs and source lines. Cross-snapshot correlation and independent verification of reported completion remain deferred.
+
+One snapshot contains two metadata declarations with different IDs. A distinct declaration has conflicting `id` and `session_id` values, with a parent field that equals its `session_id` alias. The fork reference has two candidate declarations and the parent reference has an external candidate plus a self-alias match. Session identities and both lineage relationships remain unresolved.
+
+The checkpoint reverified all 61 preservation checksums and 13 generated artifacts in each bundle. The verified replay matched all nine deterministic artifacts byte for byte. The three manifest sidecars and execution log carry run-specific audit data and are covered by each bundle's checksum list. An independent comparison checked every ledger line and timestamp against its preserved source and verified every canonical message's role, text, and location. It confirmed that the final message projection preserves the source carriage return. The two superseded 1.0.0 validation bundles remain on WD5T and are identified by the separate `superseded-initial-*.json` receipts in the audit directory. The checkpoint passed 954 CICS tests, including 11 new normalization tests, 2 RAGS tests, and 247 architecture and Phase 31G seal checks.
+
+| Record | Exact WD5T location |
+| --- | --- |
+| Pinned preservation manifest | `/run/media/deck/WD5T/data_archive/project_data/codex-session-preservation/manifests/a6c63c35e816f374fe350606715e85830d68ce0984baee2c5bfa62e24edd259c.json` |
+| Primary normalization bundle | `/run/media/deck/WD5T/data_archive/project_data/codex-session-normalization/phase-32b-4df63f7a3583418a9d9af193e98c122a/` |
+| Independent replay bundle | `/run/media/deck/WD5T/data_archive/project_data/codex-session-normalization/phase-32b-65e6a90c511843f0ada451585d6edbc4/` |
+| Private Phase 32B audit | `/run/media/deck/WD5T/data_archive/project_data/codex-session-normalization/audit/phase-32b.yJnBQu/` |
+
+The input manifest SHA-256 is `a6c63c35e816f374fe350606715e85830d68ce0984baee2c5bfa62e24edd259c`. Both authoritative bundles contain the following manifests and a `SHA256SUMS` list.
+
+| Manifest | SHA-256 in both bundles |
+| --- | --- |
+| `normalization.json` | `db54e21a4537041ac04ab594d34b42a05bfd8168bb41161f483bd5ee6613d643` |
+| `sources_manifest.jsonl` | `a20a62eee9360e21b77d0433b3e413039a000021c677286b844c21c073bc4a57` |
+| `documents_manifest.jsonl` | `34a37079d4972c5acc751372b500bc50231a3b841d904ffc225c8921b4f464e6` |
+| `messages_manifest.jsonl` | `d5c40acce40873f7e5b132dfa76da1a3012aec07d61c7cd53b7d59e05bf97720` |
+
+Phase 32C is the next development phase. It will assess project attribution against repository and registry evidence while carrying forward unresolved identities and lineage. This checkpoint covers normalization and independent verification.
+
 ## Phase 32A Codex session preservation
 
 Phase 32A preserves exact Codex rollout bytes in an owner-only WD5T archive. The CLI scans regular and archived sessions, detects changes during capture, and publishes immutable objects and a deterministic provenance manifest. Duplicate content shares a stored object while retaining its individual source observations. [Architecture and runbook](docs/CODEX_SESSION_PRESERVATION.md)

@@ -434,7 +434,7 @@ def _validate_locators(rows: list, *, issues: bool = False) -> None:
         raise PreservationError("Unsorted or duplicate manifest source locators")
 
 
-def _verified_manifest(raw: bytes, digest: str, objects: dict[str, dict]) -> dict:
+def _manifest_header(raw: bytes, digest: str) -> dict:
     if hashlib.sha256(raw).hexdigest() != digest:
         raise PreservationError("Stored manifest checksum mismatch")
     try:
@@ -460,6 +460,10 @@ def _verified_manifest(raw: bytes, digest: str, objects: dict[str, dict]) -> dic
     _validate_locators(manifest["issues"], issues=True)
     if set(map(_locator, manifest["files"])) & set(map(_locator, manifest["issues"])):
         raise PreservationError("A manifest locator is both captured and rejected")
+    return manifest
+
+
+def _check_observations(manifest: dict, objects: dict[str, dict]) -> None:
     for row in manifest["files"]:
         sha256 = row.get("sha256")
         if not isinstance(sha256, str) or sha256 not in objects:
@@ -473,7 +477,48 @@ def _verified_manifest(raw: bytes, digest: str, objects: dict[str, dict]) -> dic
             or _manifest_bytes(row) != _manifest_bytes(expected)
         ):
             raise PreservationError("Manifest observation does not match preserved content")
-    return manifest
+
+
+class VerifiedPreservation:
+    """Reader restricted to objects referenced by one verified manifest."""
+
+    def __init__(self, manifest: dict, directory: int, observations: dict[str, dict]):
+        self.manifest = manifest
+        self._directory = directory
+        self._observations = observations
+
+    def read_object(self, digest: str) -> bytes:
+        if digest not in self._observations:
+            raise PreservationError("Object is outside the pinned manifest")
+        size = self._observations[digest]["byte_length"]
+        with _regular(self._directory, digest) as stream:
+            initial = _check_private(stream.fileno(), {0o400})
+            raw = stream.read(size + 1)
+            if (
+                len(raw) != size
+                or hashlib.sha256(raw).hexdigest() != digest
+                or _stored_stamp(os.fstat(stream.fileno())) != _stored_stamp(initial)
+            ):
+                raise PreservationError("Pinned object changed after verification")
+        return raw
+
+
+@contextmanager
+def open_verified_manifest(archive: str | Path, digest: str) -> Iterator[VerifiedPreservation]:
+    """Verify the exact pinned manifest and its objects before yielding a reader."""
+    if not DIGEST.fullmatch(digest):
+        raise PreservationError("Invalid expected manifest checksum")
+    with _open_store(_absolute(archive), create=False) as (objects, manifests):
+        manifest = _manifest_header(_read_manifest(manifests, f"{digest}.json"), digest)
+        observations = {}
+        for row in manifest["files"]:
+            sha256 = row.get("sha256")
+            if not isinstance(sha256, str) or not DIGEST.fullmatch(sha256):
+                raise PreservationError("Invalid object checksum in pinned manifest")
+            if sha256 not in observations:
+                observations[sha256] = _verified_observation(objects, sha256)
+        _check_observations(manifest, observations)
+        yield VerifiedPreservation(manifest, objects, observations)
 
 
 def _store_files(directory: int, pattern: re.Pattern) -> tuple[list[str], int]:
@@ -513,7 +558,8 @@ def verify(archive: str | Path, *, expected_manifest: str | None = None) -> dict
         referenced = set()
         for name in manifest_names:
             digest = name.removesuffix(".json")
-            manifest = _verified_manifest(_read_manifest(manifests, name), digest, observations)
+            manifest = _manifest_header(_read_manifest(manifests, name), digest)
+            _check_observations(manifest, observations)
             summaries[digest] = summarize(manifest)
             referenced.update(row["sha256"] for row in manifest["files"])
     return {
