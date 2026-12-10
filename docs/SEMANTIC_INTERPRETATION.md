@@ -385,3 +385,44 @@ semantic correctness. The historical benchmark has informed
 development and is not an independent generalization test.
 
 Regression checkpoint: 673 CICS tests and 2 shared RAGS tests.
+
+## Selection-aware execution and record integrity
+
+Question-aware evidence selection is integrated into the
+semantic shadow pipeline as an opt-in execution strategy.
+
+Original graph expansion anchors and deterministic claim
+interpretation remain unchanged. Selection is applied after
+graph expansion and independently reconstructed during
+validation.
+
+Historical integration verified:
+
+- 63 original record identities preserved.
+- 63 original shadow executions and replays.
+- 63 normalized shadow executions and replays.
+- 56 of 56 available annotated proof units retained.
+- Zero measured historical proof-count regressions.
+
+Selection receipts are included in the context digest.
+Legacy contexts omit the optional selection field during
+serialization, preserving their original identities.
+
+Persistent record verification now mandates nested evidence,
+request, selection, candidate and admission consistency
+checks, including shadow status and failure-state contracts.
+
+All 189 historical record verification checks passed through
+the mandatory record-store boundary. These checks include
+reproduced legacy records and are not 189 distinct contexts.
+
+The integrity boundary rejects tested inconsistent records
+even when outer component digests have been recalculated.
+
+Internal digest consistency does not establish authenticity,
+independent source provenance or semantic correctness.
+Original ordering remains the default, and experimental
+semantic results cannot replace deterministic interpretation.
+
+Token-aware budgeting and bounded external model execution
+remain outstanding.

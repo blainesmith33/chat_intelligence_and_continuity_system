@@ -309,3 +309,26 @@ The canonical selector is available as an opt-in API.
 Selection-aware shadow execution, token-aware budgeting,
 bounded model execution and independent semantic accuracy
 evaluation remain outstanding.
+
+## Selection-aware execution and record integrity checkpoint
+
+Normalized evidence selection is integrated into optional
+semantic shadow execution, including independent selection
+reconstruction and durable replay.
+
+All 63 original historical record identities were preserved.
+Both original and normalized execution cohorts completed and
+replayed successfully.
+
+Normalized selection retained all 56 available annotated
+proof units at the existing 16,000-codepoint budget, without
+measured historical proof-count regressions.
+
+Mandatory nested record integrity enforcement passed all
+189 historical verification checks and the complete
+automated regression suite.
+
+The next implementation stage is token-aware context
+budgeting followed by bounded local semantic model execution.
+Actual semantic accuracy and independent generalization
+remain unverified.

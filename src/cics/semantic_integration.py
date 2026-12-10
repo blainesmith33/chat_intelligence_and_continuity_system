@@ -22,6 +22,7 @@ def interpret_claims_with_shadow(
     adapter=None,
     expansion_limits=None,
     evidence_limits=None,
+    selection_strategy="original",
 ):
     """Run canonical interpretation alongside optional shadow analysis."""
 
@@ -49,4 +50,5 @@ def interpret_claims_with_shadow(
         adapter=adapter,
         expansion_limits=expansion_limits,
         evidence_limits=evidence_limits,
+        selection_strategy=selection_strategy,
     )

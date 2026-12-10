@@ -17,6 +17,8 @@ from cics.semantic_evidence import (
     build_evidence_envelope,
 )
 
+from cics.semantic_selected_evidence import SelectionReceipt
+
 
 @dataclass(frozen=True)
 class ExpansionLimits:
@@ -52,6 +54,7 @@ class ExpandedEvidence:
     added_chunk_ids: tuple[str, ...]
     events: tuple[ExpansionEvent, ...]
     limits: ExpansionLimits
+    selection: SelectionReceipt | None = None
 
 
 def _internal(message):

@@ -29,6 +29,13 @@ from cics.semantic_validation import (
     validate_semantic_batch,
 )
 
+from dataclasses import replace
+from cics.semantic_selected_evidence import (
+    select_evidence,
+    verify_selected_evidence,
+    SelectedEvidence,
+)
+
 
 SHADOW_VERSION = "cics.semantic-shadow.v1"
 
@@ -84,6 +91,16 @@ def _baseline_digest(baseline):
     return canonical_digest(value)
 
 
+def _context_payload(context):
+    """Preserve legacy serialization when selection is disabled."""
+    payload = asdict(context)
+
+    if payload.get("selection") is None:
+        payload.pop("selection", None)
+
+    return payload
+
+
 def _receipt(
     status,
     baseline_digest,
@@ -106,7 +123,7 @@ def _receipt(
             if context is not None else None
         ),
         expansion_digest=(
-            canonical_digest(asdict(context))
+            canonical_digest(_context_payload(context))
             if context is not None else None
         ),
         batch_digest=(
@@ -138,6 +155,7 @@ def run_semantic_shadow(
     adapter: SemanticAdapter | None = None,
     expansion_limits: ExpansionLimits | None = None,
     evidence_limits: EvidenceLimits | None = None,
+    selection_strategy: str = "original",
 ):
     """Run baseline first and isolate experimental failures.
 
@@ -179,12 +197,6 @@ def run_semantic_shadow(
             evidence_limits=evidence_limits,
         )
 
-        request = SemanticRequest(
-            question=question,
-            readings=tuple(readings),
-            evidence=context.envelope,
-        )
-
         inventory = {
             chunk["chunk_id"]: chunk
             for chunk in indexed
@@ -196,6 +208,27 @@ def run_semantic_shadow(
                 context.ranked_chunk_ids
                 + context.added_chunk_ids
             )
+        )
+
+        if selection_strategy != "original":
+            selection = select_evidence(
+                question,
+                selected,
+                messages=messages,
+                strategy=selection_strategy,
+                limits=evidence_limits,
+            )
+
+            context = replace(
+                context,
+                envelope=selection.envelope,
+                selection=selection.receipt,
+            )
+
+        request = SemanticRequest(
+            question=question,
+            readings=tuple(readings),
+            evidence=context.envelope,
         )
 
     except Exception as exc:
@@ -239,10 +272,29 @@ def run_semantic_shadow(
         )
 
     try:
+        validation_chunks = selected
+
+        if context.selection is not None:
+            verified = verify_selected_evidence(
+                SelectedEvidence(
+                    envelope=request.evidence,
+                    receipt=context.selection,
+                ),
+                request.question,
+                selected,
+                messages=messages,
+            )
+
+            validation_chunks = tuple(
+                inventory[identifier]
+                for identifier in
+                verified.receipt.ordered_chunk_ids
+            )
+
         validation = validate_semantic_batch(
             request,
             batch,
-            chunks=selected,
+            chunks=validation_chunks,
             messages=messages,
             graph_nodes=graph,
         )
@@ -309,7 +361,7 @@ def serialize_shadow_record(result: ShadowResult):
         "receipt": asdict(result.receipt),
         "receipt_digest": result.receipt.digest,
         "context": (
-            asdict(result.context)
+            _context_payload(result.context)
             if result.context is not None else None
         ),
         "request": (

@@ -63,7 +63,7 @@ def percentile95(values):
     return ordered[index]
 
 
-def evaluate(corpus, history, output):
+def evaluate(corpus, history, output, strategy="original"):
     frozen = history / "freeze"
     verify_freeze(frozen)
 
@@ -191,6 +191,7 @@ def evaluate(corpus, history, output):
                 "graph_nodes": graph,
                 "current": question["current"],
                 "adapter": HistoricalAbstentionAdapter(),
+                "selection_strategy": strategy,
             }
 
             start = perf_counter()
@@ -248,6 +249,14 @@ def evaluate(corpus, history, output):
                 result.receipt.status
                 is ShadowStatus.COMPLETED
             ):
+                if any(
+                    finding.blocking
+                    for finding in result.validation.findings
+                ):
+                    raise ValueError(
+                        "Blocking historical validation finding"
+                    )
+
                 if result.batch.candidates:
                     raise ValueError(
                         "Abstention adapter emitted claims"
@@ -300,6 +309,7 @@ def evaluate(corpus, history, output):
         )
 
     summary = {
+        "selection_strategy": strategy,
         "questions": len(questions),
         "contexts": len(cases),
         "statuses": dict(
@@ -390,10 +400,17 @@ if __name__ == "__main__":
             required=True,
         )
 
+    parser.add_argument(
+        "--strategy",
+        choices=("original", "normalized"),
+        default="original",
+    )
+
     args = parser.parse_args()
 
     evaluate(
         args.corpus,
         args.history,
         args.output,
+        strategy=args.strategy,
     )

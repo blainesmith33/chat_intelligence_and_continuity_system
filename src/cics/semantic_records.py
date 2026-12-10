@@ -22,6 +22,8 @@ from cics.semantic_shadow import (
     serialize_shadow_record,
 )
 
+from cics.semantic_record_integrity import verify_nested_identities
+
 
 RECORD_VERSION = "cics.semantic-record.v1"
 MAX_RECORD_BYTES = 8388608
@@ -206,6 +208,8 @@ def verify_record(record, expected_digest=None):
             raise RecordIntegrityError(
                 "Missing candidate batch"
             )
+
+        verify_nested_identities(record)
 
         return digest
 
