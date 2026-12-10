@@ -1,5 +1,31 @@
 # PROJECT_STATUS — Chat Intelligence and Continuity System
 
+## Phase 32A Codex session preservation
+
+Phase 32A preserves exact Codex rollout bytes in an owner-only WD5T archive. The CLI scans regular and archived sessions, detects changes during capture, and publishes immutable objects and a deterministic provenance manifest. Duplicate content shares a stored object while retaining its individual source observations. [Architecture and runbook](docs/CODEX_SESSION_PRESERVATION.md)
+
+| Source | Preserved JSONL files | Bytes | JSONL lines | Metadata entries |
+| --- | ---: | ---: | ---: | ---: |
+| `sessions` active snapshots | 53 | 256,623,929 | 49,285 | 54 |
+| `archived_sessions` finalized history | 7 | 36,947,410 | 7,473 | 7 |
+| **Total** | **60** | **293,571,339** | **56,758** | **61** |
+
+The archive contains 60 distinct primary session IDs. One file had two session metadata entries, and one entry's declared `id` and `session_id` disagreed. The manifest retains both observations and both declared values. The read-only inventory found 60 files and 56,677 JSONL lines. The regular session files gained 81 lines by capture. The historical inventory had reported 59 files and 56,187 records.
+
+The archive verifier reopened the stored evidence using only the archive path and pinned manifest digest. GNU `sha256sum` independently verified 61 checksums covering the manifest and all 60 objects. The checkpoint passed 943 CICS tests, including 18 preservation tests, and 2 RAGS tests. The offline verification test passed after moving the synthetic source directory out of reach. Historical architecture seals and Phase 31G artifact and source digests passed against their corresponding revisions.
+
+| Preservation record | Exact WD5T location |
+| --- | --- |
+| Archive | `/run/media/deck/WD5T/data_archive/project_data/codex-session-preservation/` |
+| Objects | `/run/media/deck/WD5T/data_archive/project_data/codex-session-preservation/objects/` |
+| Manifest | `/run/media/deck/WD5T/data_archive/project_data/codex-session-preservation/manifests/a6c63c35e816f374fe350606715e85830d68ce0984baee2c5bfa62e24edd259c.json` |
+| Checksum list | `/run/media/deck/WD5T/data_archive/project_data/codex-session-preservation/audit/phase-32a.Qd4Odx/SHA256SUMS` |
+| Private execution logs and receipts | `/run/media/deck/WD5T/data_archive/project_data/codex-session-preservation/audit/phase-32a.Qd4Odx/` |
+
+Manifest SHA-256 is `a6c63c35e816f374fe350606715e85830d68ce0984baee2c5bfa62e24edd259c`.
+
+Capture observes files individually, so the manifest represents stable reads taken over a run. The finalized class reflects the archived directory. Coverage is limited to the files present in the two source trees. The metadata disagreement and project attribution remain unresolved.
+
 ## Phase 31H governed semantic pilot closure
 
 Phase 31G ran a positive archive authorization control, an insufficient-evidence control, and an unsupported-assistant-authority control on both Steam Deck and XPS. The workers ran concurrently within each case. The same CICS interface accounted for each model's full templated prompt, constrained generation with a request-specific grammar, independently checked historical source authority, and stored the execution for deterministic replay. Prompt v2 was used for all six runs, and archived v1 records retain their rendering and replay behavior. [Architecture, runtime configuration, and source revisions](docs/SEMANTIC_INTERPRETATION.md#versioned-native-inference)
@@ -18,7 +44,7 @@ The Phase 31H checkpoint passed 925 CICS tests and 2 RAGS tests. Verification co
 
 - Both models failed to abstain in both negative controls. Authority eligibility establishes whether a cited source can carry the claimed authority, while semantic entailment requires assessing what the evidence actually supports. The live pilot leaves unsupported propositions that cite eligible user evidence untested.
 - The six synthetic evaluations establish bounded execution and the observed review outcomes. General semantic accuracy, production readiness, and equivalent performance across models require separate evidence.
-- Investigate recovery of historical Codex sessions and automated session preservation. Record source identity and integrity, identify gaps in recoverable history, and validate recovery and replay before integrating the preservation workflow.
+- The initial recovery inventory, preservation, and integrity verification are recorded in [Phase 32A](#phase-32a-codex-session-preservation).
 
 ## Earlier retrieval checkpoint
 

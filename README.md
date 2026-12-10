@@ -10,7 +10,7 @@ CICS is intended to transform fragmented conversational history into a durable, 
 
 CICS uses reusable retrieval infrastructure provided by the separate [Retrieval Augmented Generation System (RAGS)](https://github.com/blainesmith33/retrieval_augmented_generation_system). Retrieval is a foundational capability, not the complete purpose of CICS.
 
-**Development status.** Conversation ingestion, deterministic chunking, provenance, bounded retrieval, and an experimental two-worker semantic inference pilot have been implemented and tested. Higher-level continuity intelligence, authoritative project-state reconstruction, automated context handoffs, and complete artifact governance remain development objectives. [Current engineering checkpoint](PROJECT_STATUS.md)
+**Development status.** Phase 32A preserved 60 historical Codex JSONL files in the private WD5T archive. An independent SHA-256 check verified all 60 objects and the capture manifest. CICS also has conversation ingestion, deterministic chunking, bounded retrieval, and an experimental two-worker semantic inference pilot. Higher-level continuity intelligence, authoritative project-state reconstruction, automated context handoffs, and complete artifact governance remain development objectives. [Current engineering checkpoint](PROJECT_STATUS.md#phase-32a-codex-session-preservation)
 
 ## The human–AI continuity problem
 
@@ -134,6 +134,7 @@ The current canonical repository contains tested implementation foundations and 
 
 - **Configuration and policy:** typed configuration models and a strict TOML loader in `src/cics/config/`, including deterministic semantic policy projections for chunking and downstream processing. The loader requires an explicit configuration file or `CICS_CONFIG`, rejects unknown keys, and resolves relative paths against the selected configuration file.
 - **Schema registry and record contracts:** a shared registry loads and validates all 12 canonical JSON Schemas; record contracts cover source, document, message, chunk, embedding-manifest, vector-payload, artifact, and entity data.
+- **Codex session preservation.** A local capture and verification CLI preserves exact JSONL bytes, records active and archived source paths, and retains metadata observations in checksummed manifests. The verifier operates from the archive alone. [Preservation contract and runbook](docs/CODEX_SESSION_PRESERVATION.md)
 - **Native conversation ingestion:** `src/cics/ingestion/chatgpt_export.py` parses native ChatGPT export JSON and emits source, document, message, conversation-graph, graph-node, and graph-edge records while retaining source provenance and original content metadata. The parser and graph validation were exercised against 28 real exports.
 - **Provenance and manifests:** BLAKE3 hashing, canonical JSON serialization, namespaced identities, canonical intake manifests, and chunk-manifest lineage validation provide deterministic record and build provenance.
 - **Deterministic conversation chunking:** `src/cics/corpus/chunking.py` applies active-branch selection, a versioned fail-closed retrieval-eligibility policy, and configured size/overlap rules. Parsed source messages remain preserved even when a message is excluded from retrieval chunks.
