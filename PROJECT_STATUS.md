@@ -2,6 +2,14 @@
 
 Pilot verified on 2026-12-08 (America/Phoenix) from `8f9a9ac` with implementation changes subsequently committed to `main` as `663a1ef`. Documentation updated after the shared runtime checkpoint `fe54a6e`.
 
+## December 9, 2026 — cited claim interpreter evaluated
+
+- Canonical CICS interpretation now associates explicit conversational assertions with exact returned spans, original speaker roles, chronology, and provenance. It supports separate question facets, cited proposal-and-approval combinations, historical conflict, and scoped explicit corrections. The 20 interpreter regression tests bring the CICS suite to 348. Both RAGS tests passed at `fe54a6e`.
+- The interpreter scored 13/14 on fresh controlled cases. On 20 fresh historical questions, wider keyword and source-aware hybrid classified 8/20 correctly and adaptive hybrid 7/20. All comparators made zero false acceptances and four or five false rejections. Historical citation coordinates and metadata passed every emitted citation check, with three claims each for wider keyword and source-aware hybrid and two for adaptive hybrid. Each matched the annotated support.
+- Both historical contrasts about completion were missed despite retrieval of their annotated sources. The historical benchmark also exposed failures on colloquial requests, compound questions, and qualified statements. Its author and adjudicator were the same. The new [interpreter documentation](docs/CLAIM_INTERPRETATION.md) records the accuracy, evidence completeness, context, latency, memory, and replay commands. The frozen benchmark and receipts are in `project_data/cics-cited-claims-2026-12-09`.
+
+The next checkpoint is to improve interpretation of ordinary conversational clauses and reply-linked corrections on development fixtures, then freeze a fresh benchmark reviewed by a separate adjudicator.
+
 ## December 9, 2026 — bounded evidence-sufficiency evaluation completed
 
 - The validated CICS integration is committed as `63cb3c4`. The authoritative RAGS local branch and remote-tracking ref match the verified GitHub `main` at `fe54a6e`. The permanent Python 3.12 runtime and all 172 prior sealed pilot files passed their checks.

@@ -1,0 +1,79 @@
+[
+  {
+    "id": "discussion-is-not-decision",
+    "turns": [["user", "We discussed archive replication."], ["assistant", "I recommend archive replication."]],
+    "facets": [["replication", "archive replication", "decision"]],
+    "status": "unsupported",
+    "observed": ["discussion", "recommendation"]
+  },
+  {
+    "id": "recommendation-and-instruction",
+    "turns": [["assistant", "I recommend using the SQLite store."], ["user", "Please use the SQLite store."]],
+    "facets": [["store", "sqlite store", "instruction"]],
+    "status": "supported",
+    "observed": ["instruction"]
+  },
+  {
+    "id": "direct-parent-assent",
+    "turns": [["assistant", "I recommend enabling staging export."], ["user", "Approved."]],
+    "facets": [["export", "enabling staging export", "authorization"]],
+    "status": "supported",
+    "observed": ["recommendation", "authorization"]
+  },
+  {
+    "id": "bundled-assent",
+    "turns": [["assistant", "I recommend enabling staging export and deleting the backup."], ["user", "Approved."]],
+    "facets": [["export", "enabling staging export", "authorization"]],
+    "status": "unsupported",
+    "observed": []
+  },
+  {
+    "id": "plan-and-implementation",
+    "turns": [["user", "I will build the checksum verifier."], ["assistant", "We implemented the provenance validator."]],
+    "facets": [["verifier", "checksum verifier", "implementation"], ["validator", "provenance validator", "implementation"]],
+    "status": "partial",
+    "observed": ["plan", "implementation"]
+  },
+  {
+    "id": "claimed-verification",
+    "turns": [["assistant", "I verified the migration."]],
+    "facets": [["migration", "migration", "verified_completion"]],
+    "status": "unsupported",
+    "observed": ["reported_completion"]
+  },
+  {
+    "id": "observed-tool-result",
+    "turns": [["tool", "Check: migration\nTest: integration\nExit code: 0\nResult: passed"]],
+    "facets": [["migration", "migration", "verified_completion"]],
+    "status": "supported",
+    "observed": ["verified_completion"]
+  },
+  {
+    "id": "example-is-not-an-observation",
+    "turns": [["assistant", "Example output:\n```text\nCheck: migration\nTest: integration\nExit code: 0\nResult: passed\n```"]],
+    "facets": [["migration", "migration", "verified_completion"]],
+    "status": "unsupported",
+    "observed": []
+  },
+  {
+    "id": "explicit-user-revision",
+    "turns": [["user", "I chose SQLite for the message store."], ["user", "Revision: I chose NDJSON for the message store."]],
+    "facets": [["engine", "message store", "decision", true]],
+    "status": "supported",
+    "observed": ["decision", "decision"]
+  },
+  {
+    "id": "two-unretracted-claims",
+    "turns": [["user", "I chose SQLite for the message store."], ["user", "I chose NDJSON for the message store."]],
+    "facets": [["engine", "message store", "decision", true]],
+    "status": "contradictory",
+    "observed": ["decision", "decision"]
+  },
+  {
+    "id": "mentions-inside-other-object",
+    "turns": [["assistant", "I built a prototype for archive replication."], ["user", "We discussed archive replication."]],
+    "facets": [["replication", "archive replication", "implementation"]],
+    "status": "unsupported",
+    "observed": ["discussion"]
+  }
+]
