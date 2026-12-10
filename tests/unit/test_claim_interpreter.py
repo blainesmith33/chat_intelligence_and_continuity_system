@@ -99,7 +99,7 @@ def test_correction_does_not_cross_section_and_related_target_is_rejected():
     chunks[1]["section"] = "separate"
     reading = ClaimReading("project", (ClaimFacet("engine", ("store",), ClaimKind.DECISION, True),))
     result = interpret_claims((reading,), chunks, messages=messages)
-    assert result.assessment.status == "contradictory"
+    assert result.assessment.status == "ambiguous"
     assert not result.assessment.superseded
     assert [claim.value for claim in result.assessment.readings[0].claims] == ["sqlite", "ndjson"]
 
@@ -130,3 +130,97 @@ def test_assistant_report_cannot_supersede_a_user_report():
     result = interpret_claims((reading,), chunks, messages=messages)
     assert result.assessment.status == "contradictory"
     assert not result.assessment.superseded
+
+
+_HISTORY = json.loads(
+    (Path(__file__).resolve().parents[1] / "fixtures/claim_history_development.json").read_bytes()
+)
+
+
+@pytest.mark.parametrize("case", _HISTORY, ids=[case["id"] for case in _HISTORY])
+def test_history_development(case):
+    messages, chunks = conversation(case["turns"])
+    name, subject, kind = case["facet"]
+    plan = (ClaimReading("project", (ClaimFacet(name, (subject,), ClaimKind(kind)),)),)
+    result = interpret_claims(plan, chunks, messages=messages, current=case.get("current", True))
+    assert result.assessment.status == case["status"]
+    assert len(result.assessment.superseded) == case.get("superseded", 0)
+    if "linked" in case:
+        assert any(obs.linked_to for obs in result.observations if obs.claim_id)
+    if "values" in case:
+        assert [claim.value for claim in result.assessment.readings[0].claims] == case["values"]
+
+
+def test_graph_links_cross_structural_and_internal_nodes():
+    messages, chunks = conversation([
+        ("assistant", "Shall I prepare the evidence packet?"),
+        ("assistant", "Internal processing."),
+        ("user", "Yes, please."),
+    ])
+    messages["chat-m1"]["content_type"] = "reasoning_recap"
+    messages["chat-m2"]["parent_message_id"] = None
+    nodes = [
+        {"node_id": node, "document_id": "chat", "parent_node_id": parent, "message_id": msg}
+        for node, parent, msg in (
+            ("root", None, "chat-m0"), ("hidden", "root", "chat-m1"),
+            ("structure", "hidden", None), ("answer", "structure", "chat-m2"),
+        )
+    ]
+    plan = (ClaimReading("project", (ClaimFacet("packet", ("evidence packet",), ClaimKind.AUTHORIZATION),)),)
+    result = interpret_claims(plan, (chunks[0], chunks[2]), messages=messages, graph_nodes=nodes)
+    claim, = result.assessment.readings[0].claims
+    assert [c.message_id for c in claim.citations] == ["chat-m0", "chat-m2"]
+    assert claim.assertion == claim.citations[-1]
+
+
+def test_sibling_revision_is_an_alternative_branch():
+    messages, chunks = conversation([
+        ("user", "We discussed the store."),
+        ("user", "I chose SQLite for the store."),
+        ("user", "Correction: I chose NDJSON for the store."),
+    ])
+    messages["chat-m2"]["parent_message_id"] = "chat-m0"
+    plan = (ClaimReading("project", (ClaimFacet("engine", ("store",), ClaimKind.DECISION, True),)),)
+    result = interpret_claims(plan, chunks, messages=messages)
+    assert result.assessment.status == "ambiguous"
+    assert not result.assessment.superseded
+    assert {claim.value for claim in result.assessment.readings[0].claims} == {"sqlite", "ndjson"}
+
+
+def test_multi_part_requirement_uses_distinct_cited_clauses():
+    messages, chunks = conversation([
+        ("user", "Please prepare the test report and update the build notes."),
+    ])
+    plan = (ClaimReading("project", (
+        ClaimFacet("report", ("test report",), ClaimKind.INSTRUCTION),
+        ClaimFacet("notes", ("build notes",), ClaimKind.INSTRUCTION),
+    )),)
+    result = interpret_claims(plan, chunks, messages=messages)
+    assert result.assessment.status == "supported"
+    report, notes = result.assessment.readings[0].claims
+    assert report.citations[0].end_offset < notes.citations[0].start_offset
+
+
+def test_multi_part_requirement_cannot_combine_alternative_branches():
+    messages, chunks = conversation([
+        ("user", "We discussed the release."),
+        ("user", "I authorize deployment."),
+        ("assistant", "The release is complete."),
+    ])
+    messages["chat-m2"]["parent_message_id"] = "chat-m0"
+    plan = (ClaimReading("project", (
+        ClaimFacet("authorization", ("deployment",), ClaimKind.AUTHORIZATION),
+        ClaimFacet("completion", ("release",), ClaimKind.REPORTED_COMPLETION),
+    )),)
+    result = interpret_claims(plan, chunks, messages=messages)
+    assert result.assessment.status == "partial"
+
+
+def test_reply_cannot_extend_uncited_antecedent():
+    messages, chunks = conversation([
+        ("assistant", "Shall I prepare the evidence packet?"),
+        ("user", "Yes."),
+    ], split=16)
+    plan = (ClaimReading("project", (ClaimFacet("packet", ("evidence packet",), ClaimKind.AUTHORIZATION),)),)
+    result = interpret_claims(plan, (chunks[0], chunks[-1]), messages=messages)
+    assert result.assessment.status == "unsupported"

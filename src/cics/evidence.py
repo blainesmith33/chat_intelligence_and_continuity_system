@@ -35,6 +35,7 @@ class EvidenceClaim:
     value: str
     citations: tuple[Citation, ...]
     supersedes: tuple[str, ...] = ()
+    assertion: Citation | None = None
 
 
 @dataclass(frozen=True)
@@ -111,6 +112,11 @@ def assess_evidence(
         if len(scopes) != 1:
             raise ValueError("A claim's citations must share a conversation and section")
         start = min((order, start) for _, (order, start, _) in positions)
+        if claim.assertion is not None:
+            if claim.assertion not in claim.citations:
+                raise ValueError("An assertion citation must be part of the claim's evidence")
+            _, (order, offset, _) = positions[claim.citations.index(claim.assertion)]
+            start = (order, offset)
         end = max((order, end) for _, (order, _, end) in positions)
         locations[claim.claim_id] = (scopes.pop(), start, end)
         indexed[claim.claim_id] = claim

@@ -138,7 +138,7 @@ The current canonical repository contains tested implementation foundations and 
 - **Provenance and manifests:** BLAKE3 hashing, canonical JSON serialization, namespaced identities, canonical intake manifests, and chunk-manifest lineage validation provide deterministic record and build provenance.
 - **Deterministic conversation chunking:** `src/cics/corpus/chunking.py` applies active-branch selection, a versioned fail-closed retrieval-eligibility policy, and configured size/overlap rules. Parsed source messages remain preserved even when a message is excluded from retrieval chunks.
 - **Retrieval consumer:** [ConversationRetriever](src/cics/retrieval/__init__.py) validates the selected corpus manifests, calls RAGS for keyword search and fusion, and accepts a dense search callback from RAGS. It returns the original chunk records and source spans using the existing CICS context policies.
-- **Tests:** the full project suite passed **316 tests** with the integrated Python 3.12 runtime.
+- **Historical claim interpreter:** [CICS claim interpretation](docs/CLAIM_HISTORY.md) uses speaker role, reply ancestry, and cited source spans to resolve some short instructions, qualified reports, corrections, and compound questions.
 - **Reconstruction evidence:** project, architecture, implementation-status, evidence-index, and ownership-boundary documents are maintained in `docs/reconstruction/`.
 
 ## Bounded implementation and validation
@@ -151,7 +151,7 @@ The current canonical repository contains tested implementation foundations and 
 | Embedding | Quantized BGE small English, ONNX CPU, 384-dimensional normalized vectors, 4,980 windows |
 | Index | Persistent local Qdrant exact cosine and SQLite FTS5 |
 | Retrieval | Keyword, dense, RRF hybrid, fixed and adaptive source context |
-| Tests | 348 CICS tests and 2 RAGS tests passed |
+| Tests | 379 CICS tests and 2 RAGS tests passed |
 | Expanded retrieval benchmark | 24 supported and 6 unsupported questions; wider keyword Hit@5 24/24, adaptive hybrid 23/24 |
 | Readiness | All methods returned hits for all six unsupported questions; legacy ranking degradation and context cost remain |
 | Scale | 73,000–93,000 chunks projected; full corpus not built |
@@ -186,7 +186,7 @@ For semantic and hybrid retrieval, pass a dense callback bound to the correspond
 
 ## Limitations and development roadmap
 
-CICS interprets explicit conversational claims against returned canonical source spans. The interpreter separates suggestions, user authority, and implementation or completion reports, then assesses the requested facets. A new exploratory benchmark scored 13/14 controlled cases and 7–8/20 historical cases across the three retrieval methods. Retrieved historical contradictions and multi-part questions exposed extraction gaps. The benchmark used one author and adjudicator. [Claim interpreter and evaluation](docs/CLAIM_INTERPRETATION.md)
+CICS interprets structured historical questions against returned canonical source spans. The reply-linked interpreter checks who spoke, what a short reply refers to, and whether independently required facts belong to the same conversation lineage. In a fresh 21-question historical evaluation, wider keyword and source-aware hybrid each classified 7 correctly. Adaptive hybrid classified 6 correctly. Each accepted 3 of 13 supported questions and made zero false acceptances across eight other cases. The benchmark has single-author judgments and is ready for separate review. Historical retention and recognition of superseding decisions remain development priorities. [Results and replay](docs/CLAIM_HISTORY.md)
 
 ### Broader reconstruction and development priorities
 

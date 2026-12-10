@@ -2,6 +2,14 @@
 
 Pilot verified on 2026-12-08 (America/Phoenix) from `8f9a9ac` with implementation changes subsequently committed to `main` as `663a1ef`. Documentation updated after the shared runtime checkpoint `fe54a6e`.
 
+## December 9, 2026 — reply-linked historical claim interpretation
+
+- CICS now resolves short replies against a unique cited antecedent on the same conversation lineage, separates reported completion from partial implementation and blockers, and preserves the assertion citation when a correction also cites its antecedent. Alternative branches and sections are checked before classifying disagreement or combining facets. RAGS remains at `fe54a6e`.
+- On the 20 previously evaluated cases used for development diagnosis, source-aware hybrid rose from 8 to 13 correct and retained 5 of 7 supported cases, up from 3. On the fresh 21-question historical set, wider keyword and source-aware hybrid each scored 7/21, and adaptive hybrid scored 6/21. Each accepted 3 of 13 supported cases and made zero false acceptances across eight cases outside the supported class. Each missed all three annotated supersession edges and the one historical disagreement.
+- The fresh benchmark has provisional single-author judgments. All 17 emitted citation segments passed source-coordinate and metadata checks, and 11 of 17 active assertions matched a frozen evidence path. For each method, 13 classification errors had all frozen evidence available. Repeat runs reproduced the query matrix and 315 ranked contexts, labels, and evidence scores. All 379 CICS tests and both RAGS tests passed. The private bundle is `project_data/cics-claim-history-2026-12-09`. [Rules, measurements, review and replay](docs/CLAIM_HISTORY.md)
+
+The next checkpoint is separate adjudication of the frozen historical benchmark and development of longer reply chains and qualified status transitions on new fixtures. Measure those changes on a newly frozen set after the current cases have been used for diagnosis.
+
 ## December 9, 2026 — cited claim interpreter evaluated
 
 - Canonical CICS interpretation now associates explicit conversational assertions with exact returned spans, original speaker roles, chronology, and provenance. It supports separate question facets, cited proposal-and-approval combinations, historical conflict, and scoped explicit corrections. The 20 interpreter regression tests bring the CICS suite to 348. Both RAGS tests passed at `fe54a6e`.
