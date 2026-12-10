@@ -83,8 +83,50 @@ class ValidationReport:
         )
 
 
-def verify_envelope(request, *, chunks, messages):
+def verify_envelope(
+    request,
+    *,
+    chunks,
+    messages,
+    original_request=None,
+    prepared=None,
+    counter=None,
+):
     """Reconstruct the envelope from trusted canonical inputs."""
+
+    if prepared is not None:
+        from cics.semantic_prompt import (
+            verify_prepared_inference,
+        )
+
+        if original_request is None or counter is None:
+            raise ValueError(
+                "Missing prepared inference verification inputs"
+            )
+
+        verify_envelope(
+            original_request,
+            chunks=chunks,
+            messages=messages,
+        )
+
+        verified = verify_prepared_inference(
+            prepared,
+            original_request,
+            counter=counter,
+        )
+
+        if verified.request != request:
+            raise ValueError(
+                "Restricted request integrity mismatch"
+            )
+
+        return verified.request.evidence
+
+    if original_request is not None or counter is not None:
+        raise ValueError(
+            "Incomplete prepared inference verification"
+        )
 
     rebuilt = build_evidence_envelope(
         chunks,
@@ -196,6 +238,9 @@ def validate_semantic_batch(
     messages,
     graph_nodes=(),
     max_ancestor_depth=128,
+    original_request=None,
+    prepared=None,
+    counter=None,
 ):
     """Validate against canonical inputs, not backend assertions."""
 
@@ -209,7 +254,16 @@ def validate_semantic_batch(
         request,
         chunks=chunks,
         messages=messages,
+        original_request=original_request,
+        prepared=prepared,
+        counter=counter,
     )
+
+    if prepared is not None:
+        if batch.backend_id != prepared.backend_id:
+            raise ValueError(
+                "Prepared inference backend mismatch"
+            )
 
     admission = admit_candidates(request, batch)
     findings = []

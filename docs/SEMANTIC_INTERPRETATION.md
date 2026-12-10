@@ -426,3 +426,32 @@ semantic results cannot replace deterministic interpretation.
 
 Token-aware budgeting and bounded external model execution
 remain outstanding.
+
+## Prepared inference and durable execution records
+
+The prepared inference architecture provides:
+
+- Complete-prompt token budgeting with an injectable counter.
+- Canonical versioned inference prompt rendering.
+- Immutable evidence restriction and revised request identities.
+- Independent reconstruction of token-restricted evidence.
+- Strict candidate decoding and backend identity validation.
+- Rejection of citations to evidence omitted from the prompt.
+- Model-independent execution and deterministic receipts.
+- Canonical execution record verification and output replay.
+- Private atomic content-addressed execution record storage.
+
+Prepared execution storage reuses the established filesystem
+security implementation while maintaining a separate record
+schema. Legacy shadow records remain compatible.
+
+Synthetic token counters and controlled backend responses
+validate infrastructure behavior only. They do not establish
+actual model token counts or semantic reasoning accuracy.
+
+Actual backend tokenization, bounded generation, runtime
+resource measurement and historical semantic evaluation
+remain outstanding.
+
+Prepared execution remains experimental and does not replace
+the authoritative deterministic claim interpreter.

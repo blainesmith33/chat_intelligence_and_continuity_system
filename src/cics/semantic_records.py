@@ -234,6 +234,10 @@ class EvaluationRecordStore:
     The storage directory must be controlled by the local user.
     """
 
+    _build_record = staticmethod(build_record)
+    _verify_record = staticmethod(verify_record)
+
+
     def __init__(
         self,
         root,
@@ -331,7 +335,7 @@ class EvaluationRecordStore:
                 "Invalid stored JSON"
             ) from exc
 
-        verify_record(
+        self._verify_record(
             record,
             expected_digest=digest,
         )
@@ -344,8 +348,8 @@ class EvaluationRecordStore:
         return record
 
     def save(self, result):
-        record = build_record(result)
-        digest = verify_record(record)
+        record = self._build_record(result)
+        digest = self._verify_record(record)
         raw = _canonical_bytes(record)
 
         if len(raw) > self.max_bytes:
