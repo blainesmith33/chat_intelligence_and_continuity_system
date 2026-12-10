@@ -221,3 +221,85 @@ model execution controls, semantic corroboration and independent
 historical accuracy evaluation remain outstanding.
 
 No experimental interpretation replaces the effective baseline.
+
+## Historical infrastructure and evidence selection
+
+The semantic shadow pipeline was evaluated against 63 frozen
+historical retrieval contexts covering 21 questions and three
+retrieval methods.
+
+All 63 executions completed, preserved their deterministic
+baseline, produced verified persistent records and reproduced
+their recorded results.
+
+Initial historical measurements:
+
+- Median shadow execution: 50.54 ms.
+- P95 shadow execution: 96.43 ms.
+- Median replay: 49.10 ms.
+- Peak process RSS: 228.35 MiB.
+- Persistent record storage: 8,707,963 bytes.
+- Graph-expanded contexts: 56 of 63.
+- Additional selected chunks: 897.
+- Truncated evidence envelopes: 63 of 63.
+
+The provisional historical annotations contain 63 proof units.
+Retrieval supplied 56 units. Graph expansion did not recover
+additional complete annotated units. Original bounded evidence
+ordering retained 50 units.
+
+### Budget sensitivity
+
+Nine configurations were evaluated across 63 contexts,
+producing 567 evidence envelope evaluations.
+
+Increasing the span count at equivalent tested character
+budgets did not improve coverage.
+
+Original ordering retained:
+
+- 37 units at 8,000 codepoints.
+- 50 units at 16,000 codepoints.
+- 55 units at 32,000 codepoints.
+- 56 units at 64,000 codepoints.
+- 56 units at 128,000 codepoints.
+
+### Question-aware evidence selection
+
+Four ordering strategies were compared at three character
+budgets, producing 756 historical evaluations.
+
+Normalized lexical relevance retained all 56 available proof
+units at 16,000 codepoints, recovering six previously omitted
+units without a measured case-level proof-count regression.
+
+The hybrid strategy matched this result. Normalized relevance
+was selected as the preferred integration candidate because
+of its simpler scoring mechanism and stronger observed
+coverage at 8,000 codepoints.
+
+Canonical query term ordering eliminates variation caused by
+Python hash-dependent floating-point accumulation order.
+
+All 756 stable evaluation results matched across two separate
+Python hash seeds. Extraction into the canonical package
+reproduced all 756 results under a third hash seed.
+
+### Canonical selection API
+
+- src/cics/semantic_selection.py
+- src/cics/semantic_selected_evidence.py
+
+The selection API preserves source chunks and evidence text.
+Selection receipts bind the question identity, strategy,
+input chunk order, selected order and resulting envelope.
+
+Original ordering remains the default. Selection-aware
+shadow execution and persistent receipt integration remain
+outstanding.
+
+These experiments measure annotated evidence coverage, not
+semantic correctness. The historical benchmark has informed
+development and is not an independent generalization test.
+
+Regression checkpoint: 673 CICS tests and 2 shared RAGS tests.

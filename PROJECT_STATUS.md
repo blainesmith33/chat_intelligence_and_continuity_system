@@ -261,3 +261,27 @@ harness using the existing frozen benchmark and canonical corpus.
 
 No real generative model has been integrated. Historical accuracy
 improvement and production eligibility have not been established.
+
+## Historical evidence selection checkpoint — 2026-12-09
+
+The experimental semantic pipeline completed and reproduced
+all 63 frozen historical contexts without changing their
+effective deterministic interpretations.
+
+Evidence budget diagnostics identified six available proof
+units lost by original bounded evidence ordering.
+
+Normalized lexical selection recovered all 56 available
+annotated proof units at the existing 16,000-codepoint budget,
+with no measured case-level proof-count regression.
+
+All 756 stable selection evaluations reproduced across
+separate processes and after canonical package extraction.
+
+Current regression checkpoint: 673 passing CICS tests and
+2 passing shared RAGS tests.
+
+The canonical selector is available as an opt-in API.
+Selection-aware shadow execution, token-aware budgeting,
+bounded model execution and independent semantic accuracy
+evaluation remain outstanding.
