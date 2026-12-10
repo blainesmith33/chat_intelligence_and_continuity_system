@@ -2,7 +2,16 @@
 
 Pilot verified on 2026-12-08 (America/Phoenix) from `8f9a9ac` with implementation changes subsequently committed to `main` as `663a1ef`. Documentation updated after the shared runtime checkpoint `fe54a6e`.
 
-## December 8, 2026 — shared runtime handoff
+## December 9, 2026 — shared runtime and consumer validated
+
+- The authoritative WD5T RAGS checkout fast-forwarded from `f3d6741` to `fe54a6e` using the existing Samsung checkout. A direct GitHub reference check confirmed `fe54a6e` on `main` before the local tracking ref was advanced. The CICS source had no changes after `663a1ef` before this integration.
+- The permanent runtime is `/run/media/deck/WD5T/data_archive/runtimes/cics-semantic-work`. It uses the recovered Python 3.12.12 interpreter and preserves all nine pins in the semantic pilot requirements. The prior successful pilot obtained `typing_extensions` 4.16.0 and `packaging` 26.2 from a SteamOS overlay. They are now installed in the runtime itself. Additional locally recovered packages satisfy transitive requirements, and a cached setuptools wheel supports offline package builds. See the runtime's `RECOVERY.md`, installed version list, and wheel hashes for exact provenance.
+- Both RAGS tests passed. Sealed replay reused the expanded chunk manifest, regenerated 4,174 document vectors and 30 new-query vectors, and carried forward the 22 legacy query vectors. Both complete matrices, inference metadata, embedding manifest, vector payloads, build receipt, exact dense rankings, and the 22-query legacy and 30-query independent reports matched byte for byte. All Qdrant points were verified after reopen.
+- The canonical [CICS consumer](src/cics/retrieval/__init__.py) matched 728 ordered method rankings and 7,280 result contexts, with a maximum dense score difference of `2.22e-16`. A live BGE query passed through adaptive hybrid retrieval. The full CICS suite passed 316 tests. The runtime's `validation-2026-12-09` directory contains replay scripts, hashes, and validation logs. Before committing the integration, both test suites, the wheel hashes, and all 172 recorded pilot file hashes passed again.
+
+The next execution checkpoint is a fresh, frozen evidence-sufficiency evaluation on a bounded corpus. Include supported and unsupported cases, keep wider keyword as a comparator, and measure adaptive context latency, memory, and context size. The sealed expanded benchmark still returned ranked hits on all six unsupported cases.
+
+## December 8, 2026 — historical shared runtime handoff
 
 CICS implementation commit `663a1ef` is on `main` and includes v3 language-aware chunking, retrieval metadata and adaptive source context. The expanded private pilot processed 50 of 880 conversations, 4,174 chunks and 4,980 embedding windows; 311 CICS tests passed. The reported persistent replay bundle is approximately 94 MB and was reported byte-equivalent in the development session; this documentation update did not independently rerun it. Core artifact accounting is 70.1 MB, a different scope from the bundle total.
 
@@ -10,7 +19,7 @@ CICS implementation commit `663a1ef` is on `main` and includes v3 language-aware
 
 The next gate is to establish a compatible isolated environment, run shared tests, replay the sealed donor artifacts through RAGS and compare outputs, then evaluate evidence sufficiency on fresh supported and unsupported questions. Wider keyword is a required comparator; adaptive context helps code and separated corrections but costs more context. Full-corpus processing remains pending, not authorized by the pilot alone.
 
-## Current checkpoint
+## December 8 expanded pilot checkpoint
 
 CICS expanded the personal ChatGPT pilot to **50 conversations and 4,174 chunks**. Retrieval rankings degraded on some previously evaluated questions, while a new independent set showed strong retrieval of supported evidence using wider keyword context. Adaptive hybrid retrieval recovered the previously missed Python implementation and a correction across turns. All tested methods still returned ranked hits for all six unsupported questions. **Full-corpus processing remains pending.**
 
@@ -132,7 +141,7 @@ Linear scaling by archive conversation count and by archive node rows gives plan
 
 The private bundle is in `/run/media/deck/WD5T/data_archive/project_data/cics-expanded-pilot-2026-12-08`. Its `REPLAY.md` covers selection, canonical ingestion, embedding, Qdrant, and both benchmarks. It includes the evaluation freeze, per-query reports, diagnosis, resource receipt, and local vector store. The expanded chunk manifest BLAKE3 is `56ca66c991ff16f6cd0de0ac46209b94ce2e23e67dc67f80e6b7cef900185dab`. The embedding build is `emb_d5580e08b1d726b9d2152ca00ea2e3aaf9bbe419c56af8a62a7ecec8c296fcfe`.
 
-## Next execution checkpoint
+## Readiness gates recorded after the expanded pilot
 
 Keep the evaluation sets sealed. The next bounded shared RAG checkpoint is evidence-sufficiency evaluation on a fresh supported and unsupported set, with wider keyword as a comparator and adaptive reconstruction tested for code and separated corrections. Measure search latency and memory at another bounded corpus size before any full-corpus build. Unsupported retrieval, legacy rank degradation, and adaptive context cost remain the principal readiness blockers.
 

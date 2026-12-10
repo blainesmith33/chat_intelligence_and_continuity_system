@@ -6,6 +6,7 @@ from cics.corpus import (
 )
 from cics.corpus.manifest import MANIFEST_FAMILIES
 from cics.provenance import (
+    blake3_hex,
     document_id_from_native,
     edge_id,
     manifest_id,
@@ -50,10 +51,11 @@ def build_corpus(*, unresolved_edge=False, source_format="test_graph_json"):
         "source_order": 0,
         "role": "user",
         "content": "fixture",
-        "content_hash": "b" * 64,
+        "content_hash": blake3_hex(b"fixture"),
         "source_locator": LOCATOR,
         "parser_id": "test-parser",
         "parser_version": "1.0",
+        "metadata": {"recipient": "all", "source_content": {"content_type": "text"}},
     }
     native_node = "root"
     node_identifier = node_id(document_identifier, native_node)

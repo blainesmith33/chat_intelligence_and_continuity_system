@@ -122,7 +122,7 @@ This is an architectural direction, not a claim that CICS currently operates an 
 
 ## Relationship to adjacent projects
 
-- **Shared RAG system:** owns reusable corpus processing, embedding, vector-store, retrieval, and corpus-validation infrastructure. CICS is a consumer through a defined interface; the initial shared runtime exists and consumer integration remains separate work.
+- **Shared RAG system:** owns reusable corpus processing, embedding, vector-store, retrieval, and corpus-validation infrastructure. CICS queries the shared runtime through its conversation retriever.
 - **Engineering RAG:** a separate technical knowledge corpus/system. It can provide technical evidence to CICS, but it is not a CICS subsystem and its corpus should not be absorbed into Chat RAG.
 - **PEIS — Personal Engineering Intelligence System:** a separate governed engineering environment for planning, executing, evaluating, and improving technical work. CICS may provide continuity or knowledge services to PEIS through an explicit interface; a completed integration is not present here.
 - **KGI:** a separate knowledge-governance initiative with conceptual overlap around authoritative records and evidence lifecycle. Ownership and integration should remain explicit rather than assumed.
@@ -137,12 +137,11 @@ The current canonical repository contains tested implementation foundations and 
 - **Native conversation ingestion:** `src/cics/ingestion/chatgpt_export.py` parses native ChatGPT export JSON and emits source, document, message, conversation-graph, graph-node, and graph-edge records while retaining source provenance and original content metadata. The parser and graph validation were exercised against 28 real exports.
 - **Provenance and manifests:** BLAKE3 hashing, canonical JSON serialization, namespaced identities, canonical intake manifests, and chunk-manifest lineage validation provide deterministic record and build provenance.
 - **Deterministic conversation chunking:** `src/cics/corpus/chunking.py` applies active-branch selection, a versioned fail-closed retrieval-eligibility policy, and configured size/overlap rules. Parsed source messages remain preserved even when a message is excluded from retrieval chunks.
-- **Unit tests:** the full project suite passed **311 tests** on 2026-12-08.
+- **Retrieval consumer:** [ConversationRetriever](src/cics/retrieval/__init__.py) validates the selected corpus manifests, calls RAGS for keyword search and fusion, and accepts a dense search callback from RAGS. It returns the original chunk records and source spans using the existing CICS context policies.
+- **Tests:** the full project suite passed **316 tests** with the integrated Python 3.12 runtime.
 - **Reconstruction evidence:** project, architecture, implementation-status, evidence-index, and ownership-boundary documents are maintained in `docs/reconstruction/`.
 
-The chunking and retrieval pilot is a tested foundation, not a complete shared-RAG integration. The generic RAG ownership boundary remains as documented above; implementation placement and interface ownership must be resolved deliberately rather than inferred from current file locations.
-
-## Current implementation and validation — 2026-12-08
+## Bounded implementation and validation
 
 | Area | Evidence |
 |---|---|
@@ -152,18 +151,42 @@ The chunking and retrieval pilot is a tested foundation, not a complete shared-R
 | Embedding | Quantized BGE small English, ONNX CPU, 384-dimensional normalized vectors, 4,980 windows |
 | Index | Persistent local Qdrant exact cosine and SQLite FTS5 |
 | Retrieval | Keyword, dense, RRF hybrid, fixed and adaptive source context |
-| Tests | 311 CICS tests passed |
+| Tests | 316 CICS tests and 2 RAGS tests passed |
 | New benchmark | 24 supported and 6 unsupported questions; wider keyword Hit@5 24/24, adaptive hybrid 23/24 |
 | Readiness | All methods returned hits for all six unsupported questions; legacy ranking degradation and context cost remain |
 | Scale | 73,000–93,000 chunks projected; full corpus not built |
 
 CICS remains partially implemented. The bounded pilot demonstrates ingestion through retrieval, not a production-ready continuity platform or automated governed project-state extraction. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for detailed measurements, lineage, replay and limitations. Historical reconstruction documents remain historical evidence.
 
-The CICS implementation checkpoint is commit `663a1ef`. RAGS has an initial extracted Python runtime at checkpoint `fe54a6e`, including windowed BGE embedding, SQLite FTS5 lexical search, persistent local Qdrant exact dense retrieval and reciprocal rank fusion. Shared-package test execution, byte-equivalence replay and consumer integration remain pending. The current environment blocker and detailed replay accounting are recorded in [PROJECT_STATUS.md](PROJECT_STATUS.md).
+The integration builds on CICS commit `663a1ef` and RAGS commit `fe54a6e`. RAGS reproduced the expanded pilot's embedding artifacts, dense rankings, and both frozen reports byte for byte. The CICS consumer matched the ordered chunk IDs and contexts for all 52 frozen questions across 14 methods. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the replay scope and runtime provenance.
+
+Integration verification uses the permanent runtime at `/run/media/deck/WD5T/data_archive/runtimes/cics-semantic-work`. Its `RECOVERY.md`, `wheelhouse/SHA256SUMS`, and `validation-2026-12-09/README.md` record the offline recovery, artifact hashes, and bounded replay commands.
+
+### Query the bounded pilot
+
+The recovered local runtime includes both packages. This example uses the expanded pilot's canonical manifests and the wider keyword policy.
+
+```bash
+archive=/run/media/deck/WD5T/data_archive
+"$archive/runtimes/cics-semantic-work/python312/bin/python3.12" - \
+  "$archive/project_data/cics-expanded-pilot-2026-12-08/chunks" <<'PY'
+import sys
+
+from cics.retrieval import ConversationRetriever
+
+with ConversationRetriever(sys.argv[1]) as retriever:
+    for hit in retriever.search("How was the corpus chunked?", method="keyword_wide"):
+        print(hit.anchor["chunk_id"], hit.score)
+        for chunk in hit.context:
+            print(chunk["source_spans"], chunk["content"])
+PY
+```
+
+For semantic and hybrid retrieval, pass a dense callback bound to the corresponding RAGS collection, for example `functools.partial(rags.vector_store.dense, store, collection)`. Pass a sealed vector as `query_vector` or provide an `encode_query` callback that uses the collection's model and query policy. The RAGS store is caller-owned.
 
 ## Limitations and development roadmap
 
-The immediate gate is to establish a compatible isolated RAGS environment, execute shared tests and compare sealed donor replay outputs before consumer integration. Evidence sufficiency must then be evaluated on fresh supported and unsupported questions, retaining wider keyword as a comparator and measuring adaptive context cost. Retrieval success does not establish answer correctness. Full-corpus processing remains pending and is not authorized by the bounded pilot alone.
+The next bounded checkpoint is to freeze and evaluate a fresh supported and unsupported set. Retain wider keyword as a comparator and measure adaptive context cost, latency, and memory at another bounded corpus size. Full-corpus readiness remains pending.
 
 ### Broader reconstruction and development priorities
 
