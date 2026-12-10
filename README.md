@@ -258,3 +258,21 @@ candidate admission boundary. These components remain experimental
 and do not replace deterministic claim interpretation.
 
 See [Semantic interpretation infrastructure](docs/SEMANTIC_INTERPRETATION.md).
+
+### Experimental semantic interpretation
+
+CICS includes an opt-in semantic shadow pipeline with bounded
+canonical evidence, graph-aware context expansion, structured
+candidate contracts, conservative admission, independent
+validation, strict external JSON decoding and persistent
+evaluation records.
+
+The existing deterministic interpreter remains the effective
+interpretation path. Experimental candidates cannot promote
+authoritative state or authorize execution.
+
+See [Semantic interpretation architecture](docs/SEMANTIC_INTERPRETATION.md).
+
+The latest controlled regression checkpoint reports 619 passing
+CICS tests and 2 passing shared RAGS tests. Model-assisted
+historical accuracy remains an open evaluation objective.

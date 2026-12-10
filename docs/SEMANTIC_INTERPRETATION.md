@@ -168,3 +168,56 @@ storage, model execution controls, independent semantic
 corroboration and historical accuracy evaluation remain outstanding.
 
 No experimental candidate can replace the effective baseline.
+
+## Third implementation checkpoint
+
+### Actual deterministic interpreter integration
+
+`src/cics/semantic_integration.py`
+
+- Separate opt-in interpretation entry point.
+- Integration with the actual deterministic claim interpreter.
+- Preservation of existing interpretation results.
+- Compatibility with canonical result serialization.
+- Reproducible controlled-adapter execution and replay.
+- No changes to existing deterministic interpreter callers.
+
+### Durable evaluation records
+
+`src/cics/semantic_records.py`
+
+- Content-addressed canonical JSON records.
+- Preservation of baseline and experimental output.
+- Receipt and component digest consistency checks.
+- Private local filesystem storage.
+- Atomic publication without replacing existing records.
+- Recorded candidate recovery and complete result comparison.
+
+Record hashes establish content identity against a known digest,
+not cryptographic authentication. Private file permissions do
+not provide encryption. Replay still requires trusted canonical
+source inputs.
+
+### Regression checkpoint
+
+| Component | Passing tests |
+|---|---:|
+| Preserved baseline | 394 |
+| Evidence envelope | 20 |
+| Candidate contract | 28 |
+| Candidate admission | 25 |
+| Graph-aware expansion | 25 |
+| Independent validation | 18 |
+| Shadow orchestration | 22 |
+| External candidate codec | 40 |
+| Actual interpreter integration | 15 |
+| Durable evaluation records | 32 |
+| Total CICS | 619 |
+| Shared RAGS | 2 |
+
+The experimental pipeline is integrated and validated using
+controlled fixtures and adapters. Historical corpus integration,
+model execution controls, semantic corroboration and independent
+historical accuracy evaluation remain outstanding.
+
+No experimental interpretation replaces the effective baseline.

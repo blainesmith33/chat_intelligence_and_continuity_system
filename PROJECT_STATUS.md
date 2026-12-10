@@ -245,3 +245,19 @@ preservation and reproducibility.
 
 No real generative model has been integrated, and no historical
 interpretation accuracy improvement has yet been established.
+
+## Durable semantic evaluation checkpoint — 2026-12-09
+
+The experimental semantic pipeline now integrates with the actual
+deterministic claim interpreter and supports persistent,
+content-addressed evaluation records with recorded candidate replay.
+
+The regression suite reports 619 passing CICS tests and 2 passing
+shared RAGS tests. This includes 225 new semantic infrastructure
+tests beyond the preserved 394-test baseline.
+
+The next development phase establishes a historical evaluation
+harness using the existing frozen benchmark and canonical corpus.
+
+No real generative model has been integrated. Historical accuracy
+improvement and production eligibility have not been established.
