@@ -1,5 +1,45 @@
 # PROJECT_STATUS — Chat Intelligence and Continuity System
 
+## Phase 32D governed historical artifact reconciliation
+
+Reconciliation adapter **1.0.1** examined 60 preserved files and 60 canonical snapshots, accounting for all **56,758 source records**. Bounded rules extracted 9,898 historical observations from 2,517 source lines and produced **6,455 artifact candidates, 12,982 findings, and 11,603 human-review entries**. Exact source references tie each historical observation to its preserved object and line. Candidate identities, repository observations, historical versions, and governed artifact lifecycle state retain separate scopes. Project authority remains with existing governance and registry contracts. [Architecture, identity contract, and runbook](docs/CODEX_ARTIFACT_RECONCILIATION.md)
+
+| Reconciliation finding | Candidates |
+| --- | ---: |
+| Current content identity verified | 83 |
+| Current Git object identity verified | 56 |
+| Distinct candidates across both verified identity categories | 118 |
+| Present at an observed path, identity unverified | 151 |
+| Current content differs from recorded evidence | 71 |
+| Historical Git content available, path absent from the inspected current tree | 1 |
+| Absent within inspected scope | 190 |
+| Corroborated Git version supersession | 15 |
+| Corroborated deletion | 1 |
+
+The lifecycle ledger has 200 requests, 48 proposals, 247 attempts, 750 native creation observations, 794 modifications, 112 completion reports, and 79 verified local commit-delta observations. These are observation counts. A candidate can have multiple lifecycle observations, findings, and review entries. Independent checks establish observed content or Git object identity within their recorded scope. Completion and authorization require separate evidence.
+
+The frozen investigation sampled 21 available checkouts across 15 repository scopes. Of 1,598 filesystem targets, 334 were present, 281 absent, eight nonregular or symlink entries, and 975 outside inspection scope. Ten commit reports resolved to local commits. Seven tested revisions remained unavailable. Current checkout and filesystem results are recorded separately from historical observations.
+
+The review queue includes 34 candidates with potential recovery from existing Git content, 233 potential reconstruction reviews, 114 requests without observed creation, 98 completion claims requiring verification, and 190 escalation requests requiring authorization-scope review. These categories can overlap. Recovery and reconstruction remain separately governed follow-up activities.
+
+Project ownership remains unresolved for all candidates, and repository discovery covers part of the project ecosystem. Bounded text and command rules leave semantic artifact discovery, unclear relative paths, and compound commands for further review. Unavailable revisions limit historical comparison. Earlier session identity disagreements and parent and fork relationships remain unresolved, as do 395 unmatched tool observations and 107 unregistered project candidates. Cross-snapshot correlation remains deferred. The phase produced candidate identities and review evidence while leaving artifact bytes, governed lifecycle state, and authoritative project identities under their existing controls.
+
+The checkpoint reverified all **87 preservation and normalization checksums**, all **22 attribution bundle checksums**, and **15 checksums in each authoritative reconciliation bundle**. A fresh replay with the authoritative frozen evidence reproduced all **14 deterministic artifacts** byte for byte. Independent checks reconciled every source record and historical locator, verified candidate and finding IDs and review references, and checked all 118 verified identity candidates. **997 CICS tests**, including 27 reconciliation tests, **2 RAGS tests**, and **247 architecture and Phase 31G seal checks** passed.
+
+| Record | Exact WD5T location |
+| --- | --- |
+| Primary reconciliation bundle | `/run/media/deck/WD5T/data_archive/project_data/codex-artifact-reconciliation/phase-32d-114d212ada804563bf66c2a0d47c38d7/` |
+| Independent replay bundle | `/run/media/deck/WD5T/data_archive/project_data/codex-artifact-reconciliation/phase-32d-bcac603a6c6b404d8d9440d1e8342cee/` |
+| Original execution and verification audit | `/run/media/deck/WD5T/data_archive/project_data/codex-artifact-reconciliation/audit/phase-32d.1h9GBK/` |
+
+Both authoritative bundles contain a `SHA256SUMS` list and the following pinned artifacts.
+
+| Artifact | SHA-256 in both bundles |
+| --- | --- |
+| `reconciliation.json` | `1857a63eaf2a28914c378ebfa0a92f5182e99076225ae7b8cc03de5914cca565` |
+| `frozen-evidence.json` | `ff09831fab9c50bfc62987b2dc65a5576213e835c2ea9da37a7b35cd0cce9085` |
+| `reconciliation-findings.jsonl` | `44bb3ea21f61e3af608313f1f41b041e45bc0904975a4b3650df1e04e0c7d80f` |
+
 ## Phase 32C governed Codex project attribution
 
 Attribution adapter **1.0.1** accounted for all **56,758 source lines** from 60 preserved files and 60 canonical snapshots, including 2,965 canonical messages and 61 metadata declarations across 60 distinct primary IDs in the preservation inventory. A separate ledger records evidence, scope, and uncertainty. It reuses governed CICS entity IDs for projects, distinguishes repository origins and checkout paths, retains separately scoped domain bindings, and carries forward the Phase 32B session, snapshot, and source record locators. Multiple repositories may support a single project, and a snapshot may contain activity associated with more than one repository. [Architecture and attribution contract](docs/CODEX_PROJECT_ATTRIBUTION.md)
