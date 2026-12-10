@@ -1,5 +1,6 @@
 """Serialized execution identity and replay tests."""
 
+import json
 from copy import deepcopy
 
 import pytest
@@ -15,6 +16,12 @@ from cics.semantic_execution_records import (
     encode_execution_record,
     replay_execution_record,
     verify_execution_record,
+)
+from cics.semantic_prompt import (
+    PROMPT_VERSION_V1,
+    PROMPT_VERSION_V2,
+    canonical_json,
+    render_prompt_from_request_data,
 )
 from cics.semantic_token_budget import TokenLimits
 
@@ -162,17 +169,53 @@ def test_resealed_token_overflow(record):
 
 
 def test_resealed_prompt_reconstruction(record):
+    with pytest.raises(ExecutionRecordError):
+        verify_execution_record(record, replace_prompt(record, "modified prompt"))
+
+
+def replace_prompt(record, prompt):
     execution = record["execution"]
     budget = execution["prepared"]["budget"]
-
-    budget["prompt"] = "modified prompt"
-
-    digest = canonical_digest(budget["prompt"])
-
+    budget["prompt"] = prompt
+    digest = canonical_digest(prompt)
     budget["measurement"]["prompt_digest"] = digest
     execution["receipt"]["prompt_digest"] = digest
+    return reseal(record)
 
-    with pytest.raises(ExecutionRecordError):
+
+@pytest.mark.parametrize("version", [PROMPT_VERSION_V1, "cics.semantic-prompt.v999"])
+def test_resealed_prompt_version_label_rejected(record, version):
+    prompt = json.loads(record["execution"]["prepared"]["budget"]["prompt"])
+    prompt["prompt_version"] = version
+
+    with pytest.raises(ExecutionRecordError, match="Canonical prompt reconstruction"):
+        verify_execution_record(record, replace_prompt(record, canonical_json(prompt)))
+
+
+def test_resealed_canonical_v1_prompt_under_v2_receipt_rejected(record):
+    execution = record["execution"]
+    receipt = execution["receipt"]
+    prompt = render_prompt_from_request_data(
+        execution["prepared"]["request"],
+        request_digest=receipt["prepared_request_digest"],
+        backend_id=receipt["backend_id"],
+        prompt_version=PROMPT_VERSION_V1,
+    )
+
+    with pytest.raises(ExecutionRecordError, match="Canonical prompt reconstruction"):
+        verify_execution_record(record, replace_prompt(record, prompt))
+
+
+@pytest.mark.parametrize(
+    ("schema", "error"),
+    [
+        ("cics.semantic-execution.v1", "Canonical prompt reconstruction"),
+        ("cics.semantic-execution.v999", "Unknown execution receipt schema"),
+    ],
+)
+def test_resealed_execution_receipt_version_rejected(record, schema, error):
+    record["execution"]["receipt"]["schema_version"] = schema
+    with pytest.raises(ExecutionRecordError, match=error):
         verify_execution_record(record, reseal(record))
 
 
@@ -220,7 +263,19 @@ def test_preparation_failure_record(execution_inputs):
     ) == record
 
 
-def test_independent_replay(record, execution_inputs):
+@pytest.mark.parametrize(
+    ("version", "receipt_schema"),
+    [
+        (PROMPT_VERSION_V1, "cics.semantic-execution.v1"),
+        (PROMPT_VERSION_V2, "cics.semantic-execution.v2"),
+    ],
+)
+def test_independent_replay(execution_inputs, version, receipt_schema):
+    original = execute_prepared_inference(**execution_inputs, prompt_version=version)
+    record = build_execution_record(execution_inputs["original_request"], original)
+    assert original.prepared.prompt_version == version
+    assert original.receipt.schema_version == receipt_schema
+
     inputs = {
         key: execution_inputs[key]
         for key in (
@@ -241,6 +296,34 @@ def test_independent_replay(record, execution_inputs):
     assert build_execution_record(
         inputs["original_request"], result,
     ) == record
+
+
+def test_unknown_prompt_version_rejected_before_backend(execution_inputs):
+    with pytest.raises(ValueError, match="Unknown semantic prompt version"):
+        execute_prepared_inference(
+            **execution_inputs, prompt_version="cics.semantic-prompt.v999",
+        )
+
+    assert execution_inputs["backend"].calls == 0
+
+
+def test_prompt_versions_have_distinct_execution_identities(execution_inputs):
+    execution_inputs["limits"] = TokenLimits(20000, 100, 0)
+    original = execution_inputs["original_request"]
+    v1 = execute_prepared_inference(**execution_inputs, prompt_version=PROMPT_VERSION_V1)
+    v2 = execute_prepared_inference(**execution_inputs, prompt_version=PROMPT_VERSION_V2)
+
+    assert v1.prepared.request == v2.prepared.request
+    assert v1.receipt.backend_id == v2.receipt.backend_id
+    assert v1.output == v2.output
+    assert v1.receipt.prompt_digest != v2.receipt.prompt_digest
+    assert v1.receipt.preparation_digest != v2.receipt.preparation_digest
+    assert v1.receipt.digest != v2.receipt.digest
+    with pytest.raises(ExecutionRecordError, match="Execution record digest mismatch"):
+        verify_execution_record(
+            build_execution_record(original, v2),
+            expected_digest=canonical_digest(build_execution_record(original, v1)),
+        )
 
 
 def test_replay_detects_false_token_count(

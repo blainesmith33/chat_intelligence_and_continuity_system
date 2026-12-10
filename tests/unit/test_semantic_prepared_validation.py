@@ -1,5 +1,6 @@
 """Validation must respect the actual model evidence boundary."""
 
+import json
 from dataclasses import replace
 
 import pytest
@@ -8,12 +9,15 @@ from cics.semantic_candidates import (
     AbstentionReason,
     CandidateAbstention,
     CandidateBatch,
+    canonical_digest,
 )
 from cics.semantic_codec import encode_candidate_batch
 from cics.semantic_integration import (
     interpret_claims_with_shadow,
 )
 from cics.semantic_prompt import (
+    PROMPT_VERSION_V1,
+    canonical_json,
     prepare_inference,
     render_prompt,
     restrict_request,
@@ -176,6 +180,24 @@ def test_modified_prompt_rejected(prepared_inputs):
             encode_candidate_batch(batch),
             **prepared_inputs,
         )
+
+
+@pytest.mark.parametrize("version", [PROMPT_VERSION_V1, "cics.semantic-prompt.v9"])
+def test_rehashed_prepared_version_tampering_rejected(prepared_inputs, version):
+    prepared = prepared_inputs["prepared"]
+    batch = make_batch(prepared)
+    payload = json.loads(prepared.budget.prompt)
+    payload["prompt_version"] = version
+    prompt = canonical_json(payload)
+    measurement = replace(
+        prepared.budget.measurement, prompt_digest=canonical_digest(prompt),
+    )
+    prepared_inputs["prepared"] = replace(
+        prepared, budget=replace(prepared.budget, prompt=prompt, measurement=measurement),
+    )
+
+    with pytest.raises(ValueError, match="(Unknown semantic prompt version|integrity mismatch)"):
+        validate_prepared_output(encode_candidate_batch(batch), **prepared_inputs)
 
 
 def test_modified_original_identity_rejected(

@@ -13,8 +13,12 @@ from cics.semantic_execution import (
     ExecutionStatus,
     RecordedInferenceBackend,
     execute_prepared_inference,
+    execution_prompt_version,
 )
-from cics.semantic_prompt import canonical_json
+from cics.semantic_prompt import (
+    canonical_json,
+    render_prompt_from_request_data,
+)
 
 
 RECORD_VERSION = "cics.semantic-execution-record.v1"
@@ -109,11 +113,10 @@ def verify_execution_record(record, expected_digest=None):
         original = record["original_request"]
         prepared = execution["prepared"]
 
-        require(
-            receipt["schema_version"]
-            == "cics.semantic-execution.v1",
-            "Unknown execution receipt schema",
-        )
+        try:
+            prompt_version = execution_prompt_version(receipt["schema_version"])
+        except ValueError as exc:
+            raise ExecutionRecordError(str(exc)) from exc
 
         require(
             canonical_digest(receipt)
@@ -149,7 +152,7 @@ def verify_execution_record(record, expected_digest=None):
 
         if prepared is not None:
             verify_preparation(
-                original, prepared, receipt,
+                original, prepared, receipt, prompt_version=prompt_version,
             )
         else:
             require(
@@ -214,7 +217,7 @@ def verify_execution_record(record, expected_digest=None):
         ) from exc
 
 
-def verify_preparation(original, prepared, receipt):
+def verify_preparation(original, prepared, receipt, *, prompt_version):
     restricted = prepared["request"]
     budget = prepared["budget"]
     measurement = budget["measurement"]
@@ -329,43 +332,12 @@ def verify_preparation(original, prepared, receipt):
         "Invalid recorded token budget",
     )
 
-    # Reconstruct the exact canonical prompt from the
-    # serialized restricted request without a model.
-
-    from cics.semantic_prompt import (
-        PROMPT_VERSION,
-        INSTRUCTIONS,
-        OUTPUT_CONTRACT,
+    expected_prompt = render_prompt_from_request_data(
+        restricted,
+        request_digest=receipt["prepared_request_digest"],
+        backend_id=receipt["backend_id"],
+        prompt_version=prompt_version,
     )
-
-    evidence = [
-        {
-            "handle": span["handle"],
-            "role": span["role"],
-            "document_id": span["document_id"],
-            "section": span["section"],
-            "source_order": span["source_order"],
-            "content_type": span["content_type"],
-            "message_id": span["citation"]["message_id"],
-            "parent_message_id": span["parent_message_id"],
-            "text": span["text"],
-        }
-        for span in selected["spans"]
-    ]
-
-    expected_prompt = canonical_json({
-        "prompt_version": PROMPT_VERSION,
-        "instructions": INSTRUCTIONS,
-        "request_digest": receipt["prepared_request_digest"],
-        "backend_id": receipt["backend_id"],
-        "question": restricted["question"],
-        "readings": restricted["readings"],
-        "context_truncated": bool(
-            selected["omitted_handles"]
-        ),
-        "evidence": evidence,
-        "output_contract": OUTPUT_CONTRACT,
-    })
 
     require(
         expected_prompt == budget["prompt"],
@@ -527,6 +499,7 @@ def replay_execution_record(
         messages=messages,
         graph_nodes=graph_nodes,
         limits=limits,
+        prompt_version=execution_prompt_version(receipt["schema_version"]),
     )
 
     rebuilt = build_execution_record(

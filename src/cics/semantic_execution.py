@@ -13,6 +13,8 @@ from cics.semantic_candidates import (
     canonical_digest,
 )
 from cics.semantic_prompt import (
+    PROMPT_VERSION_V1,
+    PROMPT_VERSION_V2,
     PreparedInference,
     prepare_inference,
 )
@@ -25,7 +27,21 @@ from cics.semantic_validation import (
 )
 
 
-EXECUTION_VERSION = "cics.semantic-execution.v1"
+# Receipt schema selects the prompt contract before inspecting prompt text.
+_EXECUTION_PROMPT_VERSIONS = {
+    "cics.semantic-execution.v1": PROMPT_VERSION_V1,
+    "cics.semantic-execution.v2": PROMPT_VERSION_V2,
+}
+_PROMPT_EXECUTION_VERSIONS = {
+    version: schema for schema, version in _EXECUTION_PROMPT_VERSIONS.items()
+}
+
+
+def execution_prompt_version(schema_version):
+    try:
+        return _EXECUTION_PROMPT_VERSIONS[schema_version]
+    except (KeyError, TypeError) as exc:
+        raise ValueError("Unknown execution receipt schema") from exc
 
 
 class ExecutionStatus(StrEnum):
@@ -85,7 +101,12 @@ def execute_prepared_inference(
     graph_nodes=(),
     limits=None,
     max_bytes=262144,
+    prompt_version=PROMPT_VERSION_V2,
 ):
+    if type(prompt_version) is not str or prompt_version not in _PROMPT_EXECUTION_VERSIONS:
+        raise ValueError("Unknown semantic prompt version")
+
+    execution_version = _PROMPT_EXECUTION_VERSIONS[prompt_version]
     original_digest = original_request.digest
 
     prepared = None
@@ -96,7 +117,7 @@ def execute_prepared_inference(
 
     def finish(status, failure=None):
         receipt = ExecutionReceipt(
-            schema_version=EXECUTION_VERSION,
+            schema_version=execution_version,
             status=status,
             original_request_digest=original_digest,
             backend_id=backend_id,
@@ -163,6 +184,7 @@ def execute_prepared_inference(
             backend_id=backend_id,
             counter=counter,
             limits=limits,
+            prompt_version=prompt_version,
         )
 
     except Exception as exc:

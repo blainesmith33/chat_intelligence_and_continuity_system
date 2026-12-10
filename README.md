@@ -10,7 +10,7 @@ CICS is intended to transform fragmented conversational history into a durable, 
 
 CICS uses reusable retrieval infrastructure provided by the separate [Retrieval Augmented Generation System (RAGS)](https://github.com/blainesmith33/retrieval_augmented_generation_system). Retrieval is a foundational capability, not the complete purpose of CICS.
 
-**Development status:** partially implemented. Conversation ingestion, deterministic chunking, provenance foundations and a bounded retrieval pilot have been implemented and tested. Higher-level continuity intelligence, authoritative project-state reconstruction, automated context handoffs and complete artifact governance remain development objectives. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the current engineering checkpoint.
+**Development status.** Conversation ingestion, deterministic chunking, provenance, bounded retrieval, and an experimental two-worker semantic inference pilot have been implemented and tested. Higher-level continuity intelligence, authoritative project-state reconstruction, automated context handoffs, and complete artifact governance remain development objectives. [Current engineering checkpoint](PROJECT_STATUS.md)
 
 ## The human–AI continuity problem
 
@@ -188,7 +188,7 @@ For semantic and hybrid retrieval, pass a dense callback bound to the correspond
 
 CICS interprets structured historical questions against returned canonical source spans. The reply-linked interpreter checks who spoke, what a short reply refers to, and whether independently required facts belong to the same conversation lineage. In a fresh 21-question historical evaluation, wider keyword and source-aware hybrid each classified 7 correctly. Adaptive hybrid classified 6 correctly. Each accepted 3 of 13 supported questions and made zero false acceptances across eight other cases. The benchmark has single-author judgments and is ready for separate review. Historical retention and recognition of superseding decisions remain development priorities. [Results and replay](docs/CLAIM_HISTORY.md)
 
-An architectural diagnostic replay found that supplying all indexed evidence from the scoped conversations repaired only one of the 43 method/case errors. The proposed next experiment keeps the deterministic baseline and tests an optional semantic candidate adapter behind CICS provenance, citation, and authority checks. The local embedding runtime passed an offline test. Suitable generation or entailment weights have yet to be located. [Architecture assessment](docs/CLAIM_INTERPRETER_ARCHITECTURE.md)
+An architectural diagnostic replay found that supplying all indexed evidence from the scoped conversations repaired only one of the 43 method/case errors. The later two-worker pilot exercised an optional semantic candidate backend behind CICS provenance, citation, and authority checks. The deterministic interpreter remains the operational interpretation path. [Historical architecture assessment](docs/CLAIM_INTERPRETER_ARCHITECTURE.md) · [Two-worker pilot](docs/SEMANTIC_INTERPRETATION.md#phase-31g-two-worker-live-evaluation)
 
 ### Broader reconstruction and development priorities
 
@@ -250,29 +250,10 @@ This is best described as a human-directed, AI-assisted engineering effort. The 
 
 **Retrieval makes historical knowledge accessible. Intelligence makes it interpretable. Governance establishes its authority. Continuity makes it useful for carrying work forward.**
 
-### Experimental semantic interpretation
+## Governed semantic inference pilot
 
-CICS now includes initial bounded evidence assembly, a versioned
-semantic candidate contract, a stub adapter and a conservative
-candidate admission boundary. These components remain experimental
-and do not replace deterministic claim interpretation.
+CICS ran bounded inference on Steam Deck with Meta Llama 3.1 8B Instruct and on XPS with Phi-3.5 Mini Instruct. Each worker measured complete prompts with its own chat template and tokenizer, then generated candidates or abstentions under a request-specific grammar. Prompt v2 distinguishes field instructions from literal output values. Execution receipts bind the selected contract, and historical v1 prompts and execution records remain replayable. Independent CICS validation checks the authority and provenance of cited evidence before a candidate can reach human review. [Semantic inference architecture and compatibility](docs/SEMANTIC_INTERPRETATION.md#versioned-native-inference)
 
-See [Semantic interpretation infrastructure](docs/SEMANTIC_INTERPRETATION.md).
+All six live executions completed, passed persistent record integrity checks, and replayed identically. Both positive runs produced a supported authorization candidate, and XPS resolved the actor and scope placeholders from its v1 run. Neither worker abstained in either negative control. Model semantic accuracy was **2/6 on these controls**. CICS rejected all four unsupported candidates, and zero unsupported candidates reached review. Closure verified all 95 new experiment artifacts and preserved all 32 previous experiment artifacts. [Six outcomes and archive identity](docs/SEMANTIC_INTERPRETATION.md#phase-31g-two-worker-live-evaluation)
 
-### Experimental semantic interpretation
-
-CICS includes an opt-in semantic shadow pipeline with bounded
-canonical evidence, graph-aware context expansion, structured
-candidate contracts, conservative admission, independent
-validation, strict external JSON decoding and persistent
-evaluation records.
-
-The existing deterministic interpreter remains the effective
-interpretation path. Experimental candidates cannot promote
-authoritative state or authorize execution.
-
-See [Semantic interpretation architecture](docs/SEMANTIC_INTERPRETATION.md).
-
-The latest controlled regression checkpoint reports 619 passing
-CICS tests and 2 passing shared RAGS tests. Model-assisted
-historical accuracy remains an open evaluation objective.
+Authority eligibility and semantic entailment require separate assessment. Unsupported propositions citing an eligible user turn remain untested by this pilot. A shared backend interface supports different models with independently verified accounting. The observed token counts, latency, and generation choices differ by worker. Six synthetic evaluations cannot establish general semantic accuracy or production readiness. The development checkpoint passed 925 CICS tests and 2 RAGS tests. [Checkpoint and future work](PROJECT_STATUS.md#phase-31h-governed-semantic-pilot-closure)

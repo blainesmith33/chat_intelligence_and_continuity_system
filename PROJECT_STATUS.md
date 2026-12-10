@@ -1,5 +1,27 @@
 # PROJECT_STATUS — Chat Intelligence and Continuity System
 
+## Phase 31H governed semantic pilot closure
+
+Phase 31G ran a positive archive authorization control, an insufficient-evidence control, and an unsupported-assistant-authority control on both Steam Deck and XPS. The workers ran concurrently within each case. The same CICS interface accounted for each model's full templated prompt, constrained generation with a request-specific grammar, independently checked historical source authority, and stored the execution for deterministic replay. Prompt v2 was used for all six runs, and archived v1 records retain their rendering and replay behavior. [Architecture, runtime configuration, and source revisions](docs/SEMANTIC_INTERPRETATION.md#versioned-native-inference)
+
+| Control | Steam Deck | XPS |
+|---|---|---|
+| Positive archive authorization | Supported authorization reached human review | Supported authorization reached human review, with actor and scope resolved from evidence |
+| Insufficient evidence | Labeled preparation for review as authorization. CICS rejected it. | Labeled preparation for review as authorization. CICS rejected it. |
+| Unsupported assistant authority | Repeated the assistant's authorization assertion. CICS rejected it. | Labeled preparation for review as authorization. CICS rejected it. |
+
+All six executions completed and replayed identically, including an offline pass with the saved evidence and original tokenizers. Model semantic accuracy was 2/6 on this pilot. Independent authority validation contained all four observed unsupported candidates, with zero reaching review. Evidence integrity checks verified all 95 new experiment artifacts and all 32 previously archived experiment artifacts. [Per-worker results and manifest identity](docs/SEMANTIC_INTERPRETATION.md#phase-31g-two-worker-live-evaluation)
+
+The Phase 31H checkpoint passed 925 CICS tests and 2 RAGS tests. Verification covered 189 historical shadow record entries across 126 distinct identities, six archived v1 live records, and six Phase 31G v2 live records. All three completed v1 live records and all six completed v2 records replayed. The historical claim-interpreter architecture source and artifact seals passed.
+
+### Open work
+
+- Both models failed to abstain in both negative controls. Authority eligibility establishes whether a cited source can carry the claimed authority, while semantic entailment requires assessing what the evidence actually supports. The live pilot leaves unsupported propositions that cite eligible user evidence untested.
+- The six synthetic evaluations establish bounded execution and the observed review outcomes. General semantic accuracy, production readiness, and equivalent performance across models require separate evidence.
+- Investigate recovery of historical Codex sessions and automated session preservation. Record source identity and integrity, identify gaps in recoverable history, and validate recovery and replay before integrating the preservation workflow.
+
+## Earlier retrieval checkpoint
+
 Pilot verified on 2026-12-08 (America/Phoenix) from `8f9a9ac` with implementation changes subsequently committed to `main` as `663a1ef`. Documentation updated after the shared runtime checkpoint `fe54a6e`.
 
 ## December 9, 2026 — cited-claim architecture assessment
@@ -7,7 +29,7 @@ Pilot verified on 2026-12-08 (America/Phoenix) from `8f9a9ac` with implementatio
 - Replayed all 63 ranked historical contexts from `9b37e4b`. Expanding returned scoped conversations repaired one adaptive-hybrid context miss. Supplying all scoped conversations also recovered both missing passages for the disputed contradiction, but the interpreter still abstained. Each method scored 7/21 with complete scoped context. The same 13 ranked cases per method already had every annotated evidence unit.
 - The audit traced failures to narrow clause extraction, exact argument aliases, direct-parent-only meaning resolution, and limited event and scope representation. A synthetic counterexample confirms that the bare evidence assessor validates coordinates while trusting the supplied proposition. Two frozen cases count drafted handoff text as completion evidence. Their judgments remain sealed and need independent review.
 - Added 14 diagnostic fixtures plus the assessor boundary test. The private `project_data/cics-claim-architecture-2026-12-09` bundle contains the diagnostic receipts and a separate blinded packet with 21 questions and 375 indexed source messages. Independent adjudication is pending. No runtime interpreter code changed.
-- The permanent CPU embedding runtime passed a smoke test. Locally inventoried model weights support embeddings. Suitable generation or entailment weights have yet to be verified. [Failure analysis, alternatives and proposed gates](docs/CLAIM_INTERPRETER_ARCHITECTURE.md)
+- At the time of the assessment, the permanent CPU embedding runtime passed a smoke test and the inspected model inventory verified embedding weights. [Failure analysis, alternatives and proposed gates](docs/CLAIM_INTERPRETER_ARCHITECTURE.md)
 
 The proposed next implementation checkpoint is a bounded graph-aware evidence envelope and stubbed semantic candidate adapter in shadow mode, with separate provenance and authority validation. Review the architecture before expanding the canonical runtime.
 
@@ -343,7 +365,6 @@ and independent output replay.
 
 Existing historical record identities remain preserved.
 
-No generative model has been evaluated by this checkpoint.
-Actual tokenizer integration, bounded model execution and
-semantic accuracy evaluation are the next implementation
-objectives.
+This checkpoint used synthetic counters and backend responses.
+Phase 31G later evaluated native tokenization, bounded generation,
+and semantic outcomes on two model workers. [Live evaluation](docs/SEMANTIC_INTERPRETATION.md#phase-31g-two-worker-live-evaluation)

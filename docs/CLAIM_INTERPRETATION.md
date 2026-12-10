@@ -12,6 +12,12 @@ In the current view, an explicit correction can supersede an earlier claim for t
 
 The interpreter checks the canonical message hash, original offsets, and reconstruction of each returned chunk. It only interprets a complete clause covered by returned spans. Coverage may come from adjacent chunks, and distinct passages can support the same claim. Each cited segment carries the original document and message identities, role, source order, creation time where recorded, section, language, locator, and hash. The frozen benchmark uses alternatives within each evidence unit and permits combinations of passages across independent units.
 
+### Optional model-generated candidates
+
+The separate Phase 31G live pilot generated candidates from bounded canonical evidence using a versioned prompt and a request-specific grammar. CICS independently checked the evidence and the original speaker's authority before allowing review. Both workers cited direct user authorization in the positive control, producing reviewable candidates. Neither worker abstained in the negative controls, and the independent gate rejected all four assistant-sourced candidates. All six executions were recorded and replayed. [Live evaluation and archived evidence](SEMANTIC_INTERPRETATION.md#phase-31g-two-worker-live-evaluation)
+
+These six synthetic runs measure a separate experimental path from the deterministic historical evaluation below. Source authority establishes eligibility to make the claim. Entailment requires assessing whether the cited text actually supports the proposition. The pilot leaves unsupported propositions citing eligible user evidence untested.
+
 ## Question decomposition
 
 Callers provide the question plan. Each answer component gets its own facet, and competing scopes get their own readings. This keeps an authorization requirement distinct from a completion requirement even when both mention the same artifact. The public interpreter is independent of the retrieval method. The query plan in this study was supplied by the benchmark author, both for the requested claim type and for document scope. Free-form question decomposition and broader linguistic interpretation remain separate engineering work.

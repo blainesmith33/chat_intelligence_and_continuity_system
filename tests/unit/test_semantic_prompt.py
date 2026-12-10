@@ -6,10 +6,13 @@ from dataclasses import replace
 
 import pytest
 
+from cics.semantic_candidates import canonical_digest
 from cics.semantic_integration import (
     interpret_claims_with_shadow,
 )
 from cics.semantic_prompt import (
+    PROMPT_VERSION_V1,
+    PROMPT_VERSION_V2,
     prepare_inference,
     render_prompt,
     restrict_request,
@@ -53,6 +56,43 @@ def render(request):
 
 def test_render_deterministic(request_data):
     assert render(request_data) == render(request_data)
+
+
+def test_v1_prompt_matches_pre_versioning_digest(request_data):
+    prompt = render_prompt(
+        request_data, backend_id="test.backend.v1", prompt_version=PROMPT_VERSION_V1,
+    )
+
+    assert json.loads(prompt)["prompt_version"] == PROMPT_VERSION_V1
+    assert canonical_digest(prompt) == (
+        "c3443c974aadecf932e7836b4e3e0962a1b8c2baf8482214fe1455f7478c763a"
+    )
+
+
+def test_v2_contract_separates_literal_values_and_field_rules(request_data):
+    payload = json.loads(render(request_data))
+    assert payload["prompt_version"] == PROMPT_VERSION_V2
+    contract = payload["output_contract"]
+
+    assert contract["literal_fields"] == {"schema_version": "cics.semantic-candidate.v1"}
+    assert contract["copy_from_prompt"] == ["request_digest", "backend_id"]
+    assert contract["array_fields"] == ["candidates", "abstentions"]
+    assert "role" in contract["candidate_field_rules"]["actor"]
+    assert "document_id" in contract["candidate_field_rules"]["scope"]
+    assert "section" in contract["candidate_field_rules"]["scope"]
+    assert "placeholder" in payload["instructions"]
+    assert "Never put the same reading and facet in both arrays" in payload["instructions"]
+
+
+@pytest.mark.parametrize("version", [None, [], "cics.semantic-prompt.v999"])
+def test_unknown_prompt_version_rejected(request_data, version):
+    with pytest.raises(ValueError, match="Unknown semantic prompt version"):
+        prepare_inference(
+            request_data,
+            backend_id="test.backend.v1",
+            counter=SyntheticCounter(),
+            prompt_version=version,
+        )
 
 
 def test_request_identity_bound(request_data):
@@ -231,14 +271,17 @@ def test_mandatory_prompt_overflow(request_data):
         )
 
 
-def test_prepared_inference_replay(request_data):
+@pytest.mark.parametrize("version", [PROMPT_VERSION_V1, PROMPT_VERSION_V2])
+def test_prepared_inference_replay(request_data, version):
     prepared = prepare_inference(
         request_data,
         backend_id="test.backend.v1",
         counter=SyntheticCounter(),
         limits=TokenLimits(20000, 100, 0),
+        prompt_version=version,
     )
 
+    assert prepared.prompt_version == version
     assert verify_prepared_inference(
         prepared,
         request_data,
