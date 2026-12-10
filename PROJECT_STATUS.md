@@ -1,5 +1,44 @@
 # PROJECT_STATUS — Chat Intelligence and Continuity System
 
+## Phase 32C governed Codex project attribution
+
+Attribution adapter **1.0.1** accounted for all **56,758 source lines** from 60 preserved files and 60 canonical snapshots, including 2,965 canonical messages and 61 metadata declarations across 60 distinct primary IDs in the preservation inventory. A separate ledger records evidence, scope, and uncertainty. It reuses governed CICS entity IDs for projects, distinguishes repository origins and checkout paths, retains separately scoped domain bindings, and carries forward the Phase 32B session, snapshot, and source record locators. Multiple repositories may support a single project, and a snapshot may contain activity associated with more than one repository. [Architecture and attribution contract](docs/CODEX_PROJECT_ATTRIBUTION.md)
+
+| Evidence status | Ledger decisions | Record rollups | Snapshot rollups |
+| --- | ---: | ---: | ---: |
+| Corroborated repository | 18 | 15 | 4 |
+| Provisional | 24,232 | 21,036 | 29 |
+| Ambiguous | 8,841 | 4,200 | 25 |
+| Conflicting | 4 | 2 | 2 |
+| Unregistered project candidate | 4,964 | 4,698 | 0 |
+| Insufficient evidence | 28,068 | 25,691 | 0 |
+| Unattributed activity | 1,484 | 1,116 | 0 |
+| **Total** | **67,611** | **56,758** | **60** |
+
+The frozen evidence contains 338 current checkout observations and 277 historical observations, covering 314 repository identities. It includes 171 nested current checkouts and four historical-only identities. Three discovery roots were available, and `/run/media/deck/WD5T_ARC/Repositories` was unavailable. The bounded inventory covers part of the project ecosystem. The run had no governed entity registry binding repositories to projects, and repository corroboration describes only the supported repository relationship. There were **zero corroborated project decisions**. The separate project snapshot rollups were 33 unregistered, 25 ambiguous, and two conflicting.
+
+The ledger retained 107 distinct unregistered project candidates based on 93 observed repository identities, nine unobserved remote identities, and five path hints. Observed activity had repository candidates in 2,193 records across 26 snapshots. Ten snapshots had multiple observed-activity repository candidates. Every snapshot retained an unset primary-project field.
+
+The checkpoint recomputed all 67,611 attribution IDs independently, reconciled every source record, and verified scoped decisions for all 3,007 command executions. A fresh run used the frozen repository inventory, and all ten deterministic artifacts matched byte for byte across the authoritative bundles and the fresh replay. Each authoritative bundle passed 11 artifact checksum checks, and all 87 upstream checksums matched. The checkpoint passed 970 CICS tests, including 16 attribution tests, 2 RAGS tests, and 247 architecture and Phase 31G seal checks.
+
+Session identity disagreements and parent and fork relationships remain unresolved. The carried evidence includes 395 unmatched tool observations and 190 explicit escalation requests. Cross-snapshot tool correlation and independent completion verification remain deferred.
+
+| Record | Exact WD5T location |
+| --- | --- |
+| Primary attribution bundle | `/run/media/deck/WD5T/data_archive/project_data/codex-project-attribution/phase-32c-0af4540af0fb4fadb20b3bf316168fe6/` |
+| Independent replay bundle | `/run/media/deck/WD5T/data_archive/project_data/codex-project-attribution/phase-32c-3959568f6fa74d4694ab5fb25dd43d10/` |
+| Private Phase 32C audit | `/run/media/deck/WD5T/data_archive/project_data/codex-project-attribution/audit/phase-32c.vt3XMa/` |
+
+Both authoritative bundles pin normalization catalog SHA-256 `db54e21a4537041ac04ab594d34b42a05bfd8168bb41161f483bd5ee6613d643`. They each contain a `SHA256SUMS` list and the following artifacts. The original audit's `superseded-initial-*.json` receipts identify the earlier 1.0.0 validation bundles retained on WD5T.
+
+| Artifact | SHA-256 in both bundles |
+| --- | --- |
+| `attribution.json` | `a481befad7010fc3d942d8f6219238129afe8a985325a68a15543600cd925ca2` |
+| `repository-evidence.json` | `cba3b539b5df06afdd573ae364774e77864a8b666b995905db34a66ace97af02` |
+| `attribution-ledger.jsonl` | `aaf533f5c95c999abff00e9b5dc19319e7479dd942a7299249dd1fca14a9f304` |
+
+Phase 32D historical artifact reconciliation is the next development phase. Its inputs will include verified source locators, reviewed attribution candidates, and unresolved evidence and authority questions.
+
 ## Phase 32B governed Codex session normalization
 
 Adapter **1.0.1** projects the verified Phase 32A archive into the existing CICS source, document, and message schemas. A separate native ledger retains exact object and line provenance for every observation, including tool calls, execution telemetry, turn boundaries, and compaction. The local ACMP 0.1.0 contract assessment found compatible boundaries for exact-byte preservation, lineage, and scoped authority. The bundle uses CICS schemas and manifest binding. [Architecture, identity contract, and runbook](docs/CODEX_SESSION_NORMALIZATION.md)
@@ -41,7 +80,7 @@ The input manifest SHA-256 is `a6c63c35e816f374fe350606715e85830d68ce0984baee2c5
 | `documents_manifest.jsonl` | `34a37079d4972c5acc751372b500bc50231a3b841d904ffc225c8921b4f464e6` |
 | `messages_manifest.jsonl` | `d5c40acce40873f7e5b132dfa76da1a3012aec07d61c7cd53b7d59e05bf97720` |
 
-Phase 32C is the next development phase. It will assess project attribution against repository and registry evidence while carrying forward unresolved identities and lineage. This checkpoint covers normalization and independent verification.
+The [Phase 32C attribution checkpoint](#phase-32c-governed-codex-project-attribution) uses the verified normalization catalog and carries forward unresolved identities and lineage.
 
 ## Phase 32A Codex session preservation
 
