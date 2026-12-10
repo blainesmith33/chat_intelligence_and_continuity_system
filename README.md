@@ -249,3 +249,12 @@ This is best described as a human-directed, AI-assisted engineering effort. The 
 ---
 
 **Retrieval makes historical knowledge accessible. Intelligence makes it interpretable. Governance establishes its authority. Continuity makes it useful for carrying work forward.**
+
+### Experimental semantic interpretation
+
+CICS now includes initial bounded evidence assembly, a versioned
+semantic candidate contract, a stub adapter and a conservative
+candidate admission boundary. These components remain experimental
+and do not replace deterministic claim interpretation.
+
+See [Semantic interpretation infrastructure](docs/SEMANTIC_INTERPRETATION.md).

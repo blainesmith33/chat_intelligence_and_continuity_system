@@ -207,3 +207,24 @@ PYTHONPATH=src "$pilot_python" "$pilot_bundle/replay.py" \
 PYTHONPATH=src "$pilot_python" "$pilot_bundle/audit_chunks.py" "$pilot_replay_root/pilot"
 cmp "$pilot_bundle/chunks_manifest.jsonl" "$pilot_replay_root/pilot/chunks_manifest.jsonl"
 ```
+
+## Experimental semantic interpretation checkpoint — 2026-12-09
+
+The initial semantic interpretation infrastructure has been implemented
+and validated locally:
+
+- Bounded immutable evidence envelopes.
+- Versioned semantic candidate and request contracts.
+- Controlled stub adapter.
+- Conservative candidate admission and review requirements.
+- 73 new passing semantic infrastructure tests.
+- 467 total passing CICS tests and 2 passing RAGS tests.
+- Previous architectural assessment hashes and seal verified.
+
+No generative model has been integrated. Candidate admission does
+not establish semantic entailment or authorize execution.
+
+The next implementation phase is graph-aware evidence assembly
+and admission hardening, followed by shadow-mode orchestration.
+
+See [Semantic interpretation infrastructure](docs/SEMANTIC_INTERPRETATION.md).
