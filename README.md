@@ -151,8 +151,8 @@ The current canonical repository contains tested implementation foundations and 
 | Embedding | Quantized BGE small English, ONNX CPU, 384-dimensional normalized vectors, 4,980 windows |
 | Index | Persistent local Qdrant exact cosine and SQLite FTS5 |
 | Retrieval | Keyword, dense, RRF hybrid, fixed and adaptive source context |
-| Tests | 316 CICS tests and 2 RAGS tests passed |
-| New benchmark | 24 supported and 6 unsupported questions; wider keyword Hit@5 24/24, adaptive hybrid 23/24 |
+| Tests | 328 CICS tests and 2 RAGS tests passed |
+| Expanded retrieval benchmark | 24 supported and 6 unsupported questions; wider keyword Hit@5 24/24, adaptive hybrid 23/24 |
 | Readiness | All methods returned hits for all six unsupported questions; legacy ranking degradation and context cost remain |
 | Scale | 73,000–93,000 chunks projected; full corpus not built |
 
@@ -186,7 +186,7 @@ For semantic and hybrid retrieval, pass a dense callback bound to the correspond
 
 ## Limitations and development roadmap
 
-The next bounded checkpoint is to freeze and evaluate a fresh supported and unsupported set. Retain wider keyword as a comparator and measure adaptive context cost, latency, and memory at another bounded corpus size. Full-corpus readiness remains pending.
+CICS now validates and assesses cited claims for complete support, partial support, absent support, ambiguity, and contradiction. A fresh frozen 20-question evaluation compared wider keyword, source-aware hybrid, and adaptive hybrid at 50 and 75 conversations. All four supported questions had complete retrieved evidence at both sizes. The structured screen rejected all four unsupported cases and still accepted three ambiguous cases in each run. The next bounded checkpoint is independent evaluation of a cited claim interpreter. [Evidence criteria and evaluation](docs/EVIDENCE_SUFFICIENCY.md)
 
 ### Broader reconstruction and development priorities
 

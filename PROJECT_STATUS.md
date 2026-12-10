@@ -2,6 +2,15 @@
 
 Pilot verified on 2026-12-08 (America/Phoenix) from `8f9a9ac` with implementation changes subsequently committed to `main` as `663a1ef`. Documentation updated after the shared runtime checkpoint `fe54a6e`.
 
+## December 9, 2026 — bounded evidence-sufficiency evaluation completed
+
+- The validated CICS integration is committed as `63cb3c4`. The authoritative RAGS local branch and remote-tracking ref match the verified GitHub `main` at `fe54a6e`. The permanent Python 3.12 runtime and all 172 prior sealed pilot files passed their checks.
+- The fresh evaluation froze 20 questions and their exact evidence spans across five equally sized classes before retrieval. The 75-conversation extension verified 6,012 points and retained all 4,174 original chunks and vectors. All six runs recovered complete evidence for the four supported questions. The structured screen accepted three ambiguous cases in every run and one additional partial case with wider keyword at 75. It rejected all four unsupported cases.
+- At 75 conversations, adaptive hybrid recovered 72.9% mean evidence completeness on cases with source evidence, compared with 69.8% for wider keyword and source-aware hybrid. Warm median search times were 26.1, 3.3, and 15.1 ms respectively. Adaptive hybrid used about 27,270 unique context codepoints per question compared with 41,566 for wider keyword. The repeat run matched all 600 ranked result contexts and scores. The CICS suite passed 328 tests.
+- The [evidence criteria, method comparison, and replay commands](docs/EVIDENCE_SUFFICIENCY.md) document the scope and observed failures. The private bundle is under `project_data/cics-evidence-sufficiency-2026-12-09`.
+
+The next checkpoint is to develop cited claim interpretation on development fixtures, including distinct scope choices, verified event status, explicit corrections, and equivalent source spans. Freeze another independently reviewed benchmark before measuring that interpreter.
+
 ## December 9, 2026 — shared runtime and consumer validated
 
 - The authoritative WD5T RAGS checkout fast-forwarded from `f3d6741` to `fe54a6e` using the existing Samsung checkout. A direct GitHub reference check confirmed `fe54a6e` on `main` before the local tracking ref was advanced. The CICS source had no changes after `663a1ef` before this integration.
@@ -9,7 +18,7 @@ Pilot verified on 2026-12-08 (America/Phoenix) from `8f9a9ac` with implementatio
 - Both RAGS tests passed. Sealed replay reused the expanded chunk manifest, regenerated 4,174 document vectors and 30 new-query vectors, and carried forward the 22 legacy query vectors. Both complete matrices, inference metadata, embedding manifest, vector payloads, build receipt, exact dense rankings, and the 22-query legacy and 30-query independent reports matched byte for byte. All Qdrant points were verified after reopen.
 - The canonical [CICS consumer](src/cics/retrieval/__init__.py) matched 728 ordered method rankings and 7,280 result contexts, with a maximum dense score difference of `2.22e-16`. A live BGE query passed through adaptive hybrid retrieval. The full CICS suite passed 316 tests. The runtime's `validation-2026-12-09` directory contains replay scripts, hashes, and validation logs. Before committing the integration, both test suites, the wheel hashes, and all 172 recorded pilot file hashes passed again.
 
-The next execution checkpoint is a fresh, frozen evidence-sufficiency evaluation on a bounded corpus. Include supported and unsupported cases, keep wider keyword as a comparator, and measure adaptive context latency, memory, and context size. The sealed expanded benchmark still returned ranked hits on all six unsupported cases.
+The sealed expanded benchmark returned ranked hits on all six unsupported cases. That finding motivated the later frozen evidence-sufficiency evaluation.
 
 ## December 8, 2026 — historical shared runtime handoff
 
