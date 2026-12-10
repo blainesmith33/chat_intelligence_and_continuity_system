@@ -95,3 +95,76 @@ historical interpretation accuracy.
 - Fresh independently adjudicated historical evaluation.
 
 The deterministic interpreter remains the existing baseline.
+
+## Second implementation checkpoint
+
+The following experimental components have subsequently been
+implemented and validated.
+
+### Graph-aware context expansion
+
+`src/cics/semantic_context.py`
+
+- Bounded reply-ancestor traversal.
+- Structural graph-node traversal.
+- Conversation and section restrictions.
+- Conservative mixed-message chunk eligibility.
+- Explicit expansion events and missing indexed evidence.
+- Preservation of original retrieval ranking.
+
+### Independent candidate validation
+
+`src/cics/semantic_validation.py`
+
+- Canonical evidence envelope reconstruction.
+- Independent internal-source and quotation screening.
+- Draft and conditional-text review indicators.
+- Relationship ancestry validation.
+- Rejected endpoint propagation.
+- Abstention and facet coverage checks.
+
+### Shadow-mode orchestration
+
+`src/cics/semantic_shadow.py`
+
+- Opt-in experimental execution.
+- Preservation of the deterministic baseline.
+- Context, backend and validation failure isolation.
+- Deterministic execution receipts.
+- Recorded candidate replay.
+- Local serialization of experimental records.
+
+### External candidate decoding
+
+`src/cics/semantic_codec.py`
+
+- Strict JSON decoding and field validation.
+- Duplicate property rejection.
+- Enumeration and Unicode validation.
+- Configurable payload limits.
+- Deterministic candidate serialization.
+- Recorded candidate batch recovery.
+
+### Regression checkpoint
+
+| Component | Passing tests |
+|---|---:|
+| Preserved baseline | 394 |
+| Evidence envelope | 20 |
+| Candidate contract | 28 |
+| Candidate admission | 25 |
+| Graph-aware expansion | 25 |
+| Independent validation | 18 |
+| Shadow orchestration | 22 |
+| External candidate codec | 40 |
+| Total CICS | 572 |
+| Shared RAGS | 2 |
+
+The experimental pipeline has been exercised using controlled
+adapters and synthetic baseline results.
+
+Actual deterministic interpreter integration, durable replay
+storage, model execution controls, independent semantic
+corroboration and historical accuracy evaluation remain outstanding.
+
+No experimental candidate can replace the effective baseline.

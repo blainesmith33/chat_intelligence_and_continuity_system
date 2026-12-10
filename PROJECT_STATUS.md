@@ -228,3 +228,20 @@ The next implementation phase is graph-aware evidence assembly
 and admission hardening, followed by shadow-mode orchestration.
 
 See [Semantic interpretation infrastructure](docs/SEMANTIC_INTERPRETATION.md).
+
+## Semantic interpretation integration checkpoint — 2026-12-09
+
+The experimental interpretation infrastructure now includes
+graph-aware context expansion, independent candidate validation,
+shadow-mode orchestration and strict external candidate decoding.
+
+The local regression suite reports 572 passing CICS tests and
+2 passing shared RAGS tests. This includes 178 new semantic
+infrastructure tests beyond the preserved 394-test baseline.
+
+The next phase connects the experimental pipeline to the actual
+deterministic claim interpreter and validates complete result
+preservation and reproducibility.
+
+No real generative model has been integrated, and no historical
+interpretation accuracy improvement has yet been established.
