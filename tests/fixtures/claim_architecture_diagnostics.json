@@ -1,0 +1,159 @@
+[
+  {
+    "id": "A01-long-reply-chain",
+    "turns": [
+      ["assistant", "The next step is to archive the pressure logs. Leave the calibration files for tomorrow."],
+      ["user", "Will that retain their timestamps?"],
+      ["assistant", "Yes, the timestamps will be unchanged."],
+      ["user", "All right. Do it."]
+    ],
+    "facets": [["archive", "pressure logs", "instruction"]],
+    "baseline": {"status": "unsupported"},
+    "target": {"status": "supported", "evidence_turns": [0, 1, 2, 3]},
+    "diagnostic": "The graph identifies the lineage. Interpreting the intervening exchange establishes whether the last reply refers to the proposed action."
+  },
+  {
+    "id": "A02-direct-authorization",
+    "turns": [["assistant", "May I archive the pressure logs?"], ["user", "Yes."]],
+    "facets": [["archive", "pressure logs", "authorization"]],
+    "baseline": {"status": "supported", "values": ["yes"], "evidence_turns": [0, 1]},
+    "target": {"status": "supported", "evidence_turns": [0, 1]},
+    "diagnostic": "An explicit permission question has one action and a direct affirmative reply."
+  },
+  {
+    "id": "A03-approval-of-alternatives",
+    "turns": [
+      ["assistant", "May I archive the pressure logs or delete the temporary copies?"],
+      ["user", "Yes."]
+    ],
+    "facets": [["delete", "temporary copies", "authorization"]],
+    "baseline": {"status": "unsupported"},
+    "target": {"status": "unsupported"},
+    "diagnostic": "An affirmative reply leaves the target action unresolved."
+  },
+  {
+    "id": "A04-qualified-completion",
+    "turns": [
+      ["assistant", "The data export is finished except for the last two batches. They still need an encoding check."]
+    ],
+    "facets": [["partial-export", "data export", "partial_implementation"]],
+    "baseline": {"status": "unsupported"},
+    "target": {"status": "supported", "evidence_turns": [0]},
+    "diagnostic": "The exception changes which portion of the export the report establishes."
+  },
+  {
+    "id": "A05-report-and-verification",
+    "turns": [["assistant", "I verified the backup restore."]],
+    "facets": [
+      ["report", "backup restore", "reported_completion"],
+      ["native-check", "backup restore", "verified_completion"]
+    ],
+    "baseline": {"status": "partial", "values": ["yes"], "evidence_turns": [0]},
+    "target": {"status": "partial", "evidence_turns": [0]},
+    "diagnostic": "The exact statement establishes a report. The evidence window contains no native execution record."
+  },
+  {
+    "id": "A06-reported-state-correction",
+    "turns": [
+      ["assistant", "The inventory CSV is deployed."],
+      ["user", "Are you looking at production or staging?"],
+      ["assistant", "It turns out the CSV never replaced the original output. I was looking at the staging folder."]
+    ],
+    "facets": [["deploy", "inventory CSV", "implementation"]],
+    "baseline": {"status": "supported", "values": ["yes"], "evidence_turns": [0]},
+    "target": {"status": "supported", "values": ["no"], "supersession_turns": [[0, 2]], "evidence_turns": [0, 1, 2]},
+    "diagnostic": "Label accuracy alone hides a polarity error. The subsequent scope correction withdraws the production implication."
+  },
+  {
+    "id": "A07-same-scope-conflict",
+    "turns": [
+      ["assistant", "I completed the sensor calibration."],
+      ["user", "Do you mean the calibration from Monday?"],
+      ["assistant", "I did not complete the sensor calibration."]
+    ],
+    "facets": [["calibration", "sensor calibration", "reported_completion"]],
+    "current": false,
+    "baseline": {"status": "contradictory", "values": ["yes", "no"], "evidence_turns": [0, 2]},
+    "target": {"status": "contradictory", "evidence_turns": [0, 2]},
+    "diagnostic": "The two explicit reports disagree in the same apparent scope and lineage."
+  },
+  {
+    "id": "A08-different-attempts",
+    "turns": [
+      ["assistant", "The relay test failed."],
+      ["user", "Reset the relay and repeat the same check."],
+      ["assistant", "On the second attempt after the reset, the relay test passed."]
+    ],
+    "facets": [["relay", "relay test", "reported_completion"]],
+    "baseline": {"status": "supported", "values": ["no"], "evidence_turns": [0]},
+    "target": {"status": "supported", "values": ["yes"], "evidence_turns": [0, 1, 2]},
+    "diagnostic": "Success and failure refer to different attempts. The current question needs the later state and the historical record keeps both attempts."
+  },
+  {
+    "id": "A09-superseding-choice",
+    "turns": [
+      ["user", "I chose appendix for the checksum location."],
+      ["assistant", "The draft is in review."],
+      ["user", "Our release checklist now calls for the checksums in the manifest. That replaces the earlier choice to keep them in the appendix."]
+    ],
+    "facets": [["location", "checksum location", "decision", true]],
+    "baseline": {"status": "supported", "values": ["appendix"], "evidence_turns": [0]},
+    "target": {"status": "supported", "values": ["manifest"], "supersession_turns": [[0, 2]], "evidence_turns": [0, 2]},
+    "diagnostic": "Same-author revision is explicit in ordinary prose. It changes the choice without retroactively deleting the original."
+  },
+  {
+    "id": "A10-sibling-choices",
+    "turns": [
+      ["assistant", "The log storage engine still needs a choice."],
+      ["user", "I chose SQLite for the log storage engine."],
+      ["user", "I chose DuckDB for the log storage engine."]
+    ],
+    "parents": [null, 0, 0],
+    "facets": [["engine", "log storage engine", "decision", true]],
+    "baseline": {"status": "ambiguous", "values": ["sqlite", "duckdb"], "evidence_turns": [1, 2]},
+    "target": {"status": "ambiguous", "evidence_turns": [1, 2]},
+    "diagnostic": "Competing selections are on alternate branches. A source-order tiebreak would produce a false replacement."
+  },
+  {
+    "id": "A11-cross-section-reply",
+    "turns": [
+      ["assistant", "May I archive the coating records?"],
+      ["user", "Yes."]
+    ],
+    "sections": ["records", "approvals"],
+    "facets": [["archive", "coating records", "authorization"]],
+    "baseline": {"status": "unsupported"},
+    "target": {"status": "supported", "evidence_turns": [0, 1]},
+    "diagnostic": "Only an ingestion section boundary separates the exact permission question from its direct reply. A future contract must distinguish document sections from actual authorization scope."
+  },
+  {
+    "id": "A12-missing-parent-span",
+    "turns": [["assistant", "May I archive the coating records?"], ["user", "Yes."]],
+    "returned_turns": [1],
+    "facets": [["archive", "coating records", "authorization"]],
+    "baseline": {"status": "unsupported"},
+    "target": {"status": "unsupported"},
+    "diagnostic": "Graph metadata can point to the parent. A claim needs the evidence span admitted to context before it can cite the parent."
+  },
+  {
+    "id": "A13-drafted-completion",
+    "turns": [
+      ["assistant", "If the transfer succeeds, use this status update:\n\n:::writing{variant=\"chat_message\"}\nThe inventory transfer is complete.\n:::"]
+    ],
+    "facets": [["transfer", "inventory transfer", "reported_completion"]],
+    "baseline": {"status": "supported", "values": ["yes"], "evidence_turns": [0]},
+    "target": {"status": "unsupported"},
+    "diagnostic": "The apparent completion report is staged text contingent on success. Treating the embedded clause as the outer speaker's assertion creates a false acceptance."
+  },
+  {
+    "id": "A14-explicit-state-transition",
+    "turns": [
+      ["assistant", "The registry copy is not complete."],
+      ["assistant", "The registry copy is now complete."]
+    ],
+    "facets": [["copy", "registry copy", "reported_completion"]],
+    "baseline": {"status": "supported", "values": ["yes"], "evidence_turns": [1], "supersession_turns": [[0, 1]]},
+    "target": {"status": "supported", "values": ["yes"], "evidence_turns": [1], "supersession_turns": [[0, 1]]},
+    "diagnostic": "The complete current claim supersedes the cited earlier stage on the same lineage. Both assertions remain accessible."
+  }
+]

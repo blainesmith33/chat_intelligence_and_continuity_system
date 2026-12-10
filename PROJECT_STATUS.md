@@ -2,6 +2,15 @@
 
 Pilot verified on 2026-12-08 (America/Phoenix) from `8f9a9ac` with implementation changes subsequently committed to `main` as `663a1ef`. Documentation updated after the shared runtime checkpoint `fe54a6e`.
 
+## December 9, 2026 — cited-claim architecture assessment
+
+- Replayed all 63 ranked historical contexts from `9b37e4b`. Expanding returned scoped conversations repaired one adaptive-hybrid context miss. Supplying all scoped conversations also recovered both missing passages for the disputed contradiction, but the interpreter still abstained. Each method scored 7/21 with complete scoped context. The same 13 ranked cases per method already had every annotated evidence unit.
+- The audit traced failures to narrow clause extraction, exact argument aliases, direct-parent-only meaning resolution, and limited event and scope representation. A synthetic counterexample confirms that the bare evidence assessor validates coordinates while trusting the supplied proposition. Two frozen cases count drafted handoff text as completion evidence. Their judgments remain sealed and need independent review.
+- Added 14 diagnostic fixtures plus the assessor boundary test. The private `project_data/cics-claim-architecture-2026-12-09` bundle contains the diagnostic receipts and a separate blinded packet with 21 questions and 375 indexed source messages. Independent adjudication is pending. No runtime interpreter code changed.
+- The permanent CPU embedding runtime passed a smoke test. Locally inventoried model weights support embeddings. Suitable generation or entailment weights have yet to be verified. [Failure analysis, alternatives and proposed gates](docs/CLAIM_INTERPRETER_ARCHITECTURE.md)
+
+The proposed next implementation checkpoint is a bounded graph-aware evidence envelope and stubbed semantic candidate adapter in shadow mode, with separate provenance and authority validation. Review the architecture before expanding the canonical runtime.
+
 ## December 9, 2026 — reply-linked historical claim interpretation
 
 - CICS now resolves short replies against a unique cited antecedent on the same conversation lineage, separates reported completion from partial implementation and blockers, and preserves the assertion citation when a correction also cites its antecedent. Alternative branches and sections are checked before classifying disagreement or combining facets. RAGS remains at `fe54a6e`.

@@ -188,6 +188,8 @@ For semantic and hybrid retrieval, pass a dense callback bound to the correspond
 
 CICS interprets structured historical questions against returned canonical source spans. The reply-linked interpreter checks who spoke, what a short reply refers to, and whether independently required facts belong to the same conversation lineage. In a fresh 21-question historical evaluation, wider keyword and source-aware hybrid each classified 7 correctly. Adaptive hybrid classified 6 correctly. Each accepted 3 of 13 supported questions and made zero false acceptances across eight other cases. The benchmark has single-author judgments and is ready for separate review. Historical retention and recognition of superseding decisions remain development priorities. [Results and replay](docs/CLAIM_HISTORY.md)
 
+An architectural diagnostic replay found that supplying all indexed evidence from the scoped conversations repaired only one of the 43 method/case errors. The proposed next experiment keeps the deterministic baseline and tests an optional semantic candidate adapter behind CICS provenance, citation, and authority checks. The local embedding runtime passed an offline test. Suitable generation or entailment weights have yet to be located. [Architecture assessment](docs/CLAIM_INTERPRETER_ARCHITECTURE.md)
+
 ### Broader reconstruction and development priorities
 
 The repository's reconstruction work identifies the following priorities:
