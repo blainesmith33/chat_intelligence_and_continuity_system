@@ -1,5 +1,13 @@
 # PROJECT_STATUS — Chat Intelligence and Continuity System
 
+## December 11, 2026 — USB inference on Steam Deck and two phones
+
+The Deck ran Qwen3 14B Q4_K_M with six model placements on the two ARM64 phone RPC workers, including the output layer. The Pixel 8a held 801.72 MiB of weights and the Galaxy S21+ held 809.02 MiB. Both also held KV and compute buffers. This run generated eight tokens at 1.93 tokens/s under an 8,704 MiB Deck address-space limit. A Deck-only run using the same model, limit, context and loading mode failed to allocate its CPU weight buffer.
+
+The native backend caps worker buffers, gates allocations on available memory, transfers tensor data in bounded chunks, and verifies large uploads by read-back. Both phones passed live cap, tracking, release and disconnection checks. After a deliberate Pixel worker termination the coordinator restored the model on the original HTTP port, and the existing CICS client completed a second chat request. The CICS suite passed 1,001 tests.
+
+The initial comparison used the authorized USB ADB shell for the locked Pixel and Termux SSH for the S21+. After the Pixel was unlocked, its SSH daemon was resumed and the same worker build was deployed to Termux. A repeat of the capped 14B run with both phones over USB-forwarded SSH used the same buffer placement and generated the same eight tokens at 2.07 tokens/s. The tested binaries and logs are preserved in `project_data/cics-usb-inference-2026-12-11` on WD5T. [Architecture, runbook and measured limits](docs/DISTRIBUTED_INFERENCE.md)
+
 ## Phase 32D governed historical artifact reconciliation
 
 Reconciliation adapter **1.0.1** examined 60 preserved files and 60 canonical snapshots, accounting for all **56,758 source records**. Bounded rules extracted 9,898 historical observations from 2,517 source lines and produced **6,455 artifact candidates, 12,982 findings, and 11,603 human-review entries**. Exact source references tie each historical observation to its preserved object and line. Candidate identities, repository observations, historical versions, and governed artifact lifecycle state retain separate scopes. Project authority remains with existing governance and registry contracts. [Architecture, identity contract, and runbook](docs/CODEX_ARTIFACT_RECONCILIATION.md)

@@ -1,0 +1,536 @@
+--- a/ggml/src/ggml-rpc/ggml-rpc.cpp
++++ b/ggml/src/ggml-rpc/ggml-rpc.cpp
+@@ -30,6 +30,37 @@
+ #include <fstream>
+ #include <filesystem>
+ #include <algorithm>
++#include <chrono>
++#include <cstdlib>
++#include <ctime>
++#include <cctype>
++
++static constexpr size_t CICS_MIB = 1024 * 1024;
++static constexpr size_t CICS_CHUNK_BYTES = 2 * CICS_MIB;
++
++static size_t cics_env_mib(const char * key, size_t fallback) {
++    const char * value = std::getenv(key);
++    if (!value) {
++        return fallback;
++    }
++    char * end = nullptr;
++    unsigned long long count = std::strtoull(value, &end, 10);
++    if (*value < '0' || *value > '9' || *end || count > SIZE_MAX / CICS_MIB || count == 0) {
++        GGML_ABORT("Invalid memory limit: %s", key);
++    }
++    return count * CICS_MIB;
++}
++
++static size_t cics_available_memory() {
++    std::ifstream input("/proc/meminfo");
++    std::string line;
++    while (std::getline(input, line)) {
++        if (line.compare(0, 13, "MemAvailable:") == 0) {
++            return std::strtoull(line.c_str() + 13, nullptr, 10) * 1024;
++        }
++    }
++    return 0;
++}
+ 
+ static const char * RPC_DEBUG = std::getenv("GGML_RPC_DEBUG");
+ 
+@@ -107,6 +138,8 @@
+     RPC_CMD_HELLO,
+     RPC_CMD_DEVICE_COUNT,
+     RPC_CMD_GRAPH_RECOMPUTE,
++    RPC_CMD_CICS_TRACE,
++    RPC_CMD_CICS_COUNTS,
+     RPC_CMD_COUNT,
+ };
+ 
+@@ -220,8 +253,57 @@
+     uint32_t device;
+ };
+ 
++struct cics_rpc_counts {
++    uint64_t pid;
++    uint64_t graphs;
++    uint64_t matmuls;
++    uint64_t nodes;
++    uint64_t cpu_us;
++    uint64_t rx;
++    uint64_t tx;
++    uint64_t writes;
++    uint64_t reads;
++    uint64_t weights;
++    uint64_t live;
++    uint64_t rss_kib;
++};
++
+ #pragma pack(pop)
+ 
++static constexpr size_t CICS_TRACE_LENGTH = 32;
++static const char * CICS_TRACE_ID = std::getenv("CICS_RPC_TRACE_ID");
++static thread_local cics_rpc_counts * cics_wire_counts = nullptr;
++
++static bool cics_valid_trace(const char * id) {
++    return std::all_of(id, id + CICS_TRACE_LENGTH, [](char c) {
++        return std::isxdigit(static_cast<unsigned char>(c));
++    });
++}
++
++static size_t cics_rss_kib() {
++    std::ifstream status("/proc/self/status");
++    std::string line;
++    while (std::getline(status, line)) {
++        if (line.compare(0, 6, "VmRSS:") == 0) {
++            return std::strtoull(line.c_str() + 6, nullptr, 10);
++        }
++    }
++    return 0;
++}
++
++static void cics_log_counts(const char * event, const char * trace, const char * endpoint,
++                            const cics_rpc_counts & counts) {
++    GGML_LOG_INFO(
++        "CICS_TRACE event=%s id=%s endpoint=%s pid=%" PRIu64 " graphs=%" PRIu64
++        " matmuls=%" PRIu64 " nodes=%" PRIu64 " cpu_us=%" PRIu64
++        " rx=%" PRIu64 " tx=%" PRIu64 " writes=%" PRIu64
++        " reads=%" PRIu64 " weights=%" PRIu64 " live=%" PRIu64 " rss_kib=%" PRIu64 "\n",
++        event, trace, endpoint, counts.pid, counts.graphs, counts.matmuls, counts.nodes,
++        counts.cpu_us, counts.rx, counts.tx, counts.writes, counts.reads, counts.weights,
++        counts.live, counts.rss_kib);
++}
++
++
+ // RPC data structures
+ 
+ static ggml_guid_t ggml_backend_rpc_guid() {
+@@ -390,6 +472,9 @@
+                            bytes_sent, size_to_send);
+             return false;
+         }
++        if (cics_wire_counts) {
++            cics_wire_counts->tx += n;
++        }
+         bytes_sent += (size_t)n;
+     }
+     return true;
+@@ -409,6 +494,9 @@
+             LOG_DBG("recv returned 0 (peer closed?)\n");
+             return false;
+         }
++        if (cics_wire_counts) {
++            cics_wire_counts->rx += n;
++        }
+         bytes_recv += (size_t)n;
+     }
+     return true;
+@@ -437,6 +525,11 @@
+     if (!recv_data(sockfd, &size, sizeof(size))) {
+         return false;
+     }
++    // Variable-sized commands contain a graph or one tensor chunk.
++    if (size > 32 * CICS_MIB) {
++        GGML_LOG_ERROR("CICS RPC frame exceeds 32 MiB\n");
++        return false;
++    }
+     try {
+         input.resize(size);
+     } catch (const std::bad_alloc & e) {
+@@ -546,6 +639,12 @@
+     if (!check_server_version(sock)) {
+         return nullptr;
+     }
++    if (CICS_TRACE_ID) {
++        if (strlen(CICS_TRACE_ID) != CICS_TRACE_LENGTH || !cics_valid_trace(CICS_TRACE_ID)) {
++            GGML_ABORT("CICS_RPC_TRACE_ID must be 32 hex digits");
++        }
++        RPC_STATUS_ASSERT(send_rpc_cmd(sock, RPC_CMD_CICS_TRACE, CICS_TRACE_ID, CICS_TRACE_LENGTH, nullptr, 0));
++    }
+     LOG_DBG("[%s] connected to %s, sockfd=%d\n", __func__, endpoint.c_str(), sock->fd);
+     sockets[endpoint] = sock;
+     return sock;
+@@ -633,40 +732,43 @@
+     return GGML_STATUS_SUCCESS;
+ }
+ 
+-static void ggml_backend_rpc_buffer_set_tensor(ggml_backend_buffer_t buffer, ggml_tensor * tensor, const void * data, size_t offset, size_t size) {
++static void ggml_backend_rpc_buffer_get_tensor(ggml_backend_buffer_t buffer, const ggml_tensor * tensor, void * data, size_t offset, size_t size) {
+     ggml_backend_rpc_buffer_context * ctx = (ggml_backend_rpc_buffer_context *)buffer->context;
+-    rpc_tensor rpc_tensor = serialize_tensor(tensor);
+-    if (size > HASH_THRESHOLD) {
+-        rpc_msg_set_tensor_hash_req request;
+-        request.tensor = rpc_tensor;
+-        request.offset = offset;
+-        request.hash = fnv_hash((const uint8_t*)data, size);
+-        rpc_msg_set_tensor_hash_rsp response;
+-        bool status = send_rpc_cmd(ctx->sock, RPC_CMD_SET_TENSOR_HASH, &request, sizeof(request), &response, sizeof(response));
++    rpc_msg_get_tensor_req request;
++    request.tensor = serialize_tensor(tensor);
++    for (size_t done = 0; done < size; done += request.size) {
++        request.offset = offset + done;
++        request.size = std::min(size - done, CICS_CHUNK_BYTES);
++        bool status = send_rpc_cmd(ctx->sock, RPC_CMD_GET_TENSOR, &request, sizeof(request),
++                                   static_cast<uint8_t *>(data) + done, request.size);
+         RPC_STATUS_ASSERT(status);
+-        if (response.result) {
+-            // the server has the same data, no need to send it
+-            return;
+-        }
+     }
+-    // input serialization format: | rpc_tensor | offset (8 bytes) | data (size bytes)
+-    size_t input_size = sizeof(rpc_tensor) + sizeof(uint64_t) + size;
+-    std::vector<uint8_t> input(input_size, 0);
+-    memcpy(input.data(), &rpc_tensor, sizeof(rpc_tensor));
+-    memcpy(input.data() + sizeof(rpc_tensor), &offset, sizeof(offset));
+-    memcpy(input.data() + sizeof(rpc_tensor) + sizeof(offset), data, size);
+-    bool status = send_rpc_cmd(ctx->sock, RPC_CMD_SET_TENSOR, input.data(), input.size());
+-    RPC_STATUS_ASSERT(status);
+ }
+ 
+-static void ggml_backend_rpc_buffer_get_tensor(ggml_backend_buffer_t buffer, const ggml_tensor * tensor, void * data, size_t offset, size_t size) {
++static void ggml_backend_rpc_buffer_set_tensor(ggml_backend_buffer_t buffer, ggml_tensor * tensor, const void * data, size_t offset, size_t size) {
+     ggml_backend_rpc_buffer_context * ctx = (ggml_backend_rpc_buffer_context *)buffer->context;
+-    rpc_msg_get_tensor_req request;
+-    request.tensor = serialize_tensor(tensor);
+-    request.offset = offset;
+-    request.size = size;
+-    bool status = send_rpc_cmd(ctx->sock, RPC_CMD_GET_TENSOR, &request, sizeof(request), data, size);
+-    RPC_STATUS_ASSERT(status);
++    const rpc_tensor wire_tensor = serialize_tensor(tensor);
++    const bool verify = std::getenv("CICS_RPC_VERIFY_WRITES") && size >= 64 * 1024;
++    const size_t header = sizeof(wire_tensor) + sizeof(uint64_t);
++    std::vector<uint8_t> input(header + std::min(size, CICS_CHUNK_BYTES));
++    std::vector<uint8_t> readback(verify ? std::min(size, CICS_CHUNK_BYTES) : 0);
++    memcpy(input.data(), &wire_tensor, sizeof(wire_tensor));
++    for (size_t done = 0; done < size;) {
++        const uint64_t chunk_offset = offset + done;
++        const size_t length = std::min(size - done, CICS_CHUNK_BYTES);
++        const uint8_t * source = static_cast<const uint8_t *>(data) + done;
++        memcpy(input.data() + sizeof(wire_tensor), &chunk_offset, sizeof(chunk_offset));
++        memcpy(input.data() + header, source, length);
++        bool status = send_rpc_cmd(ctx->sock, RPC_CMD_SET_TENSOR, input.data(), header + length);
++        RPC_STATUS_ASSERT(status);
++        if (verify) {
++            ggml_backend_rpc_buffer_get_tensor(buffer, tensor, readback.data(), chunk_offset, length);
++            if (memcmp(readback.data(), source, length) != 0) {
++                GGML_ABORT("CICS RPC tensor read-back failed at byte %" PRIu64, chunk_offset);
++            }
++        }
++        done += length;
++    }
+ }
+ 
+ static bool ggml_backend_rpc_buffer_cpy_tensor(ggml_backend_buffer_t buffer, const ggml_tensor * src, ggml_tensor * dst) {
+@@ -869,21 +971,25 @@
+     ggml_backend_rpc_context * rpc_ctx = (ggml_backend_rpc_context *)backend->context;
+ 
+     GGML_ASSERT(cgraph->n_nodes > 0);
++    auto sock = get_socket(rpc_ctx->endpoint);
+     bool reuse = rpc_ctx->gc.is_cached(cgraph);
+     if (reuse) {
+         rpc_msg_graph_recompute_req request;
+         request.device = rpc_ctx->device;
+-        auto sock = get_socket(rpc_ctx->endpoint);
+         bool status = send_rpc_cmd(sock, RPC_CMD_GRAPH_RECOMPUTE, &request, sizeof(request));
+         RPC_STATUS_ASSERT(status);
+     } else {
+         rpc_ctx->gc.add(cgraph);
+         std::vector<uint8_t> input;
+         serialize_graph(rpc_ctx->device, cgraph, input);
+-        auto sock = get_socket(rpc_ctx->endpoint);
+         bool status = send_rpc_cmd(sock, RPC_CMD_GRAPH_COMPUTE, input.data(), input.size());
+         RPC_STATUS_ASSERT(status);
+     }
++    if (CICS_TRACE_ID) {
++        cics_rpc_counts counts{};
++        RPC_STATUS_ASSERT(send_rpc_cmd(sock, RPC_CMD_CICS_COUNTS, nullptr, 0, &counts, sizeof(counts)));
++        cics_log_counts("graph_ack", CICS_TRACE_ID, rpc_ctx->endpoint.c_str(), counts);
++    }
+     return GGML_STATUS_SUCCESS;
+ }
+ 
+@@ -991,6 +1097,9 @@
+     ~rpc_server();
+ 
+     void hello(rpc_msg_hello_rsp & response);
++    bool set_trace(const char * id);
++    cics_rpc_counts snapshot();
++    cics_rpc_counts counts{};
+     bool alloc_buffer(const rpc_msg_alloc_buffer_req & request, rpc_msg_alloc_buffer_rsp & response);
+     bool get_alignment(const rpc_msg_get_alignment_req & request, rpc_msg_get_alignment_rsp & response);
+     bool get_max_size(const rpc_msg_get_max_size_req & request, rpc_msg_get_max_size_rsp & response);
+@@ -1024,10 +1133,58 @@
+     std::vector<ggml_backend_t> backends;
+     const char * cache_dir;
+     std::unordered_set<ggml_backend_buffer_t> buffers;
++    const size_t byte_cap = cics_env_mib("CICS_RPC_MAX_MIB", SIZE_MAX);
++    const size_t reserve_bytes = cics_env_mib("CICS_RPC_RESERVE_MIB", 768 * CICS_MIB);
++    size_t allocated_bytes = 0;
++    std::chrono::steady_clock::time_point last_pressure_check{};
++    std::string trace;
++    std::unordered_set<std::string> layers;
++    void observe_graph(const ggml_cgraph * graph, std::clock_t start);
++    bool pressure_ok();
++    size_t available_budget() const;
+     // store the last computed graph for each backend
+     std::vector<stored_graph> stored_graphs;
+ };
+ 
++bool rpc_server::set_trace(const char * id) {
++    if (!trace.empty() || !cics_valid_trace(id)) {
++        return false;
++    }
++    trace.assign(id, CICS_TRACE_LENGTH);
++#ifndef _WIN32
++    counts.pid = getpid();
++#endif
++    cics_log_counts("connected", trace.c_str(), "-", snapshot());
++    return true;
++}
++
++cics_rpc_counts rpc_server::snapshot() {
++    counts.live = allocated_bytes;
++    counts.rss_kib = cics_rss_kib();
++    return counts;
++}
++
++void rpc_server::observe_graph(const ggml_cgraph * graph, std::clock_t start) {
++    if (trace.empty()) {
++        return;
++    }
++    const auto end = std::clock();
++    if (start != static_cast<std::clock_t>(-1) && end >= start) {
++        counts.cpu_us += (end - start) * 1000000.0 / CLOCKS_PER_SEC;
++    }
++    ++counts.graphs;
++    for (int i = 0; i < graph->n_nodes; ++i) {
++        const auto * node = graph->nodes[i];
++        if (node && node->op != GGML_OP_NONE) {
++            ++counts.nodes;
++            if (node->op == GGML_OP_MUL_MAT || node->op == GGML_OP_MUL_MAT_ID) {
++                ++counts.matmuls;
++            }
++        }
++    }
++    cics_log_counts("computed", trace.c_str(), "-", snapshot());
++}
++
+ void rpc_server::hello(rpc_msg_hello_rsp & response) {
+     response.major = RPC_PROTO_MAJOR_VERSION;
+     response.minor = RPC_PROTO_MINOR_VERSION;
+@@ -1075,21 +1232,53 @@
+     return true;
+ }
+ 
++size_t rpc_server::available_budget() const {
++    const size_t available = cics_available_memory();
++    return available > reserve_bytes ? std::min(available - reserve_bytes, byte_cap - allocated_bytes) : 0;
++}
++
++bool rpc_server::pressure_ok() {
++    if (byte_cap == SIZE_MAX) {
++        return true;
++    }
++    const auto now = std::chrono::steady_clock::now();
++    if (now - last_pressure_check < std::chrono::seconds(1)) {
++        return true;
++    }
++    last_pressure_check = now;
++    if (cics_available_memory() >= reserve_bytes) {
++        return true;
++    }
++    GGML_LOG_ERROR("CICS RPC stopped: available RAM fell below the configured reserve\n");
++    return false;
++}
++
+ bool rpc_server::alloc_buffer(const rpc_msg_alloc_buffer_req & request, rpc_msg_alloc_buffer_rsp & response) {
+     uint32_t dev_id = request.device;
+     if (dev_id >= backends.size()) {
+         return false;
+     }
+-    ggml_backend_buffer_type_t buft = ggml_backend_get_default_buffer_type(backends[dev_id]);
+-    ggml_backend_buffer_t buffer = ggml_backend_buft_alloc_buffer(buft, request.size);
+     response.remote_ptr = 0;
+     response.remote_size = 0;
++    if (byte_cap != SIZE_MAX && request.size > available_budget()) {
++        GGML_LOG_ERROR("CICS RPC rejected allocation bytes=%" PRIu64 " live=%zu cap=%zu available=%zu\n",
++                       request.size, allocated_bytes, byte_cap, cics_available_memory());
++        return true;
++    }
++    ggml_backend_buffer_type_t buft = ggml_backend_get_default_buffer_type(backends[dev_id]);
++    ggml_backend_buffer_t buffer = ggml_backend_buft_alloc_buffer(buft, request.size);
++    if (buffer && byte_cap != SIZE_MAX && buffer->size > available_budget()) {
++        ggml_backend_buffer_free(buffer);
++        return true;
++    }
+     if (buffer != nullptr) {
+         response.remote_ptr = reinterpret_cast<uint64_t>(buffer);
+         response.remote_size = buffer->size;
+         LOG_DBG("[%s] device: %d, size: %" PRIu64 " -> remote_ptr: %" PRIx64 ", remote_size: %" PRIu64 "\n",
+             __func__, dev_id, request.size, response.remote_ptr, response.remote_size);
+         buffers.insert(buffer);
++        allocated_bytes += buffer->size;
++        GGML_LOG_INFO("CICS RPC allocated bytes=%zu live=%zu\n", buffer->size, allocated_bytes);
+     } else {
+         LOG_DBG("[%s] device: %d, size: %" PRIu64 " -> failed\n", __func__, dev_id, request.size);
+     }
+@@ -1139,8 +1328,11 @@
+         GGML_LOG_ERROR("[%s] buffer not found\n", __func__);
+         return false;
+     }
++    const size_t released = buffer->size;
+     ggml_backend_buffer_free(buffer);
+     buffers.erase(buffer);
++    allocated_bytes -= released;
++    GGML_LOG_INFO("CICS RPC released bytes=%zu live=%zu\n", released, allocated_bytes);
+     return true;
+ }
+ 
+@@ -1214,6 +1406,9 @@
+     uint64_t offset;
+     memcpy(&offset, input.data() + sizeof(rpc_tensor), sizeof(offset));
+     const size_t size = input.size() - sizeof(rpc_tensor) - sizeof(offset);
++    if (byte_cap != SIZE_MAX && (size > CICS_CHUNK_BYTES || !pressure_ok())) {
++        return false;
++    }
+ 
+     struct ggml_init_params params {
+         /*.mem_size   =*/ ggml_tensor_overhead(),
+@@ -1254,6 +1449,19 @@
+         GGML_LOG_INFO("[%s] saved to '%s'\n", __func__, cache_file.c_str());
+     }
+     ggml_backend_tensor_set(tensor, data, offset, size);
++    counts.writes += size;
++    if (!trace.empty()) {
++        const std::string name(tensor->name);
++        if (name.size() > 7 && name.compare(name.size() - 7, 7, ".weight") == 0) {
++            counts.weights += size;
++            const auto dot = name.find('.', 4);
++            const auto layer = name.compare(0, 4, "blk.") == 0 ? name.substr(0, dot) : name;
++            if (layers.insert(layer).second) {
++                GGML_LOG_INFO("CICS_TRACE event=weights id=%s pid=%" PRIu64 " layer=%s live=%zu\n",
++                              trace.c_str(), counts.pid, layer.c_str(), allocated_bytes);
++            }
++        }
++    }
+     return true;
+ }
+ 
+@@ -1353,6 +1561,9 @@
+ }
+ 
+ bool rpc_server::get_tensor(const rpc_msg_get_tensor_req & request, std::vector<uint8_t> & response) {
++    if (byte_cap != SIZE_MAX && request.size > CICS_CHUNK_BYTES) {
++        return false;
++    }
+     struct ggml_init_params params {
+         /*.mem_size   =*/ ggml_tensor_overhead(),
+         /*.mem_buffer =*/ NULL,
+@@ -1384,6 +1595,7 @@
+ 
+     response.resize(request.size, 0);
+     ggml_backend_tensor_get(tensor, response.data(), request.offset, request.size);
++    counts.reads += request.size;
+     return true;
+ }
+ 
+@@ -1481,6 +1693,9 @@
+ }
+ 
+ bool rpc_server::graph_compute(const std::vector<uint8_t> & input) {
++    if (!pressure_ok()) {
++        return false;
++    }
+     // serialization format:
+     // | device (4 bytes) | n_nodes (4 bytes) | nodes (n_nodes * sizeof(uint64_t) | n_tensors (4 bytes) | tensors (n_tensors * sizeof(rpc_tensor)) |
+     if (input.size() < 2*sizeof(uint32_t)) {
+@@ -1542,14 +1757,19 @@
+             return false;
+         }
+     }
++    const auto start = std::clock();
+     ggml_status status = ggml_backend_graph_compute(backends[device], graph);
+     GGML_ASSERT(status == GGML_STATUS_SUCCESS && "Unsuccessful graph computations are not supported with RPC");
++    observe_graph(graph, start);
+     stored_graphs[device].ctx_ptr.swap(ctx_ptr);
+     stored_graphs[device].graph = graph;
+     return true;
+ }
+ 
+ bool rpc_server::graph_recompute(const rpc_msg_graph_recompute_req & request) {
++    if (!pressure_ok()) {
++        return false;
++    }
+     uint32_t device = request.device;
+     if (device >= backends.size()) {
+         return false;
+@@ -1559,8 +1779,10 @@
+     }
+     ggml_cgraph * graph = stored_graphs[device].graph;
+     LOG_DBG("[%s] device: %u\n", __func__, device);
++    const auto start = std::clock();
+     ggml_status status = ggml_backend_graph_compute(backends[device], graph);
+     GGML_ASSERT(status == GGML_STATUS_SUCCESS && "Unsuccessful graph computations are not supported with RPC");
++    observe_graph(graph, start);
+     return true;
+ }
+ 
+@@ -1572,8 +1794,8 @@
+     size_t free, total;
+     ggml_backend_dev_t dev = ggml_backend_get_device(backends[dev_id]);
+     ggml_backend_dev_memory(dev, &free, &total);
+-    response.free_mem = free;
+-    response.total_mem = total;
++    response.free_mem = byte_cap == SIZE_MAX ? free : available_budget();
++    response.total_mem = byte_cap == SIZE_MAX ? total : byte_cap;
+     LOG_DBG("[%s] device: %u, free_mem: %" PRIu64 ", total_mem: %" PRIu64 "\n", __func__, dev_id, response.free_mem, response.total_mem);
+     return true;
+ }
+@@ -1582,11 +1804,22 @@
+     for (auto buffer : buffers) {
+         ggml_backend_buffer_free(buffer);
+     }
++    if (allocated_bytes) {
++        GGML_LOG_INFO("CICS RPC disconnected: released bytes=%zu live=0\n", allocated_bytes);
++    }
++    allocated_bytes = 0;
++    if (!trace.empty()) {
++        cics_log_counts("closed", trace.c_str(), "-", snapshot());
++    }
+ }
+ 
+ static void rpc_serve_client(const std::vector<ggml_backend_t> & backends, const char * cache_dir,
+                              sockfd_t sockfd) {
+     rpc_server server(backends, cache_dir);
++    struct CountScope {
++        explicit CountScope(cics_rpc_counts & counts) { cics_wire_counts = &counts; }
++        ~CountScope() { cics_wire_counts = nullptr; }
++    } count_scope(server.counts);
+     uint8_t cmd;
+     if (!recv_data(sockfd, &cmd, 1)) {
+         return;
+@@ -1618,6 +1851,23 @@
+                 // HELLO command is handled above
+                 return;
+             }
++            case RPC_CMD_CICS_TRACE: {
++                char id[CICS_TRACE_LENGTH];
++                if (!recv_msg(sockfd, id, sizeof(id)) || !server.set_trace(id) || !send_msg(sockfd, nullptr, 0)) {
++                    return;
++                }
++                break;
++            }
++            case RPC_CMD_CICS_COUNTS: {
++                if (!recv_msg(sockfd, nullptr, 0)) {
++                    return;
++                }
++                const auto counts = server.snapshot();
++                if (!send_msg(sockfd, &counts, sizeof(counts))) {
++                    return;
++                }
++                break;
++            }
+             case RPC_CMD_DEVICE_COUNT: {
+                 if (!recv_msg(sockfd, nullptr, 0)) {
+                     return;

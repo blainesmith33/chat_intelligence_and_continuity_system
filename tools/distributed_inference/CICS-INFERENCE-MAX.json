@@ -1,0 +1,35 @@
+{
+  "name": "CICS-INFERENCE-MAX",
+  "android_apps": {
+    "pixel": [
+      "com.openai.chatgpt", "com.google.android.GoogleCamera",
+      "com.google.android.apps.photos", "com.google.android.apps.wallpaper", "com.google.android.apps.weather",
+      "com.google.android.apps.nbu.files", "com.google.android.googlequicksearchbox"
+    ],
+    "s21": [
+      "com.openai.chatgpt", "com.facebook.katana", "com.facebook.orca", "com.linkedin.android",
+      "com.github.android", "com.discord", "org.telegram.messenger", "com.microsoft.office.outlook",
+      "com.zhiliaoapp.musically", "com.tiktok.lite.go", "com.spotify.music", "com.audible.application",
+      "com.google.android.apps.youtube.music", "in.krosbits.musicolet", "com.shazam.android",
+      "com.amazon.mShop.android.shopping", "com.walmart.android", "com.nikitadev.usconstitution",
+      "com.samsung.android.voc", "com.samsung.android.app.tips", "com.samsung.android.app.notes",
+      "com.samsung.android.rubin.app", "com.sec.android.daemonapp",
+      "com.google.android.googlequicksearchbox", "com.playstation.remoteplay", "com.scee.psxandroid",
+      "com.microsoft.xboxone.smartglass", "com.valvesoftware.android.steam.community", "com.wizards.mtga",
+      "com.epsxe.ePSXe", "com.nebula.mahjongtile", "water.sort.puzzle.game.color.sorting.free",
+      "com.tripledot.solitaire", "com.puzzlegames.puzzlebrickslegend", "net.peakgames.match",
+      "com.dreamgames.royalkingdom", "com.blackout.spades", "com.easybrain.arrow.puzzle.game",
+      "com.easybrain.crossword.puzzles", "com.king.candycrushsaga", "com.magicfluids",
+      "com.vitastudio.mahjong", "com.bubbleshooter.popbubbles.shootbubblesgame",
+      "com.pacificinteractive.HouseOfFun", "com.peoplefun.wordcross", "com.easybrain.sudoku.android",
+      "com.block.juggle", "com.tripledot.blockbash", "sorting.games.goods.sort.triple.match3d.puzzle.stuff"
+    ]
+  },
+  "linux_services": {
+    "deck": ["kde-baloo.service", "app-org.kde.discover.notifier@autostart.service"],
+    "xps": ["tracker-miner-fs-3.service", "evolution-addressbook-factory.service", "evolution-calendar-factory.service",
+            "evolution-source-registry.service"]
+  },
+  "pause_chrome": ["deck", "xps"],
+  "xps_pause_idle_model": "Phi-3.5-mini-instruct-Q4_K_M.gguf"
+}

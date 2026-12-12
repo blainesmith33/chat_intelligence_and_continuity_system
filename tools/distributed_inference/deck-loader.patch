@@ -1,0 +1,18 @@
+--- a/src/llama-model-loader.cpp
++++ b/src/llama-model-loader.cpp
+@@ -1,3 +1,4 @@
++#include <cstdlib>
+ #include "llama-model-loader.h"
+ 
+ #include "ggml-alloc.h"
+@@ -1285,6 +1286,10 @@
+ 
+ void llama_model_loader::init_mappings(bool prefetch, llama_mlocks * mlock_mmaps) {
+     if (use_mmap) {
++        if (std::getenv("CICS_LLAMA_LAZY_MMAP")) {
++            prefetch = false;
++            LLAMA_LOG_INFO("%s: CICS on-demand file mapping enabled\n", __func__);
++        }
+         mappings.reserve(files.size());
+         mmaps_used.reserve(files.size());
+         for (const auto & file : files) {

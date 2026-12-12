@@ -1,0 +1,41 @@
+--- a/ggml/src/ggml-cpu/ggml-cpu.cpp
++++ b/ggml/src/ggml-cpu/ggml-cpu.cpp
+@@ -7,6 +7,8 @@
+ #include "amx/amx.h"
+ 
+ #include <cctype>
++#include <cstdlib>
++#include <ctime>
+ #include <string>
+ #include <vector>
+ 
+@@ -187,7 +189,28 @@
+     cplan.abort_callback_data = cpu_ctx->abort_callback_data;
+     cplan.use_ref             = cpu_ctx->use_ref;
+ 
+-    return ggml_graph_compute(cgraph, &cplan);
++    const char * trace = std::getenv("CICS_RPC_TRACE_ID");
++    const auto start = std::clock();
++    const auto status = ggml_graph_compute(cgraph, &cplan);
++    if (trace && status == GGML_STATUS_SUCCESS) {
++        const auto end = std::clock();
++        const auto cpu_us = end >= start && start != static_cast<std::clock_t>(-1)
++            ? static_cast<unsigned long long>((end - start) * 1000000.0 / CLOCKS_PER_SEC) : 0ULL;
++        int nodes = 0;
++        int matmuls = 0;
++        for (int i = 0; i < cgraph->n_nodes; ++i) {
++            const auto * node = cgraph->nodes[i];
++            if (node && node->op != GGML_OP_NONE) {
++                ++nodes;
++                if (node->op == GGML_OP_MUL_MAT || node->op == GGML_OP_MUL_MAT_ID) {
++                    ++matmuls;
++                }
++            }
++        }
++        GGML_LOG_INFO("CICS_TRACE event=deck_computed id=%s nodes=%d matmuls=%d cpu_us=%llu\n",
++                      trace, nodes, matmuls, cpu_us);
++    }
++    return status;
+ }
+ 
+ static const struct ggml_backend_i ggml_backend_cpu_i = {
