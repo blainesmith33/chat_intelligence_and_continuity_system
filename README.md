@@ -12,6 +12,10 @@ CICS uses reusable retrieval infrastructure provided by the separate [Retrieval 
 
 **Development status.** Phase 32D examined all 56,758 preserved Codex source records and produced 6,455 historical artifact candidates and 12,982 reconciliation findings. Read-only checks verified content or Git object identity for 118 candidates. Replay from frozen evidence reproduced all 14 deterministic artifacts byte for byte. Project ownership and decisions about recovery remain open. CICS also has governed project attribution, deterministic chunking, bounded retrieval, and an experimental two-worker semantic inference pilot. [Verified checkpoint and bundle identities](PROJECT_STATUS.md#phase-32d-governed-historical-artifact-reconciliation)
 
+## Collaborative research proposal
+
+A proposed three-party investigation of authority and knowledge continuity across interrupted AI execution is documented in [the research directory](docs/research/authority_knowledge_continuity/README.md). CICS, Open Workbench and ArquivoNulo Global retain independent research responsibilities. Version 0.1.0 is awaiting collaborative review; no joint experiment has been approved or executed.
+
 ## The human–AI continuity problem
 
 Long-running technical work becomes fragmented across conversations, handoffs, repositories, machines and changing model context. The human repeatedly has to reconstruct context that is unavailable to the receiving AI. Important decisions can be buried; earlier proposals can be mistaken for current decisions; project names and boundaries can be conflated; and generated code or instructions can be reported as completed work without evidence.
