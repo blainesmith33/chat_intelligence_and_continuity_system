@@ -1,5 +1,9 @@
 # PROJECT_STATUS — Chat Intelligence and Continuity System
 
+## December 14, 2026 — collaborative research proposal
+
+Initial [joint protocol and independent CICS specification](docs/research/authority_knowledge_continuity/README.md) v0.1.0 committed for review by Blaine Smith, Derk Kraai and Eduardo Monteiro. Proposed conditions cover revocation, material changes, incomplete evidence and execution effects. No jointly approved protocol, fixtures, implementation or results. See [research status](docs/research/authority_knowledge_continuity/RESEARCH_STATUS.md) for open decisions.
+
 ## December 11, 2026 — USB inference on Steam Deck and two phones
 
 The Deck ran Qwen3 14B Q4_K_M with six model placements on the two ARM64 phone RPC workers, including the output layer. The Pixel 8a held 801.72 MiB of weights and the Galaxy S21+ held 809.02 MiB. Both also held KV and compute buffers. This run generated eight tokens at 1.93 tokens/s under an 8,704 MiB Deck address-space limit. A Deck-only run using the same model, limit, context and loading mode failed to allocate its CPU weight buffer.
